@@ -1,0 +1,22 @@
+[package]
+name = "sn-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+starknet-rust-core = "=0.20.1"
+starknet-rust-providers = "=0.20.1"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "net", "macros"] }
+tokio-util = "0.7"
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-webpki-roots"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
+webpki-roots = "1"
+futures-util = { version = "0.3", features = ["sink"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+semver = "1"
+thiserror = "2"

@@ -1,0 +1,74 @@
+name: Phase 1 SDK
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: 1.100.1
+  DART_SUPPRESS_ANALYTICS: "true"
+  FLUTTER_SUPPRESS_ANALYTICS: "true"
+jobs:
+  sdk:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        with:
+          path: |
+            ~/.cargo/registry/cache
+            ~/.pub-cache/hosted
+            ~/AppData/Local/Pub/Cache/hosted
+          key: sources-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pubspec.lock', 'packages/starknet_native/rust/Cargo.lock', 'tool/toolchains.json') }}
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - if: runner.os == 'macOS'
+        run: echo 'DEVELOPER_DIR=/Applications/Xcode_26.5.app/Contents/Developer' >> "$GITHUB_ENV"
+      - run: python tool/ci/install_flutter.py
+      - run: flutter --version
+      - run: flutter pub get --enforce-lockfile
+      - run: cargo fmt --manifest-path packages/starknet_native/rust/Cargo.toml --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets --manifest-path packages/starknet_native/rust/Cargo.toml -- -D warnings
+      - run: dart format --output=none --set-exit-if-changed packages/starknet/lib packages/starknet/test packages/starknet_native/lib examples/dart_cli/bin examples/flutter_app/lib examples/flutter_app/tool benchmarks tool/devnet_smoke.dart
+      - run: cargo test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
+      - run: dart analyze packages examples/dart_cli examples/flutter_app/lib
+      - run: dart test
+        working-directory: packages/starknet
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cargo tree --locked --edges normal,build --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml > "$RUNNER_TEMP/engine-deps.txt"
+          if grep -Ei 'flutter_rust_bridge|blockifier|starknet-devnet|cairo-lang-compiler' "$RUNNER_TEMP/engine-deps.txt"; then exit 1; fi
+          bash tool/ci/audit.sh
+          cargo install --locked --version 2.13.0 flutter_rust_bridge_codegen
+          cargo install --locked --version 1.0.129 cargo-expand
+          (cd packages/starknet_native && flutter_rust_bridge_codegen generate --no-auto-upgrade-dependency)
+          git diff --exit-code -- packages/starknet_native
+          curl -fsSL --retry 3 https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.2/sdk/dartsdk-linux-x64-release.zip -o "$RUNNER_TEMP/standalone-dart.zip"
+          echo "0cd47a07ebb8dc45d97ad8451448c08db545441005b4592773441e58640acd61  $RUNNER_TEMP/standalone-dart.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/standalone-dart.zip" -d "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/dart-sdk/bin:$PATH"
+          bash validation/devnet.sh 0.12.0 bash tool/standalone.sh
+          bash validation/devnet.sh 0.11.0
+      - if: runner.os == 'Linux'
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          rustup target add aarch64-linux-android
+          flutter build apk --release --target-platform android-arm64
+        working-directory: examples/flutter_app
+      - if: runner.os == 'macOS'
+        run: |
+          xcodebuild -version
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          flutter build ios --release --no-codesign
+          flutter build ios --simulator
+          lipo -verify_arch arm64 build/ios/iphoneos/Runner.app/Runner
+          lipo -verify_arch arm64 build/ios/iphonesimulator/Runner.app/Runner
+        working-directory: examples/flutter_app

@@ -1,0 +1,16 @@
+{
+  "dart": "3.14.2",
+  "flutter": "3.50.2",
+  "flutterCommit": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+  "rust": "1.100.1",
+  "frb": "2.13.0",
+  "cargoExpand": "1.0.129",
+  "gradle": "9.5.0",
+  "androidBuildTools": "36.0.0",
+  "androidCompileSdk": 36,
+  "androidNdk": "28.2.13676358",
+  "javaMajor": 21,
+  "xcode": "26.5",
+  "devnet": "0.12.0",
+  "rpc": "0.10.2"
+}
