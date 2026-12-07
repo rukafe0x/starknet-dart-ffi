@@ -10,8 +10,11 @@ import 'dart:convert';
 import 'dart:ffi' as ffi;
 
 import 'frb_generated.dart';
+import 'http_api.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
+
+import 'rpc_models.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
@@ -24,6 +27,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_NativeHeadsPtr => wire
       ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeadsPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeHttpProviderPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr;
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_NativeSessionPtr => wire
@@ -39,6 +46,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHeads
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
+    dynamic raw,
+  );
+
+  @protected
+  NativeHttpProvider
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     dynamic raw,
   );
 
@@ -61,6 +74,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  NativeHttpProvider
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  );
+
+  @protected
   NativeSession
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     dynamic raw,
@@ -75,6 +94,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHeads
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
+    dynamic raw,
+  );
+
+  @protected
+  NativeHttpProvider
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     dynamic raw,
   );
 
@@ -102,10 +127,298 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
-  int dco_decode_box_autoadd_i_32(dynamic raw);
+  int dco_decode_box_autoadd_u_16(dynamic raw);
+
+  @protected
+  BigInt dco_decode_box_autoadd_u_64(dynamic raw);
+
+  @protected
+  WireBinaryNode dco_decode_box_autoadd_wire_binary_node(dynamic raw);
+
+  @protected
+  WireBlockId dco_decode_box_autoadd_wire_block_id(dynamic raw);
+
+  @protected
+  WireBlockWithReceipts dco_decode_box_autoadd_wire_block_with_receipts(
+    dynamic raw,
+  );
+
+  @protected
+  WireBlockWithTxHashes dco_decode_box_autoadd_wire_block_with_tx_hashes(
+    dynamic raw,
+  );
+
+  @protected
+  WireBlockWithTxs dco_decode_box_autoadd_wire_block_with_txs(dynamic raw);
+
+  @protected
+  WireCompressedLegacyContractClass
+  dco_decode_box_autoadd_wire_compressed_legacy_contract_class(dynamic raw);
+
+  @protected
+  WireDeclareTransaction dco_decode_box_autoadd_wire_declare_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionContent
+  dco_decode_box_autoadd_wire_declare_transaction_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionReceipt
+  dco_decode_box_autoadd_wire_declare_transaction_receipt(dynamic raw);
+
+  @protected
+  WireDeclareTransactionTrace
+  dco_decode_box_autoadd_wire_declare_transaction_trace(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV0 dco_decode_box_autoadd_wire_declare_transaction_v_0(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionV0Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_0_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV1 dco_decode_box_autoadd_wire_declare_transaction_v_1(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionV1Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_1_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV2 dco_decode_box_autoadd_wire_declare_transaction_v_2(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionV2Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_2_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV3 dco_decode_box_autoadd_wire_declare_transaction_v_3(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionV3Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireDeployAccountTransaction
+  dco_decode_box_autoadd_wire_deploy_account_transaction(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionContent
+  dco_decode_box_autoadd_wire_deploy_account_transaction_content(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  dco_decode_box_autoadd_wire_deploy_account_transaction_receipt(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionTrace
+  dco_decode_box_autoadd_wire_deploy_account_transaction_trace(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV1
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_1(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_3(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployTransaction dco_decode_box_autoadd_wire_deploy_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployTransactionContent
+  dco_decode_box_autoadd_wire_deploy_transaction_content(dynamic raw);
+
+  @protected
+  WireDeployTransactionReceipt
+  dco_decode_box_autoadd_wire_deploy_transaction_receipt(dynamic raw);
+
+  @protected
+  WireEdgeNode dco_decode_box_autoadd_wire_edge_node(dynamic raw);
+
+  @protected
+  WireEventQuery dco_decode_box_autoadd_wire_event_query(dynamic raw);
+
+  @protected
+  WireExecutionResult dco_decode_box_autoadd_wire_execution_result(dynamic raw);
+
+  @protected
+  WireExecutionResultReverted
+  dco_decode_box_autoadd_wire_execution_result_reverted(dynamic raw);
+
+  @protected
+  WireFlattenedSierraClass dco_decode_box_autoadd_wire_flattened_sierra_class(
+    dynamic raw,
+  );
+
+  @protected
+  WireFunctionCall dco_decode_box_autoadd_wire_function_call(dynamic raw);
+
+  @protected
+  WireFunctionInvocation dco_decode_box_autoadd_wire_function_invocation(
+    dynamic raw,
+  );
+
+  @protected
+  WireFunctionStateMutability
+  dco_decode_box_autoadd_wire_function_state_mutability(dynamic raw);
 
   @protected
   WireHeader dco_decode_box_autoadd_wire_header(dynamic raw);
+
+  @protected
+  WireHttpOptions dco_decode_box_autoadd_wire_http_options(dynamic raw);
+
+  @protected
+  WireInvokeTransaction dco_decode_box_autoadd_wire_invoke_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionContent
+  dco_decode_box_autoadd_wire_invoke_transaction_content(dynamic raw);
+
+  @protected
+  WireInvokeTransactionReceipt
+  dco_decode_box_autoadd_wire_invoke_transaction_receipt(dynamic raw);
+
+  @protected
+  WireInvokeTransactionTrace
+  dco_decode_box_autoadd_wire_invoke_transaction_trace(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV0 dco_decode_box_autoadd_wire_invoke_transaction_v_0(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionV0Content
+  dco_decode_box_autoadd_wire_invoke_transaction_v_0_content(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV1 dco_decode_box_autoadd_wire_invoke_transaction_v_1(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionV1Content
+  dco_decode_box_autoadd_wire_invoke_transaction_v_1_content(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV3 dco_decode_box_autoadd_wire_invoke_transaction_v_3(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionV3Content
+  dco_decode_box_autoadd_wire_invoke_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireL1HandlerTransaction dco_decode_box_autoadd_wire_l_1_handler_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireL1HandlerTransactionContent
+  dco_decode_box_autoadd_wire_l_1_handler_transaction_content(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  dco_decode_box_autoadd_wire_l_1_handler_transaction_receipt(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionTrace
+  dco_decode_box_autoadd_wire_l_1_handler_transaction_trace(dynamic raw);
+
+  @protected
+  WireLegacyEventAbiEntry dco_decode_box_autoadd_wire_legacy_event_abi_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyFunctionAbiEntry
+  dco_decode_box_autoadd_wire_legacy_function_abi_entry(dynamic raw);
+
+  @protected
+  WireLegacyStructAbiEntry dco_decode_box_autoadd_wire_legacy_struct_abi_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  dco_decode_box_autoadd_wire_pre_confirmed_block_with_receipts(dynamic raw);
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  dco_decode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(dynamic raw);
+
+  @protected
+  WirePreConfirmedBlockWithTxs
+  dco_decode_box_autoadd_wire_pre_confirmed_block_with_txs(dynamic raw);
+
+  @protected
+  WirePreConfirmedStateUpdate
+  dco_decode_box_autoadd_wire_pre_confirmed_state_update(dynamic raw);
+
+  @protected
+  WireReceiptBlockBlock dco_decode_box_autoadd_wire_receipt_block_block(
+    dynamic raw,
+  );
+
+  @protected
+  WireReceiptBlockPreConfirmed
+  dco_decode_box_autoadd_wire_receipt_block_pre_confirmed(dynamic raw);
+
+  @protected
+  WireRevertedInvocation dco_decode_box_autoadd_wire_reverted_invocation(
+    dynamic raw,
+  );
+
+  @protected
+  WireStateDiff dco_decode_box_autoadd_wire_state_diff(dynamic raw);
+
+  @protected
+  WireStateUpdate dco_decode_box_autoadd_wire_state_update(dynamic raw);
+
+  @protected
+  WireStorageResult dco_decode_box_autoadd_wire_storage_result(dynamic raw);
+
+  @protected
+  WireSyncStatus dco_decode_box_autoadd_wire_sync_status(dynamic raw);
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  dco_decode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    dynamic raw,
+  );
+
+  @protected
+  WireTraceUnavailableStatus
+  dco_decode_box_autoadd_wire_trace_unavailable_status(dynamic raw);
 
   @protected
   FaultKind dco_decode_fault_kind(dynamic raw);
@@ -114,19 +427,479 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int dco_decode_i_32(dynamic raw);
 
   @protected
+  List<List<Uint8List>> dco_decode_list_list_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<List<WireMerkleProofNode>> dco_decode_list_list_wire_merkle_proof_node(
+    dynamic raw,
+  );
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<WireContractLeafData> dco_decode_list_wire_contract_leaf_data(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireContractStorageDiffItem>
+  dco_decode_list_wire_contract_storage_diff_item(dynamic raw);
+
+  @protected
+  List<WireDeclaredClassItem> dco_decode_list_wire_declared_class_item(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireDeployedContractItem> dco_decode_list_wire_deployed_contract_item(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireEmittedEvent> dco_decode_list_wire_emitted_event(dynamic raw);
+
+  @protected
+  List<WireEvent> dco_decode_list_wire_event(dynamic raw);
+
+  @protected
+  List<WireFunctionInvocation> dco_decode_list_wire_function_invocation(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireHttpHeader> dco_decode_list_wire_http_header(dynamic raw);
+
+  @protected
+  List<WireInitialReadsClassHashEntry>
+  dco_decode_list_wire_initial_reads_class_hash_entry(dynamic raw);
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>
+  dco_decode_list_wire_initial_reads_declared_contract_entry(dynamic raw);
+
+  @protected
+  List<WireInitialReadsNonceEntry>
+  dco_decode_list_wire_initial_reads_nonce_entry(dynamic raw);
+
+  @protected
+  List<WireInitialReadsStorageEntry>
+  dco_decode_list_wire_initial_reads_storage_entry(dynamic raw);
+
+  @protected
+  List<WireLegacyContractAbiEntry>
+  dco_decode_list_wire_legacy_contract_abi_entry(dynamic raw);
+
+  @protected
+  List<WireLegacyContractEntryPoint>
+  dco_decode_list_wire_legacy_contract_entry_point(dynamic raw);
+
+  @protected
+  List<WireLegacyStructMember> dco_decode_list_wire_legacy_struct_member(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireLegacyTypedParameter> dco_decode_list_wire_legacy_typed_parameter(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireMerkleProofNode> dco_decode_list_wire_merkle_proof_node(dynamic raw);
+
+  @protected
+  List<WireMessageStatus> dco_decode_list_wire_message_status(dynamic raw);
+
+  @protected
+  List<WireMigratedCompiledClassItem>
+  dco_decode_list_wire_migrated_compiled_class_item(dynamic raw);
+
+  @protected
+  List<WireMsgToL1> dco_decode_list_wire_msg_to_l_1(dynamic raw);
+
+  @protected
+  List<WireNonceUpdate> dco_decode_list_wire_nonce_update(dynamic raw);
+
+  @protected
+  List<WireOrderedEvent> dco_decode_list_wire_ordered_event(dynamic raw);
+
+  @protected
+  List<WireOrderedMessage> dco_decode_list_wire_ordered_message(dynamic raw);
+
+  @protected
+  List<WireProofStorageKeys> dco_decode_list_wire_proof_storage_keys(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireReplacedClassItem> dco_decode_list_wire_replaced_class_item(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireSierraEntryPoint> dco_decode_list_wire_sierra_entry_point(
+    dynamic raw,
+  );
+
+  @protected
+  List<WireStorageEntry> dco_decode_list_wire_storage_entry(dynamic raw);
+
+  @protected
+  List<WireTransaction> dco_decode_list_wire_transaction(dynamic raw);
+
+  @protected
+  List<WireTransactionTraceWithHash>
+  dco_decode_list_wire_transaction_trace_with_hash(dynamic raw);
+
+  @protected
+  List<WireTransactionWithReceipt>
+  dco_decode_list_wire_transaction_with_receipt(dynamic raw);
 
   @protected
   NativeError dco_decode_native_error(dynamic raw);
 
   @protected
-  int? dco_decode_opt_box_autoadd_i_32(dynamic raw);
+  String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_16(dynamic raw);
+
+  @protected
+  BigInt? dco_decode_opt_box_autoadd_u_64(dynamic raw);
+
+  @protected
+  WireBinaryNode? dco_decode_opt_box_autoadd_wire_binary_node(dynamic raw);
+
+  @protected
+  WireBlockId? dco_decode_opt_box_autoadd_wire_block_id(dynamic raw);
+
+  @protected
+  WireBlockWithReceipts? dco_decode_opt_box_autoadd_wire_block_with_receipts(
+    dynamic raw,
+  );
+
+  @protected
+  WireBlockWithTxHashes? dco_decode_opt_box_autoadd_wire_block_with_tx_hashes(
+    dynamic raw,
+  );
+
+  @protected
+  WireBlockWithTxs? dco_decode_opt_box_autoadd_wire_block_with_txs(dynamic raw);
+
+  @protected
+  WireCompressedLegacyContractClass?
+  dco_decode_opt_box_autoadd_wire_compressed_legacy_contract_class(dynamic raw);
+
+  @protected
+  WireDeclareTransaction? dco_decode_opt_box_autoadd_wire_declare_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionContent?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_receipt(dynamic raw);
+
+  @protected
+  WireDeclareTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_trace(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV0?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_0(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV0Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_0_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV1?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_1(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV1Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_1_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV2?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_2(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV2Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_2_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV3?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_3(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV3Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireDeployAccountTransaction?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionContent?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_trace(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV1?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV1Content?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV3Content?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployTransaction? dco_decode_opt_box_autoadd_wire_deploy_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployTransactionContent?
+  dco_decode_opt_box_autoadd_wire_deploy_transaction_content(dynamic raw);
+
+  @protected
+  WireDeployTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_deploy_transaction_receipt(dynamic raw);
+
+  @protected
+  WireEdgeNode? dco_decode_opt_box_autoadd_wire_edge_node(dynamic raw);
+
+  @protected
+  WireExecutionResult? dco_decode_opt_box_autoadd_wire_execution_result(
+    dynamic raw,
+  );
+
+  @protected
+  WireExecutionResultReverted?
+  dco_decode_opt_box_autoadd_wire_execution_result_reverted(dynamic raw);
+
+  @protected
+  WireFlattenedSierraClass?
+  dco_decode_opt_box_autoadd_wire_flattened_sierra_class(dynamic raw);
+
+  @protected
+  WireFunctionInvocation? dco_decode_opt_box_autoadd_wire_function_invocation(
+    dynamic raw,
+  );
+
+  @protected
+  WireFunctionStateMutability?
+  dco_decode_opt_box_autoadd_wire_function_state_mutability(dynamic raw);
 
   @protected
   WireHeader? dco_decode_opt_box_autoadd_wire_header(dynamic raw);
 
   @protected
+  WireInvokeTransaction? dco_decode_opt_box_autoadd_wire_invoke_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionContent?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_content(dynamic raw);
+
+  @protected
+  WireInvokeTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_receipt(dynamic raw);
+
+  @protected
+  WireInvokeTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_trace(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV0?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_0(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV0Content?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_0_content(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV1?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_1(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV1Content?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_1_content(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV3?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV3Content?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireL1HandlerTransaction?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionContent?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_content(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_trace(dynamic raw);
+
+  @protected
+  WireLegacyEventAbiEntry?
+  dco_decode_opt_box_autoadd_wire_legacy_event_abi_entry(dynamic raw);
+
+  @protected
+  WireLegacyFunctionAbiEntry?
+  dco_decode_opt_box_autoadd_wire_legacy_function_abi_entry(dynamic raw);
+
+  @protected
+  WireLegacyStructAbiEntry?
+  dco_decode_opt_box_autoadd_wire_legacy_struct_abi_entry(dynamic raw);
+
+  @protected
+  WirePreConfirmedBlockWithReceipts?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    dynamic raw,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    dynamic raw,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxs?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(dynamic raw);
+
+  @protected
+  WirePreConfirmedStateUpdate?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_state_update(dynamic raw);
+
+  @protected
+  WireReceiptBlockBlock? dco_decode_opt_box_autoadd_wire_receipt_block_block(
+    dynamic raw,
+  );
+
+  @protected
+  WireReceiptBlockPreConfirmed?
+  dco_decode_opt_box_autoadd_wire_receipt_block_pre_confirmed(dynamic raw);
+
+  @protected
+  WireRevertedInvocation? dco_decode_opt_box_autoadd_wire_reverted_invocation(
+    dynamic raw,
+  );
+
+  @protected
+  WireStateDiff? dco_decode_opt_box_autoadd_wire_state_diff(dynamic raw);
+
+  @protected
+  WireStateUpdate? dco_decode_opt_box_autoadd_wire_state_update(dynamic raw);
+
+  @protected
+  WireStorageResult? dco_decode_opt_box_autoadd_wire_storage_result(
+    dynamic raw,
+  );
+
+  @protected
+  WireSyncStatus? dco_decode_opt_box_autoadd_wire_sync_status(dynamic raw);
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads?
+  dco_decode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    dynamic raw,
+  );
+
+  @protected
+  WireTraceUnavailableStatus?
+  dco_decode_opt_box_autoadd_wire_trace_unavailable_status(dynamic raw);
+
+  @protected
+  List<List<Uint8List>>? dco_decode_opt_list_list_list_prim_u_8_strict(
+    dynamic raw,
+  );
+
+  @protected
+  List<Uint8List>? dco_decode_opt_list_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<WireInitialReadsClassHashEntry>?
+  dco_decode_opt_list_wire_initial_reads_class_hash_entry(dynamic raw);
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>?
+  dco_decode_opt_list_wire_initial_reads_declared_contract_entry(dynamic raw);
+
+  @protected
+  List<WireInitialReadsNonceEntry>?
+  dco_decode_opt_list_wire_initial_reads_nonce_entry(dynamic raw);
+
+  @protected
+  List<WireInitialReadsStorageEntry>?
+  dco_decode_opt_list_wire_initial_reads_storage_entry(dynamic raw);
+
+  @protected
+  List<WireLegacyContractAbiEntry>?
+  dco_decode_opt_list_wire_legacy_contract_abi_entry(dynamic raw);
+
+  @protected
+  List<WireMigratedCompiledClassItem>?
+  dco_decode_opt_list_wire_migrated_compiled_class_item(dynamic raw);
+
+  @protected
+  List<WireTransactionTraceWithHash>?
+  dco_decode_opt_list_wire_transaction_trace_with_hash(dynamic raw);
+
+  @protected
   SocketState dco_decode_socket_state(dynamic raw);
+
+  @protected
+  int dco_decode_u_16(dynamic raw);
+
+  @protected
+  int dco_decode_u_32(dynamic raw);
 
   @protected
   BigInt dco_decode_u_64(dynamic raw);
@@ -141,7 +914,615 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_usize(dynamic raw);
 
   @protected
+  WireBinaryNode dco_decode_wire_binary_node(dynamic raw);
+
+  @protected
+  WireBlockHashAndNumber dco_decode_wire_block_hash_and_number(dynamic raw);
+
+  @protected
+  WireBlockId dco_decode_wire_block_id(dynamic raw);
+
+  @protected
+  WireBlockKind dco_decode_wire_block_kind(dynamic raw);
+
+  @protected
+  WireBlockStatus dco_decode_wire_block_status(dynamic raw);
+
+  @protected
+  WireBlockWithReceipts dco_decode_wire_block_with_receipts(dynamic raw);
+
+  @protected
+  WireBlockWithTxHashes dco_decode_wire_block_with_tx_hashes(dynamic raw);
+
+  @protected
+  WireBlockWithTxs dco_decode_wire_block_with_txs(dynamic raw);
+
+  @protected
+  WireCallType dco_decode_wire_call_type(dynamic raw);
+
+  @protected
+  WireCompressedLegacyContractClass
+  dco_decode_wire_compressed_legacy_contract_class(dynamic raw);
+
+  @protected
+  WireContractClass dco_decode_wire_contract_class(dynamic raw);
+
+  @protected
+  WireContractClassKind dco_decode_wire_contract_class_kind(dynamic raw);
+
+  @protected
+  WireContractLeafData dco_decode_wire_contract_leaf_data(dynamic raw);
+
+  @protected
+  WireContractStorageDiffItem dco_decode_wire_contract_storage_diff_item(
+    dynamic raw,
+  );
+
+  @protected
+  WireContractsProof dco_decode_wire_contracts_proof(dynamic raw);
+
+  @protected
+  WireDataAvailabilityMode dco_decode_wire_data_availability_mode(dynamic raw);
+
+  @protected
+  WireDeclareTransaction dco_decode_wire_declare_transaction(dynamic raw);
+
+  @protected
+  WireDeclareTransactionContent dco_decode_wire_declare_transaction_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionContentKind
+  dco_decode_wire_declare_transaction_content_kind(dynamic raw);
+
+  @protected
+  WireDeclareTransactionKind dco_decode_wire_declare_transaction_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionReceipt dco_decode_wire_declare_transaction_receipt(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionTrace dco_decode_wire_declare_transaction_trace(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeclareTransactionV0 dco_decode_wire_declare_transaction_v_0(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV0Content
+  dco_decode_wire_declare_transaction_v_0_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV1 dco_decode_wire_declare_transaction_v_1(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV1Content
+  dco_decode_wire_declare_transaction_v_1_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV2 dco_decode_wire_declare_transaction_v_2(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV2Content
+  dco_decode_wire_declare_transaction_v_2_content(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV3 dco_decode_wire_declare_transaction_v_3(dynamic raw);
+
+  @protected
+  WireDeclareTransactionV3Content
+  dco_decode_wire_declare_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireDeclaredClassItem dco_decode_wire_declared_class_item(dynamic raw);
+
+  @protected
+  WireDeployAccountTransaction dco_decode_wire_deploy_account_transaction(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionContent
+  dco_decode_wire_deploy_account_transaction_content(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionContentKind
+  dco_decode_wire_deploy_account_transaction_content_kind(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionKind
+  dco_decode_wire_deploy_account_transaction_kind(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  dco_decode_wire_deploy_account_transaction_receipt(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionTrace
+  dco_decode_wire_deploy_account_transaction_trace(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV1 dco_decode_wire_deploy_account_transaction_v_1(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  dco_decode_wire_deploy_account_transaction_v_1_content(dynamic raw);
+
+  @protected
+  WireDeployAccountTransactionV3 dco_decode_wire_deploy_account_transaction_v_3(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  dco_decode_wire_deploy_account_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireDeployTransaction dco_decode_wire_deploy_transaction(dynamic raw);
+
+  @protected
+  WireDeployTransactionContent dco_decode_wire_deploy_transaction_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployTransactionReceipt dco_decode_wire_deploy_transaction_receipt(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployedContractItem dco_decode_wire_deployed_contract_item(dynamic raw);
+
+  @protected
+  WireEdgeNode dco_decode_wire_edge_node(dynamic raw);
+
+  @protected
+  WireEmittedEvent dco_decode_wire_emitted_event(dynamic raw);
+
+  @protected
+  WireEntryPointType dco_decode_wire_entry_point_type(dynamic raw);
+
+  @protected
+  WireEntryPointsByType dco_decode_wire_entry_points_by_type(dynamic raw);
+
+  @protected
+  WireEvent dco_decode_wire_event(dynamic raw);
+
+  @protected
+  WireEventQuery dco_decode_wire_event_query(dynamic raw);
+
+  @protected
+  WireEventsPage dco_decode_wire_events_page(dynamic raw);
+
+  @protected
+  WireExecuteInvocation dco_decode_wire_execute_invocation(dynamic raw);
+
+  @protected
+  WireExecuteInvocationKind dco_decode_wire_execute_invocation_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireExecutionResources dco_decode_wire_execution_resources(dynamic raw);
+
+  @protected
+  WireExecutionResult dco_decode_wire_execution_result(dynamic raw);
+
+  @protected
+  WireExecutionResultKind dco_decode_wire_execution_result_kind(dynamic raw);
+
+  @protected
+  WireExecutionResultReverted dco_decode_wire_execution_result_reverted(
+    dynamic raw,
+  );
+
+  @protected
+  WireFeePayment dco_decode_wire_fee_payment(dynamic raw);
+
+  @protected
+  WireFlattenedSierraClass dco_decode_wire_flattened_sierra_class(dynamic raw);
+
+  @protected
+  WireFunctionCall dco_decode_wire_function_call(dynamic raw);
+
+  @protected
+  WireFunctionInvocation dco_decode_wire_function_invocation(dynamic raw);
+
+  @protected
+  WireFunctionStateMutability dco_decode_wire_function_state_mutability(
+    dynamic raw,
+  );
+
+  @protected
+  WireGetStorageAtResult dco_decode_wire_get_storage_at_result(dynamic raw);
+
+  @protected
+  WireGetStorageAtResultKind dco_decode_wire_get_storage_at_result_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireGlobalRoots dco_decode_wire_global_roots(dynamic raw);
+
+  @protected
   WireHeader dco_decode_wire_header(dynamic raw);
+
+  @protected
+  WireHttpHeader dco_decode_wire_http_header(dynamic raw);
+
+  @protected
+  WireHttpOptions dco_decode_wire_http_options(dynamic raw);
+
+  @protected
+  WireInitialReads dco_decode_wire_initial_reads(dynamic raw);
+
+  @protected
+  WireInitialReadsClassHashEntry dco_decode_wire_initial_reads_class_hash_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WireInitialReadsDeclaredContractEntry
+  dco_decode_wire_initial_reads_declared_contract_entry(dynamic raw);
+
+  @protected
+  WireInitialReadsNonceEntry dco_decode_wire_initial_reads_nonce_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WireInitialReadsStorageEntry dco_decode_wire_initial_reads_storage_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WireInnerCallExecutionResources
+  dco_decode_wire_inner_call_execution_resources(dynamic raw);
+
+  @protected
+  WireInvokeTransaction dco_decode_wire_invoke_transaction(dynamic raw);
+
+  @protected
+  WireInvokeTransactionContent dco_decode_wire_invoke_transaction_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionContentKind
+  dco_decode_wire_invoke_transaction_content_kind(dynamic raw);
+
+  @protected
+  WireInvokeTransactionKind dco_decode_wire_invoke_transaction_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionReceipt dco_decode_wire_invoke_transaction_receipt(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionTrace dco_decode_wire_invoke_transaction_trace(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionV0 dco_decode_wire_invoke_transaction_v_0(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV0Content dco_decode_wire_invoke_transaction_v_0_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionV1 dco_decode_wire_invoke_transaction_v_1(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV1Content dco_decode_wire_invoke_transaction_v_1_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireInvokeTransactionV3 dco_decode_wire_invoke_transaction_v_3(dynamic raw);
+
+  @protected
+  WireInvokeTransactionV3Content dco_decode_wire_invoke_transaction_v_3_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireL1DataAvailabilityMode dco_decode_wire_l_1_data_availability_mode(
+    dynamic raw,
+  );
+
+  @protected
+  WireL1HandlerTransaction dco_decode_wire_l_1_handler_transaction(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionContent
+  dco_decode_wire_l_1_handler_transaction_content(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  dco_decode_wire_l_1_handler_transaction_receipt(dynamic raw);
+
+  @protected
+  WireL1HandlerTransactionTrace dco_decode_wire_l_1_handler_transaction_trace(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyContractAbiEntry dco_decode_wire_legacy_contract_abi_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyContractAbiEntryKind dco_decode_wire_legacy_contract_abi_entry_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyContractEntryPoint dco_decode_wire_legacy_contract_entry_point(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyEntryPointsByType dco_decode_wire_legacy_entry_points_by_type(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyEventAbiEntry dco_decode_wire_legacy_event_abi_entry(dynamic raw);
+
+  @protected
+  WireLegacyEventAbiType dco_decode_wire_legacy_event_abi_type(dynamic raw);
+
+  @protected
+  WireLegacyFunctionAbiEntry dco_decode_wire_legacy_function_abi_entry(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyFunctionAbiType dco_decode_wire_legacy_function_abi_type(
+    dynamic raw,
+  );
+
+  @protected
+  WireLegacyStructAbiEntry dco_decode_wire_legacy_struct_abi_entry(dynamic raw);
+
+  @protected
+  WireLegacyStructAbiType dco_decode_wire_legacy_struct_abi_type(dynamic raw);
+
+  @protected
+  WireLegacyStructMember dco_decode_wire_legacy_struct_member(dynamic raw);
+
+  @protected
+  WireLegacyTypedParameter dco_decode_wire_legacy_typed_parameter(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceipts
+  dco_decode_wire_maybe_pre_confirmed_block_with_receipts(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceiptsKind
+  dco_decode_wire_maybe_pre_confirmed_block_with_receipts_kind(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashes
+  dco_decode_wire_maybe_pre_confirmed_block_with_tx_hashes(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashesKind
+  dco_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxs
+  dco_decode_wire_maybe_pre_confirmed_block_with_txs(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxsKind
+  dco_decode_wire_maybe_pre_confirmed_block_with_txs_kind(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedStateUpdate
+  dco_decode_wire_maybe_pre_confirmed_state_update(dynamic raw);
+
+  @protected
+  WireMaybePreConfirmedStateUpdateKind
+  dco_decode_wire_maybe_pre_confirmed_state_update_kind(dynamic raw);
+
+  @protected
+  WireMerkleNode dco_decode_wire_merkle_node(dynamic raw);
+
+  @protected
+  WireMerkleNodeKind dco_decode_wire_merkle_node_kind(dynamic raw);
+
+  @protected
+  WireMerkleProofNode dco_decode_wire_merkle_proof_node(dynamic raw);
+
+  @protected
+  WireMessageStatus dco_decode_wire_message_status(dynamic raw);
+
+  @protected
+  WireMigratedCompiledClassItem dco_decode_wire_migrated_compiled_class_item(
+    dynamic raw,
+  );
+
+  @protected
+  WireMsgToL1 dco_decode_wire_msg_to_l_1(dynamic raw);
+
+  @protected
+  WireNonceUpdate dco_decode_wire_nonce_update(dynamic raw);
+
+  @protected
+  WireOrderedEvent dco_decode_wire_ordered_event(dynamic raw);
+
+  @protected
+  WireOrderedMessage dco_decode_wire_ordered_message(dynamic raw);
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  dco_decode_wire_pre_confirmed_block_with_receipts(dynamic raw);
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  dco_decode_wire_pre_confirmed_block_with_tx_hashes(dynamic raw);
+
+  @protected
+  WirePreConfirmedBlockWithTxs dco_decode_wire_pre_confirmed_block_with_txs(
+    dynamic raw,
+  );
+
+  @protected
+  WirePreConfirmedStateUpdate dco_decode_wire_pre_confirmed_state_update(
+    dynamic raw,
+  );
+
+  @protected
+  WirePriceUnit dco_decode_wire_price_unit(dynamic raw);
+
+  @protected
+  WireProofStorageKeys dco_decode_wire_proof_storage_keys(dynamic raw);
+
+  @protected
+  WireReceiptBlock dco_decode_wire_receipt_block(dynamic raw);
+
+  @protected
+  WireReceiptBlockBlock dco_decode_wire_receipt_block_block(dynamic raw);
+
+  @protected
+  WireReceiptBlockKind dco_decode_wire_receipt_block_kind(dynamic raw);
+
+  @protected
+  WireReceiptBlockPreConfirmed dco_decode_wire_receipt_block_pre_confirmed(
+    dynamic raw,
+  );
+
+  @protected
+  WireReplacedClassItem dco_decode_wire_replaced_class_item(dynamic raw);
+
+  @protected
+  WireResourceBounds dco_decode_wire_resource_bounds(dynamic raw);
+
+  @protected
+  WireResourceBoundsMapping dco_decode_wire_resource_bounds_mapping(
+    dynamic raw,
+  );
+
+  @protected
+  WireResourcePrice dco_decode_wire_resource_price(dynamic raw);
+
+  @protected
+  WireRevertedInvocation dco_decode_wire_reverted_invocation(dynamic raw);
+
+  @protected
+  WireSierraEntryPoint dco_decode_wire_sierra_entry_point(dynamic raw);
+
+  @protected
+  WireStateDiff dco_decode_wire_state_diff(dynamic raw);
+
+  @protected
+  WireStateUpdate dco_decode_wire_state_update(dynamic raw);
+
+  @protected
+  WireStorageEntry dco_decode_wire_storage_entry(dynamic raw);
+
+  @protected
+  WireStorageProof dco_decode_wire_storage_proof(dynamic raw);
+
+  @protected
+  WireStorageResult dco_decode_wire_storage_result(dynamic raw);
+
+  @protected
+  WireSyncStatus dco_decode_wire_sync_status(dynamic raw);
+
+  @protected
+  WireSyncStatusType dco_decode_wire_sync_status_type(dynamic raw);
+
+  @protected
+  WireSyncStatusTypeKind dco_decode_wire_sync_status_type_kind(dynamic raw);
+
+  @protected
+  WireTraceBlockTransactionsResult
+  dco_decode_wire_trace_block_transactions_result(dynamic raw);
+
+  @protected
+  WireTraceBlockTransactionsResultKind
+  dco_decode_wire_trace_block_transactions_result_kind(dynamic raw);
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  dco_decode_wire_trace_block_transactions_result_traces_with_initial_reads(
+    dynamic raw,
+  );
+
+  @protected
+  WireTraceUnavailableStatus dco_decode_wire_trace_unavailable_status(
+    dynamic raw,
+  );
+
+  @protected
+  WireTransaction dco_decode_wire_transaction(dynamic raw);
+
+  @protected
+  WireTransactionContent dco_decode_wire_transaction_content(dynamic raw);
+
+  @protected
+  WireTransactionContentKind dco_decode_wire_transaction_content_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireTransactionFinalityStatus dco_decode_wire_transaction_finality_status(
+    dynamic raw,
+  );
+
+  @protected
+  WireTransactionKind dco_decode_wire_transaction_kind(dynamic raw);
+
+  @protected
+  WireTransactionReceipt dco_decode_wire_transaction_receipt(dynamic raw);
+
+  @protected
+  WireTransactionReceiptKind dco_decode_wire_transaction_receipt_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireTransactionReceiptWithBlockInfo
+  dco_decode_wire_transaction_receipt_with_block_info(dynamic raw);
+
+  @protected
+  WireTransactionStatus dco_decode_wire_transaction_status(dynamic raw);
+
+  @protected
+  WireTransactionStatusKind dco_decode_wire_transaction_status_kind(
+    dynamic raw,
+  );
+
+  @protected
+  WireTransactionTrace dco_decode_wire_transaction_trace(dynamic raw);
+
+  @protected
+  WireTransactionTraceKind dco_decode_wire_transaction_trace_kind(dynamic raw);
+
+  @protected
+  WireTransactionTraceWithHash dco_decode_wire_transaction_trace_with_hash(
+    dynamic raw,
+  );
+
+  @protected
+  WireTransactionWithReceipt dco_decode_wire_transaction_with_receipt(
+    dynamic raw,
+  );
 
   @protected
   WireVersion dco_decode_wire_version(dynamic raw);
@@ -152,6 +1533,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHeads
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeHttpProvider
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     SseDeserializer deserializer,
   );
 
@@ -174,6 +1561,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  NativeHttpProvider
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   NativeSession
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     SseDeserializer deserializer,
@@ -188,6 +1581,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHeads
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeHttpProvider
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     SseDeserializer deserializer,
   );
 
@@ -215,10 +1614,390 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
-  int sse_decode_box_autoadd_i_32(SseDeserializer deserializer);
+  int sse_decode_box_autoadd_u_16(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_box_autoadd_u_64(SseDeserializer deserializer);
+
+  @protected
+  WireBinaryNode sse_decode_box_autoadd_wire_binary_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockId sse_decode_box_autoadd_wire_block_id(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithReceipts sse_decode_box_autoadd_wire_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithTxHashes sse_decode_box_autoadd_wire_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithTxs sse_decode_box_autoadd_wire_block_with_txs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireCompressedLegacyContractClass
+  sse_decode_box_autoadd_wire_compressed_legacy_contract_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransaction sse_decode_box_autoadd_wire_declare_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionContent
+  sse_decode_box_autoadd_wire_declare_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionReceipt
+  sse_decode_box_autoadd_wire_declare_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionTrace
+  sse_decode_box_autoadd_wire_declare_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV0 sse_decode_box_autoadd_wire_declare_transaction_v_0(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV0Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_0_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV1 sse_decode_box_autoadd_wire_declare_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV1Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV2 sse_decode_box_autoadd_wire_declare_transaction_v_2(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV2Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_2_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV3 sse_decode_box_autoadd_wire_declare_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV3Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransaction
+  sse_decode_box_autoadd_wire_deploy_account_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionContent
+  sse_decode_box_autoadd_wire_deploy_account_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  sse_decode_box_autoadd_wire_deploy_account_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionTrace
+  sse_decode_box_autoadd_wire_deploy_account_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransaction sse_decode_box_autoadd_wire_deploy_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransactionContent
+  sse_decode_box_autoadd_wire_deploy_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransactionReceipt
+  sse_decode_box_autoadd_wire_deploy_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEdgeNode sse_decode_box_autoadd_wire_edge_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEventQuery sse_decode_box_autoadd_wire_event_query(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResult sse_decode_box_autoadd_wire_execution_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResultReverted
+  sse_decode_box_autoadd_wire_execution_result_reverted(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFlattenedSierraClass sse_decode_box_autoadd_wire_flattened_sierra_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionCall sse_decode_box_autoadd_wire_function_call(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionInvocation sse_decode_box_autoadd_wire_function_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionStateMutability
+  sse_decode_box_autoadd_wire_function_state_mutability(
+    SseDeserializer deserializer,
+  );
 
   @protected
   WireHeader sse_decode_box_autoadd_wire_header(SseDeserializer deserializer);
+
+  @protected
+  WireHttpOptions sse_decode_box_autoadd_wire_http_options(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransaction sse_decode_box_autoadd_wire_invoke_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionContent
+  sse_decode_box_autoadd_wire_invoke_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionReceipt
+  sse_decode_box_autoadd_wire_invoke_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionTrace
+  sse_decode_box_autoadd_wire_invoke_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV0 sse_decode_box_autoadd_wire_invoke_transaction_v_0(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV0Content
+  sse_decode_box_autoadd_wire_invoke_transaction_v_0_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV1 sse_decode_box_autoadd_wire_invoke_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV1Content
+  sse_decode_box_autoadd_wire_invoke_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV3 sse_decode_box_autoadd_wire_invoke_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV3Content
+  sse_decode_box_autoadd_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransaction sse_decode_box_autoadd_wire_l_1_handler_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionContent
+  sse_decode_box_autoadd_wire_l_1_handler_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  sse_decode_box_autoadd_wire_l_1_handler_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionTrace
+  sse_decode_box_autoadd_wire_l_1_handler_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyEventAbiEntry sse_decode_box_autoadd_wire_legacy_event_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyFunctionAbiEntry
+  sse_decode_box_autoadd_wire_legacy_function_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyStructAbiEntry sse_decode_box_autoadd_wire_legacy_struct_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  sse_decode_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  sse_decode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxs
+  sse_decode_box_autoadd_wire_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedStateUpdate
+  sse_decode_box_autoadd_wire_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlockBlock sse_decode_box_autoadd_wire_receipt_block_block(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlockPreConfirmed
+  sse_decode_box_autoadd_wire_receipt_block_pre_confirmed(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireRevertedInvocation sse_decode_box_autoadd_wire_reverted_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStateDiff sse_decode_box_autoadd_wire_state_diff(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStateUpdate sse_decode_box_autoadd_wire_state_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStorageResult sse_decode_box_autoadd_wire_storage_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSyncStatus sse_decode_box_autoadd_wire_sync_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  sse_decode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceUnavailableStatus
+  sse_decode_box_autoadd_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  );
 
   @protected
   FaultKind sse_decode_fault_kind(SseDeserializer deserializer);
@@ -227,13 +2006,387 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
+  List<List<Uint8List>> sse_decode_list_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<Uint8List> sse_decode_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<List<WireMerkleProofNode>> sse_decode_list_list_wire_merkle_proof_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<WireContractLeafData> sse_decode_list_wire_contract_leaf_data(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireContractStorageDiffItem>
+  sse_decode_list_wire_contract_storage_diff_item(SseDeserializer deserializer);
+
+  @protected
+  List<WireDeclaredClassItem> sse_decode_list_wire_declared_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireDeployedContractItem> sse_decode_list_wire_deployed_contract_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireEmittedEvent> sse_decode_list_wire_emitted_event(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireEvent> sse_decode_list_wire_event(SseDeserializer deserializer);
+
+  @protected
+  List<WireFunctionInvocation> sse_decode_list_wire_function_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireHttpHeader> sse_decode_list_wire_http_header(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireInitialReadsClassHashEntry>
+  sse_decode_list_wire_initial_reads_class_hash_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>
+  sse_decode_list_wire_initial_reads_declared_contract_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireInitialReadsNonceEntry>
+  sse_decode_list_wire_initial_reads_nonce_entry(SseDeserializer deserializer);
+
+  @protected
+  List<WireInitialReadsStorageEntry>
+  sse_decode_list_wire_initial_reads_storage_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireLegacyContractAbiEntry>
+  sse_decode_list_wire_legacy_contract_abi_entry(SseDeserializer deserializer);
+
+  @protected
+  List<WireLegacyContractEntryPoint>
+  sse_decode_list_wire_legacy_contract_entry_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireLegacyStructMember> sse_decode_list_wire_legacy_struct_member(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireLegacyTypedParameter> sse_decode_list_wire_legacy_typed_parameter(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireMerkleProofNode> sse_decode_list_wire_merkle_proof_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireMessageStatus> sse_decode_list_wire_message_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireMigratedCompiledClassItem>
+  sse_decode_list_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireMsgToL1> sse_decode_list_wire_msg_to_l_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireNonceUpdate> sse_decode_list_wire_nonce_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireOrderedEvent> sse_decode_list_wire_ordered_event(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireOrderedMessage> sse_decode_list_wire_ordered_message(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireProofStorageKeys> sse_decode_list_wire_proof_storage_keys(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireReplacedClassItem> sse_decode_list_wire_replaced_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireSierraEntryPoint> sse_decode_list_wire_sierra_entry_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireStorageEntry> sse_decode_list_wire_storage_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireTransaction> sse_decode_list_wire_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireTransactionTraceWithHash>
+  sse_decode_list_wire_transaction_trace_with_hash(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireTransactionWithReceipt>
+  sse_decode_list_wire_transaction_with_receipt(SseDeserializer deserializer);
 
   @protected
   NativeError sse_decode_native_error(SseDeserializer deserializer);
 
   @protected
-  int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer);
+  String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_16(SseDeserializer deserializer);
+
+  @protected
+  BigInt? sse_decode_opt_box_autoadd_u_64(SseDeserializer deserializer);
+
+  @protected
+  WireBinaryNode? sse_decode_opt_box_autoadd_wire_binary_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockId? sse_decode_opt_box_autoadd_wire_block_id(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithReceipts? sse_decode_opt_box_autoadd_wire_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithTxHashes? sse_decode_opt_box_autoadd_wire_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithTxs? sse_decode_opt_box_autoadd_wire_block_with_txs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireCompressedLegacyContractClass?
+  sse_decode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransaction? sse_decode_opt_box_autoadd_wire_declare_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionContent?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV0?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_0(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV0Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV1?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV1Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV2?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_2(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV2Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV3?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV3Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransaction?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionContent?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1Content?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3Content?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransaction? sse_decode_opt_box_autoadd_wire_deploy_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransactionContent?
+  sse_decode_opt_box_autoadd_wire_deploy_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_deploy_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEdgeNode? sse_decode_opt_box_autoadd_wire_edge_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResult? sse_decode_opt_box_autoadd_wire_execution_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResultReverted?
+  sse_decode_opt_box_autoadd_wire_execution_result_reverted(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFlattenedSierraClass?
+  sse_decode_opt_box_autoadd_wire_flattened_sierra_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionInvocation? sse_decode_opt_box_autoadd_wire_function_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionStateMutability?
+  sse_decode_opt_box_autoadd_wire_function_state_mutability(
+    SseDeserializer deserializer,
+  );
 
   @protected
   WireHeader? sse_decode_opt_box_autoadd_wire_header(
@@ -241,7 +2394,241 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireInvokeTransaction? sse_decode_opt_box_autoadd_wire_invoke_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionContent?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV0?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_0(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV0Content?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV1?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV1Content?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV3?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV3Content?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransaction?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionContent?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyEventAbiEntry?
+  sse_decode_opt_box_autoadd_wire_legacy_event_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyFunctionAbiEntry?
+  sse_decode_opt_box_autoadd_wire_legacy_function_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyStructAbiEntry?
+  sse_decode_opt_box_autoadd_wire_legacy_struct_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithReceipts?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxs?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedStateUpdate?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlockBlock? sse_decode_opt_box_autoadd_wire_receipt_block_block(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlockPreConfirmed?
+  sse_decode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireRevertedInvocation? sse_decode_opt_box_autoadd_wire_reverted_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStateDiff? sse_decode_opt_box_autoadd_wire_state_diff(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStateUpdate? sse_decode_opt_box_autoadd_wire_state_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStorageResult? sse_decode_opt_box_autoadd_wire_storage_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSyncStatus? sse_decode_opt_box_autoadd_wire_sync_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads?
+  sse_decode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceUnavailableStatus?
+  sse_decode_opt_box_autoadd_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<List<Uint8List>>? sse_decode_opt_list_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<Uint8List>? sse_decode_opt_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<WireInitialReadsClassHashEntry>?
+  sse_decode_opt_list_wire_initial_reads_class_hash_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>?
+  sse_decode_opt_list_wire_initial_reads_declared_contract_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireInitialReadsNonceEntry>?
+  sse_decode_opt_list_wire_initial_reads_nonce_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireInitialReadsStorageEntry>?
+  sse_decode_opt_list_wire_initial_reads_storage_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireLegacyContractAbiEntry>?
+  sse_decode_opt_list_wire_legacy_contract_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireMigratedCompiledClassItem>?
+  sse_decode_opt_list_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireTransactionTraceWithHash>?
+  sse_decode_opt_list_wire_transaction_trace_with_hash(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   SocketState sse_decode_socket_state(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_16(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer);
 
   @protected
   BigInt sse_decode_u_64(SseDeserializer deserializer);
@@ -256,7 +2643,771 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_usize(SseDeserializer deserializer);
 
   @protected
+  WireBinaryNode sse_decode_wire_binary_node(SseDeserializer deserializer);
+
+  @protected
+  WireBlockHashAndNumber sse_decode_wire_block_hash_and_number(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockId sse_decode_wire_block_id(SseDeserializer deserializer);
+
+  @protected
+  WireBlockKind sse_decode_wire_block_kind(SseDeserializer deserializer);
+
+  @protected
+  WireBlockStatus sse_decode_wire_block_status(SseDeserializer deserializer);
+
+  @protected
+  WireBlockWithReceipts sse_decode_wire_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithTxHashes sse_decode_wire_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireBlockWithTxs sse_decode_wire_block_with_txs(SseDeserializer deserializer);
+
+  @protected
+  WireCallType sse_decode_wire_call_type(SseDeserializer deserializer);
+
+  @protected
+  WireCompressedLegacyContractClass
+  sse_decode_wire_compressed_legacy_contract_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireContractClass sse_decode_wire_contract_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireContractClassKind sse_decode_wire_contract_class_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireContractLeafData sse_decode_wire_contract_leaf_data(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireContractStorageDiffItem sse_decode_wire_contract_storage_diff_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireContractsProof sse_decode_wire_contracts_proof(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDataAvailabilityMode sse_decode_wire_data_availability_mode(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransaction sse_decode_wire_declare_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionContent sse_decode_wire_declare_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionContentKind
+  sse_decode_wire_declare_transaction_content_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionKind sse_decode_wire_declare_transaction_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionReceipt sse_decode_wire_declare_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionTrace sse_decode_wire_declare_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV0 sse_decode_wire_declare_transaction_v_0(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV0Content
+  sse_decode_wire_declare_transaction_v_0_content(SseDeserializer deserializer);
+
+  @protected
+  WireDeclareTransactionV1 sse_decode_wire_declare_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV1Content
+  sse_decode_wire_declare_transaction_v_1_content(SseDeserializer deserializer);
+
+  @protected
+  WireDeclareTransactionV2 sse_decode_wire_declare_transaction_v_2(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV2Content
+  sse_decode_wire_declare_transaction_v_2_content(SseDeserializer deserializer);
+
+  @protected
+  WireDeclareTransactionV3 sse_decode_wire_declare_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeclareTransactionV3Content
+  sse_decode_wire_declare_transaction_v_3_content(SseDeserializer deserializer);
+
+  @protected
+  WireDeclaredClassItem sse_decode_wire_declared_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransaction sse_decode_wire_deploy_account_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionContent
+  sse_decode_wire_deploy_account_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionContentKind
+  sse_decode_wire_deploy_account_transaction_content_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionKind
+  sse_decode_wire_deploy_account_transaction_kind(SseDeserializer deserializer);
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  sse_decode_wire_deploy_account_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionTrace
+  sse_decode_wire_deploy_account_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1 sse_decode_wire_deploy_account_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  sse_decode_wire_deploy_account_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3 sse_decode_wire_deploy_account_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  sse_decode_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransaction sse_decode_wire_deploy_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransactionContent sse_decode_wire_deploy_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployTransactionReceipt sse_decode_wire_deploy_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployedContractItem sse_decode_wire_deployed_contract_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEdgeNode sse_decode_wire_edge_node(SseDeserializer deserializer);
+
+  @protected
+  WireEmittedEvent sse_decode_wire_emitted_event(SseDeserializer deserializer);
+
+  @protected
+  WireEntryPointType sse_decode_wire_entry_point_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEntryPointsByType sse_decode_wire_entry_points_by_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEvent sse_decode_wire_event(SseDeserializer deserializer);
+
+  @protected
+  WireEventQuery sse_decode_wire_event_query(SseDeserializer deserializer);
+
+  @protected
+  WireEventsPage sse_decode_wire_events_page(SseDeserializer deserializer);
+
+  @protected
+  WireExecuteInvocation sse_decode_wire_execute_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecuteInvocationKind sse_decode_wire_execute_invocation_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResources sse_decode_wire_execution_resources(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResult sse_decode_wire_execution_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResultKind sse_decode_wire_execution_result_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireExecutionResultReverted sse_decode_wire_execution_result_reverted(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFeePayment sse_decode_wire_fee_payment(SseDeserializer deserializer);
+
+  @protected
+  WireFlattenedSierraClass sse_decode_wire_flattened_sierra_class(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionCall sse_decode_wire_function_call(SseDeserializer deserializer);
+
+  @protected
+  WireFunctionInvocation sse_decode_wire_function_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireFunctionStateMutability sse_decode_wire_function_state_mutability(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireGetStorageAtResult sse_decode_wire_get_storage_at_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireGetStorageAtResultKind sse_decode_wire_get_storage_at_result_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireGlobalRoots sse_decode_wire_global_roots(SseDeserializer deserializer);
+
+  @protected
   WireHeader sse_decode_wire_header(SseDeserializer deserializer);
+
+  @protected
+  WireHttpHeader sse_decode_wire_http_header(SseDeserializer deserializer);
+
+  @protected
+  WireHttpOptions sse_decode_wire_http_options(SseDeserializer deserializer);
+
+  @protected
+  WireInitialReads sse_decode_wire_initial_reads(SseDeserializer deserializer);
+
+  @protected
+  WireInitialReadsClassHashEntry sse_decode_wire_initial_reads_class_hash_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInitialReadsDeclaredContractEntry
+  sse_decode_wire_initial_reads_declared_contract_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInitialReadsNonceEntry sse_decode_wire_initial_reads_nonce_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInitialReadsStorageEntry sse_decode_wire_initial_reads_storage_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInnerCallExecutionResources
+  sse_decode_wire_inner_call_execution_resources(SseDeserializer deserializer);
+
+  @protected
+  WireInvokeTransaction sse_decode_wire_invoke_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionContent sse_decode_wire_invoke_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionContentKind
+  sse_decode_wire_invoke_transaction_content_kind(SseDeserializer deserializer);
+
+  @protected
+  WireInvokeTransactionKind sse_decode_wire_invoke_transaction_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionReceipt sse_decode_wire_invoke_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionTrace sse_decode_wire_invoke_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV0 sse_decode_wire_invoke_transaction_v_0(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV0Content sse_decode_wire_invoke_transaction_v_0_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV1 sse_decode_wire_invoke_transaction_v_1(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV1Content sse_decode_wire_invoke_transaction_v_1_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV3 sse_decode_wire_invoke_transaction_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeTransactionV3Content sse_decode_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1DataAvailabilityMode sse_decode_wire_l_1_data_availability_mode(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransaction sse_decode_wire_l_1_handler_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireL1HandlerTransactionContent
+  sse_decode_wire_l_1_handler_transaction_content(SseDeserializer deserializer);
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  sse_decode_wire_l_1_handler_transaction_receipt(SseDeserializer deserializer);
+
+  @protected
+  WireL1HandlerTransactionTrace sse_decode_wire_l_1_handler_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyContractAbiEntry sse_decode_wire_legacy_contract_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyContractAbiEntryKind sse_decode_wire_legacy_contract_abi_entry_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyContractEntryPoint sse_decode_wire_legacy_contract_entry_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyEntryPointsByType sse_decode_wire_legacy_entry_points_by_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyEventAbiEntry sse_decode_wire_legacy_event_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyEventAbiType sse_decode_wire_legacy_event_abi_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyFunctionAbiEntry sse_decode_wire_legacy_function_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyFunctionAbiType sse_decode_wire_legacy_function_abi_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyStructAbiEntry sse_decode_wire_legacy_struct_abi_entry(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyStructAbiType sse_decode_wire_legacy_struct_abi_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyStructMember sse_decode_wire_legacy_struct_member(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireLegacyTypedParameter sse_decode_wire_legacy_typed_parameter(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceipts
+  sse_decode_wire_maybe_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceiptsKind
+  sse_decode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashes
+  sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashesKind
+  sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxs
+  sse_decode_wire_maybe_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxsKind
+  sse_decode_wire_maybe_pre_confirmed_block_with_txs_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedStateUpdate
+  sse_decode_wire_maybe_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMaybePreConfirmedStateUpdateKind
+  sse_decode_wire_maybe_pre_confirmed_state_update_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMerkleNode sse_decode_wire_merkle_node(SseDeserializer deserializer);
+
+  @protected
+  WireMerkleNodeKind sse_decode_wire_merkle_node_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMerkleProofNode sse_decode_wire_merkle_proof_node(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMessageStatus sse_decode_wire_message_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMigratedCompiledClassItem sse_decode_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireMsgToL1 sse_decode_wire_msg_to_l_1(SseDeserializer deserializer);
+
+  @protected
+  WireNonceUpdate sse_decode_wire_nonce_update(SseDeserializer deserializer);
+
+  @protected
+  WireOrderedEvent sse_decode_wire_ordered_event(SseDeserializer deserializer);
+
+  @protected
+  WireOrderedMessage sse_decode_wire_ordered_message(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  sse_decode_wire_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  sse_decode_wire_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedBlockWithTxs sse_decode_wire_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePreConfirmedStateUpdate sse_decode_wire_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WirePriceUnit sse_decode_wire_price_unit(SseDeserializer deserializer);
+
+  @protected
+  WireProofStorageKeys sse_decode_wire_proof_storage_keys(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlock sse_decode_wire_receipt_block(SseDeserializer deserializer);
+
+  @protected
+  WireReceiptBlockBlock sse_decode_wire_receipt_block_block(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlockKind sse_decode_wire_receipt_block_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReceiptBlockPreConfirmed sse_decode_wire_receipt_block_pre_confirmed(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireReplacedClassItem sse_decode_wire_replaced_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireResourceBounds sse_decode_wire_resource_bounds(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireResourceBoundsMapping sse_decode_wire_resource_bounds_mapping(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireResourcePrice sse_decode_wire_resource_price(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireRevertedInvocation sse_decode_wire_reverted_invocation(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSierraEntryPoint sse_decode_wire_sierra_entry_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireStateDiff sse_decode_wire_state_diff(SseDeserializer deserializer);
+
+  @protected
+  WireStateUpdate sse_decode_wire_state_update(SseDeserializer deserializer);
+
+  @protected
+  WireStorageEntry sse_decode_wire_storage_entry(SseDeserializer deserializer);
+
+  @protected
+  WireStorageProof sse_decode_wire_storage_proof(SseDeserializer deserializer);
+
+  @protected
+  WireStorageResult sse_decode_wire_storage_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSyncStatus sse_decode_wire_sync_status(SseDeserializer deserializer);
+
+  @protected
+  WireSyncStatusType sse_decode_wire_sync_status_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSyncStatusTypeKind sse_decode_wire_sync_status_type_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceBlockTransactionsResult
+  sse_decode_wire_trace_block_transactions_result(SseDeserializer deserializer);
+
+  @protected
+  WireTraceBlockTransactionsResultKind
+  sse_decode_wire_trace_block_transactions_result_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  sse_decode_wire_trace_block_transactions_result_traces_with_initial_reads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTraceUnavailableStatus sse_decode_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransaction sse_decode_wire_transaction(SseDeserializer deserializer);
+
+  @protected
+  WireTransactionContent sse_decode_wire_transaction_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionContentKind sse_decode_wire_transaction_content_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionFinalityStatus sse_decode_wire_transaction_finality_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionKind sse_decode_wire_transaction_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionReceipt sse_decode_wire_transaction_receipt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionReceiptKind sse_decode_wire_transaction_receipt_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionReceiptWithBlockInfo
+  sse_decode_wire_transaction_receipt_with_block_info(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionStatus sse_decode_wire_transaction_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionStatusKind sse_decode_wire_transaction_status_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionTrace sse_decode_wire_transaction_trace(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionTraceKind sse_decode_wire_transaction_trace_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionTraceWithHash sse_decode_wire_transaction_trace_with_hash(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireTransactionWithReceipt sse_decode_wire_transaction_with_receipt(
+    SseDeserializer deserializer,
+  );
 
   @protected
   WireVersion sse_decode_wire_version(SseDeserializer deserializer);
@@ -271,6 +3422,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    NativeHttpProvider self,
     SseSerializer serializer,
   );
 
@@ -297,6 +3455,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    NativeHttpProvider self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     NativeSession self,
     SseSerializer serializer,
@@ -313,6 +3478,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    NativeHttpProvider self,
     SseSerializer serializer,
   );
 
@@ -343,11 +3515,423 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer);
+  void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_u_64(BigInt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_wire_binary_node(
+    WireBinaryNode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_id(
+    WireBlockId self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_with_receipts(
+    WireBlockWithReceipts self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_with_tx_hashes(
+    WireBlockWithTxHashes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_with_txs(
+    WireBlockWithTxs self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_compressed_legacy_contract_class(
+    WireCompressedLegacyContractClass self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction(
+    WireDeclareTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_content(
+    WireDeclareTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_receipt(
+    WireDeclareTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_trace(
+    WireDeclareTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_0(
+    WireDeclareTransactionV0 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_0_content(
+    WireDeclareTransactionV0Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_1(
+    WireDeclareTransactionV1 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_1_content(
+    WireDeclareTransactionV1Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_2(
+    WireDeclareTransactionV2 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_2_content(
+    WireDeclareTransactionV2Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_3(
+    WireDeclareTransactionV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_3_content(
+    WireDeclareTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction(
+    WireDeployAccountTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_content(
+    WireDeployAccountTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_receipt(
+    WireDeployAccountTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_trace(
+    WireDeployAccountTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_1(
+    WireDeployAccountTransactionV1 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    WireDeployAccountTransactionV1Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_3(
+    WireDeployAccountTransactionV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    WireDeployAccountTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_transaction(
+    WireDeployTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_transaction_content(
+    WireDeployTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_transaction_receipt(
+    WireDeployTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_edge_node(
+    WireEdgeNode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_event_query(
+    WireEventQuery self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_execution_result(
+    WireExecutionResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_execution_result_reverted(
+    WireExecutionResultReverted self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_flattened_sierra_class(
+    WireFlattenedSierraClass self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_function_call(
+    WireFunctionCall self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_function_invocation(
+    WireFunctionInvocation self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_function_state_mutability(
+    WireFunctionStateMutability self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_wire_header(
     WireHeader self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_http_options(
+    WireHttpOptions self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction(
+    WireInvokeTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_content(
+    WireInvokeTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_receipt(
+    WireInvokeTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_trace(
+    WireInvokeTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_0(
+    WireInvokeTransactionV0 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_0_content(
+    WireInvokeTransactionV0Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_1(
+    WireInvokeTransactionV1 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_1_content(
+    WireInvokeTransactionV1Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_3(
+    WireInvokeTransactionV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_3_content(
+    WireInvokeTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction(
+    WireL1HandlerTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction_content(
+    WireL1HandlerTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction_receipt(
+    WireL1HandlerTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction_trace(
+    WireL1HandlerTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_legacy_event_abi_entry(
+    WireLegacyEventAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_legacy_function_abi_entry(
+    WireLegacyFunctionAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_legacy_struct_abi_entry(
+    WireLegacyStructAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    WirePreConfirmedBlockWithReceipts self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    WirePreConfirmedBlockWithTxHashes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_block_with_txs(
+    WirePreConfirmedBlockWithTxs self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_state_update(
+    WirePreConfirmedStateUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_receipt_block_block(
+    WireReceiptBlockBlock self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_receipt_block_pre_confirmed(
+    WireReceiptBlockPreConfirmed self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_reverted_invocation(
+    WireRevertedInvocation self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_state_diff(
+    WireStateDiff self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_state_update(
+    WireStateUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_storage_result(
+    WireStorageResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_sync_status(
+    WireSyncStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    WireTraceBlockTransactionsResultTracesWithInitialReads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_trace_unavailable_status(
+    WireTraceUnavailableStatus self,
     SseSerializer serializer,
   );
 
@@ -358,8 +3942,209 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_list_list_prim_u_8_strict(
+    List<List<Uint8List>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_prim_u_8_strict(
+    List<Uint8List> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_wire_merkle_proof_node(
+    List<List<WireMerkleProofNode>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_contract_leaf_data(
+    List<WireContractLeafData> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_contract_storage_diff_item(
+    List<WireContractStorageDiffItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_declared_class_item(
+    List<WireDeclaredClassItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_deployed_contract_item(
+    List<WireDeployedContractItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_emitted_event(
+    List<WireEmittedEvent> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_event(
+    List<WireEvent> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_function_invocation(
+    List<WireFunctionInvocation> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_http_header(
+    List<WireHttpHeader> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_initial_reads_class_hash_entry(
+    List<WireInitialReadsClassHashEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_initial_reads_declared_contract_entry(
+    List<WireInitialReadsDeclaredContractEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_initial_reads_nonce_entry(
+    List<WireInitialReadsNonceEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_initial_reads_storage_entry(
+    List<WireInitialReadsStorageEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_legacy_contract_abi_entry(
+    List<WireLegacyContractAbiEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_legacy_contract_entry_point(
+    List<WireLegacyContractEntryPoint> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_legacy_struct_member(
+    List<WireLegacyStructMember> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_legacy_typed_parameter(
+    List<WireLegacyTypedParameter> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_merkle_proof_node(
+    List<WireMerkleProofNode> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_message_status(
+    List<WireMessageStatus> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_migrated_compiled_class_item(
+    List<WireMigratedCompiledClassItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_msg_to_l_1(
+    List<WireMsgToL1> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_nonce_update(
+    List<WireNonceUpdate> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_ordered_event(
+    List<WireOrderedEvent> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_ordered_message(
+    List<WireOrderedMessage> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_proof_storage_keys(
+    List<WireProofStorageKeys> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_replaced_class_item(
+    List<WireReplacedClassItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_sierra_entry_point(
+    List<WireSierraEntryPoint> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_storage_entry(
+    List<WireStorageEntry> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_transaction(
+    List<WireTransaction> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_transaction_trace_with_hash(
+    List<WireTransactionTraceWithHash> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_transaction_with_receipt(
+    List<WireTransactionWithReceipt> self,
     SseSerializer serializer,
   );
 
@@ -367,7 +4152,223 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_native_error(NativeError self, SseSerializer serializer);
 
   @protected
-  void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer);
+  void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_16(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_64(BigInt? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_binary_node(
+    WireBinaryNode? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_id(
+    WireBlockId? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_with_receipts(
+    WireBlockWithReceipts? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_with_tx_hashes(
+    WireBlockWithTxHashes? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_with_txs(
+    WireBlockWithTxs? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+    WireCompressedLegacyContractClass? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction(
+    WireDeclareTransaction? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_content(
+    WireDeclareTransactionContent? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_receipt(
+    WireDeclareTransactionReceipt? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_trace(
+    WireDeclareTransactionTrace? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_0(
+    WireDeclareTransactionV0? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+    WireDeclareTransactionV0Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_1(
+    WireDeclareTransactionV1? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+    WireDeclareTransactionV1Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_2(
+    WireDeclareTransactionV2? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+    WireDeclareTransactionV2Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_3(
+    WireDeclareTransactionV3? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+    WireDeclareTransactionV3Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction(
+    WireDeployAccountTransaction? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_content(
+    WireDeployAccountTransactionContent? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+    WireDeployAccountTransactionReceipt? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+    WireDeployAccountTransactionTrace? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+    WireDeployAccountTransactionV1? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    WireDeployAccountTransactionV1Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+    WireDeployAccountTransactionV3? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    WireDeployAccountTransactionV3Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_transaction(
+    WireDeployTransaction? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_transaction_content(
+    WireDeployTransactionContent? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_transaction_receipt(
+    WireDeployTransactionReceipt? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_edge_node(
+    WireEdgeNode? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_execution_result(
+    WireExecutionResult? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_execution_result_reverted(
+    WireExecutionResultReverted? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_flattened_sierra_class(
+    WireFlattenedSierraClass? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_function_invocation(
+    WireFunctionInvocation? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_function_state_mutability(
+    WireFunctionStateMutability? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_wire_header(
@@ -376,7 +4377,254 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction(
+    WireInvokeTransaction? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_content(
+    WireInvokeTransactionContent? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_receipt(
+    WireInvokeTransactionReceipt? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_trace(
+    WireInvokeTransactionTrace? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_0(
+    WireInvokeTransactionV0? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+    WireInvokeTransactionV0Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_1(
+    WireInvokeTransactionV1? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+    WireInvokeTransactionV1Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3(
+    WireInvokeTransactionV3? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+    WireInvokeTransactionV3Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction(
+    WireL1HandlerTransaction? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+    WireL1HandlerTransactionContent? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+    WireL1HandlerTransactionReceipt? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+    WireL1HandlerTransactionTrace? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_legacy_event_abi_entry(
+    WireLegacyEventAbiEntry? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_legacy_function_abi_entry(
+    WireLegacyFunctionAbiEntry? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_legacy_struct_abi_entry(
+    WireLegacyStructAbiEntry? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    WirePreConfirmedBlockWithReceipts? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    WirePreConfirmedBlockWithTxHashes? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(
+    WirePreConfirmedBlockWithTxs? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_state_update(
+    WirePreConfirmedStateUpdate? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_receipt_block_block(
+    WireReceiptBlockBlock? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+    WireReceiptBlockPreConfirmed? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_reverted_invocation(
+    WireRevertedInvocation? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_state_diff(
+    WireStateDiff? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_state_update(
+    WireStateUpdate? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_storage_result(
+    WireStorageResult? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_sync_status(
+    WireSyncStatus? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    WireTraceBlockTransactionsResultTracesWithInitialReads? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_trace_unavailable_status(
+    WireTraceUnavailableStatus? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_list_list_prim_u_8_strict(
+    List<List<Uint8List>>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_list_prim_u_8_strict(
+    List<Uint8List>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_prim_u_8_strict(
+    Uint8List? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_class_hash_entry(
+    List<WireInitialReadsClassHashEntry>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_declared_contract_entry(
+    List<WireInitialReadsDeclaredContractEntry>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_nonce_entry(
+    List<WireInitialReadsNonceEntry>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_storage_entry(
+    List<WireInitialReadsStorageEntry>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_legacy_contract_abi_entry(
+    List<WireLegacyContractAbiEntry>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_migrated_compiled_class_item(
+    List<WireMigratedCompiledClassItem>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_transaction_trace_with_hash(
+    List<WireTransactionTraceWithHash>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_socket_state(SocketState self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_16(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_64(BigInt self, SseSerializer serializer);
@@ -391,7 +4639,956 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_usize(BigInt self, SseSerializer serializer);
 
   @protected
+  void sse_encode_wire_binary_node(
+    WireBinaryNode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_block_hash_and_number(
+    WireBlockHashAndNumber self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_block_id(WireBlockId self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_block_kind(WireBlockKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_block_status(
+    WireBlockStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_block_with_receipts(
+    WireBlockWithReceipts self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_block_with_tx_hashes(
+    WireBlockWithTxHashes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_block_with_txs(
+    WireBlockWithTxs self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_call_type(WireCallType self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_compressed_legacy_contract_class(
+    WireCompressedLegacyContractClass self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_contract_class(
+    WireContractClass self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_contract_class_kind(
+    WireContractClassKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_contract_leaf_data(
+    WireContractLeafData self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_contract_storage_diff_item(
+    WireContractStorageDiffItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_contracts_proof(
+    WireContractsProof self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_data_availability_mode(
+    WireDataAvailabilityMode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction(
+    WireDeclareTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_content(
+    WireDeclareTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_content_kind(
+    WireDeclareTransactionContentKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_kind(
+    WireDeclareTransactionKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_receipt(
+    WireDeclareTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_trace(
+    WireDeclareTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_0(
+    WireDeclareTransactionV0 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_0_content(
+    WireDeclareTransactionV0Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_1(
+    WireDeclareTransactionV1 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_1_content(
+    WireDeclareTransactionV1Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_2(
+    WireDeclareTransactionV2 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_2_content(
+    WireDeclareTransactionV2Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_3(
+    WireDeclareTransactionV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_3_content(
+    WireDeclareTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_declared_class_item(
+    WireDeclaredClassItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction(
+    WireDeployAccountTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_content(
+    WireDeployAccountTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_content_kind(
+    WireDeployAccountTransactionContentKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_kind(
+    WireDeployAccountTransactionKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_receipt(
+    WireDeployAccountTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_trace(
+    WireDeployAccountTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_1(
+    WireDeployAccountTransactionV1 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_1_content(
+    WireDeployAccountTransactionV1Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_3(
+    WireDeployAccountTransactionV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_3_content(
+    WireDeployAccountTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_transaction(
+    WireDeployTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_transaction_content(
+    WireDeployTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_transaction_receipt(
+    WireDeployTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deployed_contract_item(
+    WireDeployedContractItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_edge_node(WireEdgeNode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_emitted_event(
+    WireEmittedEvent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_entry_point_type(
+    WireEntryPointType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_entry_points_by_type(
+    WireEntryPointsByType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_event(WireEvent self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_event_query(
+    WireEventQuery self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_events_page(
+    WireEventsPage self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_execute_invocation(
+    WireExecuteInvocation self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_execute_invocation_kind(
+    WireExecuteInvocationKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_execution_resources(
+    WireExecutionResources self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_execution_result(
+    WireExecutionResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_execution_result_kind(
+    WireExecutionResultKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_execution_result_reverted(
+    WireExecutionResultReverted self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_fee_payment(
+    WireFeePayment self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_flattened_sierra_class(
+    WireFlattenedSierraClass self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_function_call(
+    WireFunctionCall self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_function_invocation(
+    WireFunctionInvocation self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_function_state_mutability(
+    WireFunctionStateMutability self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_get_storage_at_result(
+    WireGetStorageAtResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_get_storage_at_result_kind(
+    WireGetStorageAtResultKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_global_roots(
+    WireGlobalRoots self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_wire_header(WireHeader self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_http_header(
+    WireHttpHeader self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_http_options(
+    WireHttpOptions self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_initial_reads(
+    WireInitialReads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_initial_reads_class_hash_entry(
+    WireInitialReadsClassHashEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_initial_reads_declared_contract_entry(
+    WireInitialReadsDeclaredContractEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_initial_reads_nonce_entry(
+    WireInitialReadsNonceEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_initial_reads_storage_entry(
+    WireInitialReadsStorageEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_inner_call_execution_resources(
+    WireInnerCallExecutionResources self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction(
+    WireInvokeTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_content(
+    WireInvokeTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_content_kind(
+    WireInvokeTransactionContentKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_kind(
+    WireInvokeTransactionKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_receipt(
+    WireInvokeTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_trace(
+    WireInvokeTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_0(
+    WireInvokeTransactionV0 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_0_content(
+    WireInvokeTransactionV0Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_1(
+    WireInvokeTransactionV1 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_1_content(
+    WireInvokeTransactionV1Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_3(
+    WireInvokeTransactionV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_3_content(
+    WireInvokeTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_l_1_data_availability_mode(
+    WireL1DataAvailabilityMode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction(
+    WireL1HandlerTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction_content(
+    WireL1HandlerTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction_receipt(
+    WireL1HandlerTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction_trace(
+    WireL1HandlerTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_contract_abi_entry(
+    WireLegacyContractAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_contract_abi_entry_kind(
+    WireLegacyContractAbiEntryKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_contract_entry_point(
+    WireLegacyContractEntryPoint self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_entry_points_by_type(
+    WireLegacyEntryPointsByType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_event_abi_entry(
+    WireLegacyEventAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_event_abi_type(
+    WireLegacyEventAbiType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_function_abi_entry(
+    WireLegacyFunctionAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_function_abi_type(
+    WireLegacyFunctionAbiType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_struct_abi_entry(
+    WireLegacyStructAbiEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_struct_abi_type(
+    WireLegacyStructAbiType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_struct_member(
+    WireLegacyStructMember self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_legacy_typed_parameter(
+    WireLegacyTypedParameter self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_receipts(
+    WireMaybePreConfirmedBlockWithReceipts self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+    WireMaybePreConfirmedBlockWithReceiptsKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_tx_hashes(
+    WireMaybePreConfirmedBlockWithTxHashes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+    WireMaybePreConfirmedBlockWithTxHashesKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_txs(
+    WireMaybePreConfirmedBlockWithTxs self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_txs_kind(
+    WireMaybePreConfirmedBlockWithTxsKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_state_update(
+    WireMaybePreConfirmedStateUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_state_update_kind(
+    WireMaybePreConfirmedStateUpdateKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_merkle_node(
+    WireMerkleNode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_merkle_node_kind(
+    WireMerkleNodeKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_merkle_proof_node(
+    WireMerkleProofNode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_message_status(
+    WireMessageStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_migrated_compiled_class_item(
+    WireMigratedCompiledClassItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_msg_to_l_1(WireMsgToL1 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_nonce_update(
+    WireNonceUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_ordered_event(
+    WireOrderedEvent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_ordered_message(
+    WireOrderedMessage self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_pre_confirmed_block_with_receipts(
+    WirePreConfirmedBlockWithReceipts self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_pre_confirmed_block_with_tx_hashes(
+    WirePreConfirmedBlockWithTxHashes self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_pre_confirmed_block_with_txs(
+    WirePreConfirmedBlockWithTxs self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_pre_confirmed_state_update(
+    WirePreConfirmedStateUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_price_unit(WirePriceUnit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_proof_storage_keys(
+    WireProofStorageKeys self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_receipt_block(
+    WireReceiptBlock self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_receipt_block_block(
+    WireReceiptBlockBlock self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_receipt_block_kind(
+    WireReceiptBlockKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_receipt_block_pre_confirmed(
+    WireReceiptBlockPreConfirmed self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_replaced_class_item(
+    WireReplacedClassItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_resource_bounds(
+    WireResourceBounds self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_resource_bounds_mapping(
+    WireResourceBoundsMapping self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_resource_price(
+    WireResourcePrice self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_reverted_invocation(
+    WireRevertedInvocation self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_sierra_entry_point(
+    WireSierraEntryPoint self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_state_diff(WireStateDiff self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wire_state_update(
+    WireStateUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_storage_entry(
+    WireStorageEntry self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_storage_proof(
+    WireStorageProof self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_storage_result(
+    WireStorageResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_sync_status(
+    WireSyncStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_sync_status_type(
+    WireSyncStatusType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_sync_status_type_kind(
+    WireSyncStatusTypeKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_trace_block_transactions_result(
+    WireTraceBlockTransactionsResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_trace_block_transactions_result_kind(
+    WireTraceBlockTransactionsResultKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_wire_trace_block_transactions_result_traces_with_initial_reads(
+    WireTraceBlockTransactionsResultTracesWithInitialReads self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_trace_unavailable_status(
+    WireTraceUnavailableStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction(
+    WireTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_content(
+    WireTransactionContent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_content_kind(
+    WireTransactionContentKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_finality_status(
+    WireTransactionFinalityStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_kind(
+    WireTransactionKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_receipt(
+    WireTransactionReceipt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_receipt_kind(
+    WireTransactionReceiptKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_receipt_with_block_info(
+    WireTransactionReceiptWithBlockInfo self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_status(
+    WireTransactionStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_status_kind(
+    WireTransactionStatusKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_trace(
+    WireTransactionTrace self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_trace_kind(
+    WireTransactionTraceKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_trace_with_hash(
+    WireTransactionTraceWithHash self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_transaction_with_receipt(
+    WireTransactionWithReceipt self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_wire_version(WireVersion self, SseSerializer serializer);
@@ -443,6 +5640,40 @@ class RustLibWire implements BaseWire {
       );
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeadsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

@@ -74,5 +74,9 @@ The Android release load cleared the packaging gate. The production engine, publ
 ## Remaining release checks
 
 - Run the Android integration on native ARM64 and verify a runtime with 16 KiB pages.
-- Build the iOS device and simulator applications and load the native asset on macOS. The GitHub Actions workflow includes an Apple Silicon build lane with Xcode 26.5.
-- Obtain a hosted CI run. Workflow and script syntax were checked locally. This workspace has no Git repository or hosted runner.
+- Build the iOS device and simulator applications. The hosted macOS desktop native-backed Dart tests passed, and the iOS device build reached a Rust linker failure under Xcode 26.5.
+- Obtain a green hosted CI run. The first run passed on Windows and exposed Linux binding drift and the iOS linker failure. [Hosted results](../docs/CURRENT_STATE.md#hosted-ci)
+
+## Phase 2 and 3
+
+The [read-only HTTP validation report](phase-2-3.md) tracks the expanded provider, hosted and local platform evidence, and performance measurements.

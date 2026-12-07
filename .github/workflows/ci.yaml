@@ -33,7 +33,7 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: cargo fmt --manifest-path packages/starknet_native/rust/Cargo.toml --all -- --check
       - run: cargo clippy --locked --workspace --all-targets --manifest-path packages/starknet_native/rust/Cargo.toml -- -D warnings
-      - run: dart format --output=none --set-exit-if-changed packages/starknet/lib packages/starknet/test packages/starknet_native/lib examples/dart_cli/bin examples/flutter_app/lib examples/flutter_app/tool benchmarks tool/devnet_smoke.dart
+      - run: dart format --output=none --set-exit-if-changed packages/starknet/lib packages/starknet/test packages/starknet_native/lib packages/starknet_native/hook examples/dart_cli/bin examples/flutter_app/lib examples/flutter_app/tool benchmarks tool/devnet_smoke.dart tool/http_devnet_smoke.dart
       - run: cargo test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
       - run: dart analyze packages examples/dart_cli examples/flutter_app/lib
       - run: dart test
@@ -43,16 +43,18 @@ jobs:
         run: |
           cargo tree --locked --edges normal,build --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml > "$RUNNER_TEMP/engine-deps.txt"
           if grep -Ei 'flutter_rust_bridge|blockifier|starknet-devnet|cairo-lang-compiler' "$RUNNER_TEMP/engine-deps.txt"; then exit 1; fi
+          cargo test --locked --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml --no-default-features
           bash tool/ci/audit.sh
           cargo install --locked --version 2.13.0 flutter_rust_bridge_codegen
           cargo install --locked --version 1.0.129 cargo-expand
-          (cd packages/starknet_native && flutter_rust_bridge_codegen generate --no-auto-upgrade-dependency)
+          bash tool/generate_bindings.sh
           git diff --exit-code -- packages/starknet_native
           curl -fsSL --retry 3 https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.2/sdk/dartsdk-linux-x64-release.zip -o "$RUNNER_TEMP/standalone-dart.zip"
           echo "0cd47a07ebb8dc45d97ad8451448c08db545441005b4592773441e58640acd61  $RUNNER_TEMP/standalone-dart.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/standalone-dart.zip" -d "$RUNNER_TEMP"
           export PATH="$RUNNER_TEMP/dart-sdk/bin:$PATH"
           bash validation/devnet.sh 0.12.0 bash tool/standalone.sh
+          bash validation/devnet.sh 0.12.0 bash tool/prebuilt_consumer.sh
           bash validation/devnet.sh 0.11.0
       - if: runner.os == 'Linux'
         run: |
@@ -67,8 +69,8 @@ jobs:
         run: |
           xcodebuild -version
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
-          flutter build ios --release --no-codesign
-          flutter build ios --simulator
+          flutter build ios --release --no-codesign -v
+          flutter build ios --simulator -v
           lipo -verify_arch arm64 build/ios/iphoneos/Runner.app/Runner
           lipo -verify_arch arm64 build/ios/iphonesimulator/Runner.app/Runner
         working-directory: examples/flutter_app

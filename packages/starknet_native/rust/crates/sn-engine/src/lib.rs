@@ -1,13 +1,17 @@
 mod error;
 mod http;
+mod provider;
+mod reads;
+#[cfg(feature = "ws")]
 mod ws;
 
-pub use error::{Error, Kind, Result};
-use reqwest::{Client, Url};
-use starknet_rust_providers::{JsonRpcClient, Provider, ProviderError};
-use std::{future::Future, net::IpAddr, sync::Arc, time::Duration};
-use tokio::sync::Semaphore;
+pub use error::{Error, Kind, Result, TraceUnavailableStatus};
+pub use provider::{HttpOptions, ReadProvider, protocol};
+use reqwest::Url;
+use std::{net::IpAddr, sync::Arc, time::Duration};
+#[cfg(feature = "ws")]
 use tokio_util::sync::CancellationToken;
+#[cfg(feature = "ws")]
 pub use ws::{Header, State, Subscription};
 
 pub(crate) const DEADLINE: Duration = Duration::from_secs(10);
@@ -35,68 +39,48 @@ fn endpoint(text: &str, secure: &str, plain: &str, local: bool) -> Result<Url> {
     Ok(url)
 }
 
+fn tls_config() -> Result<rustls::ClientConfig> {
+    let roots = rustls::RootCertStore {
+        roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
+    };
+    Ok(rustls::ClientConfig::builder_with_provider(Arc::new(
+        rustls::crypto::aws_lc_rs::default_provider(),
+    ))
+    .with_safe_default_protocol_versions()
+    .map_err(|_| Error::new(Kind::Configuration, "tls"))?
+    .with_root_certificates(roots)
+    .with_no_client_auth())
+}
+
+#[cfg(feature = "ws")]
 pub struct Session {
-    http: JsonRpcClient<http::Transport>,
-    permits: Semaphore,
-    stop: CancellationToken,
+    http: ReadProvider,
     socket: ws::Manager,
 }
+
+#[cfg(feature = "ws")]
 impl Session {
     pub fn open(http_url: &str, ws_url: &str, local: bool) -> Result<Self> {
-        tokio::runtime::Handle::try_current()
-            .map_err(|_| Error::new(Kind::Configuration, "runtime"))?;
-        let http = endpoint(http_url, "https", "http", local)?;
+        let tls = tls_config()?;
         let ws = endpoint(ws_url, "wss", "ws", local)?;
-        let roots = rustls::RootCertStore {
-            roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
-        };
-        let tls = rustls::ClientConfig::builder_with_provider(Arc::new(
-            rustls::crypto::aws_lc_rs::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()
-        .map_err(|_| Error::new(Kind::Configuration, "tls"))?
-        .with_root_certificates(roots)
-        .with_no_client_auth();
-        let client = Client::builder()
-            .tls_backend_preconfigured(tls.clone())
-            .redirect(reqwest::redirect::Policy::none())
-            .timeout(DEADLINE)
-            .build()
-            .map_err(|_| Error::new(Kind::Configuration, "http"))?;
         let stop = CancellationToken::new();
+        let mut options = HttpOptions::new(http_url.to_owned());
+        options.allow_local_http = local;
+        options.max_response_bytes = 1024 * 1024;
         Ok(Self {
-            http: JsonRpcClient::new(http::Transport { url: http, client }),
-            socket: ws::Manager::new(ws, Arc::new(tls), stop.clone()),
-            stop,
-            permits: Semaphore::new(32),
+            http: ReadProvider::with_tls(options, tls.clone(), stop.clone())?,
+            socket: ws::Manager::new(ws, Arc::new(tls), stop),
         })
     }
 
-    async fn read<T>(
-        &self,
-        op: &'static str,
-        request: impl Future<Output = std::result::Result<T, ProviderError>>,
-    ) -> Result<T> {
-        tokio::select! { biased;
-            _ = self.stop.cancelled() => Err(Error::new(Kind::Closed,op)),
-            outcome = tokio::time::timeout(DEADLINE, async {
-                let _permit = self.permits.try_acquire().map_err(|_| Error::new(Kind::Overflow,op))?;
-                request.await.map_err(|e|http::map_error(e,op))
-            }) => outcome.map_err(|_| Error::new(Kind::Deadline,op))?,
-        }
-    }
     pub async fn spec_version(&self) -> Result<semver::Version> {
-        let text = self.read("specVersion", self.http.spec_version()).await?;
-        semver::Version::parse(&text).map_err(|_| Error::new(Kind::Protocol, "specVersion"))
+        self.http.spec_version().await
     }
     pub async fn chain_id(&self) -> Result<[u8; 32]> {
-        Ok(self
-            .read("chainId", self.http.chain_id())
-            .await?
-            .to_bytes_be())
+        self.http.chain_id().await
     }
     pub async fn block_number(&self) -> Result<u64> {
-        self.read("blockNumber", self.http.block_number()).await
+        self.http.block_number().await
     }
     pub async fn new_heads(&self) -> Result<Subscription> {
         self.socket.subscribe().await
@@ -108,13 +92,8 @@ impl Session {
         self.socket.disconnect().await
     }
     pub async fn close(&self) -> Result<()> {
-        self.stop.cancel();
+        self.http.close();
         self.socket.disconnect().await
-    }
-}
-impl Drop for Session {
-    fn drop(&mut self) {
-        self.stop.cancel();
     }
 }
 
@@ -133,6 +112,7 @@ mod tests {
         assert!(endpoint("http://127.0.0.1", "https", "http", false).is_err());
         assert!(endpoint("http://[::1]", "https", "http", true).is_ok());
     }
+    #[cfg(feature = "ws")]
     #[tokio::test]
     async fn unused_session_closes_twice_without_network() {
         let session = Session::open("http://localhost:1", "ws://localhost:1", true).unwrap();

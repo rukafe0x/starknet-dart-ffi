@@ -1,178 +1,221 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:starknet/starknet.dart' as sn;
+import 'package:starknet/starknet.dart';
 
-void main() => runApp(const MaterialApp(home: NodeScreen()));
+void main() => runApp(const MaterialApp(home: ReadOnlyScreen()));
 
-class NodeScreen extends StatefulWidget {
-  const NodeScreen({super.key});
+class ReadOnlyScreen extends StatefulWidget {
+  const ReadOnlyScreen({super.key});
+
   @override
-  State<NodeScreen> createState() => _NodeScreenState();
+  State<ReadOnlyScreen> createState() => _ReadOnlyScreenState();
 }
 
-class _NodeScreenState extends State<NodeScreen> with WidgetsBindingObserver {
-  final http = TextEditingController(
+class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
+  final _endpoint = TextEditingController(
     text: const String.fromEnvironment(
       'STARKNET_HTTP',
       defaultValue: 'http://10.0.2.2:5050/rpc',
     ),
   );
-  final ws = TextEditingController(
-    text: const String.fromEnvironment(
-      'STARKNET_WS',
-      defaultValue: 'ws://10.0.2.2:5050/ws',
-    ),
-  );
-  sn.StarknetClient? client;
-  StreamSubscription<sn.BlockHeader>? heads;
-  String result = '';
-  bool busy = false;
-  bool resumeHeads = false;
-  Future<void> lifecycle = Future.value();
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
+  final _transaction = TextEditingController();
+  final _address = TextEditingController();
+  final _selector = TextEditingController();
+  final _calldata = TextEditingController();
 
-  void show(String value) {
-    if (mounted) setState(() => result = value);
-  }
+  RpcProvider? _provider;
+  bool _busy = false;
+  String _result = '';
 
-  Future<void> perform(Future<void> Function() action) async {
-    if (busy) return;
-    setState(() => busy = true);
+  Future<void> _run(Future<String> Function() operation) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _result = '';
+    });
     try {
-      await action();
-    } catch (e) {
-      show(e.toString());
+      final result = await operation();
+      if (mounted) setState(() => _result = result);
+    } on StarknetException catch (error) {
+      if (mounted) setState(() => _result = error.toString());
+    } on ParallelWaitError catch (error) {
+      if (mounted) setState(() => _result = error.toString());
+    } on FormatException {
+      if (mounted)
+        setState(() => _result = 'Check the endpoint or hexadecimal input.');
+    } on RangeError {
+      if (mounted)
+        setState(
+          () => _result = 'A hexadecimal input is outside its allowed range.',
+        );
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> connect() async {
-    final opened = await sn.StarknetClient.open(
-      sn.ProviderOptions(
-        httpUrl: Uri.parse(http.text),
-        webSocketUrl: Uri.parse(ws.text),
-        allowLocalDevnet: true,
+  Future<String> _connect() async {
+    final provider = await RpcProvider.open(
+      RpcProviderOptions(
+        url: Uri.parse(_endpoint.text.trim()),
+        allowLocalHttp: true,
+        verifyRpcVersion: true,
       ),
     );
     if (!mounted) {
-      await opened.close();
-      return;
+      await provider.dispose();
+      return '';
     }
-    client = opened;
-    await read();
+    _provider = provider;
+    return _node();
   }
 
-  Future<void> read() async {
-    final c = client;
-    if (c == null) return;
-    final (ver, chain, block) = await (
-      c.specVersion(),
-      c.chainId(),
-      c.blockNumber(),
+  Future<String> _node() async {
+    final provider = _provider!;
+    final (version, chain, latest) = await (
+      provider.specVersion(),
+      provider.chainId(),
+      provider.blockHashAndNumber(),
     ).wait;
-    show('RPC $ver\nChain $chain\nBlock $block');
+    final id = BlockId.hash(latest.blockHash);
+    final block = await provider.getBlockWithTxHashes(blockId: id);
+    final count = switch (block) {
+      MaybePreConfirmedBlockWithTxHashesBlock(:final value) =>
+        value.transactions.length,
+      MaybePreConfirmedBlockWithTxHashesPreConfirmedBlock(:final value) =>
+        value.transactions.length,
+    };
+    return 'RPC $version\nChain $chain\nBlock ${latest.blockNumber} · $count transactions\n${latest.blockHash}';
   }
 
-  void subscribe() {
-    final c = client;
-    if (c == null || heads != null) return;
-    heads = c.newHeads().listen(
-      (h) => show('Block ${h.number}\n${h.hash}'),
-      onError: (Object e) => show(e.toString()),
-      onDone: () {
-        if (mounted) setState(() => heads = null);
-      },
+  Future<String> _lookup() async {
+    final hash = TransactionHash.fromHex(_transaction.text.trim());
+    final provider = _provider!;
+    final (transaction, receipt) = await (
+      provider.getTransactionByHash(transactionHash: hash),
+      provider.getTransactionReceipt(transactionHash: hash),
+    ).wait;
+    return '${transaction.runtimeType}\n${receipt.receipt.runtimeType}\n$hash';
+  }
+
+  Future<String> _callContract() async {
+    final data = _calldata.text.trim();
+    final result = await _provider!.call(
+      request: FunctionCall(
+        contractAddress: ContractAddress.fromHex(_address.text.trim()),
+        entryPointSelector: EntryPointSelector.fromHex(_selector.text.trim()),
+        calldata: data.isEmpty
+            ? const []
+            : data.split(',').map((word) => Felt.fromHex(word.trim())),
+      ),
+      blockId: BlockId.latest,
     );
-    show('Waiting for a header');
+    return result.isEmpty
+        ? 'No return values'
+        : result.map((item) => item.toCanonicalHex()).join('\n');
   }
 
-  Future<void> stop() async {
-    final sub = heads;
-    heads = null;
-    await sub?.cancel();
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    lifecycle = lifecycle
-        .then((_) async {
-          if (!mounted) return;
-          if (state == AppLifecycleState.paused) {
-            resumeHeads = heads != null;
-            await stop();
-            await client?.disconnectWebSocket();
-          } else if (state == AppLifecycleState.resumed && client != null) {
-            await read();
-            if (mounted && resumeHeads) {
-              resumeHeads = false;
-              subscribe();
-            }
-          }
-        })
-        .catchError((Object e) => show(e.toString()));
+  Future<String> _close() async {
+    final provider = _provider;
+    _provider = null;
+    await provider?.dispose();
+    return 'Disconnected';
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    unawaited(client?.close().catchError((Object _) {}));
-    http.dispose();
-    ws.dispose();
+    unawaited(_provider?.dispose().catchError((Object _) {}));
+    for (final input in [
+      _endpoint,
+      _transaction,
+      _address,
+      _selector,
+      _calldata,
+    ]) {
+      input.dispose();
+    }
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Starknet node')),
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          TextField(
-            controller: http,
-            enabled: client == null,
-            decoration: const InputDecoration(labelText: 'HTTP endpoint'),
-          ),
-          TextField(
-            controller: ws,
-            enabled: client == null,
-            decoration: const InputDecoration(labelText: 'WebSocket endpoint'),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 12,
-            children: [
-              FilledButton(
-                onPressed: busy
-                    ? null
-                    : () => perform(client == null ? connect : read),
-                child: Text(client == null ? 'Connect' : 'Read node'),
+  Widget build(BuildContext context) {
+    final connected = _provider != null;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Starknet RPC')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            TextField(
+              controller: _endpoint,
+              enabled: !connected && !_busy,
+              decoration: const InputDecoration(labelText: 'RPC endpoint'),
+            ),
+            Wrap(
+              spacing: 12,
+              children: [
+                FilledButton(
+                  onPressed: _busy
+                      ? null
+                      : () => _run(connected ? _node : _connect),
+                  child: Text(connected ? 'Read latest block' : 'Connect'),
+                ),
+                if (connected)
+                  OutlinedButton(
+                    onPressed: _busy ? null : () => _run(_close),
+                    child: const Text('Disconnect'),
+                  ),
+              ],
+            ),
+            if (connected) ...[
+              TextField(
+                controller: _transaction,
+                decoration: const InputDecoration(
+                  labelText: 'Transaction hash',
+                ),
               ),
-              OutlinedButton(
-                onPressed: busy || client == null
-                    ? null
-                    : () => perform(() async {
-                        if (heads == null) {
-                          subscribe();
-                        } else {
-                          await stop();
-                        }
-                      }),
-                child: Text(heads == null ? 'Subscribe' : 'Stop'),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton(
+                  onPressed: _busy ? null : () => _run(_lookup),
+                  child: const Text('Look up transaction'),
+                ),
+              ),
+              TextField(
+                controller: _address,
+                decoration: const InputDecoration(
+                  labelText: 'Contract address',
+                ),
+              ),
+              TextField(
+                controller: _selector,
+                decoration: const InputDecoration(
+                  labelText: 'Entry point selector',
+                ),
+              ),
+              TextField(
+                controller: _calldata,
+                decoration: const InputDecoration(
+                  labelText: 'Calldata (comma-separated hex)',
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton(
+                  onPressed: _busy ? null : () => _run(_callContract),
+                  child: const Text('Read contract'),
+                ),
               ),
             ],
-          ),
-          const SizedBox(height: 20),
-          SelectableText(result),
-        ],
+            if (_busy) const LinearProgressIndicator(),
+            if (_result.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: SelectableText(_result),
+              ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

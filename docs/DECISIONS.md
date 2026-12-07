@@ -1,0 +1,11 @@
+# Decision index
+
+Use the [architecture decision records](adr/README.md) for rationale, alternatives, and status. Keep new decisions and meaningful rejected approaches in the relevant ADR and update this index when its navigation changes.
+
+- [Rust-first architecture](adr/0001-rust-first.md), [focused upstream client crates](adr/0002-upstream-starknet.md), and [runtime ownership](adr/0004-runtime.md) describe the independent engine and dependency direction.
+- [FRB boundary](adr/0003-frb-boundary.md), [native packaging](adr/0005-native-packaging.md), and [Dart package organization](adr/0006-dart-packages.md) explain the opaque bridge, native asset loader, and package split.
+- [Rust-owned networking](adr/0007-networking.md) records the decision to retain upstream protocol types and use bounded WebSocket transport. Use the [execution evidence](../validation/README.md) for Devnet results.
+- [Cryptographic agility](adr/0008-cryptographic-agility.md) preserves room for later signer and account designs.
+- [Typed HTTP bridge records and binary felts](adr/0009-http-rpc-wire-types.md) documents the Phase 2 and 3 response representation.
+
+For an experiment, record what was tried, the observed result, and the reason the project kept or rejected that approach. Keep routine test output with validation evidence.

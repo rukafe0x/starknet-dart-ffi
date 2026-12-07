@@ -319,9 +319,8 @@ impl Routing {
                 .remove(&id)
                 .ok_or_else(|| fail(Kind::Protocol))?;
             let reply_error = msg.get("error").map(|e| Error {
-                kind: Kind::Rpc,
-                operation: "newHeads",
-                code: e["code"].as_i64().and_then(|n| n.try_into().ok()),
+                code: e["code"].as_i64(),
+                ..Error::new(Kind::Rpc, "newHeads")
             });
             match pending {
                 Pending::Subscribe(events, reply) => {

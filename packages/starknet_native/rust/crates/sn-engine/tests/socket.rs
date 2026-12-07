@@ -1,3 +1,5 @@
+#![cfg(feature = "ws")]
+
 use futures_util::{SinkExt, StreamExt};
 use serde_json::{Value, json};
 use sn_engine::{Kind, Session};

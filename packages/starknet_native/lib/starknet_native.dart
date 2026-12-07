@@ -6,6 +6,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 
 import 'src/rust/frb_generated.dart';
 export 'src/rust/api.dart';
+export 'src/rust/http_api.dart';
+export 'src/rust/rpc_models.dart';
 
 @Native<Pointer<Utf8> Function()>(
   symbol: 'starknet_native_module_path',

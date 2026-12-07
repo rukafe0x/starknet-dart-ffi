@@ -17,12 +17,28 @@ pub enum FaultKind {
     Protocol,
     Overflow,
     Disconnected,
+    InvalidParameters,
+    Dns,
+    Tls,
+    Http,
+    RateLimited,
+    Unsupported,
+    Compatibility,
+    Decode,
 }
 #[derive(Clone, Debug)]
 pub struct NativeError {
     pub kind: FaultKind,
     pub operation: String,
-    pub code: Option<i32>,
+    pub code: Option<String>,
+    pub http_status: Option<u16>,
+    pub rpc_message: Option<String>,
+    pub trace_status: Option<WireTraceUnavailableStatus>,
+}
+#[derive(Clone, Debug)]
+pub enum WireTraceUnavailableStatus {
+    Received,
+    Rejected,
 }
 impl From<engine::Error> for NativeError {
     fn from(e: engine::Error) -> Self {
@@ -35,11 +51,25 @@ impl From<engine::Error> for NativeError {
             engine::Kind::Protocol => FaultKind::Protocol,
             engine::Kind::Overflow => FaultKind::Overflow,
             engine::Kind::Disconnected => FaultKind::Disconnected,
+            engine::Kind::InvalidParameters => FaultKind::InvalidParameters,
+            engine::Kind::Dns => FaultKind::Dns,
+            engine::Kind::Tls => FaultKind::Tls,
+            engine::Kind::Http => FaultKind::Http,
+            engine::Kind::RateLimited => FaultKind::RateLimited,
+            engine::Kind::Unsupported => FaultKind::Unsupported,
+            engine::Kind::Compatibility => FaultKind::Compatibility,
+            engine::Kind::Decode => FaultKind::Decode,
         };
         Self {
             kind,
             operation: e.operation.to_owned(),
-            code: e.code,
+            code: e.code.map(|code| code.to_string()),
+            http_status: e.http_status,
+            rpc_message: e.rpc_message.map(str::to_owned),
+            trace_status: e.trace_status.map(|status| match status {
+                engine::TraceUnavailableStatus::Received => WireTraceUnavailableStatus::Received,
+                engine::TraceUnavailableStatus::Rejected => WireTraceUnavailableStatus::Rejected,
+            }),
         }
     }
 }

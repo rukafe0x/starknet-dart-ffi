@@ -5,7 +5,20 @@ Future<T> _call<T>(String op, Future<T> Function() action) async {
     return await action();
   } on native.NativeError catch (e) {
     final kind = FailureKind.values.byName(e.kind.name);
-    throw StarknetException(kind, e.operation, e.code);
+    throw StarknetException(
+      kind,
+      e.operation,
+      int.tryParse(e.code ?? ''),
+      e.httpStatus,
+      e.rpcMessage,
+      switch (e.traceStatus) {
+        native.WireTraceUnavailableStatus.received =>
+          TraceUnavailableStatus.received,
+        native.WireTraceUnavailableStatus.rejected =>
+          TraceUnavailableStatus.rejected,
+        null => null,
+      },
+    );
   } on StarknetException {
     rethrow;
   } catch (_) {

@@ -10,3 +10,4 @@ All records are proposed for the Phase 1 design review. Update the evidence and 
 6. [Dart package organization](0006-dart-packages.md)
 7. [HTTP and WebSocket ownership](0007-networking.md)
 8. [Future cryptographic agility](0008-cryptographic-agility.md)
+9. [Typed HTTP bridge records and binary felts](0009-http-rpc-wire-types.md)

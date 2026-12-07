@@ -1,6 +1,6 @@
 # Starknet SDK for Dart and Flutter
 
-The Phase 1 workspace provides three Starknet RPC reads and a persistent new-heads subscription. A Dart CLI and a Flutter app share the public `starknet` package. Rust owns TLS, JSON-RPC, WebSocket multiplexing, subscription limits and shutdown. Each client reuses one HTTP provider and opens its WebSocket on first subscription.
+The Starknet SDK provides typed, read-only JSON-RPC over HTTP and HTTPS through Rust. The Dart CLI and Flutter app use the same `RpcProvider` API for blocks, transactions, receipts, contract reads, events, storage proofs, and historical traces. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
 
 ## Run locally
 
@@ -18,34 +18,33 @@ The last command starts the pinned local Devnet image, verifies the upstream pro
 ```dart
 import 'package:starknet/starknet.dart';
 
-Future<void> readNode(Uri http, Uri ws) async {
-  final client = await StarknetClient.open(ProviderOptions(
-    httpUrl: http,
-    webSocketUrl: ws,
-    allowLocalDevnet: true,
+Future<void> readNode(Uri http) async {
+  final client = await RpcProvider.open(RpcProviderOptions(
+    url: http,
+    allowLocalHttp: true,
   ));
   try {
     print(await client.specVersion());
     print(await client.chainId());
     print(await client.blockNumber());
-    final next = await client.newHeads().first;
-    print(next.hash);
+    final block = await client.blockHashAndNumber();
+    print(block.blockHash);
   } finally {
-    await client.close();
+    await client.dispose();
   }
 }
 ```
 
-The default transport policy requires HTTPS and WSS. Local Devnet mode additionally accepts plaintext on loopback and the Android emulator host address. The stream starts on listen. Cancelling a subscription releases it on the server while sibling streams continue. `disconnectWebSocket()` leaves HTTP reads available. Call `close()` when the session ends.
+The HTTP provider defaults to HTTPS. Local Devnet mode also accepts plaintext on loopback and the Android emulator host address. The Phase 1 client and its WebSocket lifecycle remain available through the existing `StarknetClient` API.
 
 ## Examples
 
 ```sh
-dart run examples/dart_cli/bin/main.dart http://127.0.0.1:5050/rpc ws://127.0.0.1:5050/ws
+dart run examples/dart_cli/bin/main.dart http://127.0.0.1:5050/rpc
 (cd examples/flutter_app && flutter run --release)
 ```
 
-The CLI waits up to 30 seconds for a header. Use a block-producing Devnet or create a block while it is listening. The Flutter example defaults to the Android emulator's host address and allows both endpoints to be edited. On resume, it refreshes the node state and restores a subscription that was active before suspension.
+The CLI reads the latest block, looks up its first transaction when available, and requests an event page. To demonstrate storage and read-only calls, append a contract address, storage key, entry-point selector, and optionally comma-separated calldata. The Flutter example defaults to the Android emulator's host address and offers typed block, transaction, and contract reads. The Phase 1 Flutter example is available with `flutter run --release --target lib/phase1_main.dart`.
 
 For the Android release integration on a connected development device, run `bash validation/devnet.sh 0.12.0 bash tool/android_devnet.sh DEVICE_SERIAL` on the Linux Docker host with ADB and Flutter installed. It builds and launches the sample test APK and checks its completion message.
 
@@ -56,6 +55,8 @@ For the Android release integration on a connected development device, run `bash
 - `validation` contains the original compatibility fixtures and their measured results.
 - `tool`, `benchmarks`, and `.github/workflows` contain SDK integration checks, timing and CI.
 
-Regenerate bindings from `packages/starknet_native` with `flutter_rust_bridge_codegen generate --no-auto-upgrade-dependency`, FRB 2.13.0 and cargo-expand 1.0.129.
+Regenerate bindings with `bash tool/generate_bindings.sh`, FRB 2.13.0 and cargo-expand 1.0.129. The script formats generated Rust with the pinned workspace formatter to make the result comparable with CI.
 
 [Architecture](docs/architecture.md) · [Acceptance plan](docs/phase-1-plan.md) · [Validation evidence](validation/README.md)
+
+For shared development across coding agents, start with [AGENTS.md](AGENTS.md) and the [latest handoff](docs/HANDOFF.md).

@@ -1,3 +1,5 @@
+#![cfg(feature = "ws")]
+
 use sn_engine::{Kind, Session};
 use std::{sync::Arc, time::Duration};
 use tokio::{

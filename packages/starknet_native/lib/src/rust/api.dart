@@ -7,7 +7,7 @@ import 'frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
 
 String bridgeVersion() => RustLib.instance.api.crateApiBridgeVersion();
 
@@ -61,17 +61,41 @@ enum FaultKind {
   protocol,
   overflow,
   disconnected,
+  invalidParameters,
+  dns,
+  tls,
+  http,
+  rateLimited,
+  unsupported,
+  compatibility,
+  decode,
 }
 
 class NativeError implements FrbException {
   final FaultKind kind;
   final String operation;
-  final int? code;
+  final String? code;
+  final int? httpStatus;
+  final String? rpcMessage;
+  final WireTraceUnavailableStatus? traceStatus;
 
-  const NativeError({required this.kind, required this.operation, this.code});
+  const NativeError({
+    required this.kind,
+    required this.operation,
+    this.code,
+    this.httpStatus,
+    this.rpcMessage,
+    this.traceStatus,
+  });
 
   @override
-  int get hashCode => kind.hashCode ^ operation.hashCode ^ code.hashCode;
+  int get hashCode =>
+      kind.hashCode ^
+      operation.hashCode ^
+      code.hashCode ^
+      httpStatus.hashCode ^
+      rpcMessage.hashCode ^
+      traceStatus.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -80,7 +104,10 @@ class NativeError implements FrbException {
           runtimeType == other.runtimeType &&
           kind == other.kind &&
           operation == other.operation &&
-          code == other.code;
+          code == other.code &&
+          httpStatus == other.httpStatus &&
+          rpcMessage == other.rpcMessage &&
+          traceStatus == other.traceStatus;
 }
 
 enum SocketState { idle, connecting, connected, disconnecting, disconnected }
@@ -112,6 +139,8 @@ class WireHeader {
           hash == other.hash &&
           parent == other.parent;
 }
+
+enum WireTraceUnavailableStatus { received, rejected }
 
 class WireVersion {
   final BigInt major;

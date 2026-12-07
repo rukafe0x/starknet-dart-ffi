@@ -11,8 +11,11 @@ import 'dart:convert';
 import 'frb_generated.dart';
 import 'frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
+import 'http_api.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
+import 'rpc_models.dart';
 
 /// Main entrypoint of the Rust API
 class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
@@ -67,7 +70,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1470658647;
+  int get rustContentHash => 34942694;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -83,6 +86,162 @@ abstract class RustLibApi extends BaseApi {
 
   Future<WireHeader?> crateApiNativeHeadsNextHeader({
     required NativeHeads that,
+  });
+
+  Future<WireBlockHashAndNumber>
+  crateHttpApiNativeHttpProviderBlockHashAndNumber({
+    required NativeHttpProvider that,
+  });
+
+  Future<BigInt> crateHttpApiNativeHttpProviderBlockNumber({
+    required NativeHttpProvider that,
+  });
+
+  Future<List<Uint8List>> crateHttpApiNativeHttpProviderCall({
+    required NativeHttpProvider that,
+    required WireFunctionCall request,
+    required WireBlockId id,
+  });
+
+  Future<Uint8List> crateHttpApiNativeHttpProviderChainId({
+    required NativeHttpProvider that,
+  });
+
+  Future<void> crateHttpApiNativeHttpProviderClose({
+    required NativeHttpProvider that,
+  });
+
+  Future<BigInt> crateHttpApiNativeHttpProviderGetBlockTransactionCount({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+  });
+
+  Future<WireMaybePreConfirmedBlockWithReceipts>
+  crateHttpApiNativeHttpProviderGetBlockWithReceipts({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required bool proofFacts,
+  });
+
+  Future<WireMaybePreConfirmedBlockWithTxHashes>
+  crateHttpApiNativeHttpProviderGetBlockWithTxHashes({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+  });
+
+  Future<WireMaybePreConfirmedBlockWithTxs>
+  crateHttpApiNativeHttpProviderGetBlockWithTxs({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required bool proofFacts,
+  });
+
+  Future<WireContractClass> crateHttpApiNativeHttpProviderGetClass({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> hash,
+  });
+
+  Future<WireContractClass> crateHttpApiNativeHttpProviderGetClassAt({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> address,
+  });
+
+  Future<Uint8List> crateHttpApiNativeHttpProviderGetClassHashAt({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> address,
+  });
+
+  Future<WireEventsPage> crateHttpApiNativeHttpProviderGetEvents({
+    required NativeHttpProvider that,
+    required WireEventQuery query,
+  });
+
+  Future<List<WireMessageStatus>>
+  crateHttpApiNativeHttpProviderGetMessagesStatus({
+    required NativeHttpProvider that,
+    required List<int> l1Hash,
+  });
+
+  Future<Uint8List> crateHttpApiNativeHttpProviderGetNonce({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> address,
+  });
+
+  Future<WireMaybePreConfirmedStateUpdate>
+  crateHttpApiNativeHttpProviderGetStateUpdate({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    List<Uint8List>? addresses,
+  });
+
+  Future<WireGetStorageAtResult> crateHttpApiNativeHttpProviderGetStorageAt({
+    required NativeHttpProvider that,
+    required List<int> address,
+    required List<int> storageKey,
+    required WireBlockId id,
+    required bool includeLastUpdate,
+  });
+
+  Future<WireStorageProof> crateHttpApiNativeHttpProviderGetStorageProof({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<Uint8List> classHashes,
+    required List<Uint8List> addresses,
+    required List<WireProofStorageKeys> groups,
+  });
+
+  Future<WireTransaction>
+  crateHttpApiNativeHttpProviderGetTransactionByBlockIdAndIndex({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required BigInt index,
+    required bool proofFacts,
+  });
+
+  Future<WireTransaction> crateHttpApiNativeHttpProviderGetTransactionByHash({
+    required NativeHttpProvider that,
+    required List<int> hash,
+    required bool proofFacts,
+  });
+
+  Future<WireTransactionReceiptWithBlockInfo>
+  crateHttpApiNativeHttpProviderGetTransactionReceipt({
+    required NativeHttpProvider that,
+    required List<int> hash,
+  });
+
+  Future<WireTransactionStatus>
+  crateHttpApiNativeHttpProviderGetTransactionStatus({
+    required NativeHttpProvider that,
+    required List<int> hash,
+  });
+
+  Future<NativeHttpProvider> crateHttpApiNativeHttpProviderOpen({
+    required WireHttpOptions options,
+  });
+
+  Future<WireVersion> crateHttpApiNativeHttpProviderSpecVersion({
+    required NativeHttpProvider that,
+  });
+
+  Future<WireSyncStatusType> crateHttpApiNativeHttpProviderSyncing({
+    required NativeHttpProvider that,
+  });
+
+  Future<WireTraceBlockTransactionsResult>
+  crateHttpApiNativeHttpProviderTraceBlockTransactions({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required bool initialReads,
+  });
+
+  Future<WireTransactionTrace> crateHttpApiNativeHttpProviderTraceTransaction({
+    required NativeHttpProvider that,
+    required List<int> hash,
   });
 
   Future<BigInt> crateApiNativeSessionBlockNumber({
@@ -119,6 +278,131 @@ abstract class RustLibApi extends BaseApi {
 
   String crateApiBridgeVersion();
 
+  Future<WireContractClass> crateRpcModelsWireContractClassDefault();
+
+  Future<WireContractClassKind> crateRpcModelsWireContractClassKindDefault();
+
+  Future<WireDeclareTransactionContent>
+  crateRpcModelsWireDeclareTransactionContentDefault();
+
+  Future<WireDeclareTransactionContentKind>
+  crateRpcModelsWireDeclareTransactionContentKindDefault();
+
+  Future<WireDeclareTransaction> crateRpcModelsWireDeclareTransactionDefault();
+
+  Future<WireDeclareTransactionKind>
+  crateRpcModelsWireDeclareTransactionKindDefault();
+
+  Future<WireDeployAccountTransactionContent>
+  crateRpcModelsWireDeployAccountTransactionContentDefault();
+
+  Future<WireDeployAccountTransactionContentKind>
+  crateRpcModelsWireDeployAccountTransactionContentKindDefault();
+
+  Future<WireDeployAccountTransaction>
+  crateRpcModelsWireDeployAccountTransactionDefault();
+
+  Future<WireDeployAccountTransactionKind>
+  crateRpcModelsWireDeployAccountTransactionKindDefault();
+
+  Future<WireExecuteInvocation> crateRpcModelsWireExecuteInvocationDefault();
+
+  Future<WireExecuteInvocationKind>
+  crateRpcModelsWireExecuteInvocationKindDefault();
+
+  Future<WireExecutionResult> crateRpcModelsWireExecutionResultDefault();
+
+  Future<WireExecutionResultKind>
+  crateRpcModelsWireExecutionResultKindDefault();
+
+  Future<WireGetStorageAtResult> crateRpcModelsWireGetStorageAtResultDefault();
+
+  Future<WireGetStorageAtResultKind>
+  crateRpcModelsWireGetStorageAtResultKindDefault();
+
+  Future<WireInvokeTransactionContent>
+  crateRpcModelsWireInvokeTransactionContentDefault();
+
+  Future<WireInvokeTransactionContentKind>
+  crateRpcModelsWireInvokeTransactionContentKindDefault();
+
+  Future<WireInvokeTransaction> crateRpcModelsWireInvokeTransactionDefault();
+
+  Future<WireInvokeTransactionKind>
+  crateRpcModelsWireInvokeTransactionKindDefault();
+
+  Future<WireLegacyContractAbiEntry>
+  crateRpcModelsWireLegacyContractAbiEntryDefault();
+
+  Future<WireLegacyContractAbiEntryKind>
+  crateRpcModelsWireLegacyContractAbiEntryKindDefault();
+
+  Future<WireMaybePreConfirmedBlockWithReceipts>
+  crateRpcModelsWireMaybePreConfirmedBlockWithReceiptsDefault();
+
+  Future<WireMaybePreConfirmedBlockWithReceiptsKind>
+  crateRpcModelsWireMaybePreConfirmedBlockWithReceiptsKindDefault();
+
+  Future<WireMaybePreConfirmedBlockWithTxHashes>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxHashesDefault();
+
+  Future<WireMaybePreConfirmedBlockWithTxHashesKind>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxHashesKindDefault();
+
+  Future<WireMaybePreConfirmedBlockWithTxs>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxsDefault();
+
+  Future<WireMaybePreConfirmedBlockWithTxsKind>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxsKindDefault();
+
+  Future<WireMaybePreConfirmedStateUpdate>
+  crateRpcModelsWireMaybePreConfirmedStateUpdateDefault();
+
+  Future<WireMaybePreConfirmedStateUpdateKind>
+  crateRpcModelsWireMaybePreConfirmedStateUpdateKindDefault();
+
+  Future<WireMerkleNode> crateRpcModelsWireMerkleNodeDefault();
+
+  Future<WireMerkleNodeKind> crateRpcModelsWireMerkleNodeKindDefault();
+
+  Future<WireReceiptBlock> crateRpcModelsWireReceiptBlockDefault();
+
+  Future<WireReceiptBlockKind> crateRpcModelsWireReceiptBlockKindDefault();
+
+  Future<WireSyncStatusType> crateRpcModelsWireSyncStatusTypeDefault();
+
+  Future<WireSyncStatusTypeKind> crateRpcModelsWireSyncStatusTypeKindDefault();
+
+  Future<WireTraceBlockTransactionsResult>
+  crateRpcModelsWireTraceBlockTransactionsResultDefault();
+
+  Future<WireTraceBlockTransactionsResultKind>
+  crateRpcModelsWireTraceBlockTransactionsResultKindDefault();
+
+  Future<WireTransactionContent> crateRpcModelsWireTransactionContentDefault();
+
+  Future<WireTransactionContentKind>
+  crateRpcModelsWireTransactionContentKindDefault();
+
+  Future<WireTransaction> crateRpcModelsWireTransactionDefault();
+
+  Future<WireTransactionKind> crateRpcModelsWireTransactionKindDefault();
+
+  Future<WireTransactionReceipt> crateRpcModelsWireTransactionReceiptDefault();
+
+  Future<WireTransactionReceiptKind>
+  crateRpcModelsWireTransactionReceiptKindDefault();
+
+  Future<WireTransactionStatus> crateRpcModelsWireTransactionStatusDefault();
+
+  Future<WireTransactionStatusKind>
+  crateRpcModelsWireTransactionStatusKindDefault();
+
+  Future<WireTransactionTrace> crateRpcModelsWireTransactionTraceDefault();
+
+  Future<WireTransactionTraceKind>
+  crateRpcModelsWireTransactionTraceKindDefault();
+
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeHeads;
 
@@ -126,6 +410,15 @@ abstract class RustLibApi extends BaseApi {
   get rust_arc_decrement_strong_count_NativeHeads;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_NativeHeadsPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeHttpProvider;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeHttpProvider;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeHttpProviderPtr;
 
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeSession;
@@ -221,6 +514,1078 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<WireBlockHashAndNumber>
+  crateHttpApiNativeHttpProviderBlockHashAndNumber({
+    required NativeHttpProvider that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_block_hash_and_number,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderBlockHashAndNumberConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderBlockHashAndNumberConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_block_hash_and_number",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<BigInt> crateHttpApiNativeHttpProviderBlockNumber({
+    required NativeHttpProvider that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 4,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_64,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderBlockNumberConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderBlockNumberConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_block_number",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<List<Uint8List>> crateHttpApiNativeHttpProviderCall({
+    required NativeHttpProvider that,
+    required WireFunctionCall request,
+    required WireBlockId id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_function_call(request, serializer);
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderCallConstMeta,
+        argValues: [that, request, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderCallConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_call",
+        argNames: ["that", "request", "id"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiNativeHttpProviderChainId({
+    required NativeHttpProvider that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderChainIdConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderChainIdConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_chain_id",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<void> crateHttpApiNativeHttpProviderClose({
+    required NativeHttpProvider that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 7,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderCloseConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderCloseConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_close",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<BigInt> crateHttpApiNativeHttpProviderGetBlockTransactionCount({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_64,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta:
+            kCrateHttpApiNativeHttpProviderGetBlockTransactionCountConstMeta,
+        argValues: [that, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetBlockTransactionCountConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_block_transaction_count",
+        argNames: ["that", "id"],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithReceipts>
+  crateHttpApiNativeHttpProviderGetBlockWithReceipts({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required bool proofFacts,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_bool(proofFacts, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_receipts,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetBlockWithReceiptsConstMeta,
+        argValues: [that, id, proofFacts],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetBlockWithReceiptsConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_block_with_receipts",
+        argNames: ["that", "id", "proofFacts"],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithTxHashes>
+  crateHttpApiNativeHttpProviderGetBlockWithTxHashes({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetBlockWithTxHashesConstMeta,
+        argValues: [that, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetBlockWithTxHashesConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_block_with_tx_hashes",
+        argNames: ["that", "id"],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithTxs>
+  crateHttpApiNativeHttpProviderGetBlockWithTxs({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required bool proofFacts,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_bool(proofFacts, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_maybe_pre_confirmed_block_with_txs,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetBlockWithTxsConstMeta,
+        argValues: [that, id, proofFacts],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetBlockWithTxsConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_block_with_txs",
+        argNames: ["that", "id", "proofFacts"],
+      );
+
+  @override
+  Future<WireContractClass> crateHttpApiNativeHttpProviderGetClass({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_contract_class,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetClassConstMeta,
+        argValues: [that, id, hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetClassConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_class",
+        argNames: ["that", "id", "hash"],
+      );
+
+  @override
+  Future<WireContractClass> crateHttpApiNativeHttpProviderGetClassAt({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> address,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_list_prim_u_8_loose(address, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 13,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_contract_class,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetClassAtConstMeta,
+        argValues: [that, id, address],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetClassAtConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_class_at",
+        argNames: ["that", "id", "address"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiNativeHttpProviderGetClassHashAt({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> address,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_list_prim_u_8_loose(address, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetClassHashAtConstMeta,
+        argValues: [that, id, address],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetClassHashAtConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_class_hash_at",
+        argNames: ["that", "id", "address"],
+      );
+
+  @override
+  Future<WireEventsPage> crateHttpApiNativeHttpProviderGetEvents({
+    required NativeHttpProvider that,
+    required WireEventQuery query,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_event_query(query, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_events_page,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetEventsConstMeta,
+        argValues: [that, query],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetEventsConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_events",
+        argNames: ["that", "query"],
+      );
+
+  @override
+  Future<List<WireMessageStatus>>
+  crateHttpApiNativeHttpProviderGetMessagesStatus({
+    required NativeHttpProvider that,
+    required List<int> l1Hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(l1Hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 16,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_wire_message_status,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetMessagesStatusConstMeta,
+        argValues: [that, l1Hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetMessagesStatusConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_messages_status",
+        argNames: ["that", "l1Hash"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiNativeHttpProviderGetNonce({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<int> address,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_list_prim_u_8_loose(address, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 17,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetNonceConstMeta,
+        argValues: [that, id, address],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetNonceConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_nonce",
+        argNames: ["that", "id", "address"],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedStateUpdate>
+  crateHttpApiNativeHttpProviderGetStateUpdate({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    List<Uint8List>? addresses,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_opt_list_list_prim_u_8_strict(addresses, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 18,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_maybe_pre_confirmed_state_update,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetStateUpdateConstMeta,
+        argValues: [that, id, addresses],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetStateUpdateConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_state_update",
+        argNames: ["that", "id", "addresses"],
+      );
+
+  @override
+  Future<WireGetStorageAtResult> crateHttpApiNativeHttpProviderGetStorageAt({
+    required NativeHttpProvider that,
+    required List<int> address,
+    required List<int> storageKey,
+    required WireBlockId id,
+    required bool includeLastUpdate,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(address, serializer);
+          sse_encode_list_prim_u_8_loose(storageKey, serializer);
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_bool(includeLastUpdate, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 19,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_get_storage_at_result,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetStorageAtConstMeta,
+        argValues: [that, address, storageKey, id, includeLastUpdate],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetStorageAtConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_storage_at",
+        argNames: ["that", "address", "storageKey", "id", "includeLastUpdate"],
+      );
+
+  @override
+  Future<WireStorageProof> crateHttpApiNativeHttpProviderGetStorageProof({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required List<Uint8List> classHashes,
+    required List<Uint8List> addresses,
+    required List<WireProofStorageKeys> groups,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_list_list_prim_u_8_strict(classHashes, serializer);
+          sse_encode_list_list_prim_u_8_strict(addresses, serializer);
+          sse_encode_list_wire_proof_storage_keys(groups, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_storage_proof,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetStorageProofConstMeta,
+        argValues: [that, id, classHashes, addresses, groups],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderGetStorageProofConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_storage_proof",
+        argNames: ["that", "id", "classHashes", "addresses", "groups"],
+      );
+
+  @override
+  Future<WireTransaction>
+  crateHttpApiNativeHttpProviderGetTransactionByBlockIdAndIndex({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required BigInt index,
+    required bool proofFacts,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_u_64(index, serializer);
+          sse_encode_bool(proofFacts, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 21,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta:
+            kCrateHttpApiNativeHttpProviderGetTransactionByBlockIdAndIndexConstMeta,
+        argValues: [that, id, index, proofFacts],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetTransactionByBlockIdAndIndexConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_transaction_by_block_id_and_index",
+        argNames: ["that", "id", "index", "proofFacts"],
+      );
+
+  @override
+  Future<WireTransaction> crateHttpApiNativeHttpProviderGetTransactionByHash({
+    required NativeHttpProvider that,
+    required List<int> hash,
+    required bool proofFacts,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          sse_encode_bool(proofFacts, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetTransactionByHashConstMeta,
+        argValues: [that, hash, proofFacts],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetTransactionByHashConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_transaction_by_hash",
+        argNames: ["that", "hash", "proofFacts"],
+      );
+
+  @override
+  Future<WireTransactionReceiptWithBlockInfo>
+  crateHttpApiNativeHttpProviderGetTransactionReceipt({
+    required NativeHttpProvider that,
+    required List<int> hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 23,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_transaction_receipt_with_block_info,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta:
+            kCrateHttpApiNativeHttpProviderGetTransactionReceiptConstMeta,
+        argValues: [that, hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetTransactionReceiptConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_transaction_receipt",
+        argNames: ["that", "hash"],
+      );
+
+  @override
+  Future<WireTransactionStatus>
+  crateHttpApiNativeHttpProviderGetTransactionStatus({
+    required NativeHttpProvider that,
+    required List<int> hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_status,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderGetTransactionStatusConstMeta,
+        argValues: [that, hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderGetTransactionStatusConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_get_transaction_status",
+        argNames: ["that", "hash"],
+      );
+
+  @override
+  Future<NativeHttpProvider> crateHttpApiNativeHttpProviderOpen({
+    required WireHttpOptions options,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_wire_http_options(options, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 25,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderOpenConstMeta,
+        argValues: [options],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderOpenConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_open",
+        argNames: ["options"],
+      );
+
+  @override
+  Future<WireVersion> crateHttpApiNativeHttpProviderSpecVersion({
+    required NativeHttpProvider that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 26,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_version,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderSpecVersionConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderSpecVersionConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_spec_version",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<WireSyncStatusType> crateHttpApiNativeHttpProviderSyncing({
+    required NativeHttpProvider that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 27,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_sync_status_type,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderSyncingConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderSyncingConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_syncing",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<WireTraceBlockTransactionsResult>
+  crateHttpApiNativeHttpProviderTraceBlockTransactions({
+    required NativeHttpProvider that,
+    required WireBlockId id,
+    required bool initialReads,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_wire_block_id(id, serializer);
+          sse_encode_bool(initialReads, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_trace_block_transactions_result,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta:
+            kCrateHttpApiNativeHttpProviderTraceBlockTransactionsConstMeta,
+        argValues: [that, id, initialReads],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderTraceBlockTransactionsConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_trace_block_transactions",
+        argNames: ["that", "id", "initialReads"],
+      );
+
+  @override
+  Future<WireTransactionTrace> crateHttpApiNativeHttpProviderTraceTransaction({
+    required NativeHttpProvider that,
+    required List<int> hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 29,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_trace,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderTraceTransactionConstMeta,
+        argValues: [that, hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderTraceTransactionConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_trace_transaction",
+        argNames: ["that", "hash"],
+      );
+
+  @override
   Future<BigInt> crateApiNativeSessionBlockNumber({
     required NativeSession that,
   }) {
@@ -235,7 +1600,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 30,
             port: port_,
           );
         },
@@ -271,7 +1636,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 4,
+            funcId: 31,
             port: port_,
           );
         },
@@ -305,7 +1670,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 5,
+            funcId: 32,
             port: port_,
           );
         },
@@ -336,7 +1701,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 33,
             port: port_,
           );
         },
@@ -372,7 +1737,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 34,
             port: port_,
           );
         },
@@ -409,7 +1774,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 35,
             port: port_,
           );
         },
@@ -447,7 +1812,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 36,
             port: port_,
           );
         },
@@ -483,7 +1848,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 37,
             port: port_,
           );
         },
@@ -517,7 +1882,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 38,
             port: port_,
           );
         },
@@ -553,7 +1918,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 12,
+              funcId: 39,
               port: port_,
             );
           },
@@ -582,7 +1947,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 40)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -598,6 +1963,1512 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiBridgeVersionConstMeta =>
       const TaskConstMeta(debugName: "bridge_version", argNames: []);
 
+  @override
+  Future<WireContractClass> crateRpcModelsWireContractClassDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 41,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_contract_class,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireContractClassDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireContractClassDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_contract_class_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireContractClassKind> crateRpcModelsWireContractClassKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_contract_class_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireContractClassKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireContractClassKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_contract_class_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeclareTransactionContent>
+  crateRpcModelsWireDeclareTransactionContentDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 43,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_declare_transaction_content,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireDeclareTransactionContentDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireDeclareTransactionContentDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_declare_transaction_content_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeclareTransactionContentKind>
+  crateRpcModelsWireDeclareTransactionContentKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 44,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_declare_transaction_content_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireDeclareTransactionContentKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireDeclareTransactionContentKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_declare_transaction_content_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeclareTransaction> crateRpcModelsWireDeclareTransactionDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 45,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_declare_transaction,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireDeclareTransactionDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireDeclareTransactionDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_declare_transaction_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeclareTransactionKind>
+  crateRpcModelsWireDeclareTransactionKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 46,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_declare_transaction_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireDeclareTransactionKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireDeclareTransactionKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_declare_transaction_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeployAccountTransactionContent>
+  crateRpcModelsWireDeployAccountTransactionContentDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 47,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_deploy_account_transaction_content,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireDeployAccountTransactionContentDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireDeployAccountTransactionContentDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_deploy_account_transaction_content_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeployAccountTransactionContentKind>
+  crateRpcModelsWireDeployAccountTransactionContentKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 48,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_deploy_account_transaction_content_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireDeployAccountTransactionContentKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireDeployAccountTransactionContentKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_deploy_account_transaction_content_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeployAccountTransaction>
+  crateRpcModelsWireDeployAccountTransactionDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 49,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_deploy_account_transaction,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireDeployAccountTransactionDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireDeployAccountTransactionDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_deploy_account_transaction_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireDeployAccountTransactionKind>
+  crateRpcModelsWireDeployAccountTransactionKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 50,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_deploy_account_transaction_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireDeployAccountTransactionKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireDeployAccountTransactionKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_deploy_account_transaction_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireExecuteInvocation> crateRpcModelsWireExecuteInvocationDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 51,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_execute_invocation,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireExecuteInvocationDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireExecuteInvocationDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_execute_invocation_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireExecuteInvocationKind>
+  crateRpcModelsWireExecuteInvocationKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 52,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_execute_invocation_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireExecuteInvocationKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireExecuteInvocationKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_execute_invocation_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireExecutionResult> crateRpcModelsWireExecutionResultDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 53,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_execution_result,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireExecutionResultDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireExecutionResultDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_execution_result_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireExecutionResultKind>
+  crateRpcModelsWireExecutionResultKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 54,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_execution_result_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireExecutionResultKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireExecutionResultKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_execution_result_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireGetStorageAtResult> crateRpcModelsWireGetStorageAtResultDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 55,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_get_storage_at_result,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireGetStorageAtResultDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireGetStorageAtResultDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_get_storage_at_result_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireGetStorageAtResultKind>
+  crateRpcModelsWireGetStorageAtResultKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 56,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_get_storage_at_result_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireGetStorageAtResultKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireGetStorageAtResultKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_get_storage_at_result_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireInvokeTransactionContent>
+  crateRpcModelsWireInvokeTransactionContentDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 57,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_invoke_transaction_content,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireInvokeTransactionContentDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireInvokeTransactionContentDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_invoke_transaction_content_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireInvokeTransactionContentKind>
+  crateRpcModelsWireInvokeTransactionContentKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 58,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_invoke_transaction_content_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireInvokeTransactionContentKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireInvokeTransactionContentKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_invoke_transaction_content_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireInvokeTransaction> crateRpcModelsWireInvokeTransactionDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 59,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_invoke_transaction,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireInvokeTransactionDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireInvokeTransactionDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_invoke_transaction_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireInvokeTransactionKind>
+  crateRpcModelsWireInvokeTransactionKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 60,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_invoke_transaction_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireInvokeTransactionKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireInvokeTransactionKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_invoke_transaction_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireLegacyContractAbiEntry>
+  crateRpcModelsWireLegacyContractAbiEntryDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 61,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_legacy_contract_abi_entry,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireLegacyContractAbiEntryDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireLegacyContractAbiEntryDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_legacy_contract_abi_entry_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireLegacyContractAbiEntryKind>
+  crateRpcModelsWireLegacyContractAbiEntryKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 62,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_legacy_contract_abi_entry_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireLegacyContractAbiEntryKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireLegacyContractAbiEntryKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_legacy_contract_abi_entry_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithReceipts>
+  crateRpcModelsWireMaybePreConfirmedBlockWithReceiptsDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 63,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_receipts,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedBlockWithReceiptsDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedBlockWithReceiptsDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_block_with_receipts_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithReceiptsKind>
+  crateRpcModelsWireMaybePreConfirmedBlockWithReceiptsKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 64,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_receipts_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedBlockWithReceiptsKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedBlockWithReceiptsKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_block_with_receipts_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithTxHashes>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxHashesDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 65,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedBlockWithTxHashesDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedBlockWithTxHashesDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_block_with_tx_hashes_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithTxHashesKind>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxHashesKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 66,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedBlockWithTxHashesKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedBlockWithTxHashesKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_block_with_tx_hashes_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithTxs>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxsDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 67,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_maybe_pre_confirmed_block_with_txs,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedBlockWithTxsDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedBlockWithTxsDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_block_with_txs_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedBlockWithTxsKind>
+  crateRpcModelsWireMaybePreConfirmedBlockWithTxsKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 68,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_block_with_txs_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedBlockWithTxsKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedBlockWithTxsKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_block_with_txs_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedStateUpdate>
+  crateRpcModelsWireMaybePreConfirmedStateUpdateDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 69,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_maybe_pre_confirmed_state_update,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedStateUpdateDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedStateUpdateDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_state_update_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMaybePreConfirmedStateUpdateKind>
+  crateRpcModelsWireMaybePreConfirmedStateUpdateKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 70,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_maybe_pre_confirmed_state_update_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireMaybePreConfirmedStateUpdateKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireMaybePreConfirmedStateUpdateKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_maybe_pre_confirmed_state_update_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireMerkleNode> crateRpcModelsWireMerkleNodeDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 71,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_merkle_node,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireMerkleNodeDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireMerkleNodeDefaultConstMeta =>
+      const TaskConstMeta(debugName: "wire_merkle_node_default", argNames: []);
+
+  @override
+  Future<WireMerkleNodeKind> crateRpcModelsWireMerkleNodeKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 72,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_merkle_node_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireMerkleNodeKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireMerkleNodeKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_merkle_node_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireReceiptBlock> crateRpcModelsWireReceiptBlockDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 73,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_receipt_block,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireReceiptBlockDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireReceiptBlockDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_receipt_block_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireReceiptBlockKind> crateRpcModelsWireReceiptBlockKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 74,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_receipt_block_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireReceiptBlockKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireReceiptBlockKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_receipt_block_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireSyncStatusType> crateRpcModelsWireSyncStatusTypeDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 75,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_sync_status_type,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireSyncStatusTypeDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireSyncStatusTypeDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_sync_status_type_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireSyncStatusTypeKind> crateRpcModelsWireSyncStatusTypeKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 76,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_sync_status_type_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireSyncStatusTypeKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireSyncStatusTypeKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_sync_status_type_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTraceBlockTransactionsResult>
+  crateRpcModelsWireTraceBlockTransactionsResultDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 77,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_trace_block_transactions_result,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireTraceBlockTransactionsResultDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireTraceBlockTransactionsResultDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_trace_block_transactions_result_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTraceBlockTransactionsResultKind>
+  crateRpcModelsWireTraceBlockTransactionsResultKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 78,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_wire_trace_block_transactions_result_kind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateRpcModelsWireTraceBlockTransactionsResultKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateRpcModelsWireTraceBlockTransactionsResultKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_trace_block_transactions_result_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionContent> crateRpcModelsWireTransactionContentDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 79,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_content,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionContentDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionContentDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_content_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionContentKind>
+  crateRpcModelsWireTransactionContentKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 80,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_content_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionContentKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionContentKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_content_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransaction> crateRpcModelsWireTransactionDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 81,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionDefaultConstMeta =>
+      const TaskConstMeta(debugName: "wire_transaction_default", argNames: []);
+
+  @override
+  Future<WireTransactionKind> crateRpcModelsWireTransactionKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 82,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionReceipt> crateRpcModelsWireTransactionReceiptDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 83,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_receipt,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionReceiptDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionReceiptDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_receipt_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionReceiptKind>
+  crateRpcModelsWireTransactionReceiptKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 84,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_receipt_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionReceiptKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionReceiptKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_receipt_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionStatus> crateRpcModelsWireTransactionStatusDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 85,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_status,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionStatusDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionStatusDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_status_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionStatusKind>
+  crateRpcModelsWireTransactionStatusKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 86,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_status_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionStatusKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionStatusKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_status_kind_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionTrace> crateRpcModelsWireTransactionTraceDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 87,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_trace,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionTraceDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionTraceDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_trace_default",
+        argNames: [],
+      );
+
+  @override
+  Future<WireTransactionTraceKind>
+  crateRpcModelsWireTransactionTraceKindDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 88,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_transaction_trace_kind,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateRpcModelsWireTransactionTraceKindDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateRpcModelsWireTransactionTraceKindDefaultConstMeta =>
+      const TaskConstMeta(
+        debugName: "wire_transaction_trace_kind_default",
+        argNames: [],
+      );
+
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeHeads => wire
       .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads;
@@ -605,6 +3476,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   RustArcDecrementStrongCountFnType
   get rust_arc_decrement_strong_count_NativeHeads => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeHttpProvider => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeHttpProvider => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider;
 
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeSession => wire
@@ -638,6 +3517,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeHttpProvider
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeHttpProviderImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
   NativeSession
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     dynamic raw,
@@ -665,6 +3553,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeHttpProvider
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeHttpProviderImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
   NativeSession
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     dynamic raw,
@@ -689,6 +3586,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeHeadsImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NativeHttpProvider
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeHttpProviderImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -730,15 +3636,514 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  int dco_decode_box_autoadd_i_32(dynamic raw) {
+  int dco_decode_box_autoadd_u_16(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
+  }
+
+  @protected
+  BigInt dco_decode_box_autoadd_u_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_u_64(raw);
+  }
+
+  @protected
+  WireBinaryNode dco_decode_box_autoadd_wire_binary_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_binary_node(raw);
+  }
+
+  @protected
+  WireBlockId dco_decode_box_autoadd_wire_block_id(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_block_id(raw);
+  }
+
+  @protected
+  WireBlockWithReceipts dco_decode_box_autoadd_wire_block_with_receipts(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_block_with_receipts(raw);
+  }
+
+  @protected
+  WireBlockWithTxHashes dco_decode_box_autoadd_wire_block_with_tx_hashes(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_block_with_tx_hashes(raw);
+  }
+
+  @protected
+  WireBlockWithTxs dco_decode_box_autoadd_wire_block_with_txs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_block_with_txs(raw);
+  }
+
+  @protected
+  WireCompressedLegacyContractClass
+  dco_decode_box_autoadd_wire_compressed_legacy_contract_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_compressed_legacy_contract_class(raw);
+  }
+
+  @protected
+  WireDeclareTransaction dco_decode_box_autoadd_wire_declare_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction(raw);
+  }
+
+  @protected
+  WireDeclareTransactionContent
+  dco_decode_box_autoadd_wire_declare_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionReceipt
+  dco_decode_box_autoadd_wire_declare_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_receipt(raw);
+  }
+
+  @protected
+  WireDeclareTransactionTrace
+  dco_decode_box_autoadd_wire_declare_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_trace(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV0 dco_decode_box_autoadd_wire_declare_transaction_v_0(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_0(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV0Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_0_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_0_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV1 dco_decode_box_autoadd_wire_declare_transaction_v_1(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_1(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV1Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_1_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_1_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV2 dco_decode_box_autoadd_wire_declare_transaction_v_2(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_2(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV2Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_2_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_2_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV3 dco_decode_box_autoadd_wire_declare_transaction_v_3(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_3(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV3Content
+  dco_decode_box_autoadd_wire_declare_transaction_v_3_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_declare_transaction_v_3_content(raw);
+  }
+
+  @protected
+  WireDeployAccountTransaction
+  dco_decode_box_autoadd_wire_deploy_account_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionContent
+  dco_decode_box_autoadd_wire_deploy_account_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_content(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  dco_decode_box_autoadd_wire_deploy_account_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_receipt(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionTrace
+  dco_decode_box_autoadd_wire_deploy_account_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_trace(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV1
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_v_1(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_v_1_content(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV3
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_v_3(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  dco_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_account_transaction_v_3_content(raw);
+  }
+
+  @protected
+  WireDeployTransaction dco_decode_box_autoadd_wire_deploy_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_transaction(raw);
+  }
+
+  @protected
+  WireDeployTransactionContent
+  dco_decode_box_autoadd_wire_deploy_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_transaction_content(raw);
+  }
+
+  @protected
+  WireDeployTransactionReceipt
+  dco_decode_box_autoadd_wire_deploy_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_deploy_transaction_receipt(raw);
+  }
+
+  @protected
+  WireEdgeNode dco_decode_box_autoadd_wire_edge_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_edge_node(raw);
+  }
+
+  @protected
+  WireEventQuery dco_decode_box_autoadd_wire_event_query(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_event_query(raw);
+  }
+
+  @protected
+  WireExecutionResult dco_decode_box_autoadd_wire_execution_result(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_execution_result(raw);
+  }
+
+  @protected
+  WireExecutionResultReverted
+  dco_decode_box_autoadd_wire_execution_result_reverted(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_execution_result_reverted(raw);
+  }
+
+  @protected
+  WireFlattenedSierraClass dco_decode_box_autoadd_wire_flattened_sierra_class(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_flattened_sierra_class(raw);
+  }
+
+  @protected
+  WireFunctionCall dco_decode_box_autoadd_wire_function_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_function_call(raw);
+  }
+
+  @protected
+  WireFunctionInvocation dco_decode_box_autoadd_wire_function_invocation(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_function_invocation(raw);
+  }
+
+  @protected
+  WireFunctionStateMutability
+  dco_decode_box_autoadd_wire_function_state_mutability(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_function_state_mutability(raw);
   }
 
   @protected
   WireHeader dco_decode_box_autoadd_wire_header(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_wire_header(raw);
+  }
+
+  @protected
+  WireHttpOptions dco_decode_box_autoadd_wire_http_options(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_http_options(raw);
+  }
+
+  @protected
+  WireInvokeTransaction dco_decode_box_autoadd_wire_invoke_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction(raw);
+  }
+
+  @protected
+  WireInvokeTransactionContent
+  dco_decode_box_autoadd_wire_invoke_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_content(raw);
+  }
+
+  @protected
+  WireInvokeTransactionReceipt
+  dco_decode_box_autoadd_wire_invoke_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_receipt(raw);
+  }
+
+  @protected
+  WireInvokeTransactionTrace
+  dco_decode_box_autoadd_wire_invoke_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_trace(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV0 dco_decode_box_autoadd_wire_invoke_transaction_v_0(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_v_0(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV0Content
+  dco_decode_box_autoadd_wire_invoke_transaction_v_0_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_v_0_content(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV1 dco_decode_box_autoadd_wire_invoke_transaction_v_1(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_v_1(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV1Content
+  dco_decode_box_autoadd_wire_invoke_transaction_v_1_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_v_1_content(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV3 dco_decode_box_autoadd_wire_invoke_transaction_v_3(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_v_3(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV3Content
+  dco_decode_box_autoadd_wire_invoke_transaction_v_3_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_invoke_transaction_v_3_content(raw);
+  }
+
+  @protected
+  WireL1HandlerTransaction dco_decode_box_autoadd_wire_l_1_handler_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_l_1_handler_transaction(raw);
+  }
+
+  @protected
+  WireL1HandlerTransactionContent
+  dco_decode_box_autoadd_wire_l_1_handler_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_l_1_handler_transaction_content(raw);
+  }
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  dco_decode_box_autoadd_wire_l_1_handler_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_l_1_handler_transaction_receipt(raw);
+  }
+
+  @protected
+  WireL1HandlerTransactionTrace
+  dco_decode_box_autoadd_wire_l_1_handler_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_l_1_handler_transaction_trace(raw);
+  }
+
+  @protected
+  WireLegacyEventAbiEntry dco_decode_box_autoadd_wire_legacy_event_abi_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_legacy_event_abi_entry(raw);
+  }
+
+  @protected
+  WireLegacyFunctionAbiEntry
+  dco_decode_box_autoadd_wire_legacy_function_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_legacy_function_abi_entry(raw);
+  }
+
+  @protected
+  WireLegacyStructAbiEntry dco_decode_box_autoadd_wire_legacy_struct_abi_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_legacy_struct_abi_entry(raw);
+  }
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  dco_decode_box_autoadd_wire_pre_confirmed_block_with_receipts(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_pre_confirmed_block_with_receipts(raw);
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  dco_decode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_pre_confirmed_block_with_tx_hashes(raw);
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxs
+  dco_decode_box_autoadd_wire_pre_confirmed_block_with_txs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_pre_confirmed_block_with_txs(raw);
+  }
+
+  @protected
+  WirePreConfirmedStateUpdate
+  dco_decode_box_autoadd_wire_pre_confirmed_state_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_pre_confirmed_state_update(raw);
+  }
+
+  @protected
+  WireReceiptBlockBlock dco_decode_box_autoadd_wire_receipt_block_block(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_receipt_block_block(raw);
+  }
+
+  @protected
+  WireReceiptBlockPreConfirmed
+  dco_decode_box_autoadd_wire_receipt_block_pre_confirmed(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_receipt_block_pre_confirmed(raw);
+  }
+
+  @protected
+  WireRevertedInvocation dco_decode_box_autoadd_wire_reverted_invocation(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_reverted_invocation(raw);
+  }
+
+  @protected
+  WireStateDiff dco_decode_box_autoadd_wire_state_diff(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_state_diff(raw);
+  }
+
+  @protected
+  WireStateUpdate dco_decode_box_autoadd_wire_state_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_state_update(raw);
+  }
+
+  @protected
+  WireStorageResult dco_decode_box_autoadd_wire_storage_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_storage_result(raw);
+  }
+
+  @protected
+  WireSyncStatus dco_decode_box_autoadd_wire_sync_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_sync_status(raw);
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  dco_decode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_trace_block_transactions_result_traces_with_initial_reads(
+      raw,
+    );
+  }
+
+  @protected
+  WireTraceUnavailableStatus
+  dco_decode_box_autoadd_wire_trace_unavailable_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_trace_unavailable_status(raw);
   }
 
   @protected
@@ -754,28 +4159,652 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<List<Uint8List>> dco_decode_list_list_list_prim_u_8_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_list_prim_u_8_strict)
+        .toList();
+  }
+
+  @protected
+  List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_list_prim_u_8_strict).toList();
+  }
+
+  @protected
+  List<List<WireMerkleProofNode>> dco_decode_list_list_wire_merkle_proof_node(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_wire_merkle_proof_node)
+        .toList();
+  }
+
+  @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<int>;
+  }
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
   }
 
   @protected
+  List<WireContractLeafData> dco_decode_list_wire_contract_leaf_data(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_contract_leaf_data)
+        .toList();
+  }
+
+  @protected
+  List<WireContractStorageDiffItem>
+  dco_decode_list_wire_contract_storage_diff_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_contract_storage_diff_item)
+        .toList();
+  }
+
+  @protected
+  List<WireDeclaredClassItem> dco_decode_list_wire_declared_class_item(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_declared_class_item)
+        .toList();
+  }
+
+  @protected
+  List<WireDeployedContractItem> dco_decode_list_wire_deployed_contract_item(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_deployed_contract_item)
+        .toList();
+  }
+
+  @protected
+  List<WireEmittedEvent> dco_decode_list_wire_emitted_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_emitted_event).toList();
+  }
+
+  @protected
+  List<WireEvent> dco_decode_list_wire_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_event).toList();
+  }
+
+  @protected
+  List<WireFunctionInvocation> dco_decode_list_wire_function_invocation(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_function_invocation)
+        .toList();
+  }
+
+  @protected
+  List<WireHttpHeader> dco_decode_list_wire_http_header(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_http_header).toList();
+  }
+
+  @protected
+  List<WireInitialReadsClassHashEntry>
+  dco_decode_list_wire_initial_reads_class_hash_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_initial_reads_class_hash_entry)
+        .toList();
+  }
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>
+  dco_decode_list_wire_initial_reads_declared_contract_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_initial_reads_declared_contract_entry)
+        .toList();
+  }
+
+  @protected
+  List<WireInitialReadsNonceEntry>
+  dco_decode_list_wire_initial_reads_nonce_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_initial_reads_nonce_entry)
+        .toList();
+  }
+
+  @protected
+  List<WireInitialReadsStorageEntry>
+  dco_decode_list_wire_initial_reads_storage_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_initial_reads_storage_entry)
+        .toList();
+  }
+
+  @protected
+  List<WireLegacyContractAbiEntry>
+  dco_decode_list_wire_legacy_contract_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_legacy_contract_abi_entry)
+        .toList();
+  }
+
+  @protected
+  List<WireLegacyContractEntryPoint>
+  dco_decode_list_wire_legacy_contract_entry_point(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_legacy_contract_entry_point)
+        .toList();
+  }
+
+  @protected
+  List<WireLegacyStructMember> dco_decode_list_wire_legacy_struct_member(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_legacy_struct_member)
+        .toList();
+  }
+
+  @protected
+  List<WireLegacyTypedParameter> dco_decode_list_wire_legacy_typed_parameter(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_legacy_typed_parameter)
+        .toList();
+  }
+
+  @protected
+  List<WireMerkleProofNode> dco_decode_list_wire_merkle_proof_node(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_merkle_proof_node)
+        .toList();
+  }
+
+  @protected
+  List<WireMessageStatus> dco_decode_list_wire_message_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_message_status).toList();
+  }
+
+  @protected
+  List<WireMigratedCompiledClassItem>
+  dco_decode_list_wire_migrated_compiled_class_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_migrated_compiled_class_item)
+        .toList();
+  }
+
+  @protected
+  List<WireMsgToL1> dco_decode_list_wire_msg_to_l_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_msg_to_l_1).toList();
+  }
+
+  @protected
+  List<WireNonceUpdate> dco_decode_list_wire_nonce_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_nonce_update).toList();
+  }
+
+  @protected
+  List<WireOrderedEvent> dco_decode_list_wire_ordered_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_ordered_event).toList();
+  }
+
+  @protected
+  List<WireOrderedMessage> dco_decode_list_wire_ordered_message(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_ordered_message).toList();
+  }
+
+  @protected
+  List<WireProofStorageKeys> dco_decode_list_wire_proof_storage_keys(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_proof_storage_keys)
+        .toList();
+  }
+
+  @protected
+  List<WireReplacedClassItem> dco_decode_list_wire_replaced_class_item(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_replaced_class_item)
+        .toList();
+  }
+
+  @protected
+  List<WireSierraEntryPoint> dco_decode_list_wire_sierra_entry_point(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_sierra_entry_point)
+        .toList();
+  }
+
+  @protected
+  List<WireStorageEntry> dco_decode_list_wire_storage_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_storage_entry).toList();
+  }
+
+  @protected
+  List<WireTransaction> dco_decode_list_wire_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_transaction).toList();
+  }
+
+  @protected
+  List<WireTransactionTraceWithHash>
+  dco_decode_list_wire_transaction_trace_with_hash(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_transaction_trace_with_hash)
+        .toList();
+  }
+
+  @protected
+  List<WireTransactionWithReceipt>
+  dco_decode_list_wire_transaction_with_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_transaction_with_receipt)
+        .toList();
+  }
+
+  @protected
   NativeError dco_decode_native_error(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return NativeError(
       kind: dco_decode_fault_kind(arr[0]),
       operation: dco_decode_String(arr[1]),
-      code: dco_decode_opt_box_autoadd_i_32(arr[2]),
+      code: dco_decode_opt_String(arr[2]),
+      httpStatus: dco_decode_opt_box_autoadd_u_16(arr[3]),
+      rpcMessage: dco_decode_opt_String(arr[4]),
+      traceStatus: dco_decode_opt_box_autoadd_wire_trace_unavailable_status(
+        arr[5],
+      ),
     );
   }
 
   @protected
-  int? dco_decode_opt_box_autoadd_i_32(dynamic raw) {
+  String? dco_decode_opt_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw == null ? null : dco_decode_box_autoadd_i_32(raw);
+    return raw == null ? null : dco_decode_String(raw);
+  }
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_16(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_u_16(raw);
+  }
+
+  @protected
+  BigInt? dco_decode_opt_box_autoadd_u_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_u_64(raw);
+  }
+
+  @protected
+  WireBinaryNode? dco_decode_opt_box_autoadd_wire_binary_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_binary_node(raw);
+  }
+
+  @protected
+  WireBlockId? dco_decode_opt_box_autoadd_wire_block_id(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_block_id(raw);
+  }
+
+  @protected
+  WireBlockWithReceipts? dco_decode_opt_box_autoadd_wire_block_with_receipts(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_block_with_receipts(raw);
+  }
+
+  @protected
+  WireBlockWithTxHashes? dco_decode_opt_box_autoadd_wire_block_with_tx_hashes(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_block_with_tx_hashes(raw);
+  }
+
+  @protected
+  WireBlockWithTxs? dco_decode_opt_box_autoadd_wire_block_with_txs(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_block_with_txs(raw);
+  }
+
+  @protected
+  WireCompressedLegacyContractClass?
+  dco_decode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_compressed_legacy_contract_class(raw);
+  }
+
+  @protected
+  WireDeclareTransaction? dco_decode_opt_box_autoadd_wire_declare_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction(raw);
+  }
+
+  @protected
+  WireDeclareTransactionContent?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_receipt(raw);
+  }
+
+  @protected
+  WireDeclareTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_trace(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV0?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_0(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_0(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV0Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_0_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_0_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV1?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_1(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV1Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_1_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_1_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV2?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_2(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_2(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV2Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_2_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_2_content(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV3?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_3(raw);
+  }
+
+  @protected
+  WireDeclareTransactionV3Content?
+  dco_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_declare_transaction_v_3_content(raw);
+  }
+
+  @protected
+  WireDeployAccountTransaction?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionContent?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_content(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_receipt(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_trace(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV1?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_v_1(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV1Content?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+            raw,
+          );
+  }
+
+  @protected
+  WireDeployAccountTransactionV3?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_v_3(raw);
+  }
+
+  @protected
+  WireDeployAccountTransactionV3Content?
+  dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+            raw,
+          );
+  }
+
+  @protected
+  WireDeployTransaction? dco_decode_opt_box_autoadd_wire_deploy_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_transaction(raw);
+  }
+
+  @protected
+  WireDeployTransactionContent?
+  dco_decode_opt_box_autoadd_wire_deploy_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_transaction_content(raw);
+  }
+
+  @protected
+  WireDeployTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_deploy_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_transaction_receipt(raw);
+  }
+
+  @protected
+  WireEdgeNode? dco_decode_opt_box_autoadd_wire_edge_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_edge_node(raw);
+  }
+
+  @protected
+  WireExecutionResult? dco_decode_opt_box_autoadd_wire_execution_result(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_execution_result(raw);
+  }
+
+  @protected
+  WireExecutionResultReverted?
+  dco_decode_opt_box_autoadd_wire_execution_result_reverted(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_execution_result_reverted(raw);
+  }
+
+  @protected
+  WireFlattenedSierraClass?
+  dco_decode_opt_box_autoadd_wire_flattened_sierra_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_flattened_sierra_class(raw);
+  }
+
+  @protected
+  WireFunctionInvocation? dco_decode_opt_box_autoadd_wire_function_invocation(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_function_invocation(raw);
+  }
+
+  @protected
+  WireFunctionStateMutability?
+  dco_decode_opt_box_autoadd_wire_function_state_mutability(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_function_state_mutability(raw);
   }
 
   @protected
@@ -785,9 +4814,375 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireInvokeTransaction? dco_decode_opt_box_autoadd_wire_invoke_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction(raw);
+  }
+
+  @protected
+  WireInvokeTransactionContent?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_content(raw);
+  }
+
+  @protected
+  WireInvokeTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_receipt(raw);
+  }
+
+  @protected
+  WireInvokeTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_trace(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV0?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_0(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_v_0(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV0Content?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_0_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_v_0_content(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV1?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_v_1(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV1Content?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_1_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_v_1_content(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV3?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_v_3(raw);
+  }
+
+  @protected
+  WireInvokeTransactionV3Content?
+  dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_invoke_transaction_v_3_content(raw);
+  }
+
+  @protected
+  WireL1HandlerTransaction?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_l_1_handler_transaction(raw);
+  }
+
+  @protected
+  WireL1HandlerTransactionContent?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_l_1_handler_transaction_content(raw);
+  }
+
+  @protected
+  WireL1HandlerTransactionReceipt?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_l_1_handler_transaction_receipt(raw);
+  }
+
+  @protected
+  WireL1HandlerTransactionTrace?
+  dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_l_1_handler_transaction_trace(raw);
+  }
+
+  @protected
+  WireLegacyEventAbiEntry?
+  dco_decode_opt_box_autoadd_wire_legacy_event_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_legacy_event_abi_entry(raw);
+  }
+
+  @protected
+  WireLegacyFunctionAbiEntry?
+  dco_decode_opt_box_autoadd_wire_legacy_function_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_legacy_function_abi_entry(raw);
+  }
+
+  @protected
+  WireLegacyStructAbiEntry?
+  dco_decode_opt_box_autoadd_wire_legacy_struct_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_legacy_struct_abi_entry(raw);
+  }
+
+  @protected
+  WirePreConfirmedBlockWithReceipts?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_pre_confirmed_block_with_receipts(raw);
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(raw);
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxs?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_pre_confirmed_block_with_txs(raw);
+  }
+
+  @protected
+  WirePreConfirmedStateUpdate?
+  dco_decode_opt_box_autoadd_wire_pre_confirmed_state_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_pre_confirmed_state_update(raw);
+  }
+
+  @protected
+  WireReceiptBlockBlock? dco_decode_opt_box_autoadd_wire_receipt_block_block(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_receipt_block_block(raw);
+  }
+
+  @protected
+  WireReceiptBlockPreConfirmed?
+  dco_decode_opt_box_autoadd_wire_receipt_block_pre_confirmed(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_receipt_block_pre_confirmed(raw);
+  }
+
+  @protected
+  WireRevertedInvocation? dco_decode_opt_box_autoadd_wire_reverted_invocation(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_reverted_invocation(raw);
+  }
+
+  @protected
+  WireStateDiff? dco_decode_opt_box_autoadd_wire_state_diff(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_state_diff(raw);
+  }
+
+  @protected
+  WireStateUpdate? dco_decode_opt_box_autoadd_wire_state_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_state_update(raw);
+  }
+
+  @protected
+  WireStorageResult? dco_decode_opt_box_autoadd_wire_storage_result(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_storage_result(raw);
+  }
+
+  @protected
+  WireSyncStatus? dco_decode_opt_box_autoadd_wire_sync_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_sync_status(raw);
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads?
+  dco_decode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+            raw,
+          );
+  }
+
+  @protected
+  WireTraceUnavailableStatus?
+  dco_decode_opt_box_autoadd_wire_trace_unavailable_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_trace_unavailable_status(raw);
+  }
+
+  @protected
+  List<List<Uint8List>>? dco_decode_opt_list_list_list_prim_u_8_strict(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_list_list_prim_u_8_strict(raw);
+  }
+
+  @protected
+  List<Uint8List>? dco_decode_opt_list_list_prim_u_8_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_list_prim_u_8_strict(raw);
+  }
+
+  @protected
+  Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_prim_u_8_strict(raw);
+  }
+
+  @protected
+  List<WireInitialReadsClassHashEntry>?
+  dco_decode_opt_list_wire_initial_reads_class_hash_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_initial_reads_class_hash_entry(raw);
+  }
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>?
+  dco_decode_opt_list_wire_initial_reads_declared_contract_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_initial_reads_declared_contract_entry(raw);
+  }
+
+  @protected
+  List<WireInitialReadsNonceEntry>?
+  dco_decode_opt_list_wire_initial_reads_nonce_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_initial_reads_nonce_entry(raw);
+  }
+
+  @protected
+  List<WireInitialReadsStorageEntry>?
+  dco_decode_opt_list_wire_initial_reads_storage_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_initial_reads_storage_entry(raw);
+  }
+
+  @protected
+  List<WireLegacyContractAbiEntry>?
+  dco_decode_opt_list_wire_legacy_contract_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_legacy_contract_abi_entry(raw);
+  }
+
+  @protected
+  List<WireMigratedCompiledClassItem>?
+  dco_decode_opt_list_wire_migrated_compiled_class_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_migrated_compiled_class_item(raw);
+  }
+
+  @protected
+  List<WireTransactionTraceWithHash>?
+  dco_decode_opt_list_wire_transaction_trace_with_hash(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_list_wire_transaction_trace_with_hash(raw);
+  }
+
+  @protected
   SocketState dco_decode_socket_state(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SocketState.values[raw as int];
+  }
+
+  @protected
+  int dco_decode_u_16(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
+  int dco_decode_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
   }
 
   @protected
@@ -815,6 +5210,980 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireBinaryNode dco_decode_wire_binary_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireBinaryNode(
+      left: dco_decode_list_prim_u_8_strict(arr[0]),
+      right: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireBlockHashAndNumber dco_decode_wire_block_hash_and_number(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireBlockHashAndNumber(
+      blockHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      blockNumber: dco_decode_u_64(arr[1]),
+    );
+  }
+
+  @protected
+  WireBlockId dco_decode_wire_block_id(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireBlockId(
+      kind: dco_decode_wire_block_kind(arr[0]),
+      number: dco_decode_opt_box_autoadd_u_64(arr[1]),
+      hash: dco_decode_opt_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireBlockKind dco_decode_wire_block_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireBlockKind.values[raw as int];
+  }
+
+  @protected
+  WireBlockStatus dco_decode_wire_block_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireBlockStatus.values[raw as int];
+  }
+
+  @protected
+  WireBlockWithReceipts dco_decode_wire_block_with_receipts(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 20)
+      throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
+    return WireBlockWithReceipts(
+      status: dco_decode_wire_block_status(arr[0]),
+      blockHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      parentHash: dco_decode_list_prim_u_8_strict(arr[2]),
+      blockNumber: dco_decode_u_64(arr[3]),
+      newRoot: dco_decode_list_prim_u_8_strict(arr[4]),
+      timestamp: dco_decode_u_64(arr[5]),
+      sequencerAddress: dco_decode_list_prim_u_8_strict(arr[6]),
+      l1GasPrice: dco_decode_wire_resource_price(arr[7]),
+      l2GasPrice: dco_decode_wire_resource_price(arr[8]),
+      l1DataGasPrice: dco_decode_wire_resource_price(arr[9]),
+      l1DaMode: dco_decode_wire_l_1_data_availability_mode(arr[10]),
+      starknetVersion: dco_decode_String(arr[11]),
+      eventCommitment: dco_decode_list_prim_u_8_strict(arr[12]),
+      transactionCommitment: dco_decode_list_prim_u_8_strict(arr[13]),
+      receiptCommitment: dco_decode_list_prim_u_8_strict(arr[14]),
+      stateDiffCommitment: dco_decode_list_prim_u_8_strict(arr[15]),
+      eventCount: dco_decode_u_64(arr[16]),
+      transactionCount: dco_decode_u_64(arr[17]),
+      stateDiffLength: dco_decode_u_64(arr[18]),
+      transactions: dco_decode_list_wire_transaction_with_receipt(arr[19]),
+    );
+  }
+
+  @protected
+  WireBlockWithTxHashes dco_decode_wire_block_with_tx_hashes(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 20)
+      throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
+    return WireBlockWithTxHashes(
+      status: dco_decode_wire_block_status(arr[0]),
+      blockHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      parentHash: dco_decode_list_prim_u_8_strict(arr[2]),
+      blockNumber: dco_decode_u_64(arr[3]),
+      newRoot: dco_decode_list_prim_u_8_strict(arr[4]),
+      timestamp: dco_decode_u_64(arr[5]),
+      sequencerAddress: dco_decode_list_prim_u_8_strict(arr[6]),
+      l1GasPrice: dco_decode_wire_resource_price(arr[7]),
+      l2GasPrice: dco_decode_wire_resource_price(arr[8]),
+      l1DataGasPrice: dco_decode_wire_resource_price(arr[9]),
+      l1DaMode: dco_decode_wire_l_1_data_availability_mode(arr[10]),
+      starknetVersion: dco_decode_String(arr[11]),
+      eventCommitment: dco_decode_list_prim_u_8_strict(arr[12]),
+      transactionCommitment: dco_decode_list_prim_u_8_strict(arr[13]),
+      receiptCommitment: dco_decode_list_prim_u_8_strict(arr[14]),
+      stateDiffCommitment: dco_decode_list_prim_u_8_strict(arr[15]),
+      eventCount: dco_decode_u_64(arr[16]),
+      transactionCount: dco_decode_u_64(arr[17]),
+      stateDiffLength: dco_decode_u_64(arr[18]),
+      transactions: dco_decode_list_list_prim_u_8_strict(arr[19]),
+    );
+  }
+
+  @protected
+  WireBlockWithTxs dco_decode_wire_block_with_txs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 20)
+      throw Exception('unexpected arr length: expect 20 but see ${arr.length}');
+    return WireBlockWithTxs(
+      status: dco_decode_wire_block_status(arr[0]),
+      blockHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      parentHash: dco_decode_list_prim_u_8_strict(arr[2]),
+      blockNumber: dco_decode_u_64(arr[3]),
+      newRoot: dco_decode_list_prim_u_8_strict(arr[4]),
+      timestamp: dco_decode_u_64(arr[5]),
+      sequencerAddress: dco_decode_list_prim_u_8_strict(arr[6]),
+      l1GasPrice: dco_decode_wire_resource_price(arr[7]),
+      l2GasPrice: dco_decode_wire_resource_price(arr[8]),
+      l1DataGasPrice: dco_decode_wire_resource_price(arr[9]),
+      l1DaMode: dco_decode_wire_l_1_data_availability_mode(arr[10]),
+      starknetVersion: dco_decode_String(arr[11]),
+      eventCommitment: dco_decode_list_prim_u_8_strict(arr[12]),
+      transactionCommitment: dco_decode_list_prim_u_8_strict(arr[13]),
+      receiptCommitment: dco_decode_list_prim_u_8_strict(arr[14]),
+      stateDiffCommitment: dco_decode_list_prim_u_8_strict(arr[15]),
+      eventCount: dco_decode_u_64(arr[16]),
+      transactionCount: dco_decode_u_64(arr[17]),
+      stateDiffLength: dco_decode_u_64(arr[18]),
+      transactions: dco_decode_list_wire_transaction(arr[19]),
+    );
+  }
+
+  @protected
+  WireCallType dco_decode_wire_call_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireCallType.values[raw as int];
+  }
+
+  @protected
+  WireCompressedLegacyContractClass
+  dco_decode_wire_compressed_legacy_contract_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireCompressedLegacyContractClass(
+      program: dco_decode_list_prim_u_8_strict(arr[0]),
+      entryPointsByType: dco_decode_wire_legacy_entry_points_by_type(arr[1]),
+      abi: dco_decode_opt_list_wire_legacy_contract_abi_entry(arr[2]),
+    );
+  }
+
+  @protected
+  WireContractClass dco_decode_wire_contract_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireContractClass(
+      kind: dco_decode_wire_contract_class_kind(arr[0]),
+      sierra: dco_decode_opt_box_autoadd_wire_flattened_sierra_class(arr[1]),
+      legacy: dco_decode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+        arr[2],
+      ),
+    );
+  }
+
+  @protected
+  WireContractClassKind dco_decode_wire_contract_class_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireContractClassKind.values[raw as int];
+  }
+
+  @protected
+  WireContractLeafData dco_decode_wire_contract_leaf_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireContractLeafData(
+      nonce: dco_decode_list_prim_u_8_strict(arr[0]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      storageRoot: dco_decode_opt_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireContractStorageDiffItem dco_decode_wire_contract_storage_diff_item(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireContractStorageDiffItem(
+      address: dco_decode_list_prim_u_8_strict(arr[0]),
+      storageEntries: dco_decode_list_wire_storage_entry(arr[1]),
+    );
+  }
+
+  @protected
+  WireContractsProof dco_decode_wire_contracts_proof(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireContractsProof(
+      nodes: dco_decode_list_wire_merkle_proof_node(arr[0]),
+      contractLeavesData: dco_decode_list_wire_contract_leaf_data(arr[1]),
+    );
+  }
+
+  @protected
+  WireDataAvailabilityMode dco_decode_wire_data_availability_mode(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireDataAvailabilityMode.values[raw as int];
+  }
+
+  @protected
+  WireDeclareTransaction dco_decode_wire_declare_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireDeclareTransaction(
+      kind: dco_decode_wire_declare_transaction_kind(arr[0]),
+      v0: dco_decode_opt_box_autoadd_wire_declare_transaction_v_0(arr[1]),
+      v1: dco_decode_opt_box_autoadd_wire_declare_transaction_v_1(arr[2]),
+      v2: dco_decode_opt_box_autoadd_wire_declare_transaction_v_2(arr[3]),
+      v3: dco_decode_opt_box_autoadd_wire_declare_transaction_v_3(arr[4]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionContent dco_decode_wire_declare_transaction_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireDeclareTransactionContent(
+      kind: dco_decode_wire_declare_transaction_content_kind(arr[0]),
+      v0: dco_decode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+        arr[1],
+      ),
+      v1: dco_decode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+        arr[2],
+      ),
+      v2: dco_decode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+        arr[3],
+      ),
+      v3: dco_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+        arr[4],
+      ),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionContentKind
+  dco_decode_wire_declare_transaction_content_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireDeclareTransactionContentKind.values[raw as int];
+  }
+
+  @protected
+  WireDeclareTransactionKind dco_decode_wire_declare_transaction_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireDeclareTransactionKind.values[raw as int];
+  }
+
+  @protected
+  WireDeclareTransactionReceipt dco_decode_wire_declare_transaction_receipt(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return WireDeclareTransactionReceipt(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      actualFee: dco_decode_wire_fee_payment(arr[1]),
+      finalityStatus: dco_decode_wire_transaction_finality_status(arr[2]),
+      messagesSent: dco_decode_list_wire_msg_to_l_1(arr[3]),
+      events: dco_decode_list_wire_event(arr[4]),
+      executionResources: dco_decode_wire_execution_resources(arr[5]),
+      executionResult: dco_decode_wire_execution_result(arr[6]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionTrace dco_decode_wire_declare_transaction_trace(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireDeclareTransactionTrace(
+      validateInvocation: dco_decode_opt_box_autoadd_wire_function_invocation(
+        arr[0],
+      ),
+      feeTransferInvocation:
+          dco_decode_opt_box_autoadd_wire_function_invocation(arr[1]),
+      stateDiff: dco_decode_opt_box_autoadd_wire_state_diff(arr[2]),
+      executionResources: dco_decode_wire_execution_resources(arr[3]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV0 dco_decode_wire_declare_transaction_v_0(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireDeclareTransactionV0(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[2]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[4]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV0Content
+  dco_decode_wire_declare_transaction_v_0_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireDeclareTransactionV0Content(
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[1]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[3]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV1 dco_decode_wire_declare_transaction_v_1(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireDeclareTransactionV1(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[2]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[4]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[5]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV1Content
+  dco_decode_wire_declare_transaction_v_1_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireDeclareTransactionV1Content(
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[1]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[3]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[4]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV2 dco_decode_wire_declare_transaction_v_2(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return WireDeclareTransactionV2(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      compiledClassHash: dco_decode_list_prim_u_8_strict(arr[2]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[3]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[4]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[5]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[6]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV2Content
+  dco_decode_wire_declare_transaction_v_2_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireDeclareTransactionV2Content(
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      compiledClassHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[2]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[4]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[5]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV3 dco_decode_wire_declare_transaction_v_3(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 12)
+      throw Exception('unexpected arr length: expect 12 but see ${arr.length}');
+    return WireDeclareTransactionV3(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      compiledClassHash: dco_decode_list_prim_u_8_strict(arr[2]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[4]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[5]),
+      resourceBounds: dco_decode_wire_resource_bounds_mapping(arr[6]),
+      tip: dco_decode_u_64(arr[7]),
+      paymasterData: dco_decode_list_list_prim_u_8_strict(arr[8]),
+      accountDeploymentData: dco_decode_list_list_prim_u_8_strict(arr[9]),
+      nonceDataAvailabilityMode: dco_decode_wire_data_availability_mode(
+        arr[10],
+      ),
+      feeDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[11]),
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV3Content
+  dco_decode_wire_declare_transaction_v_3_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return WireDeclareTransactionV3Content(
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      compiledClassHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[3]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[4]),
+      resourceBounds: dco_decode_wire_resource_bounds_mapping(arr[5]),
+      tip: dco_decode_u_64(arr[6]),
+      paymasterData: dco_decode_list_list_prim_u_8_strict(arr[7]),
+      accountDeploymentData: dco_decode_list_list_prim_u_8_strict(arr[8]),
+      nonceDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[9]),
+      feeDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[10]),
+    );
+  }
+
+  @protected
+  WireDeclaredClassItem dco_decode_wire_declared_class_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireDeclaredClassItem(
+      classHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      compiledClassHash: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransaction dco_decode_wire_deploy_account_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireDeployAccountTransaction(
+      kind: dco_decode_wire_deploy_account_transaction_kind(arr[0]),
+      v1: dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+        arr[1],
+      ),
+      v3: dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+        arr[2],
+      ),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionContent
+  dco_decode_wire_deploy_account_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireDeployAccountTransactionContent(
+      kind: dco_decode_wire_deploy_account_transaction_content_kind(arr[0]),
+      v1: dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+        arr[1],
+      ),
+      v3: dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+        arr[2],
+      ),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionContentKind
+  dco_decode_wire_deploy_account_transaction_content_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireDeployAccountTransactionContentKind.values[raw as int];
+  }
+
+  @protected
+  WireDeployAccountTransactionKind
+  dco_decode_wire_deploy_account_transaction_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireDeployAccountTransactionKind.values[raw as int];
+  }
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  dco_decode_wire_deploy_account_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return WireDeployAccountTransactionReceipt(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      actualFee: dco_decode_wire_fee_payment(arr[1]),
+      finalityStatus: dco_decode_wire_transaction_finality_status(arr[2]),
+      messagesSent: dco_decode_list_wire_msg_to_l_1(arr[3]),
+      events: dco_decode_list_wire_event(arr[4]),
+      executionResources: dco_decode_wire_execution_resources(arr[5]),
+      executionResult: dco_decode_wire_execution_result(arr[6]),
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[7]),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionTrace
+  dco_decode_wire_deploy_account_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireDeployAccountTransactionTrace(
+      validateInvocation: dco_decode_opt_box_autoadd_wire_function_invocation(
+        arr[0],
+      ),
+      constructorInvocation: dco_decode_wire_function_invocation(arr[1]),
+      feeTransferInvocation:
+          dco_decode_opt_box_autoadd_wire_function_invocation(arr[2]),
+      stateDiff: dco_decode_opt_box_autoadd_wire_state_diff(arr[3]),
+      executionResources: dco_decode_wire_execution_resources(arr[4]),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV1 dco_decode_wire_deploy_account_transaction_v_1(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return WireDeployAccountTransactionV1(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[1]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[3]),
+      contractAddressSalt: dco_decode_list_prim_u_8_strict(arr[4]),
+      constructorCalldata: dco_decode_list_list_prim_u_8_strict(arr[5]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[6]),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  dco_decode_wire_deploy_account_transaction_v_1_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireDeployAccountTransactionV1Content(
+      maxFee: dco_decode_list_prim_u_8_strict(arr[0]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[2]),
+      contractAddressSalt: dco_decode_list_prim_u_8_strict(arr[3]),
+      constructorCalldata: dco_decode_list_list_prim_u_8_strict(arr[4]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[5]),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV3 dco_decode_wire_deploy_account_transaction_v_3(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return WireDeployAccountTransactionV3(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[2]),
+      contractAddressSalt: dco_decode_list_prim_u_8_strict(arr[3]),
+      constructorCalldata: dco_decode_list_list_prim_u_8_strict(arr[4]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[5]),
+      resourceBounds: dco_decode_wire_resource_bounds_mapping(arr[6]),
+      tip: dco_decode_u_64(arr[7]),
+      paymasterData: dco_decode_list_list_prim_u_8_strict(arr[8]),
+      nonceDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[9]),
+      feeDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[10]),
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  dco_decode_wire_deploy_account_transaction_v_3_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    return WireDeployAccountTransactionV3Content(
+      signature: dco_decode_list_list_prim_u_8_strict(arr[0]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[1]),
+      contractAddressSalt: dco_decode_list_prim_u_8_strict(arr[2]),
+      constructorCalldata: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[4]),
+      resourceBounds: dco_decode_wire_resource_bounds_mapping(arr[5]),
+      tip: dco_decode_u_64(arr[6]),
+      paymasterData: dco_decode_list_list_prim_u_8_strict(arr[7]),
+      nonceDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[8]),
+      feeDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[9]),
+    );
+  }
+
+  @protected
+  WireDeployTransaction dco_decode_wire_deploy_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireDeployTransaction(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      version: dco_decode_list_prim_u_8_strict(arr[1]),
+      contractAddressSalt: dco_decode_list_prim_u_8_strict(arr[2]),
+      constructorCalldata: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[4]),
+    );
+  }
+
+  @protected
+  WireDeployTransactionContent dco_decode_wire_deploy_transaction_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireDeployTransactionContent(
+      version: dco_decode_list_prim_u_8_strict(arr[0]),
+      contractAddressSalt: dco_decode_list_prim_u_8_strict(arr[1]),
+      constructorCalldata: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[3]),
+    );
+  }
+
+  @protected
+  WireDeployTransactionReceipt dco_decode_wire_deploy_transaction_receipt(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return WireDeployTransactionReceipt(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      actualFee: dco_decode_wire_fee_payment(arr[1]),
+      finalityStatus: dco_decode_wire_transaction_finality_status(arr[2]),
+      messagesSent: dco_decode_list_wire_msg_to_l_1(arr[3]),
+      events: dco_decode_list_wire_event(arr[4]),
+      executionResources: dco_decode_wire_execution_resources(arr[5]),
+      executionResult: dco_decode_wire_execution_result(arr[6]),
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[7]),
+    );
+  }
+
+  @protected
+  WireDeployedContractItem dco_decode_wire_deployed_contract_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireDeployedContractItem(
+      address: dco_decode_list_prim_u_8_strict(arr[0]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireEdgeNode dco_decode_wire_edge_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireEdgeNode(
+      path: dco_decode_list_prim_u_8_strict(arr[0]),
+      length: dco_decode_u_64(arr[1]),
+      child: dco_decode_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireEmittedEvent dco_decode_wire_emitted_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return WireEmittedEvent(
+      fromAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      keys: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      data: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      blockHash: dco_decode_opt_list_prim_u_8_strict(arr[3]),
+      blockNumber: dco_decode_opt_box_autoadd_u_64(arr[4]),
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[5]),
+      transactionIndex: dco_decode_u_64(arr[6]),
+      eventIndex: dco_decode_u_64(arr[7]),
+    );
+  }
+
+  @protected
+  WireEntryPointType dco_decode_wire_entry_point_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireEntryPointType.values[raw as int];
+  }
+
+  @protected
+  WireEntryPointsByType dco_decode_wire_entry_points_by_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireEntryPointsByType(
+      constructor: dco_decode_list_wire_sierra_entry_point(arr[0]),
+      external_: dco_decode_list_wire_sierra_entry_point(arr[1]),
+      l1Handler: dco_decode_list_wire_sierra_entry_point(arr[2]),
+    );
+  }
+
+  @protected
+  WireEvent dco_decode_wire_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireEvent(
+      fromAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      keys: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      data: dco_decode_list_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireEventQuery dco_decode_wire_event_query(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireEventQuery(
+      fromBlock: dco_decode_opt_box_autoadd_wire_block_id(arr[0]),
+      toBlock: dco_decode_opt_box_autoadd_wire_block_id(arr[1]),
+      addresses: dco_decode_opt_list_list_prim_u_8_strict(arr[2]),
+      keys: dco_decode_opt_list_list_list_prim_u_8_strict(arr[3]),
+      continuationToken: dco_decode_opt_String(arr[4]),
+      chunkSize: dco_decode_u_32(arr[5]),
+    );
+  }
+
+  @protected
+  WireEventsPage dco_decode_wire_events_page(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireEventsPage(
+      events: dco_decode_list_wire_emitted_event(arr[0]),
+      continuationToken: dco_decode_opt_String(arr[1]),
+    );
+  }
+
+  @protected
+  WireExecuteInvocation dco_decode_wire_execute_invocation(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireExecuteInvocation(
+      kind: dco_decode_wire_execute_invocation_kind(arr[0]),
+      success: dco_decode_opt_box_autoadd_wire_function_invocation(arr[1]),
+      reverted: dco_decode_opt_box_autoadd_wire_reverted_invocation(arr[2]),
+    );
+  }
+
+  @protected
+  WireExecuteInvocationKind dco_decode_wire_execute_invocation_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireExecuteInvocationKind.values[raw as int];
+  }
+
+  @protected
+  WireExecutionResources dco_decode_wire_execution_resources(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireExecutionResources(
+      l1Gas: dco_decode_u_64(arr[0]),
+      l1DataGas: dco_decode_u_64(arr[1]),
+      l2Gas: dco_decode_u_64(arr[2]),
+    );
+  }
+
+  @protected
+  WireExecutionResult dco_decode_wire_execution_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireExecutionResult(
+      kind: dco_decode_wire_execution_result_kind(arr[0]),
+      reverted: dco_decode_opt_box_autoadd_wire_execution_result_reverted(
+        arr[1],
+      ),
+    );
+  }
+
+  @protected
+  WireExecutionResultKind dco_decode_wire_execution_result_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireExecutionResultKind.values[raw as int];
+  }
+
+  @protected
+  WireExecutionResultReverted dco_decode_wire_execution_result_reverted(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 1)
+      throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
+    return WireExecutionResultReverted(reason: dco_decode_String(arr[0]));
+  }
+
+  @protected
+  WireFeePayment dco_decode_wire_fee_payment(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireFeePayment(
+      amount: dco_decode_list_prim_u_8_strict(arr[0]),
+      unit: dco_decode_wire_price_unit(arr[1]),
+    );
+  }
+
+  @protected
+  WireFlattenedSierraClass dco_decode_wire_flattened_sierra_class(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireFlattenedSierraClass(
+      sierraProgram: dco_decode_list_list_prim_u_8_strict(arr[0]),
+      contractClassVersion: dco_decode_String(arr[1]),
+      entryPointsByType: dco_decode_wire_entry_points_by_type(arr[2]),
+      abi: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
+  WireFunctionCall dco_decode_wire_function_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireFunctionCall(
+      address: dco_decode_list_prim_u_8_strict(arr[0]),
+      selector: dco_decode_list_prim_u_8_strict(arr[1]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireFunctionInvocation dco_decode_wire_function_invocation(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 13)
+      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    return WireFunctionInvocation(
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      entryPointSelector: dco_decode_list_prim_u_8_strict(arr[1]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      callerAddress: dco_decode_list_prim_u_8_strict(arr[3]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[4]),
+      entryPointType: dco_decode_wire_entry_point_type(arr[5]),
+      callType: dco_decode_wire_call_type(arr[6]),
+      result: dco_decode_list_list_prim_u_8_strict(arr[7]),
+      calls: dco_decode_list_wire_function_invocation(arr[8]),
+      events: dco_decode_list_wire_ordered_event(arr[9]),
+      messages: dco_decode_list_wire_ordered_message(arr[10]),
+      executionResources: dco_decode_wire_inner_call_execution_resources(
+        arr[11],
+      ),
+      isReverted: dco_decode_bool(arr[12]),
+    );
+  }
+
+  @protected
+  WireFunctionStateMutability dco_decode_wire_function_state_mutability(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireFunctionStateMutability.values[raw as int];
+  }
+
+  @protected
+  WireGetStorageAtResult dco_decode_wire_get_storage_at_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireGetStorageAtResult(
+      kind: dco_decode_wire_get_storage_at_result_kind(arr[0]),
+      value: dco_decode_opt_list_prim_u_8_strict(arr[1]),
+      valueWithMetadata: dco_decode_opt_box_autoadd_wire_storage_result(arr[2]),
+    );
+  }
+
+  @protected
+  WireGetStorageAtResultKind dco_decode_wire_get_storage_at_result_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireGetStorageAtResultKind.values[raw as int];
+  }
+
+  @protected
+  WireGlobalRoots dco_decode_wire_global_roots(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireGlobalRoots(
+      contractsTreeRoot: dco_decode_list_prim_u_8_strict(arr[0]),
+      classesTreeRoot: dco_decode_list_prim_u_8_strict(arr[1]),
+      blockHash: dco_decode_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
   WireHeader dco_decode_wire_header(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -825,6 +6194,1317 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       timestamp: dco_decode_u_64(arr[1]),
       hash: dco_decode_list_prim_u_8_strict(arr[2]),
       parent: dco_decode_list_prim_u_8_strict(arr[3]),
+    );
+  }
+
+  @protected
+  WireHttpHeader dco_decode_wire_http_header(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireHttpHeader(
+      name: dco_decode_String(arr[0]),
+      value: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  WireHttpOptions dco_decode_wire_http_options(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return WireHttpOptions(
+      endpoint: dco_decode_String(arr[0]),
+      allowLocalHttp: dco_decode_bool(arr[1]),
+      requestTimeoutMs: dco_decode_u_32(arr[2]),
+      connectTimeoutMs: dco_decode_u_32(arr[3]),
+      maxResponseBytes: dco_decode_u_32(arr[4]),
+      maxAttempts: dco_decode_u_8(arr[5]),
+      headers: dco_decode_list_wire_http_header(arr[6]),
+      userAgent: dco_decode_String(arr[7]),
+      verifyVersion: dco_decode_bool(arr[8]),
+    );
+  }
+
+  @protected
+  WireInitialReads dco_decode_wire_initial_reads(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireInitialReads(
+      storage: dco_decode_opt_list_wire_initial_reads_storage_entry(arr[0]),
+      nonces: dco_decode_opt_list_wire_initial_reads_nonce_entry(arr[1]),
+      classHashes: dco_decode_opt_list_wire_initial_reads_class_hash_entry(
+        arr[2],
+      ),
+      declaredContracts:
+          dco_decode_opt_list_wire_initial_reads_declared_contract_entry(
+            arr[3],
+          ),
+    );
+  }
+
+  @protected
+  WireInitialReadsClassHashEntry dco_decode_wire_initial_reads_class_hash_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireInitialReadsClassHashEntry(
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireInitialReadsDeclaredContractEntry
+  dco_decode_wire_initial_reads_declared_contract_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireInitialReadsDeclaredContractEntry(
+      classHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      isDeclared: dco_decode_bool(arr[1]),
+    );
+  }
+
+  @protected
+  WireInitialReadsNonceEntry dco_decode_wire_initial_reads_nonce_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireInitialReadsNonceEntry(
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireInitialReadsStorageEntry dco_decode_wire_initial_reads_storage_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireInitialReadsStorageEntry(
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      key: dco_decode_String(arr[1]),
+      value: dco_decode_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireInnerCallExecutionResources
+  dco_decode_wire_inner_call_execution_resources(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireInnerCallExecutionResources(
+      l1Gas: dco_decode_u_64(arr[0]),
+      l2Gas: dco_decode_u_64(arr[1]),
+    );
+  }
+
+  @protected
+  WireInvokeTransaction dco_decode_wire_invoke_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireInvokeTransaction(
+      kind: dco_decode_wire_invoke_transaction_kind(arr[0]),
+      v0: dco_decode_opt_box_autoadd_wire_invoke_transaction_v_0(arr[1]),
+      v1: dco_decode_opt_box_autoadd_wire_invoke_transaction_v_1(arr[2]),
+      v3: dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3(arr[3]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionContent dco_decode_wire_invoke_transaction_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireInvokeTransactionContent(
+      kind: dco_decode_wire_invoke_transaction_content_kind(arr[0]),
+      v0: dco_decode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+        arr[1],
+      ),
+      v1: dco_decode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+        arr[2],
+      ),
+      v3: dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+        arr[3],
+      ),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionContentKind
+  dco_decode_wire_invoke_transaction_content_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireInvokeTransactionContentKind.values[raw as int];
+  }
+
+  @protected
+  WireInvokeTransactionKind dco_decode_wire_invoke_transaction_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireInvokeTransactionKind.values[raw as int];
+  }
+
+  @protected
+  WireInvokeTransactionReceipt dco_decode_wire_invoke_transaction_receipt(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return WireInvokeTransactionReceipt(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      actualFee: dco_decode_wire_fee_payment(arr[1]),
+      finalityStatus: dco_decode_wire_transaction_finality_status(arr[2]),
+      messagesSent: dco_decode_list_wire_msg_to_l_1(arr[3]),
+      events: dco_decode_list_wire_event(arr[4]),
+      executionResources: dco_decode_wire_execution_resources(arr[5]),
+      executionResult: dco_decode_wire_execution_result(arr[6]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionTrace dco_decode_wire_invoke_transaction_trace(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireInvokeTransactionTrace(
+      validateInvocation: dco_decode_opt_box_autoadd_wire_function_invocation(
+        arr[0],
+      ),
+      executeInvocation: dco_decode_wire_execute_invocation(arr[1]),
+      feeTransferInvocation:
+          dco_decode_opt_box_autoadd_wire_function_invocation(arr[2]),
+      stateDiff: dco_decode_opt_box_autoadd_wire_state_diff(arr[3]),
+      executionResources: dco_decode_wire_execution_resources(arr[4]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV0 dco_decode_wire_invoke_transaction_v_0(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireInvokeTransactionV0(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[1]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[3]),
+      entryPointSelector: dco_decode_list_prim_u_8_strict(arr[4]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[5]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV0Content dco_decode_wire_invoke_transaction_v_0_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireInvokeTransactionV0Content(
+      maxFee: dco_decode_list_prim_u_8_strict(arr[0]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[2]),
+      entryPointSelector: dco_decode_list_prim_u_8_strict(arr[3]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[4]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV1 dco_decode_wire_invoke_transaction_v_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireInvokeTransactionV1(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[3]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[4]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[5]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV1Content dco_decode_wire_invoke_transaction_v_1_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireInvokeTransactionV1Content(
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      maxFee: dco_decode_list_prim_u_8_strict(arr[2]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[4]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV3 dco_decode_wire_invoke_transaction_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 12)
+      throw Exception('unexpected arr length: expect 12 but see ${arr.length}');
+    return WireInvokeTransactionV3(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[3]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[4]),
+      resourceBounds: dco_decode_wire_resource_bounds_mapping(arr[5]),
+      tip: dco_decode_u_64(arr[6]),
+      paymasterData: dco_decode_list_list_prim_u_8_strict(arr[7]),
+      accountDeploymentData: dco_decode_list_list_prim_u_8_strict(arr[8]),
+      nonceDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[9]),
+      feeDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[10]),
+      proofFacts: dco_decode_opt_list_list_prim_u_8_strict(arr[11]),
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV3Content dco_decode_wire_invoke_transaction_v_3_content(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return WireInvokeTransactionV3Content(
+      senderAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      signature: dco_decode_list_list_prim_u_8_strict(arr[2]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[3]),
+      resourceBounds: dco_decode_wire_resource_bounds_mapping(arr[4]),
+      tip: dco_decode_u_64(arr[5]),
+      paymasterData: dco_decode_list_list_prim_u_8_strict(arr[6]),
+      accountDeploymentData: dco_decode_list_list_prim_u_8_strict(arr[7]),
+      nonceDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[8]),
+      feeDataAvailabilityMode: dco_decode_wire_data_availability_mode(arr[9]),
+      proofFacts: dco_decode_opt_list_list_prim_u_8_strict(arr[10]),
+    );
+  }
+
+  @protected
+  WireL1DataAvailabilityMode dco_decode_wire_l_1_data_availability_mode(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireL1DataAvailabilityMode.values[raw as int];
+  }
+
+  @protected
+  WireL1HandlerTransaction dco_decode_wire_l_1_handler_transaction(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireL1HandlerTransaction(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      version: dco_decode_list_prim_u_8_strict(arr[1]),
+      nonce: dco_decode_u_64(arr[2]),
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[3]),
+      entryPointSelector: dco_decode_list_prim_u_8_strict(arr[4]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[5]),
+    );
+  }
+
+  @protected
+  WireL1HandlerTransactionContent
+  dco_decode_wire_l_1_handler_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireL1HandlerTransactionContent(
+      version: dco_decode_list_prim_u_8_strict(arr[0]),
+      nonce: dco_decode_u_64(arr[1]),
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[2]),
+      entryPointSelector: dco_decode_list_prim_u_8_strict(arr[3]),
+      calldata: dco_decode_list_list_prim_u_8_strict(arr[4]),
+    );
+  }
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  dco_decode_wire_l_1_handler_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return WireL1HandlerTransactionReceipt(
+      messageHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[1]),
+      actualFee: dco_decode_wire_fee_payment(arr[2]),
+      finalityStatus: dco_decode_wire_transaction_finality_status(arr[3]),
+      messagesSent: dco_decode_list_wire_msg_to_l_1(arr[4]),
+      events: dco_decode_list_wire_event(arr[5]),
+      executionResources: dco_decode_wire_execution_resources(arr[6]),
+      executionResult: dco_decode_wire_execution_result(arr[7]),
+    );
+  }
+
+  @protected
+  WireL1HandlerTransactionTrace dco_decode_wire_l_1_handler_transaction_trace(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireL1HandlerTransactionTrace(
+      functionInvocation: dco_decode_wire_execute_invocation(arr[0]),
+      stateDiff: dco_decode_opt_box_autoadd_wire_state_diff(arr[1]),
+      executionResources: dco_decode_wire_execution_resources(arr[2]),
+    );
+  }
+
+  @protected
+  WireLegacyContractAbiEntry dco_decode_wire_legacy_contract_abi_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireLegacyContractAbiEntry(
+      kind: dco_decode_wire_legacy_contract_abi_entry_kind(arr[0]),
+      function: dco_decode_opt_box_autoadd_wire_legacy_function_abi_entry(
+        arr[1],
+      ),
+      event: dco_decode_opt_box_autoadd_wire_legacy_event_abi_entry(arr[2]),
+      entryStruct: dco_decode_opt_box_autoadd_wire_legacy_struct_abi_entry(
+        arr[3],
+      ),
+    );
+  }
+
+  @protected
+  WireLegacyContractAbiEntryKind dco_decode_wire_legacy_contract_abi_entry_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireLegacyContractAbiEntryKind.values[raw as int];
+  }
+
+  @protected
+  WireLegacyContractEntryPoint dco_decode_wire_legacy_contract_entry_point(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireLegacyContractEntryPoint(
+      offset: dco_decode_u_64(arr[0]),
+      selector: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireLegacyEntryPointsByType dco_decode_wire_legacy_entry_points_by_type(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireLegacyEntryPointsByType(
+      constructor: dco_decode_list_wire_legacy_contract_entry_point(arr[0]),
+      external_: dco_decode_list_wire_legacy_contract_entry_point(arr[1]),
+      l1Handler: dco_decode_list_wire_legacy_contract_entry_point(arr[2]),
+    );
+  }
+
+  @protected
+  WireLegacyEventAbiEntry dco_decode_wire_legacy_event_abi_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireLegacyEventAbiEntry(
+      abiType: dco_decode_wire_legacy_event_abi_type(arr[0]),
+      name: dco_decode_String(arr[1]),
+      keys: dco_decode_list_wire_legacy_typed_parameter(arr[2]),
+      data: dco_decode_list_wire_legacy_typed_parameter(arr[3]),
+    );
+  }
+
+  @protected
+  WireLegacyEventAbiType dco_decode_wire_legacy_event_abi_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireLegacyEventAbiType.values[raw as int];
+  }
+
+  @protected
+  WireLegacyFunctionAbiEntry dco_decode_wire_legacy_function_abi_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireLegacyFunctionAbiEntry(
+      abiType: dco_decode_wire_legacy_function_abi_type(arr[0]),
+      name: dco_decode_String(arr[1]),
+      inputs: dco_decode_list_wire_legacy_typed_parameter(arr[2]),
+      outputs: dco_decode_list_wire_legacy_typed_parameter(arr[3]),
+      stateMutability:
+          dco_decode_opt_box_autoadd_wire_function_state_mutability(arr[4]),
+    );
+  }
+
+  @protected
+  WireLegacyFunctionAbiType dco_decode_wire_legacy_function_abi_type(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireLegacyFunctionAbiType.values[raw as int];
+  }
+
+  @protected
+  WireLegacyStructAbiEntry dco_decode_wire_legacy_struct_abi_entry(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireLegacyStructAbiEntry(
+      abiType: dco_decode_wire_legacy_struct_abi_type(arr[0]),
+      name: dco_decode_String(arr[1]),
+      size: dco_decode_u_64(arr[2]),
+      members: dco_decode_list_wire_legacy_struct_member(arr[3]),
+    );
+  }
+
+  @protected
+  WireLegacyStructAbiType dco_decode_wire_legacy_struct_abi_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireLegacyStructAbiType.values[raw as int];
+  }
+
+  @protected
+  WireLegacyStructMember dco_decode_wire_legacy_struct_member(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireLegacyStructMember(
+      name: dco_decode_String(arr[0]),
+      abiType: dco_decode_String(arr[1]),
+      offset: dco_decode_u_64(arr[2]),
+    );
+  }
+
+  @protected
+  WireLegacyTypedParameter dco_decode_wire_legacy_typed_parameter(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireLegacyTypedParameter(
+      name: dco_decode_String(arr[0]),
+      abiType: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceipts
+  dco_decode_wire_maybe_pre_confirmed_block_with_receipts(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMaybePreConfirmedBlockWithReceipts(
+      kind: dco_decode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+        arr[0],
+      ),
+      block: dco_decode_opt_box_autoadd_wire_block_with_receipts(arr[1]),
+      preConfirmedBlock:
+          dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+            arr[2],
+          ),
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceiptsKind
+  dco_decode_wire_maybe_pre_confirmed_block_with_receipts_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireMaybePreConfirmedBlockWithReceiptsKind.values[raw as int];
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashes
+  dco_decode_wire_maybe_pre_confirmed_block_with_tx_hashes(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMaybePreConfirmedBlockWithTxHashes(
+      kind: dco_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+        arr[0],
+      ),
+      block: dco_decode_opt_box_autoadd_wire_block_with_tx_hashes(arr[1]),
+      preConfirmedBlock:
+          dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+            arr[2],
+          ),
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashesKind
+  dco_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireMaybePreConfirmedBlockWithTxHashesKind.values[raw as int];
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxs
+  dco_decode_wire_maybe_pre_confirmed_block_with_txs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMaybePreConfirmedBlockWithTxs(
+      kind: dco_decode_wire_maybe_pre_confirmed_block_with_txs_kind(arr[0]),
+      block: dco_decode_opt_box_autoadd_wire_block_with_txs(arr[1]),
+      preConfirmedBlock:
+          dco_decode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(arr[2]),
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxsKind
+  dco_decode_wire_maybe_pre_confirmed_block_with_txs_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireMaybePreConfirmedBlockWithTxsKind.values[raw as int];
+  }
+
+  @protected
+  WireMaybePreConfirmedStateUpdate
+  dco_decode_wire_maybe_pre_confirmed_state_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMaybePreConfirmedStateUpdate(
+      kind: dco_decode_wire_maybe_pre_confirmed_state_update_kind(arr[0]),
+      update: dco_decode_opt_box_autoadd_wire_state_update(arr[1]),
+      preConfirmedUpdate:
+          dco_decode_opt_box_autoadd_wire_pre_confirmed_state_update(arr[2]),
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedStateUpdateKind
+  dco_decode_wire_maybe_pre_confirmed_state_update_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireMaybePreConfirmedStateUpdateKind.values[raw as int];
+  }
+
+  @protected
+  WireMerkleNode dco_decode_wire_merkle_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMerkleNode(
+      kind: dco_decode_wire_merkle_node_kind(arr[0]),
+      binaryNode: dco_decode_opt_box_autoadd_wire_binary_node(arr[1]),
+      edgeNode: dco_decode_opt_box_autoadd_wire_edge_node(arr[2]),
+    );
+  }
+
+  @protected
+  WireMerkleNodeKind dco_decode_wire_merkle_node_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireMerkleNodeKind.values[raw as int];
+  }
+
+  @protected
+  WireMerkleProofNode dco_decode_wire_merkle_proof_node(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireMerkleProofNode(
+      hash: dco_decode_list_prim_u_8_strict(arr[0]),
+      node: dco_decode_wire_merkle_node(arr[1]),
+    );
+  }
+
+  @protected
+  WireMessageStatus dco_decode_wire_message_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMessageStatus(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      finalityStatus: dco_decode_wire_transaction_finality_status(arr[1]),
+      executionResult: dco_decode_wire_execution_result(arr[2]),
+    );
+  }
+
+  @protected
+  WireMigratedCompiledClassItem dco_decode_wire_migrated_compiled_class_item(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireMigratedCompiledClassItem(
+      classHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      compiledClassHash: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireMsgToL1 dco_decode_wire_msg_to_l_1(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireMsgToL1(
+      fromAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      toAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      payload: dco_decode_list_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireNonceUpdate dco_decode_wire_nonce_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireNonceUpdate(
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      nonce: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireOrderedEvent dco_decode_wire_ordered_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireOrderedEvent(
+      order: dco_decode_u_64(arr[0]),
+      keys: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      data: dco_decode_list_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  WireOrderedMessage dco_decode_wire_ordered_message(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireOrderedMessage(
+      order: dco_decode_u_64(arr[0]),
+      fromAddress: dco_decode_list_prim_u_8_strict(arr[1]),
+      toAddress: dco_decode_list_prim_u_8_strict(arr[2]),
+      payload: dco_decode_list_list_prim_u_8_strict(arr[3]),
+    );
+  }
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  dco_decode_wire_pre_confirmed_block_with_receipts(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return WirePreConfirmedBlockWithReceipts(
+      transactions: dco_decode_list_wire_transaction_with_receipt(arr[0]),
+      blockNumber: dco_decode_u_64(arr[1]),
+      timestamp: dco_decode_u_64(arr[2]),
+      sequencerAddress: dco_decode_list_prim_u_8_strict(arr[3]),
+      l1GasPrice: dco_decode_wire_resource_price(arr[4]),
+      l2GasPrice: dco_decode_wire_resource_price(arr[5]),
+      l1DataGasPrice: dco_decode_wire_resource_price(arr[6]),
+      l1DaMode: dco_decode_wire_l_1_data_availability_mode(arr[7]),
+      starknetVersion: dco_decode_String(arr[8]),
+    );
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  dco_decode_wire_pre_confirmed_block_with_tx_hashes(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return WirePreConfirmedBlockWithTxHashes(
+      transactions: dco_decode_list_list_prim_u_8_strict(arr[0]),
+      blockNumber: dco_decode_u_64(arr[1]),
+      timestamp: dco_decode_u_64(arr[2]),
+      sequencerAddress: dco_decode_list_prim_u_8_strict(arr[3]),
+      l1GasPrice: dco_decode_wire_resource_price(arr[4]),
+      l2GasPrice: dco_decode_wire_resource_price(arr[5]),
+      l1DataGasPrice: dco_decode_wire_resource_price(arr[6]),
+      l1DaMode: dco_decode_wire_l_1_data_availability_mode(arr[7]),
+      starknetVersion: dco_decode_String(arr[8]),
+    );
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxs dco_decode_wire_pre_confirmed_block_with_txs(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return WirePreConfirmedBlockWithTxs(
+      transactions: dco_decode_list_wire_transaction(arr[0]),
+      blockNumber: dco_decode_u_64(arr[1]),
+      timestamp: dco_decode_u_64(arr[2]),
+      sequencerAddress: dco_decode_list_prim_u_8_strict(arr[3]),
+      l1GasPrice: dco_decode_wire_resource_price(arr[4]),
+      l2GasPrice: dco_decode_wire_resource_price(arr[5]),
+      l1DataGasPrice: dco_decode_wire_resource_price(arr[6]),
+      l1DaMode: dco_decode_wire_l_1_data_availability_mode(arr[7]),
+      starknetVersion: dco_decode_String(arr[8]),
+    );
+  }
+
+  @protected
+  WirePreConfirmedStateUpdate dco_decode_wire_pre_confirmed_state_update(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WirePreConfirmedStateUpdate(
+      oldRoot: dco_decode_opt_list_prim_u_8_strict(arr[0]),
+      stateDiff: dco_decode_wire_state_diff(arr[1]),
+    );
+  }
+
+  @protected
+  WirePriceUnit dco_decode_wire_price_unit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WirePriceUnit.values[raw as int];
+  }
+
+  @protected
+  WireProofStorageKeys dco_decode_wire_proof_storage_keys(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireProofStorageKeys(
+      address: dco_decode_list_prim_u_8_strict(arr[0]),
+      keys: dco_decode_list_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireReceiptBlock dco_decode_wire_receipt_block(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireReceiptBlock(
+      kind: dco_decode_wire_receipt_block_kind(arr[0]),
+      preConfirmed: dco_decode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+        arr[1],
+      ),
+      block: dco_decode_opt_box_autoadd_wire_receipt_block_block(arr[2]),
+    );
+  }
+
+  @protected
+  WireReceiptBlockBlock dco_decode_wire_receipt_block_block(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireReceiptBlockBlock(
+      blockHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      blockNumber: dco_decode_u_64(arr[1]),
+    );
+  }
+
+  @protected
+  WireReceiptBlockKind dco_decode_wire_receipt_block_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireReceiptBlockKind.values[raw as int];
+  }
+
+  @protected
+  WireReceiptBlockPreConfirmed dco_decode_wire_receipt_block_pre_confirmed(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 1)
+      throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
+    return WireReceiptBlockPreConfirmed(blockNumber: dco_decode_u_64(arr[0]));
+  }
+
+  @protected
+  WireReplacedClassItem dco_decode_wire_replaced_class_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireReplacedClassItem(
+      contractAddress: dco_decode_list_prim_u_8_strict(arr[0]),
+      classHash: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireResourceBounds dco_decode_wire_resource_bounds(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireResourceBounds(
+      maxAmount: dco_decode_u_64(arr[0]),
+      maxPricePerUnit: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireResourceBoundsMapping dco_decode_wire_resource_bounds_mapping(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireResourceBoundsMapping(
+      l1Gas: dco_decode_wire_resource_bounds(arr[0]),
+      l1DataGas: dco_decode_wire_resource_bounds(arr[1]),
+      l2Gas: dco_decode_wire_resource_bounds(arr[2]),
+    );
+  }
+
+  @protected
+  WireResourcePrice dco_decode_wire_resource_price(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireResourcePrice(
+      priceInFri: dco_decode_list_prim_u_8_strict(arr[0]),
+      priceInWei: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireRevertedInvocation dco_decode_wire_reverted_invocation(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 1)
+      throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
+    return WireRevertedInvocation(revertReason: dco_decode_String(arr[0]));
+  }
+
+  @protected
+  WireSierraEntryPoint dco_decode_wire_sierra_entry_point(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireSierraEntryPoint(
+      selector: dco_decode_list_prim_u_8_strict(arr[0]),
+      functionIdx: dco_decode_u_64(arr[1]),
+    );
+  }
+
+  @protected
+  WireStateDiff dco_decode_wire_state_diff(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return WireStateDiff(
+      storageDiffs: dco_decode_list_wire_contract_storage_diff_item(arr[0]),
+      deprecatedDeclaredClasses: dco_decode_list_list_prim_u_8_strict(arr[1]),
+      declaredClasses: dco_decode_list_wire_declared_class_item(arr[2]),
+      migratedCompiledClasses:
+          dco_decode_opt_list_wire_migrated_compiled_class_item(arr[3]),
+      deployedContracts: dco_decode_list_wire_deployed_contract_item(arr[4]),
+      replacedClasses: dco_decode_list_wire_replaced_class_item(arr[5]),
+      nonces: dco_decode_list_wire_nonce_update(arr[6]),
+    );
+  }
+
+  @protected
+  WireStateUpdate dco_decode_wire_state_update(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireStateUpdate(
+      blockHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      oldRoot: dco_decode_list_prim_u_8_strict(arr[1]),
+      newRoot: dco_decode_list_prim_u_8_strict(arr[2]),
+      stateDiff: dco_decode_wire_state_diff(arr[3]),
+    );
+  }
+
+  @protected
+  WireStorageEntry dco_decode_wire_storage_entry(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireStorageEntry(
+      key: dco_decode_list_prim_u_8_strict(arr[0]),
+      value: dco_decode_list_prim_u_8_strict(arr[1]),
+    );
+  }
+
+  @protected
+  WireStorageProof dco_decode_wire_storage_proof(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireStorageProof(
+      classesProof: dco_decode_list_wire_merkle_proof_node(arr[0]),
+      contractsProof: dco_decode_wire_contracts_proof(arr[1]),
+      contractsStorageProofs: dco_decode_list_list_wire_merkle_proof_node(
+        arr[2],
+      ),
+      globalRoots: dco_decode_wire_global_roots(arr[3]),
+    );
+  }
+
+  @protected
+  WireStorageResult dco_decode_wire_storage_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireStorageResult(
+      value: dco_decode_list_prim_u_8_strict(arr[0]),
+      lastUpdateBlock: dco_decode_u_64(arr[1]),
+    );
+  }
+
+  @protected
+  WireSyncStatus dco_decode_wire_sync_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireSyncStatus(
+      startingBlockHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      startingBlockNum: dco_decode_u_64(arr[1]),
+      currentBlockHash: dco_decode_list_prim_u_8_strict(arr[2]),
+      currentBlockNum: dco_decode_u_64(arr[3]),
+      highestBlockHash: dco_decode_list_prim_u_8_strict(arr[4]),
+      highestBlockNum: dco_decode_u_64(arr[5]),
+    );
+  }
+
+  @protected
+  WireSyncStatusType dco_decode_wire_sync_status_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireSyncStatusType(
+      kind: dco_decode_wire_sync_status_type_kind(arr[0]),
+      syncing: dco_decode_opt_box_autoadd_wire_sync_status(arr[1]),
+    );
+  }
+
+  @protected
+  WireSyncStatusTypeKind dco_decode_wire_sync_status_type_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireSyncStatusTypeKind.values[raw as int];
+  }
+
+  @protected
+  WireTraceBlockTransactionsResult
+  dco_decode_wire_trace_block_transactions_result(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WireTraceBlockTransactionsResult(
+      kind: dco_decode_wire_trace_block_transactions_result_kind(arr[0]),
+      traces: dco_decode_opt_list_wire_transaction_trace_with_hash(arr[1]),
+      tracesWithInitialReads:
+          dco_decode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+            arr[2],
+          ),
+    );
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultKind
+  dco_decode_wire_trace_block_transactions_result_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTraceBlockTransactionsResultKind.values[raw as int];
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  dco_decode_wire_trace_block_transactions_result_traces_with_initial_reads(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireTraceBlockTransactionsResultTracesWithInitialReads(
+      traces: dco_decode_list_wire_transaction_trace_with_hash(arr[0]),
+      initialReads: dco_decode_wire_initial_reads(arr[1]),
+    );
+  }
+
+  @protected
+  WireTraceUnavailableStatus dco_decode_wire_trace_unavailable_status(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTraceUnavailableStatus.values[raw as int];
+  }
+
+  @protected
+  WireTransaction dco_decode_wire_transaction(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireTransaction(
+      kind: dco_decode_wire_transaction_kind(arr[0]),
+      invoke: dco_decode_opt_box_autoadd_wire_invoke_transaction(arr[1]),
+      l1Handler: dco_decode_opt_box_autoadd_wire_l_1_handler_transaction(
+        arr[2],
+      ),
+      declare: dco_decode_opt_box_autoadd_wire_declare_transaction(arr[3]),
+      deploy: dco_decode_opt_box_autoadd_wire_deploy_transaction(arr[4]),
+      deployAccount: dco_decode_opt_box_autoadd_wire_deploy_account_transaction(
+        arr[5],
+      ),
+    );
+  }
+
+  @protected
+  WireTransactionContent dco_decode_wire_transaction_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireTransactionContent(
+      kind: dco_decode_wire_transaction_content_kind(arr[0]),
+      invoke: dco_decode_opt_box_autoadd_wire_invoke_transaction_content(
+        arr[1],
+      ),
+      l1Handler:
+          dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+            arr[2],
+          ),
+      declare: dco_decode_opt_box_autoadd_wire_declare_transaction_content(
+        arr[3],
+      ),
+      deploy: dco_decode_opt_box_autoadd_wire_deploy_transaction_content(
+        arr[4],
+      ),
+      deployAccount:
+          dco_decode_opt_box_autoadd_wire_deploy_account_transaction_content(
+            arr[5],
+          ),
+    );
+  }
+
+  @protected
+  WireTransactionContentKind dco_decode_wire_transaction_content_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTransactionContentKind.values[raw as int];
+  }
+
+  @protected
+  WireTransactionFinalityStatus dco_decode_wire_transaction_finality_status(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTransactionFinalityStatus.values[raw as int];
+  }
+
+  @protected
+  WireTransactionKind dco_decode_wire_transaction_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTransactionKind.values[raw as int];
+  }
+
+  @protected
+  WireTransactionReceipt dco_decode_wire_transaction_receipt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return WireTransactionReceipt(
+      kind: dco_decode_wire_transaction_receipt_kind(arr[0]),
+      invoke: dco_decode_opt_box_autoadd_wire_invoke_transaction_receipt(
+        arr[1],
+      ),
+      l1Handler:
+          dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+            arr[2],
+          ),
+      declare: dco_decode_opt_box_autoadd_wire_declare_transaction_receipt(
+        arr[3],
+      ),
+      deploy: dco_decode_opt_box_autoadd_wire_deploy_transaction_receipt(
+        arr[4],
+      ),
+      deployAccount:
+          dco_decode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+            arr[5],
+          ),
+    );
+  }
+
+  @protected
+  WireTransactionReceiptKind dco_decode_wire_transaction_receipt_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTransactionReceiptKind.values[raw as int];
+  }
+
+  @protected
+  WireTransactionReceiptWithBlockInfo
+  dco_decode_wire_transaction_receipt_with_block_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireTransactionReceiptWithBlockInfo(
+      receipt: dco_decode_wire_transaction_receipt(arr[0]),
+      block: dco_decode_wire_receipt_block(arr[1]),
+    );
+  }
+
+  @protected
+  WireTransactionStatus dco_decode_wire_transaction_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireTransactionStatus(
+      kind: dco_decode_wire_transaction_status_kind(arr[0]),
+      preConfirmed: dco_decode_opt_box_autoadd_wire_execution_result(arr[1]),
+      acceptedOnL2: dco_decode_opt_box_autoadd_wire_execution_result(arr[2]),
+      acceptedOnL1: dco_decode_opt_box_autoadd_wire_execution_result(arr[3]),
+    );
+  }
+
+  @protected
+  WireTransactionStatusKind dco_decode_wire_transaction_status_kind(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTransactionStatusKind.values[raw as int];
+  }
+
+  @protected
+  WireTransactionTrace dco_decode_wire_transaction_trace(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return WireTransactionTrace(
+      kind: dco_decode_wire_transaction_trace_kind(arr[0]),
+      invoke: dco_decode_opt_box_autoadd_wire_invoke_transaction_trace(arr[1]),
+      deployAccount:
+          dco_decode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+            arr[2],
+          ),
+      l1Handler: dco_decode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+        arr[3],
+      ),
+      declare: dco_decode_opt_box_autoadd_wire_declare_transaction_trace(
+        arr[4],
+      ),
+    );
+  }
+
+  @protected
+  WireTransactionTraceKind dco_decode_wire_transaction_trace_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireTransactionTraceKind.values[raw as int];
+  }
+
+  @protected
+  WireTransactionTraceWithHash dco_decode_wire_transaction_trace_with_hash(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireTransactionTraceWithHash(
+      transactionHash: dco_decode_list_prim_u_8_strict(arr[0]),
+      traceRoot: dco_decode_wire_transaction_trace(arr[1]),
+    );
+  }
+
+  @protected
+  WireTransactionWithReceipt dco_decode_wire_transaction_with_receipt(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireTransactionWithReceipt(
+      transaction: dco_decode_wire_transaction_content(arr[0]),
+      receipt: dco_decode_wire_transaction_receipt(arr[1]),
     );
   }
 
@@ -856,6 +7536,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeHeadsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeHttpProvider
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeHttpProviderImpl.frbInternalSseDecode(
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
@@ -898,6 +7590,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeHttpProvider
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeHttpProviderImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
   NativeSession
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     SseDeserializer deserializer,
@@ -928,6 +7632,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeHeadsImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeHttpProvider
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeHttpProviderImpl.frbInternalSseDecode(
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
@@ -979,15 +7695,608 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  int sse_decode_box_autoadd_i_32(SseDeserializer deserializer) {
+  int sse_decode_box_autoadd_u_16(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    return (sse_decode_i_32(deserializer));
+    return (sse_decode_u_16(deserializer));
+  }
+
+  @protected
+  BigInt sse_decode_box_autoadd_u_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_u_64(deserializer));
+  }
+
+  @protected
+  WireBinaryNode sse_decode_box_autoadd_wire_binary_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_binary_node(deserializer));
+  }
+
+  @protected
+  WireBlockId sse_decode_box_autoadd_wire_block_id(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_block_id(deserializer));
+  }
+
+  @protected
+  WireBlockWithReceipts sse_decode_box_autoadd_wire_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_block_with_receipts(deserializer));
+  }
+
+  @protected
+  WireBlockWithTxHashes sse_decode_box_autoadd_wire_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_block_with_tx_hashes(deserializer));
+  }
+
+  @protected
+  WireBlockWithTxs sse_decode_box_autoadd_wire_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_block_with_txs(deserializer));
+  }
+
+  @protected
+  WireCompressedLegacyContractClass
+  sse_decode_box_autoadd_wire_compressed_legacy_contract_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_compressed_legacy_contract_class(deserializer));
+  }
+
+  @protected
+  WireDeclareTransaction sse_decode_box_autoadd_wire_declare_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionContent
+  sse_decode_box_autoadd_wire_declare_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_content(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionReceipt
+  sse_decode_box_autoadd_wire_declare_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_receipt(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionTrace
+  sse_decode_box_autoadd_wire_declare_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_trace(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV0 sse_decode_box_autoadd_wire_declare_transaction_v_0(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_0(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV0Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_0_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_0_content(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV1 sse_decode_box_autoadd_wire_declare_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_1(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV1Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_1_content(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV2 sse_decode_box_autoadd_wire_declare_transaction_v_2(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_2(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV2Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_2_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_2_content(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV3 sse_decode_box_autoadd_wire_declare_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_3(deserializer));
+  }
+
+  @protected
+  WireDeclareTransactionV3Content
+  sse_decode_box_autoadd_wire_declare_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_declare_transaction_v_3_content(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransaction
+  sse_decode_box_autoadd_wire_deploy_account_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransactionContent
+  sse_decode_box_autoadd_wire_deploy_account_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_content(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  sse_decode_box_autoadd_wire_deploy_account_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_receipt(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransactionTrace
+  sse_decode_box_autoadd_wire_deploy_account_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_trace(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransactionV1
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_v_1(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_v_1_content(
+      deserializer,
+    ));
+  }
+
+  @protected
+  WireDeployAccountTransactionV3
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_v_3(deserializer));
+  }
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  sse_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_account_transaction_v_3_content(
+      deserializer,
+    ));
+  }
+
+  @protected
+  WireDeployTransaction sse_decode_box_autoadd_wire_deploy_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_transaction(deserializer));
+  }
+
+  @protected
+  WireDeployTransactionContent
+  sse_decode_box_autoadd_wire_deploy_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_transaction_content(deserializer));
+  }
+
+  @protected
+  WireDeployTransactionReceipt
+  sse_decode_box_autoadd_wire_deploy_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_deploy_transaction_receipt(deserializer));
+  }
+
+  @protected
+  WireEdgeNode sse_decode_box_autoadd_wire_edge_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_edge_node(deserializer));
+  }
+
+  @protected
+  WireEventQuery sse_decode_box_autoadd_wire_event_query(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_event_query(deserializer));
+  }
+
+  @protected
+  WireExecutionResult sse_decode_box_autoadd_wire_execution_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_execution_result(deserializer));
+  }
+
+  @protected
+  WireExecutionResultReverted
+  sse_decode_box_autoadd_wire_execution_result_reverted(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_execution_result_reverted(deserializer));
+  }
+
+  @protected
+  WireFlattenedSierraClass sse_decode_box_autoadd_wire_flattened_sierra_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_flattened_sierra_class(deserializer));
+  }
+
+  @protected
+  WireFunctionCall sse_decode_box_autoadd_wire_function_call(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_function_call(deserializer));
+  }
+
+  @protected
+  WireFunctionInvocation sse_decode_box_autoadd_wire_function_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_function_invocation(deserializer));
+  }
+
+  @protected
+  WireFunctionStateMutability
+  sse_decode_box_autoadd_wire_function_state_mutability(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_function_state_mutability(deserializer));
   }
 
   @protected
   WireHeader sse_decode_box_autoadd_wire_header(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_wire_header(deserializer));
+  }
+
+  @protected
+  WireHttpOptions sse_decode_box_autoadd_wire_http_options(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_http_options(deserializer));
+  }
+
+  @protected
+  WireInvokeTransaction sse_decode_box_autoadd_wire_invoke_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionContent
+  sse_decode_box_autoadd_wire_invoke_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_content(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionReceipt
+  sse_decode_box_autoadd_wire_invoke_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_receipt(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionTrace
+  sse_decode_box_autoadd_wire_invoke_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_trace(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionV0 sse_decode_box_autoadd_wire_invoke_transaction_v_0(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_v_0(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionV0Content
+  sse_decode_box_autoadd_wire_invoke_transaction_v_0_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_v_0_content(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionV1 sse_decode_box_autoadd_wire_invoke_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_v_1(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionV1Content
+  sse_decode_box_autoadd_wire_invoke_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_v_1_content(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionV3 sse_decode_box_autoadd_wire_invoke_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_v_3(deserializer));
+  }
+
+  @protected
+  WireInvokeTransactionV3Content
+  sse_decode_box_autoadd_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_invoke_transaction_v_3_content(deserializer));
+  }
+
+  @protected
+  WireL1HandlerTransaction sse_decode_box_autoadd_wire_l_1_handler_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_l_1_handler_transaction(deserializer));
+  }
+
+  @protected
+  WireL1HandlerTransactionContent
+  sse_decode_box_autoadd_wire_l_1_handler_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_l_1_handler_transaction_content(deserializer));
+  }
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  sse_decode_box_autoadd_wire_l_1_handler_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_l_1_handler_transaction_receipt(deserializer));
+  }
+
+  @protected
+  WireL1HandlerTransactionTrace
+  sse_decode_box_autoadd_wire_l_1_handler_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_l_1_handler_transaction_trace(deserializer));
+  }
+
+  @protected
+  WireLegacyEventAbiEntry sse_decode_box_autoadd_wire_legacy_event_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_legacy_event_abi_entry(deserializer));
+  }
+
+  @protected
+  WireLegacyFunctionAbiEntry
+  sse_decode_box_autoadd_wire_legacy_function_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_legacy_function_abi_entry(deserializer));
+  }
+
+  @protected
+  WireLegacyStructAbiEntry sse_decode_box_autoadd_wire_legacy_struct_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_legacy_struct_abi_entry(deserializer));
+  }
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  sse_decode_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_pre_confirmed_block_with_receipts(deserializer));
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  sse_decode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_pre_confirmed_block_with_tx_hashes(deserializer));
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxs
+  sse_decode_box_autoadd_wire_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_pre_confirmed_block_with_txs(deserializer));
+  }
+
+  @protected
+  WirePreConfirmedStateUpdate
+  sse_decode_box_autoadd_wire_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_pre_confirmed_state_update(deserializer));
+  }
+
+  @protected
+  WireReceiptBlockBlock sse_decode_box_autoadd_wire_receipt_block_block(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_receipt_block_block(deserializer));
+  }
+
+  @protected
+  WireReceiptBlockPreConfirmed
+  sse_decode_box_autoadd_wire_receipt_block_pre_confirmed(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_receipt_block_pre_confirmed(deserializer));
+  }
+
+  @protected
+  WireRevertedInvocation sse_decode_box_autoadd_wire_reverted_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_reverted_invocation(deserializer));
+  }
+
+  @protected
+  WireStateDiff sse_decode_box_autoadd_wire_state_diff(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_state_diff(deserializer));
+  }
+
+  @protected
+  WireStateUpdate sse_decode_box_autoadd_wire_state_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_state_update(deserializer));
+  }
+
+  @protected
+  WireStorageResult sse_decode_box_autoadd_wire_storage_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_storage_result(deserializer));
+  }
+
+  @protected
+  WireSyncStatus sse_decode_box_autoadd_wire_sync_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_sync_status(deserializer));
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  sse_decode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_trace_block_transactions_result_traces_with_initial_reads(
+      deserializer,
+    ));
+  }
+
+  @protected
+  WireTraceUnavailableStatus
+  sse_decode_box_autoadd_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_trace_unavailable_status(deserializer));
   }
 
   @protected
@@ -1004,6 +8313,55 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<List<Uint8List>> sse_decode_list_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <List<Uint8List>>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_list_prim_u_8_strict(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<Uint8List> sse_decode_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Uint8List>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_prim_u_8_strict(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<List<WireMerkleProofNode>> sse_decode_list_list_wire_merkle_proof_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <List<WireMerkleProofNode>>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_wire_merkle_proof_node(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
@@ -1011,24 +8369,1005 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<WireContractLeafData> sse_decode_list_wire_contract_leaf_data(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireContractLeafData>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_contract_leaf_data(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireContractStorageDiffItem>
+  sse_decode_list_wire_contract_storage_diff_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireContractStorageDiffItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_contract_storage_diff_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireDeclaredClassItem> sse_decode_list_wire_declared_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireDeclaredClassItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_declared_class_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireDeployedContractItem> sse_decode_list_wire_deployed_contract_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireDeployedContractItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_deployed_contract_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireEmittedEvent> sse_decode_list_wire_emitted_event(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireEmittedEvent>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_emitted_event(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireEvent> sse_decode_list_wire_event(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireEvent>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_event(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireFunctionInvocation> sse_decode_list_wire_function_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireFunctionInvocation>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_function_invocation(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireHttpHeader> sse_decode_list_wire_http_header(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireHttpHeader>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_http_header(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireInitialReadsClassHashEntry>
+  sse_decode_list_wire_initial_reads_class_hash_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireInitialReadsClassHashEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_initial_reads_class_hash_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>
+  sse_decode_list_wire_initial_reads_declared_contract_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireInitialReadsDeclaredContractEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(
+        sse_decode_wire_initial_reads_declared_contract_entry(deserializer),
+      );
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireInitialReadsNonceEntry>
+  sse_decode_list_wire_initial_reads_nonce_entry(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireInitialReadsNonceEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_initial_reads_nonce_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireInitialReadsStorageEntry>
+  sse_decode_list_wire_initial_reads_storage_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireInitialReadsStorageEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_initial_reads_storage_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireLegacyContractAbiEntry>
+  sse_decode_list_wire_legacy_contract_abi_entry(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireLegacyContractAbiEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_legacy_contract_abi_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireLegacyContractEntryPoint>
+  sse_decode_list_wire_legacy_contract_entry_point(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireLegacyContractEntryPoint>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_legacy_contract_entry_point(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireLegacyStructMember> sse_decode_list_wire_legacy_struct_member(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireLegacyStructMember>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_legacy_struct_member(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireLegacyTypedParameter> sse_decode_list_wire_legacy_typed_parameter(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireLegacyTypedParameter>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_legacy_typed_parameter(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireMerkleProofNode> sse_decode_list_wire_merkle_proof_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireMerkleProofNode>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_merkle_proof_node(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireMessageStatus> sse_decode_list_wire_message_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireMessageStatus>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_message_status(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireMigratedCompiledClassItem>
+  sse_decode_list_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireMigratedCompiledClassItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_migrated_compiled_class_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireMsgToL1> sse_decode_list_wire_msg_to_l_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireMsgToL1>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_msg_to_l_1(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireNonceUpdate> sse_decode_list_wire_nonce_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireNonceUpdate>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_nonce_update(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireOrderedEvent> sse_decode_list_wire_ordered_event(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireOrderedEvent>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_ordered_event(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireOrderedMessage> sse_decode_list_wire_ordered_message(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireOrderedMessage>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_ordered_message(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireProofStorageKeys> sse_decode_list_wire_proof_storage_keys(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireProofStorageKeys>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_proof_storage_keys(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireReplacedClassItem> sse_decode_list_wire_replaced_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireReplacedClassItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_replaced_class_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireSierraEntryPoint> sse_decode_list_wire_sierra_entry_point(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireSierraEntryPoint>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_sierra_entry_point(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireStorageEntry> sse_decode_list_wire_storage_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireStorageEntry>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_storage_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireTransaction> sse_decode_list_wire_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireTransaction>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_transaction(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireTransactionTraceWithHash>
+  sse_decode_list_wire_transaction_trace_with_hash(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireTransactionTraceWithHash>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_transaction_trace_with_hash(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireTransactionWithReceipt>
+  sse_decode_list_wire_transaction_with_receipt(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireTransactionWithReceipt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_transaction_with_receipt(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   NativeError sse_decode_native_error(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_kind = sse_decode_fault_kind(deserializer);
     var var_operation = sse_decode_String(deserializer);
-    var var_code = sse_decode_opt_box_autoadd_i_32(deserializer);
+    var var_code = sse_decode_opt_String(deserializer);
+    var var_httpStatus = sse_decode_opt_box_autoadd_u_16(deserializer);
+    var var_rpcMessage = sse_decode_opt_String(deserializer);
+    var var_traceStatus =
+        sse_decode_opt_box_autoadd_wire_trace_unavailable_status(deserializer);
     return NativeError(
       kind: var_kind,
       operation: var_operation,
       code: var_code,
+      httpStatus: var_httpStatus,
+      rpcMessage: var_rpcMessage,
+      traceStatus: var_traceStatus,
     );
   }
 
   @protected
-  int? sse_decode_opt_box_autoadd_i_32(SseDeserializer deserializer) {
+  String? sse_decode_opt_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
-      return (sse_decode_box_autoadd_i_32(deserializer));
+      return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_16(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_u_16(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  BigInt? sse_decode_opt_box_autoadd_u_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_u_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireBinaryNode? sse_decode_opt_box_autoadd_wire_binary_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_binary_node(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireBlockId? sse_decode_opt_box_autoadd_wire_block_id(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_block_id(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireBlockWithReceipts? sse_decode_opt_box_autoadd_wire_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_block_with_receipts(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireBlockWithTxHashes? sse_decode_opt_box_autoadd_wire_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_block_with_tx_hashes(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireBlockWithTxs? sse_decode_opt_box_autoadd_wire_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_block_with_txs(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireCompressedLegacyContractClass?
+  sse_decode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_compressed_legacy_contract_class(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransaction? sse_decode_opt_box_autoadd_wire_declare_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionContent?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_receipt(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_trace(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV0?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_0(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_0(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV0Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_0_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV1?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_1(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV1Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_1_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV2?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_2(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_2(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV2Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_2_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV3?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_3(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeclareTransactionV3Content?
+  sse_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_transaction_v_3_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransaction?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionContent?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_receipt(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_trace(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionV1?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_v_1(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionV1Content?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionV3?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_v_3(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountTransactionV3Content?
+  sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployTransaction? sse_decode_opt_box_autoadd_wire_deploy_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_transaction(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployTransactionContent?
+  sse_decode_opt_box_autoadd_wire_deploy_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_transaction_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_deploy_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_transaction_receipt(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireEdgeNode? sse_decode_opt_box_autoadd_wire_edge_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_edge_node(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireExecutionResult? sse_decode_opt_box_autoadd_wire_execution_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_execution_result(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireExecutionResultReverted?
+  sse_decode_opt_box_autoadd_wire_execution_result_reverted(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_execution_result_reverted(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireFlattenedSierraClass?
+  sse_decode_opt_box_autoadd_wire_flattened_sierra_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_flattened_sierra_class(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireFunctionInvocation? sse_decode_opt_box_autoadd_wire_function_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_function_invocation(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireFunctionStateMutability?
+  sse_decode_opt_box_autoadd_wire_function_state_mutability(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_function_state_mutability(
+        deserializer,
+      ));
     } else {
       return null;
     }
@@ -1048,10 +9387,612 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireInvokeTransaction? sse_decode_opt_box_autoadd_wire_invoke_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionContent?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_receipt(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_trace(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionV0?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_0(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_v_0(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionV0Content?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_v_0_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionV1?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_v_1(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionV1Content?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_v_1_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionV3?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_v_3(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeTransactionV3Content?
+  sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_transaction_v_3_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireL1HandlerTransaction?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_l_1_handler_transaction(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireL1HandlerTransactionContent?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_l_1_handler_transaction_content(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireL1HandlerTransactionReceipt?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_l_1_handler_transaction_receipt(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireL1HandlerTransactionTrace?
+  sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_l_1_handler_transaction_trace(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireLegacyEventAbiEntry?
+  sse_decode_opt_box_autoadd_wire_legacy_event_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_legacy_event_abi_entry(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireLegacyFunctionAbiEntry?
+  sse_decode_opt_box_autoadd_wire_legacy_function_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_legacy_function_abi_entry(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireLegacyStructAbiEntry?
+  sse_decode_opt_box_autoadd_wire_legacy_struct_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_legacy_struct_abi_entry(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WirePreConfirmedBlockWithReceipts?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_pre_confirmed_block_with_receipts(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxs?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_pre_confirmed_block_with_txs(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WirePreConfirmedStateUpdate?
+  sse_decode_opt_box_autoadd_wire_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_pre_confirmed_state_update(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireReceiptBlockBlock? sse_decode_opt_box_autoadd_wire_receipt_block_block(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_receipt_block_block(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireReceiptBlockPreConfirmed?
+  sse_decode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_receipt_block_pre_confirmed(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireRevertedInvocation? sse_decode_opt_box_autoadd_wire_reverted_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_reverted_invocation(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireStateDiff? sse_decode_opt_box_autoadd_wire_state_diff(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_state_diff(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireStateUpdate? sse_decode_opt_box_autoadd_wire_state_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_state_update(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireStorageResult? sse_decode_opt_box_autoadd_wire_storage_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_storage_result(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireSyncStatus? sse_decode_opt_box_autoadd_wire_sync_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_sync_status(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads?
+  sse_decode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireTraceUnavailableStatus?
+  sse_decode_opt_box_autoadd_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_trace_unavailable_status(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<List<Uint8List>>? sse_decode_opt_list_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_list_list_prim_u_8_strict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<Uint8List>? sse_decode_opt_list_list_prim_u_8_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_list_prim_u_8_strict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_prim_u_8_strict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireInitialReadsClassHashEntry>?
+  sse_decode_opt_list_wire_initial_reads_class_hash_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_initial_reads_class_hash_entry(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireInitialReadsDeclaredContractEntry>?
+  sse_decode_opt_list_wire_initial_reads_declared_contract_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_initial_reads_declared_contract_entry(
+        deserializer,
+      ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireInitialReadsNonceEntry>?
+  sse_decode_opt_list_wire_initial_reads_nonce_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_initial_reads_nonce_entry(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireInitialReadsStorageEntry>?
+  sse_decode_opt_list_wire_initial_reads_storage_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_initial_reads_storage_entry(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireLegacyContractAbiEntry>?
+  sse_decode_opt_list_wire_legacy_contract_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_legacy_contract_abi_entry(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireMigratedCompiledClassItem>?
+  sse_decode_opt_list_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_migrated_compiled_class_item(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<WireTransactionTraceWithHash>?
+  sse_decode_opt_list_wire_transaction_trace_with_hash(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_wire_transaction_trace_with_hash(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   SocketState sse_decode_socket_state(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return SocketState.values[inner];
+  }
+
+  @protected
+  int sse_decode_u_16(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint16();
+  }
+
+  @protected
+  int sse_decode_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint32();
   }
 
   @protected
@@ -1078,6 +10019,1282 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireBinaryNode sse_decode_wire_binary_node(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_left = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_right = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireBinaryNode(left: var_left, right: var_right);
+  }
+
+  @protected
+  WireBlockHashAndNumber sse_decode_wire_block_hash_and_number(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    return WireBlockHashAndNumber(
+      blockHash: var_blockHash,
+      blockNumber: var_blockNumber,
+    );
+  }
+
+  @protected
+  WireBlockId sse_decode_wire_block_id(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_block_kind(deserializer);
+    var var_number = sse_decode_opt_box_autoadd_u_64(deserializer);
+    var var_hash = sse_decode_opt_list_prim_u_8_strict(deserializer);
+    return WireBlockId(kind: var_kind, number: var_number, hash: var_hash);
+  }
+
+  @protected
+  WireBlockKind sse_decode_wire_block_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireBlockKind.values[inner];
+  }
+
+  @protected
+  WireBlockStatus sse_decode_wire_block_status(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireBlockStatus.values[inner];
+  }
+
+  @protected
+  WireBlockWithReceipts sse_decode_wire_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_status = sse_decode_wire_block_status(deserializer);
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_parentHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    var var_newRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_timestamp = sse_decode_u_64(deserializer);
+    var var_sequencerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l2GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DataGasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DaMode = sse_decode_wire_l_1_data_availability_mode(deserializer);
+    var var_starknetVersion = sse_decode_String(deserializer);
+    var var_eventCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_transactionCommitment = sse_decode_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_receiptCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_stateDiffCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_eventCount = sse_decode_u_64(deserializer);
+    var var_transactionCount = sse_decode_u_64(deserializer);
+    var var_stateDiffLength = sse_decode_u_64(deserializer);
+    var var_transactions = sse_decode_list_wire_transaction_with_receipt(
+      deserializer,
+    );
+    return WireBlockWithReceipts(
+      status: var_status,
+      blockHash: var_blockHash,
+      parentHash: var_parentHash,
+      blockNumber: var_blockNumber,
+      newRoot: var_newRoot,
+      timestamp: var_timestamp,
+      sequencerAddress: var_sequencerAddress,
+      l1GasPrice: var_l1GasPrice,
+      l2GasPrice: var_l2GasPrice,
+      l1DataGasPrice: var_l1DataGasPrice,
+      l1DaMode: var_l1DaMode,
+      starknetVersion: var_starknetVersion,
+      eventCommitment: var_eventCommitment,
+      transactionCommitment: var_transactionCommitment,
+      receiptCommitment: var_receiptCommitment,
+      stateDiffCommitment: var_stateDiffCommitment,
+      eventCount: var_eventCount,
+      transactionCount: var_transactionCount,
+      stateDiffLength: var_stateDiffLength,
+      transactions: var_transactions,
+    );
+  }
+
+  @protected
+  WireBlockWithTxHashes sse_decode_wire_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_status = sse_decode_wire_block_status(deserializer);
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_parentHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    var var_newRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_timestamp = sse_decode_u_64(deserializer);
+    var var_sequencerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l2GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DataGasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DaMode = sse_decode_wire_l_1_data_availability_mode(deserializer);
+    var var_starknetVersion = sse_decode_String(deserializer);
+    var var_eventCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_transactionCommitment = sse_decode_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_receiptCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_stateDiffCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_eventCount = sse_decode_u_64(deserializer);
+    var var_transactionCount = sse_decode_u_64(deserializer);
+    var var_stateDiffLength = sse_decode_u_64(deserializer);
+    var var_transactions = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireBlockWithTxHashes(
+      status: var_status,
+      blockHash: var_blockHash,
+      parentHash: var_parentHash,
+      blockNumber: var_blockNumber,
+      newRoot: var_newRoot,
+      timestamp: var_timestamp,
+      sequencerAddress: var_sequencerAddress,
+      l1GasPrice: var_l1GasPrice,
+      l2GasPrice: var_l2GasPrice,
+      l1DataGasPrice: var_l1DataGasPrice,
+      l1DaMode: var_l1DaMode,
+      starknetVersion: var_starknetVersion,
+      eventCommitment: var_eventCommitment,
+      transactionCommitment: var_transactionCommitment,
+      receiptCommitment: var_receiptCommitment,
+      stateDiffCommitment: var_stateDiffCommitment,
+      eventCount: var_eventCount,
+      transactionCount: var_transactionCount,
+      stateDiffLength: var_stateDiffLength,
+      transactions: var_transactions,
+    );
+  }
+
+  @protected
+  WireBlockWithTxs sse_decode_wire_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_status = sse_decode_wire_block_status(deserializer);
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_parentHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    var var_newRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_timestamp = sse_decode_u_64(deserializer);
+    var var_sequencerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l2GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DataGasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DaMode = sse_decode_wire_l_1_data_availability_mode(deserializer);
+    var var_starknetVersion = sse_decode_String(deserializer);
+    var var_eventCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_transactionCommitment = sse_decode_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_receiptCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_stateDiffCommitment = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_eventCount = sse_decode_u_64(deserializer);
+    var var_transactionCount = sse_decode_u_64(deserializer);
+    var var_stateDiffLength = sse_decode_u_64(deserializer);
+    var var_transactions = sse_decode_list_wire_transaction(deserializer);
+    return WireBlockWithTxs(
+      status: var_status,
+      blockHash: var_blockHash,
+      parentHash: var_parentHash,
+      blockNumber: var_blockNumber,
+      newRoot: var_newRoot,
+      timestamp: var_timestamp,
+      sequencerAddress: var_sequencerAddress,
+      l1GasPrice: var_l1GasPrice,
+      l2GasPrice: var_l2GasPrice,
+      l1DataGasPrice: var_l1DataGasPrice,
+      l1DaMode: var_l1DaMode,
+      starknetVersion: var_starknetVersion,
+      eventCommitment: var_eventCommitment,
+      transactionCommitment: var_transactionCommitment,
+      receiptCommitment: var_receiptCommitment,
+      stateDiffCommitment: var_stateDiffCommitment,
+      eventCount: var_eventCount,
+      transactionCount: var_transactionCount,
+      stateDiffLength: var_stateDiffLength,
+      transactions: var_transactions,
+    );
+  }
+
+  @protected
+  WireCallType sse_decode_wire_call_type(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireCallType.values[inner];
+  }
+
+  @protected
+  WireCompressedLegacyContractClass
+  sse_decode_wire_compressed_legacy_contract_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_program = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointsByType = sse_decode_wire_legacy_entry_points_by_type(
+      deserializer,
+    );
+    var var_abi = sse_decode_opt_list_wire_legacy_contract_abi_entry(
+      deserializer,
+    );
+    return WireCompressedLegacyContractClass(
+      program: var_program,
+      entryPointsByType: var_entryPointsByType,
+      abi: var_abi,
+    );
+  }
+
+  @protected
+  WireContractClass sse_decode_wire_contract_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_contract_class_kind(deserializer);
+    var var_sierra = sse_decode_opt_box_autoadd_wire_flattened_sierra_class(
+      deserializer,
+    );
+    var var_legacy =
+        sse_decode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+          deserializer,
+        );
+    return WireContractClass(
+      kind: var_kind,
+      sierra: var_sierra,
+      legacy: var_legacy,
+    );
+  }
+
+  @protected
+  WireContractClassKind sse_decode_wire_contract_class_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireContractClassKind.values[inner];
+  }
+
+  @protected
+  WireContractLeafData sse_decode_wire_contract_leaf_data(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_storageRoot = sse_decode_opt_list_prim_u_8_strict(deserializer);
+    return WireContractLeafData(
+      nonce: var_nonce,
+      classHash: var_classHash,
+      storageRoot: var_storageRoot,
+    );
+  }
+
+  @protected
+  WireContractStorageDiffItem sse_decode_wire_contract_storage_diff_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_address = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_storageEntries = sse_decode_list_wire_storage_entry(deserializer);
+    return WireContractStorageDiffItem(
+      address: var_address,
+      storageEntries: var_storageEntries,
+    );
+  }
+
+  @protected
+  WireContractsProof sse_decode_wire_contracts_proof(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_nodes = sse_decode_list_wire_merkle_proof_node(deserializer);
+    var var_contractLeavesData = sse_decode_list_wire_contract_leaf_data(
+      deserializer,
+    );
+    return WireContractsProof(
+      nodes: var_nodes,
+      contractLeavesData: var_contractLeavesData,
+    );
+  }
+
+  @protected
+  WireDataAvailabilityMode sse_decode_wire_data_availability_mode(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireDataAvailabilityMode.values[inner];
+  }
+
+  @protected
+  WireDeclareTransaction sse_decode_wire_declare_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_declare_transaction_kind(deserializer);
+    var var_v0 = sse_decode_opt_box_autoadd_wire_declare_transaction_v_0(
+      deserializer,
+    );
+    var var_v1 = sse_decode_opt_box_autoadd_wire_declare_transaction_v_1(
+      deserializer,
+    );
+    var var_v2 = sse_decode_opt_box_autoadd_wire_declare_transaction_v_2(
+      deserializer,
+    );
+    var var_v3 = sse_decode_opt_box_autoadd_wire_declare_transaction_v_3(
+      deserializer,
+    );
+    return WireDeclareTransaction(
+      kind: var_kind,
+      v0: var_v0,
+      v1: var_v1,
+      v2: var_v2,
+      v3: var_v3,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionContent sse_decode_wire_declare_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_declare_transaction_content_kind(
+      deserializer,
+    );
+    var var_v0 =
+        sse_decode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+          deserializer,
+        );
+    var var_v1 =
+        sse_decode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+          deserializer,
+        );
+    var var_v2 =
+        sse_decode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+          deserializer,
+        );
+    var var_v3 =
+        sse_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+          deserializer,
+        );
+    return WireDeclareTransactionContent(
+      kind: var_kind,
+      v0: var_v0,
+      v1: var_v1,
+      v2: var_v2,
+      v3: var_v3,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionContentKind
+  sse_decode_wire_declare_transaction_content_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireDeclareTransactionContentKind.values[inner];
+  }
+
+  @protected
+  WireDeclareTransactionKind sse_decode_wire_declare_transaction_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireDeclareTransactionKind.values[inner];
+  }
+
+  @protected
+  WireDeclareTransactionReceipt sse_decode_wire_declare_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_actualFee = sse_decode_wire_fee_payment(deserializer);
+    var var_finalityStatus = sse_decode_wire_transaction_finality_status(
+      deserializer,
+    );
+    var var_messagesSent = sse_decode_list_wire_msg_to_l_1(deserializer);
+    var var_events = sse_decode_list_wire_event(deserializer);
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    var var_executionResult = sse_decode_wire_execution_result(deserializer);
+    return WireDeclareTransactionReceipt(
+      transactionHash: var_transactionHash,
+      actualFee: var_actualFee,
+      finalityStatus: var_finalityStatus,
+      messagesSent: var_messagesSent,
+      events: var_events,
+      executionResources: var_executionResources,
+      executionResult: var_executionResult,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionTrace sse_decode_wire_declare_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_validateInvocation =
+        sse_decode_opt_box_autoadd_wire_function_invocation(deserializer);
+    var var_feeTransferInvocation =
+        sse_decode_opt_box_autoadd_wire_function_invocation(deserializer);
+    var var_stateDiff = sse_decode_opt_box_autoadd_wire_state_diff(
+      deserializer,
+    );
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    return WireDeclareTransactionTrace(
+      validateInvocation: var_validateInvocation,
+      feeTransferInvocation: var_feeTransferInvocation,
+      stateDiff: var_stateDiff,
+      executionResources: var_executionResources,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV0 sse_decode_wire_declare_transaction_v_0(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclareTransactionV0(
+      transactionHash: var_transactionHash,
+      senderAddress: var_senderAddress,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV0Content
+  sse_decode_wire_declare_transaction_v_0_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclareTransactionV0Content(
+      senderAddress: var_senderAddress,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV1 sse_decode_wire_declare_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclareTransactionV1(
+      transactionHash: var_transactionHash,
+      senderAddress: var_senderAddress,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV1Content
+  sse_decode_wire_declare_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclareTransactionV1Content(
+      senderAddress: var_senderAddress,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV2 sse_decode_wire_declare_transaction_v_2(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_compiledClassHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclareTransactionV2(
+      transactionHash: var_transactionHash,
+      senderAddress: var_senderAddress,
+      compiledClassHash: var_compiledClassHash,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV2Content
+  sse_decode_wire_declare_transaction_v_2_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_compiledClassHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclareTransactionV2Content(
+      senderAddress: var_senderAddress,
+      compiledClassHash: var_compiledClassHash,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV3 sse_decode_wire_declare_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_compiledClassHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_resourceBounds = sse_decode_wire_resource_bounds_mapping(
+      deserializer,
+    );
+    var var_tip = sse_decode_u_64(deserializer);
+    var var_paymasterData = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_accountDeploymentData = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_nonceDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_feeDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    return WireDeclareTransactionV3(
+      transactionHash: var_transactionHash,
+      senderAddress: var_senderAddress,
+      compiledClassHash: var_compiledClassHash,
+      signature: var_signature,
+      nonce: var_nonce,
+      classHash: var_classHash,
+      resourceBounds: var_resourceBounds,
+      tip: var_tip,
+      paymasterData: var_paymasterData,
+      accountDeploymentData: var_accountDeploymentData,
+      nonceDataAvailabilityMode: var_nonceDataAvailabilityMode,
+      feeDataAvailabilityMode: var_feeDataAvailabilityMode,
+    );
+  }
+
+  @protected
+  WireDeclareTransactionV3Content
+  sse_decode_wire_declare_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_compiledClassHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_resourceBounds = sse_decode_wire_resource_bounds_mapping(
+      deserializer,
+    );
+    var var_tip = sse_decode_u_64(deserializer);
+    var var_paymasterData = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_accountDeploymentData = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_nonceDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_feeDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    return WireDeclareTransactionV3Content(
+      senderAddress: var_senderAddress,
+      compiledClassHash: var_compiledClassHash,
+      signature: var_signature,
+      nonce: var_nonce,
+      classHash: var_classHash,
+      resourceBounds: var_resourceBounds,
+      tip: var_tip,
+      paymasterData: var_paymasterData,
+      accountDeploymentData: var_accountDeploymentData,
+      nonceDataAvailabilityMode: var_nonceDataAvailabilityMode,
+      feeDataAvailabilityMode: var_feeDataAvailabilityMode,
+    );
+  }
+
+  @protected
+  WireDeclaredClassItem sse_decode_wire_declared_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_compiledClassHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeclaredClassItem(
+      classHash: var_classHash,
+      compiledClassHash: var_compiledClassHash,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransaction sse_decode_wire_deploy_account_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_deploy_account_transaction_kind(
+      deserializer,
+    );
+    var var_v1 = sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+      deserializer,
+    );
+    var var_v3 = sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+      deserializer,
+    );
+    return WireDeployAccountTransaction(kind: var_kind, v1: var_v1, v3: var_v3);
+  }
+
+  @protected
+  WireDeployAccountTransactionContent
+  sse_decode_wire_deploy_account_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_deploy_account_transaction_content_kind(
+      deserializer,
+    );
+    var var_v1 =
+        sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+          deserializer,
+        );
+    var var_v3 =
+        sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+          deserializer,
+        );
+    return WireDeployAccountTransactionContent(
+      kind: var_kind,
+      v1: var_v1,
+      v3: var_v3,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionContentKind
+  sse_decode_wire_deploy_account_transaction_content_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireDeployAccountTransactionContentKind.values[inner];
+  }
+
+  @protected
+  WireDeployAccountTransactionKind
+  sse_decode_wire_deploy_account_transaction_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireDeployAccountTransactionKind.values[inner];
+  }
+
+  @protected
+  WireDeployAccountTransactionReceipt
+  sse_decode_wire_deploy_account_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_actualFee = sse_decode_wire_fee_payment(deserializer);
+    var var_finalityStatus = sse_decode_wire_transaction_finality_status(
+      deserializer,
+    );
+    var var_messagesSent = sse_decode_list_wire_msg_to_l_1(deserializer);
+    var var_events = sse_decode_list_wire_event(deserializer);
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    var var_executionResult = sse_decode_wire_execution_result(deserializer);
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployAccountTransactionReceipt(
+      transactionHash: var_transactionHash,
+      actualFee: var_actualFee,
+      finalityStatus: var_finalityStatus,
+      messagesSent: var_messagesSent,
+      events: var_events,
+      executionResources: var_executionResources,
+      executionResult: var_executionResult,
+      contractAddress: var_contractAddress,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionTrace
+  sse_decode_wire_deploy_account_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_validateInvocation =
+        sse_decode_opt_box_autoadd_wire_function_invocation(deserializer);
+    var var_constructorInvocation = sse_decode_wire_function_invocation(
+      deserializer,
+    );
+    var var_feeTransferInvocation =
+        sse_decode_opt_box_autoadd_wire_function_invocation(deserializer);
+    var var_stateDiff = sse_decode_opt_box_autoadd_wire_state_diff(
+      deserializer,
+    );
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    return WireDeployAccountTransactionTrace(
+      validateInvocation: var_validateInvocation,
+      constructorInvocation: var_constructorInvocation,
+      feeTransferInvocation: var_feeTransferInvocation,
+      stateDiff: var_stateDiff,
+      executionResources: var_executionResources,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV1 sse_decode_wire_deploy_account_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_contractAddressSalt = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_constructorCalldata = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployAccountTransactionV1(
+      transactionHash: var_transactionHash,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+      contractAddressSalt: var_contractAddressSalt,
+      constructorCalldata: var_constructorCalldata,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV1Content
+  sse_decode_wire_deploy_account_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_contractAddressSalt = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_constructorCalldata = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployAccountTransactionV1Content(
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+      contractAddressSalt: var_contractAddressSalt,
+      constructorCalldata: var_constructorCalldata,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV3 sse_decode_wire_deploy_account_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_contractAddressSalt = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_constructorCalldata = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_resourceBounds = sse_decode_wire_resource_bounds_mapping(
+      deserializer,
+    );
+    var var_tip = sse_decode_u_64(deserializer);
+    var var_paymasterData = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonceDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_feeDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    return WireDeployAccountTransactionV3(
+      transactionHash: var_transactionHash,
+      signature: var_signature,
+      nonce: var_nonce,
+      contractAddressSalt: var_contractAddressSalt,
+      constructorCalldata: var_constructorCalldata,
+      classHash: var_classHash,
+      resourceBounds: var_resourceBounds,
+      tip: var_tip,
+      paymasterData: var_paymasterData,
+      nonceDataAvailabilityMode: var_nonceDataAvailabilityMode,
+      feeDataAvailabilityMode: var_feeDataAvailabilityMode,
+    );
+  }
+
+  @protected
+  WireDeployAccountTransactionV3Content
+  sse_decode_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_contractAddressSalt = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_constructorCalldata = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_resourceBounds = sse_decode_wire_resource_bounds_mapping(
+      deserializer,
+    );
+    var var_tip = sse_decode_u_64(deserializer);
+    var var_paymasterData = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonceDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_feeDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    return WireDeployAccountTransactionV3Content(
+      signature: var_signature,
+      nonce: var_nonce,
+      contractAddressSalt: var_contractAddressSalt,
+      constructorCalldata: var_constructorCalldata,
+      classHash: var_classHash,
+      resourceBounds: var_resourceBounds,
+      tip: var_tip,
+      paymasterData: var_paymasterData,
+      nonceDataAvailabilityMode: var_nonceDataAvailabilityMode,
+      feeDataAvailabilityMode: var_feeDataAvailabilityMode,
+    );
+  }
+
+  @protected
+  WireDeployTransaction sse_decode_wire_deploy_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_version = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_contractAddressSalt = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_constructorCalldata = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployTransaction(
+      transactionHash: var_transactionHash,
+      version: var_version,
+      contractAddressSalt: var_contractAddressSalt,
+      constructorCalldata: var_constructorCalldata,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeployTransactionContent sse_decode_wire_deploy_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_version = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_contractAddressSalt = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_constructorCalldata = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployTransactionContent(
+      version: var_version,
+      contractAddressSalt: var_contractAddressSalt,
+      constructorCalldata: var_constructorCalldata,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireDeployTransactionReceipt sse_decode_wire_deploy_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_actualFee = sse_decode_wire_fee_payment(deserializer);
+    var var_finalityStatus = sse_decode_wire_transaction_finality_status(
+      deserializer,
+    );
+    var var_messagesSent = sse_decode_list_wire_msg_to_l_1(deserializer);
+    var var_events = sse_decode_list_wire_event(deserializer);
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    var var_executionResult = sse_decode_wire_execution_result(deserializer);
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployTransactionReceipt(
+      transactionHash: var_transactionHash,
+      actualFee: var_actualFee,
+      finalityStatus: var_finalityStatus,
+      messagesSent: var_messagesSent,
+      events: var_events,
+      executionResources: var_executionResources,
+      executionResult: var_executionResult,
+      contractAddress: var_contractAddress,
+    );
+  }
+
+  @protected
+  WireDeployedContractItem sse_decode_wire_deployed_contract_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_address = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireDeployedContractItem(
+      address: var_address,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireEdgeNode sse_decode_wire_edge_node(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_path = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_length = sse_decode_u_64(deserializer);
+    var var_child = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireEdgeNode(path: var_path, length: var_length, child: var_child);
+  }
+
+  @protected
+  WireEmittedEvent sse_decode_wire_emitted_event(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fromAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_keys = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_data = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_blockHash = sse_decode_opt_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_opt_box_autoadd_u_64(deserializer);
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_transactionIndex = sse_decode_u_64(deserializer);
+    var var_eventIndex = sse_decode_u_64(deserializer);
+    return WireEmittedEvent(
+      fromAddress: var_fromAddress,
+      keys: var_keys,
+      data: var_data,
+      blockHash: var_blockHash,
+      blockNumber: var_blockNumber,
+      transactionHash: var_transactionHash,
+      transactionIndex: var_transactionIndex,
+      eventIndex: var_eventIndex,
+    );
+  }
+
+  @protected
+  WireEntryPointType sse_decode_wire_entry_point_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireEntryPointType.values[inner];
+  }
+
+  @protected
+  WireEntryPointsByType sse_decode_wire_entry_points_by_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_constructor = sse_decode_list_wire_sierra_entry_point(deserializer);
+    var var_external_ = sse_decode_list_wire_sierra_entry_point(deserializer);
+    var var_l1Handler = sse_decode_list_wire_sierra_entry_point(deserializer);
+    return WireEntryPointsByType(
+      constructor: var_constructor,
+      external_: var_external_,
+      l1Handler: var_l1Handler,
+    );
+  }
+
+  @protected
+  WireEvent sse_decode_wire_event(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fromAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_keys = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_data = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireEvent(
+      fromAddress: var_fromAddress,
+      keys: var_keys,
+      data: var_data,
+    );
+  }
+
+  @protected
+  WireEventQuery sse_decode_wire_event_query(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fromBlock = sse_decode_opt_box_autoadd_wire_block_id(deserializer);
+    var var_toBlock = sse_decode_opt_box_autoadd_wire_block_id(deserializer);
+    var var_addresses = sse_decode_opt_list_list_prim_u_8_strict(deserializer);
+    var var_keys = sse_decode_opt_list_list_list_prim_u_8_strict(deserializer);
+    var var_continuationToken = sse_decode_opt_String(deserializer);
+    var var_chunkSize = sse_decode_u_32(deserializer);
+    return WireEventQuery(
+      fromBlock: var_fromBlock,
+      toBlock: var_toBlock,
+      addresses: var_addresses,
+      keys: var_keys,
+      continuationToken: var_continuationToken,
+      chunkSize: var_chunkSize,
+    );
+  }
+
+  @protected
+  WireEventsPage sse_decode_wire_events_page(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_events = sse_decode_list_wire_emitted_event(deserializer);
+    var var_continuationToken = sse_decode_opt_String(deserializer);
+    return WireEventsPage(
+      events: var_events,
+      continuationToken: var_continuationToken,
+    );
+  }
+
+  @protected
+  WireExecuteInvocation sse_decode_wire_execute_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_execute_invocation_kind(deserializer);
+    var var_success = sse_decode_opt_box_autoadd_wire_function_invocation(
+      deserializer,
+    );
+    var var_reverted = sse_decode_opt_box_autoadd_wire_reverted_invocation(
+      deserializer,
+    );
+    return WireExecuteInvocation(
+      kind: var_kind,
+      success: var_success,
+      reverted: var_reverted,
+    );
+  }
+
+  @protected
+  WireExecuteInvocationKind sse_decode_wire_execute_invocation_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireExecuteInvocationKind.values[inner];
+  }
+
+  @protected
+  WireExecutionResources sse_decode_wire_execution_resources(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_l1Gas = sse_decode_u_64(deserializer);
+    var var_l1DataGas = sse_decode_u_64(deserializer);
+    var var_l2Gas = sse_decode_u_64(deserializer);
+    return WireExecutionResources(
+      l1Gas: var_l1Gas,
+      l1DataGas: var_l1DataGas,
+      l2Gas: var_l2Gas,
+    );
+  }
+
+  @protected
+  WireExecutionResult sse_decode_wire_execution_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_execution_result_kind(deserializer);
+    var var_reverted =
+        sse_decode_opt_box_autoadd_wire_execution_result_reverted(deserializer);
+    return WireExecutionResult(kind: var_kind, reverted: var_reverted);
+  }
+
+  @protected
+  WireExecutionResultKind sse_decode_wire_execution_result_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireExecutionResultKind.values[inner];
+  }
+
+  @protected
+  WireExecutionResultReverted sse_decode_wire_execution_result_reverted(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_reason = sse_decode_String(deserializer);
+    return WireExecutionResultReverted(reason: var_reason);
+  }
+
+  @protected
+  WireFeePayment sse_decode_wire_fee_payment(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_amount = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_unit = sse_decode_wire_price_unit(deserializer);
+    return WireFeePayment(amount: var_amount, unit: var_unit);
+  }
+
+  @protected
+  WireFlattenedSierraClass sse_decode_wire_flattened_sierra_class(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_sierraProgram = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_contractClassVersion = sse_decode_String(deserializer);
+    var var_entryPointsByType = sse_decode_wire_entry_points_by_type(
+      deserializer,
+    );
+    var var_abi = sse_decode_String(deserializer);
+    return WireFlattenedSierraClass(
+      sierraProgram: var_sierraProgram,
+      contractClassVersion: var_contractClassVersion,
+      entryPointsByType: var_entryPointsByType,
+      abi: var_abi,
+    );
+  }
+
+  @protected
+  WireFunctionCall sse_decode_wire_function_call(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_address = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_selector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireFunctionCall(
+      address: var_address,
+      selector: var_selector,
+      calldata: var_calldata,
+    );
+  }
+
+  @protected
+  WireFunctionInvocation sse_decode_wire_function_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointSelector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_callerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointType = sse_decode_wire_entry_point_type(deserializer);
+    var var_callType = sse_decode_wire_call_type(deserializer);
+    var var_result = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_calls = sse_decode_list_wire_function_invocation(deserializer);
+    var var_events = sse_decode_list_wire_ordered_event(deserializer);
+    var var_messages = sse_decode_list_wire_ordered_message(deserializer);
+    var var_executionResources = sse_decode_wire_inner_call_execution_resources(
+      deserializer,
+    );
+    var var_isReverted = sse_decode_bool(deserializer);
+    return WireFunctionInvocation(
+      contractAddress: var_contractAddress,
+      entryPointSelector: var_entryPointSelector,
+      calldata: var_calldata,
+      callerAddress: var_callerAddress,
+      classHash: var_classHash,
+      entryPointType: var_entryPointType,
+      callType: var_callType,
+      result: var_result,
+      calls: var_calls,
+      events: var_events,
+      messages: var_messages,
+      executionResources: var_executionResources,
+      isReverted: var_isReverted,
+    );
+  }
+
+  @protected
+  WireFunctionStateMutability sse_decode_wire_function_state_mutability(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireFunctionStateMutability.values[inner];
+  }
+
+  @protected
+  WireGetStorageAtResult sse_decode_wire_get_storage_at_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_get_storage_at_result_kind(deserializer);
+    var var_value = sse_decode_opt_list_prim_u_8_strict(deserializer);
+    var var_valueWithMetadata = sse_decode_opt_box_autoadd_wire_storage_result(
+      deserializer,
+    );
+    return WireGetStorageAtResult(
+      kind: var_kind,
+      value: var_value,
+      valueWithMetadata: var_valueWithMetadata,
+    );
+  }
+
+  @protected
+  WireGetStorageAtResultKind sse_decode_wire_get_storage_at_result_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireGetStorageAtResultKind.values[inner];
+  }
+
+  @protected
+  WireGlobalRoots sse_decode_wire_global_roots(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractsTreeRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classesTreeRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireGlobalRoots(
+      contractsTreeRoot: var_contractsTreeRoot,
+      classesTreeRoot: var_classesTreeRoot,
+      blockHash: var_blockHash,
+    );
+  }
+
+  @protected
   WireHeader sse_decode_wire_header(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_number = sse_decode_u_64(deserializer);
@@ -1089,6 +11306,1587 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       timestamp: var_timestamp,
       hash: var_hash,
       parent: var_parent,
+    );
+  }
+
+  @protected
+  WireHttpHeader sse_decode_wire_http_header(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_value = sse_decode_String(deserializer);
+    return WireHttpHeader(name: var_name, value: var_value);
+  }
+
+  @protected
+  WireHttpOptions sse_decode_wire_http_options(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_endpoint = sse_decode_String(deserializer);
+    var var_allowLocalHttp = sse_decode_bool(deserializer);
+    var var_requestTimeoutMs = sse_decode_u_32(deserializer);
+    var var_connectTimeoutMs = sse_decode_u_32(deserializer);
+    var var_maxResponseBytes = sse_decode_u_32(deserializer);
+    var var_maxAttempts = sse_decode_u_8(deserializer);
+    var var_headers = sse_decode_list_wire_http_header(deserializer);
+    var var_userAgent = sse_decode_String(deserializer);
+    var var_verifyVersion = sse_decode_bool(deserializer);
+    return WireHttpOptions(
+      endpoint: var_endpoint,
+      allowLocalHttp: var_allowLocalHttp,
+      requestTimeoutMs: var_requestTimeoutMs,
+      connectTimeoutMs: var_connectTimeoutMs,
+      maxResponseBytes: var_maxResponseBytes,
+      maxAttempts: var_maxAttempts,
+      headers: var_headers,
+      userAgent: var_userAgent,
+      verifyVersion: var_verifyVersion,
+    );
+  }
+
+  @protected
+  WireInitialReads sse_decode_wire_initial_reads(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_storage = sse_decode_opt_list_wire_initial_reads_storage_entry(
+      deserializer,
+    );
+    var var_nonces = sse_decode_opt_list_wire_initial_reads_nonce_entry(
+      deserializer,
+    );
+    var var_classHashes =
+        sse_decode_opt_list_wire_initial_reads_class_hash_entry(deserializer);
+    var var_declaredContracts =
+        sse_decode_opt_list_wire_initial_reads_declared_contract_entry(
+          deserializer,
+        );
+    return WireInitialReads(
+      storage: var_storage,
+      nonces: var_nonces,
+      classHashes: var_classHashes,
+      declaredContracts: var_declaredContracts,
+    );
+  }
+
+  @protected
+  WireInitialReadsClassHashEntry sse_decode_wire_initial_reads_class_hash_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireInitialReadsClassHashEntry(
+      contractAddress: var_contractAddress,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireInitialReadsDeclaredContractEntry
+  sse_decode_wire_initial_reads_declared_contract_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_isDeclared = sse_decode_bool(deserializer);
+    return WireInitialReadsDeclaredContractEntry(
+      classHash: var_classHash,
+      isDeclared: var_isDeclared,
+    );
+  }
+
+  @protected
+  WireInitialReadsNonceEntry sse_decode_wire_initial_reads_nonce_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireInitialReadsNonceEntry(
+      contractAddress: var_contractAddress,
+      nonce: var_nonce,
+    );
+  }
+
+  @protected
+  WireInitialReadsStorageEntry sse_decode_wire_initial_reads_storage_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_key = sse_decode_String(deserializer);
+    var var_value = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireInitialReadsStorageEntry(
+      contractAddress: var_contractAddress,
+      key: var_key,
+      value: var_value,
+    );
+  }
+
+  @protected
+  WireInnerCallExecutionResources
+  sse_decode_wire_inner_call_execution_resources(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_l1Gas = sse_decode_u_64(deserializer);
+    var var_l2Gas = sse_decode_u_64(deserializer);
+    return WireInnerCallExecutionResources(l1Gas: var_l1Gas, l2Gas: var_l2Gas);
+  }
+
+  @protected
+  WireInvokeTransaction sse_decode_wire_invoke_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_invoke_transaction_kind(deserializer);
+    var var_v0 = sse_decode_opt_box_autoadd_wire_invoke_transaction_v_0(
+      deserializer,
+    );
+    var var_v1 = sse_decode_opt_box_autoadd_wire_invoke_transaction_v_1(
+      deserializer,
+    );
+    var var_v3 = sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3(
+      deserializer,
+    );
+    return WireInvokeTransaction(
+      kind: var_kind,
+      v0: var_v0,
+      v1: var_v1,
+      v3: var_v3,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionContent sse_decode_wire_invoke_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_invoke_transaction_content_kind(
+      deserializer,
+    );
+    var var_v0 = sse_decode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+      deserializer,
+    );
+    var var_v1 = sse_decode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+      deserializer,
+    );
+    var var_v3 = sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+      deserializer,
+    );
+    return WireInvokeTransactionContent(
+      kind: var_kind,
+      v0: var_v0,
+      v1: var_v1,
+      v3: var_v3,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionContentKind
+  sse_decode_wire_invoke_transaction_content_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireInvokeTransactionContentKind.values[inner];
+  }
+
+  @protected
+  WireInvokeTransactionKind sse_decode_wire_invoke_transaction_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireInvokeTransactionKind.values[inner];
+  }
+
+  @protected
+  WireInvokeTransactionReceipt sse_decode_wire_invoke_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_actualFee = sse_decode_wire_fee_payment(deserializer);
+    var var_finalityStatus = sse_decode_wire_transaction_finality_status(
+      deserializer,
+    );
+    var var_messagesSent = sse_decode_list_wire_msg_to_l_1(deserializer);
+    var var_events = sse_decode_list_wire_event(deserializer);
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    var var_executionResult = sse_decode_wire_execution_result(deserializer);
+    return WireInvokeTransactionReceipt(
+      transactionHash: var_transactionHash,
+      actualFee: var_actualFee,
+      finalityStatus: var_finalityStatus,
+      messagesSent: var_messagesSent,
+      events: var_events,
+      executionResources: var_executionResources,
+      executionResult: var_executionResult,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionTrace sse_decode_wire_invoke_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_validateInvocation =
+        sse_decode_opt_box_autoadd_wire_function_invocation(deserializer);
+    var var_executeInvocation = sse_decode_wire_execute_invocation(
+      deserializer,
+    );
+    var var_feeTransferInvocation =
+        sse_decode_opt_box_autoadd_wire_function_invocation(deserializer);
+    var var_stateDiff = sse_decode_opt_box_autoadd_wire_state_diff(
+      deserializer,
+    );
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    return WireInvokeTransactionTrace(
+      validateInvocation: var_validateInvocation,
+      executeInvocation: var_executeInvocation,
+      feeTransferInvocation: var_feeTransferInvocation,
+      stateDiff: var_stateDiff,
+      executionResources: var_executionResources,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV0 sse_decode_wire_invoke_transaction_v_0(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointSelector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireInvokeTransactionV0(
+      transactionHash: var_transactionHash,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      contractAddress: var_contractAddress,
+      entryPointSelector: var_entryPointSelector,
+      calldata: var_calldata,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV0Content sse_decode_wire_invoke_transaction_v_0_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointSelector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireInvokeTransactionV0Content(
+      maxFee: var_maxFee,
+      signature: var_signature,
+      contractAddress: var_contractAddress,
+      entryPointSelector: var_entryPointSelector,
+      calldata: var_calldata,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV1 sse_decode_wire_invoke_transaction_v_1(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireInvokeTransactionV1(
+      transactionHash: var_transactionHash,
+      senderAddress: var_senderAddress,
+      calldata: var_calldata,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV1Content sse_decode_wire_invoke_transaction_v_1_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_maxFee = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireInvokeTransactionV1Content(
+      senderAddress: var_senderAddress,
+      calldata: var_calldata,
+      maxFee: var_maxFee,
+      signature: var_signature,
+      nonce: var_nonce,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV3 sse_decode_wire_invoke_transaction_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_resourceBounds = sse_decode_wire_resource_bounds_mapping(
+      deserializer,
+    );
+    var var_tip = sse_decode_u_64(deserializer);
+    var var_paymasterData = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_accountDeploymentData = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_nonceDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_feeDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_proofFacts = sse_decode_opt_list_list_prim_u_8_strict(deserializer);
+    return WireInvokeTransactionV3(
+      transactionHash: var_transactionHash,
+      senderAddress: var_senderAddress,
+      calldata: var_calldata,
+      signature: var_signature,
+      nonce: var_nonce,
+      resourceBounds: var_resourceBounds,
+      tip: var_tip,
+      paymasterData: var_paymasterData,
+      accountDeploymentData: var_accountDeploymentData,
+      nonceDataAvailabilityMode: var_nonceDataAvailabilityMode,
+      feeDataAvailabilityMode: var_feeDataAvailabilityMode,
+      proofFacts: var_proofFacts,
+    );
+  }
+
+  @protected
+  WireInvokeTransactionV3Content sse_decode_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_senderAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_signature = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_resourceBounds = sse_decode_wire_resource_bounds_mapping(
+      deserializer,
+    );
+    var var_tip = sse_decode_u_64(deserializer);
+    var var_paymasterData = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_accountDeploymentData = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_nonceDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_feeDataAvailabilityMode = sse_decode_wire_data_availability_mode(
+      deserializer,
+    );
+    var var_proofFacts = sse_decode_opt_list_list_prim_u_8_strict(deserializer);
+    return WireInvokeTransactionV3Content(
+      senderAddress: var_senderAddress,
+      calldata: var_calldata,
+      signature: var_signature,
+      nonce: var_nonce,
+      resourceBounds: var_resourceBounds,
+      tip: var_tip,
+      paymasterData: var_paymasterData,
+      accountDeploymentData: var_accountDeploymentData,
+      nonceDataAvailabilityMode: var_nonceDataAvailabilityMode,
+      feeDataAvailabilityMode: var_feeDataAvailabilityMode,
+      proofFacts: var_proofFacts,
+    );
+  }
+
+  @protected
+  WireL1DataAvailabilityMode sse_decode_wire_l_1_data_availability_mode(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireL1DataAvailabilityMode.values[inner];
+  }
+
+  @protected
+  WireL1HandlerTransaction sse_decode_wire_l_1_handler_transaction(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_version = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_u_64(deserializer);
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointSelector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireL1HandlerTransaction(
+      transactionHash: var_transactionHash,
+      version: var_version,
+      nonce: var_nonce,
+      contractAddress: var_contractAddress,
+      entryPointSelector: var_entryPointSelector,
+      calldata: var_calldata,
+    );
+  }
+
+  @protected
+  WireL1HandlerTransactionContent
+  sse_decode_wire_l_1_handler_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_version = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_u_64(deserializer);
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_entryPointSelector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_calldata = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireL1HandlerTransactionContent(
+      version: var_version,
+      nonce: var_nonce,
+      contractAddress: var_contractAddress,
+      entryPointSelector: var_entryPointSelector,
+      calldata: var_calldata,
+    );
+  }
+
+  @protected
+  WireL1HandlerTransactionReceipt
+  sse_decode_wire_l_1_handler_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_messageHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_actualFee = sse_decode_wire_fee_payment(deserializer);
+    var var_finalityStatus = sse_decode_wire_transaction_finality_status(
+      deserializer,
+    );
+    var var_messagesSent = sse_decode_list_wire_msg_to_l_1(deserializer);
+    var var_events = sse_decode_list_wire_event(deserializer);
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    var var_executionResult = sse_decode_wire_execution_result(deserializer);
+    return WireL1HandlerTransactionReceipt(
+      messageHash: var_messageHash,
+      transactionHash: var_transactionHash,
+      actualFee: var_actualFee,
+      finalityStatus: var_finalityStatus,
+      messagesSent: var_messagesSent,
+      events: var_events,
+      executionResources: var_executionResources,
+      executionResult: var_executionResult,
+    );
+  }
+
+  @protected
+  WireL1HandlerTransactionTrace sse_decode_wire_l_1_handler_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_functionInvocation = sse_decode_wire_execute_invocation(
+      deserializer,
+    );
+    var var_stateDiff = sse_decode_opt_box_autoadd_wire_state_diff(
+      deserializer,
+    );
+    var var_executionResources = sse_decode_wire_execution_resources(
+      deserializer,
+    );
+    return WireL1HandlerTransactionTrace(
+      functionInvocation: var_functionInvocation,
+      stateDiff: var_stateDiff,
+      executionResources: var_executionResources,
+    );
+  }
+
+  @protected
+  WireLegacyContractAbiEntry sse_decode_wire_legacy_contract_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_legacy_contract_abi_entry_kind(deserializer);
+    var var_function =
+        sse_decode_opt_box_autoadd_wire_legacy_function_abi_entry(deserializer);
+    var var_event = sse_decode_opt_box_autoadd_wire_legacy_event_abi_entry(
+      deserializer,
+    );
+    var var_entryStruct =
+        sse_decode_opt_box_autoadd_wire_legacy_struct_abi_entry(deserializer);
+    return WireLegacyContractAbiEntry(
+      kind: var_kind,
+      function: var_function,
+      event: var_event,
+      entryStruct: var_entryStruct,
+    );
+  }
+
+  @protected
+  WireLegacyContractAbiEntryKind sse_decode_wire_legacy_contract_abi_entry_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireLegacyContractAbiEntryKind.values[inner];
+  }
+
+  @protected
+  WireLegacyContractEntryPoint sse_decode_wire_legacy_contract_entry_point(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_offset = sse_decode_u_64(deserializer);
+    var var_selector = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireLegacyContractEntryPoint(
+      offset: var_offset,
+      selector: var_selector,
+    );
+  }
+
+  @protected
+  WireLegacyEntryPointsByType sse_decode_wire_legacy_entry_points_by_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_constructor = sse_decode_list_wire_legacy_contract_entry_point(
+      deserializer,
+    );
+    var var_external_ = sse_decode_list_wire_legacy_contract_entry_point(
+      deserializer,
+    );
+    var var_l1Handler = sse_decode_list_wire_legacy_contract_entry_point(
+      deserializer,
+    );
+    return WireLegacyEntryPointsByType(
+      constructor: var_constructor,
+      external_: var_external_,
+      l1Handler: var_l1Handler,
+    );
+  }
+
+  @protected
+  WireLegacyEventAbiEntry sse_decode_wire_legacy_event_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_abiType = sse_decode_wire_legacy_event_abi_type(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_keys = sse_decode_list_wire_legacy_typed_parameter(deserializer);
+    var var_data = sse_decode_list_wire_legacy_typed_parameter(deserializer);
+    return WireLegacyEventAbiEntry(
+      abiType: var_abiType,
+      name: var_name,
+      keys: var_keys,
+      data: var_data,
+    );
+  }
+
+  @protected
+  WireLegacyEventAbiType sse_decode_wire_legacy_event_abi_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireLegacyEventAbiType.values[inner];
+  }
+
+  @protected
+  WireLegacyFunctionAbiEntry sse_decode_wire_legacy_function_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_abiType = sse_decode_wire_legacy_function_abi_type(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_inputs = sse_decode_list_wire_legacy_typed_parameter(deserializer);
+    var var_outputs = sse_decode_list_wire_legacy_typed_parameter(deserializer);
+    var var_stateMutability =
+        sse_decode_opt_box_autoadd_wire_function_state_mutability(deserializer);
+    return WireLegacyFunctionAbiEntry(
+      abiType: var_abiType,
+      name: var_name,
+      inputs: var_inputs,
+      outputs: var_outputs,
+      stateMutability: var_stateMutability,
+    );
+  }
+
+  @protected
+  WireLegacyFunctionAbiType sse_decode_wire_legacy_function_abi_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireLegacyFunctionAbiType.values[inner];
+  }
+
+  @protected
+  WireLegacyStructAbiEntry sse_decode_wire_legacy_struct_abi_entry(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_abiType = sse_decode_wire_legacy_struct_abi_type(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_size = sse_decode_u_64(deserializer);
+    var var_members = sse_decode_list_wire_legacy_struct_member(deserializer);
+    return WireLegacyStructAbiEntry(
+      abiType: var_abiType,
+      name: var_name,
+      size: var_size,
+      members: var_members,
+    );
+  }
+
+  @protected
+  WireLegacyStructAbiType sse_decode_wire_legacy_struct_abi_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireLegacyStructAbiType.values[inner];
+  }
+
+  @protected
+  WireLegacyStructMember sse_decode_wire_legacy_struct_member(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_abiType = sse_decode_String(deserializer);
+    var var_offset = sse_decode_u_64(deserializer);
+    return WireLegacyStructMember(
+      name: var_name,
+      abiType: var_abiType,
+      offset: var_offset,
+    );
+  }
+
+  @protected
+  WireLegacyTypedParameter sse_decode_wire_legacy_typed_parameter(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_abiType = sse_decode_String(deserializer);
+    return WireLegacyTypedParameter(name: var_name, abiType: var_abiType);
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceipts
+  sse_decode_wire_maybe_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+      deserializer,
+    );
+    var var_block = sse_decode_opt_box_autoadd_wire_block_with_receipts(
+      deserializer,
+    );
+    var var_preConfirmedBlock =
+        sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+          deserializer,
+        );
+    return WireMaybePreConfirmedBlockWithReceipts(
+      kind: var_kind,
+      block: var_block,
+      preConfirmedBlock: var_preConfirmedBlock,
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithReceiptsKind
+  sse_decode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireMaybePreConfirmedBlockWithReceiptsKind.values[inner];
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashes
+  sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind =
+        sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+          deserializer,
+        );
+    var var_block = sse_decode_opt_box_autoadd_wire_block_with_tx_hashes(
+      deserializer,
+    );
+    var var_preConfirmedBlock =
+        sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+          deserializer,
+        );
+    return WireMaybePreConfirmedBlockWithTxHashes(
+      kind: var_kind,
+      block: var_block,
+      preConfirmedBlock: var_preConfirmedBlock,
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxHashesKind
+  sse_decode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireMaybePreConfirmedBlockWithTxHashesKind.values[inner];
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxs
+  sse_decode_wire_maybe_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_maybe_pre_confirmed_block_with_txs_kind(
+      deserializer,
+    );
+    var var_block = sse_decode_opt_box_autoadd_wire_block_with_txs(
+      deserializer,
+    );
+    var var_preConfirmedBlock =
+        sse_decode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(
+          deserializer,
+        );
+    return WireMaybePreConfirmedBlockWithTxs(
+      kind: var_kind,
+      block: var_block,
+      preConfirmedBlock: var_preConfirmedBlock,
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedBlockWithTxsKind
+  sse_decode_wire_maybe_pre_confirmed_block_with_txs_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireMaybePreConfirmedBlockWithTxsKind.values[inner];
+  }
+
+  @protected
+  WireMaybePreConfirmedStateUpdate
+  sse_decode_wire_maybe_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_maybe_pre_confirmed_state_update_kind(
+      deserializer,
+    );
+    var var_update = sse_decode_opt_box_autoadd_wire_state_update(deserializer);
+    var var_preConfirmedUpdate =
+        sse_decode_opt_box_autoadd_wire_pre_confirmed_state_update(
+          deserializer,
+        );
+    return WireMaybePreConfirmedStateUpdate(
+      kind: var_kind,
+      update: var_update,
+      preConfirmedUpdate: var_preConfirmedUpdate,
+    );
+  }
+
+  @protected
+  WireMaybePreConfirmedStateUpdateKind
+  sse_decode_wire_maybe_pre_confirmed_state_update_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireMaybePreConfirmedStateUpdateKind.values[inner];
+  }
+
+  @protected
+  WireMerkleNode sse_decode_wire_merkle_node(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_merkle_node_kind(deserializer);
+    var var_binaryNode = sse_decode_opt_box_autoadd_wire_binary_node(
+      deserializer,
+    );
+    var var_edgeNode = sse_decode_opt_box_autoadd_wire_edge_node(deserializer);
+    return WireMerkleNode(
+      kind: var_kind,
+      binaryNode: var_binaryNode,
+      edgeNode: var_edgeNode,
+    );
+  }
+
+  @protected
+  WireMerkleNodeKind sse_decode_wire_merkle_node_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireMerkleNodeKind.values[inner];
+  }
+
+  @protected
+  WireMerkleProofNode sse_decode_wire_merkle_proof_node(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_hash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_node = sse_decode_wire_merkle_node(deserializer);
+    return WireMerkleProofNode(hash: var_hash, node: var_node);
+  }
+
+  @protected
+  WireMessageStatus sse_decode_wire_message_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_finalityStatus = sse_decode_wire_transaction_finality_status(
+      deserializer,
+    );
+    var var_executionResult = sse_decode_wire_execution_result(deserializer);
+    return WireMessageStatus(
+      transactionHash: var_transactionHash,
+      finalityStatus: var_finalityStatus,
+      executionResult: var_executionResult,
+    );
+  }
+
+  @protected
+  WireMigratedCompiledClassItem sse_decode_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_compiledClassHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireMigratedCompiledClassItem(
+      classHash: var_classHash,
+      compiledClassHash: var_compiledClassHash,
+    );
+  }
+
+  @protected
+  WireMsgToL1 sse_decode_wire_msg_to_l_1(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fromAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_toAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_payload = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireMsgToL1(
+      fromAddress: var_fromAddress,
+      toAddress: var_toAddress,
+      payload: var_payload,
+    );
+  }
+
+  @protected
+  WireNonceUpdate sse_decode_wire_nonce_update(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_nonce = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireNonceUpdate(
+      contractAddress: var_contractAddress,
+      nonce: var_nonce,
+    );
+  }
+
+  @protected
+  WireOrderedEvent sse_decode_wire_ordered_event(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_order = sse_decode_u_64(deserializer);
+    var var_keys = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_data = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireOrderedEvent(order: var_order, keys: var_keys, data: var_data);
+  }
+
+  @protected
+  WireOrderedMessage sse_decode_wire_ordered_message(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_order = sse_decode_u_64(deserializer);
+    var var_fromAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_toAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_payload = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireOrderedMessage(
+      order: var_order,
+      fromAddress: var_fromAddress,
+      toAddress: var_toAddress,
+      payload: var_payload,
+    );
+  }
+
+  @protected
+  WirePreConfirmedBlockWithReceipts
+  sse_decode_wire_pre_confirmed_block_with_receipts(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactions = sse_decode_list_wire_transaction_with_receipt(
+      deserializer,
+    );
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    var var_timestamp = sse_decode_u_64(deserializer);
+    var var_sequencerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l2GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DataGasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DaMode = sse_decode_wire_l_1_data_availability_mode(deserializer);
+    var var_starknetVersion = sse_decode_String(deserializer);
+    return WirePreConfirmedBlockWithReceipts(
+      transactions: var_transactions,
+      blockNumber: var_blockNumber,
+      timestamp: var_timestamp,
+      sequencerAddress: var_sequencerAddress,
+      l1GasPrice: var_l1GasPrice,
+      l2GasPrice: var_l2GasPrice,
+      l1DataGasPrice: var_l1DataGasPrice,
+      l1DaMode: var_l1DaMode,
+      starknetVersion: var_starknetVersion,
+    );
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxHashes
+  sse_decode_wire_pre_confirmed_block_with_tx_hashes(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactions = sse_decode_list_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    var var_timestamp = sse_decode_u_64(deserializer);
+    var var_sequencerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l2GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DataGasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DaMode = sse_decode_wire_l_1_data_availability_mode(deserializer);
+    var var_starknetVersion = sse_decode_String(deserializer);
+    return WirePreConfirmedBlockWithTxHashes(
+      transactions: var_transactions,
+      blockNumber: var_blockNumber,
+      timestamp: var_timestamp,
+      sequencerAddress: var_sequencerAddress,
+      l1GasPrice: var_l1GasPrice,
+      l2GasPrice: var_l2GasPrice,
+      l1DataGasPrice: var_l1DataGasPrice,
+      l1DaMode: var_l1DaMode,
+      starknetVersion: var_starknetVersion,
+    );
+  }
+
+  @protected
+  WirePreConfirmedBlockWithTxs sse_decode_wire_pre_confirmed_block_with_txs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactions = sse_decode_list_wire_transaction(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    var var_timestamp = sse_decode_u_64(deserializer);
+    var var_sequencerAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l2GasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DataGasPrice = sse_decode_wire_resource_price(deserializer);
+    var var_l1DaMode = sse_decode_wire_l_1_data_availability_mode(deserializer);
+    var var_starknetVersion = sse_decode_String(deserializer);
+    return WirePreConfirmedBlockWithTxs(
+      transactions: var_transactions,
+      blockNumber: var_blockNumber,
+      timestamp: var_timestamp,
+      sequencerAddress: var_sequencerAddress,
+      l1GasPrice: var_l1GasPrice,
+      l2GasPrice: var_l2GasPrice,
+      l1DataGasPrice: var_l1DataGasPrice,
+      l1DaMode: var_l1DaMode,
+      starknetVersion: var_starknetVersion,
+    );
+  }
+
+  @protected
+  WirePreConfirmedStateUpdate sse_decode_wire_pre_confirmed_state_update(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_oldRoot = sse_decode_opt_list_prim_u_8_strict(deserializer);
+    var var_stateDiff = sse_decode_wire_state_diff(deserializer);
+    return WirePreConfirmedStateUpdate(
+      oldRoot: var_oldRoot,
+      stateDiff: var_stateDiff,
+    );
+  }
+
+  @protected
+  WirePriceUnit sse_decode_wire_price_unit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WirePriceUnit.values[inner];
+  }
+
+  @protected
+  WireProofStorageKeys sse_decode_wire_proof_storage_keys(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_address = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_keys = sse_decode_list_list_prim_u_8_strict(deserializer);
+    return WireProofStorageKeys(address: var_address, keys: var_keys);
+  }
+
+  @protected
+  WireReceiptBlock sse_decode_wire_receipt_block(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_receipt_block_kind(deserializer);
+    var var_preConfirmed =
+        sse_decode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+          deserializer,
+        );
+    var var_block = sse_decode_opt_box_autoadd_wire_receipt_block_block(
+      deserializer,
+    );
+    return WireReceiptBlock(
+      kind: var_kind,
+      preConfirmed: var_preConfirmed,
+      block: var_block,
+    );
+  }
+
+  @protected
+  WireReceiptBlockBlock sse_decode_wire_receipt_block_block(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    return WireReceiptBlockBlock(
+      blockHash: var_blockHash,
+      blockNumber: var_blockNumber,
+    );
+  }
+
+  @protected
+  WireReceiptBlockKind sse_decode_wire_receipt_block_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireReceiptBlockKind.values[inner];
+  }
+
+  @protected
+  WireReceiptBlockPreConfirmed sse_decode_wire_receipt_block_pre_confirmed(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_blockNumber = sse_decode_u_64(deserializer);
+    return WireReceiptBlockPreConfirmed(blockNumber: var_blockNumber);
+  }
+
+  @protected
+  WireReplacedClassItem sse_decode_wire_replaced_class_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_contractAddress = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_classHash = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireReplacedClassItem(
+      contractAddress: var_contractAddress,
+      classHash: var_classHash,
+    );
+  }
+
+  @protected
+  WireResourceBounds sse_decode_wire_resource_bounds(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_maxAmount = sse_decode_u_64(deserializer);
+    var var_maxPricePerUnit = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireResourceBounds(
+      maxAmount: var_maxAmount,
+      maxPricePerUnit: var_maxPricePerUnit,
+    );
+  }
+
+  @protected
+  WireResourceBoundsMapping sse_decode_wire_resource_bounds_mapping(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_l1Gas = sse_decode_wire_resource_bounds(deserializer);
+    var var_l1DataGas = sse_decode_wire_resource_bounds(deserializer);
+    var var_l2Gas = sse_decode_wire_resource_bounds(deserializer);
+    return WireResourceBoundsMapping(
+      l1Gas: var_l1Gas,
+      l1DataGas: var_l1DataGas,
+      l2Gas: var_l2Gas,
+    );
+  }
+
+  @protected
+  WireResourcePrice sse_decode_wire_resource_price(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_priceInFri = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_priceInWei = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireResourcePrice(
+      priceInFri: var_priceInFri,
+      priceInWei: var_priceInWei,
+    );
+  }
+
+  @protected
+  WireRevertedInvocation sse_decode_wire_reverted_invocation(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_revertReason = sse_decode_String(deserializer);
+    return WireRevertedInvocation(revertReason: var_revertReason);
+  }
+
+  @protected
+  WireSierraEntryPoint sse_decode_wire_sierra_entry_point(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_selector = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_functionIdx = sse_decode_u_64(deserializer);
+    return WireSierraEntryPoint(
+      selector: var_selector,
+      functionIdx: var_functionIdx,
+    );
+  }
+
+  @protected
+  WireStateDiff sse_decode_wire_state_diff(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_storageDiffs = sse_decode_list_wire_contract_storage_diff_item(
+      deserializer,
+    );
+    var var_deprecatedDeclaredClasses = sse_decode_list_list_prim_u_8_strict(
+      deserializer,
+    );
+    var var_declaredClasses = sse_decode_list_wire_declared_class_item(
+      deserializer,
+    );
+    var var_migratedCompiledClasses =
+        sse_decode_opt_list_wire_migrated_compiled_class_item(deserializer);
+    var var_deployedContracts = sse_decode_list_wire_deployed_contract_item(
+      deserializer,
+    );
+    var var_replacedClasses = sse_decode_list_wire_replaced_class_item(
+      deserializer,
+    );
+    var var_nonces = sse_decode_list_wire_nonce_update(deserializer);
+    return WireStateDiff(
+      storageDiffs: var_storageDiffs,
+      deprecatedDeclaredClasses: var_deprecatedDeclaredClasses,
+      declaredClasses: var_declaredClasses,
+      migratedCompiledClasses: var_migratedCompiledClasses,
+      deployedContracts: var_deployedContracts,
+      replacedClasses: var_replacedClasses,
+      nonces: var_nonces,
+    );
+  }
+
+  @protected
+  WireStateUpdate sse_decode_wire_state_update(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_blockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_oldRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_newRoot = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_stateDiff = sse_decode_wire_state_diff(deserializer);
+    return WireStateUpdate(
+      blockHash: var_blockHash,
+      oldRoot: var_oldRoot,
+      newRoot: var_newRoot,
+      stateDiff: var_stateDiff,
+    );
+  }
+
+  @protected
+  WireStorageEntry sse_decode_wire_storage_entry(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_key = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_value = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireStorageEntry(key: var_key, value: var_value);
+  }
+
+  @protected
+  WireStorageProof sse_decode_wire_storage_proof(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_classesProof = sse_decode_list_wire_merkle_proof_node(deserializer);
+    var var_contractsProof = sse_decode_wire_contracts_proof(deserializer);
+    var var_contractsStorageProofs =
+        sse_decode_list_list_wire_merkle_proof_node(deserializer);
+    var var_globalRoots = sse_decode_wire_global_roots(deserializer);
+    return WireStorageProof(
+      classesProof: var_classesProof,
+      contractsProof: var_contractsProof,
+      contractsStorageProofs: var_contractsStorageProofs,
+      globalRoots: var_globalRoots,
+    );
+  }
+
+  @protected
+  WireStorageResult sse_decode_wire_storage_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_value = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_lastUpdateBlock = sse_decode_u_64(deserializer);
+    return WireStorageResult(
+      value: var_value,
+      lastUpdateBlock: var_lastUpdateBlock,
+    );
+  }
+
+  @protected
+  WireSyncStatus sse_decode_wire_sync_status(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_startingBlockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_startingBlockNum = sse_decode_u_64(deserializer);
+    var var_currentBlockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_currentBlockNum = sse_decode_u_64(deserializer);
+    var var_highestBlockHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_highestBlockNum = sse_decode_u_64(deserializer);
+    return WireSyncStatus(
+      startingBlockHash: var_startingBlockHash,
+      startingBlockNum: var_startingBlockNum,
+      currentBlockHash: var_currentBlockHash,
+      currentBlockNum: var_currentBlockNum,
+      highestBlockHash: var_highestBlockHash,
+      highestBlockNum: var_highestBlockNum,
+    );
+  }
+
+  @protected
+  WireSyncStatusType sse_decode_wire_sync_status_type(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_sync_status_type_kind(deserializer);
+    var var_syncing = sse_decode_opt_box_autoadd_wire_sync_status(deserializer);
+    return WireSyncStatusType(kind: var_kind, syncing: var_syncing);
+  }
+
+  @protected
+  WireSyncStatusTypeKind sse_decode_wire_sync_status_type_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireSyncStatusTypeKind.values[inner];
+  }
+
+  @protected
+  WireTraceBlockTransactionsResult
+  sse_decode_wire_trace_block_transactions_result(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_trace_block_transactions_result_kind(
+      deserializer,
+    );
+    var var_traces = sse_decode_opt_list_wire_transaction_trace_with_hash(
+      deserializer,
+    );
+    var var_tracesWithInitialReads =
+        sse_decode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+          deserializer,
+        );
+    return WireTraceBlockTransactionsResult(
+      kind: var_kind,
+      traces: var_traces,
+      tracesWithInitialReads: var_tracesWithInitialReads,
+    );
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultKind
+  sse_decode_wire_trace_block_transactions_result_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTraceBlockTransactionsResultKind.values[inner];
+  }
+
+  @protected
+  WireTraceBlockTransactionsResultTracesWithInitialReads
+  sse_decode_wire_trace_block_transactions_result_traces_with_initial_reads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_traces = sse_decode_list_wire_transaction_trace_with_hash(
+      deserializer,
+    );
+    var var_initialReads = sse_decode_wire_initial_reads(deserializer);
+    return WireTraceBlockTransactionsResultTracesWithInitialReads(
+      traces: var_traces,
+      initialReads: var_initialReads,
+    );
+  }
+
+  @protected
+  WireTraceUnavailableStatus sse_decode_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTraceUnavailableStatus.values[inner];
+  }
+
+  @protected
+  WireTransaction sse_decode_wire_transaction(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_transaction_kind(deserializer);
+    var var_invoke = sse_decode_opt_box_autoadd_wire_invoke_transaction(
+      deserializer,
+    );
+    var var_l1Handler = sse_decode_opt_box_autoadd_wire_l_1_handler_transaction(
+      deserializer,
+    );
+    var var_declare = sse_decode_opt_box_autoadd_wire_declare_transaction(
+      deserializer,
+    );
+    var var_deploy = sse_decode_opt_box_autoadd_wire_deploy_transaction(
+      deserializer,
+    );
+    var var_deployAccount =
+        sse_decode_opt_box_autoadd_wire_deploy_account_transaction(
+          deserializer,
+        );
+    return WireTransaction(
+      kind: var_kind,
+      invoke: var_invoke,
+      l1Handler: var_l1Handler,
+      declare: var_declare,
+      deploy: var_deploy,
+      deployAccount: var_deployAccount,
+    );
+  }
+
+  @protected
+  WireTransactionContent sse_decode_wire_transaction_content(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_transaction_content_kind(deserializer);
+    var var_invoke = sse_decode_opt_box_autoadd_wire_invoke_transaction_content(
+      deserializer,
+    );
+    var var_l1Handler =
+        sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+          deserializer,
+        );
+    var var_declare =
+        sse_decode_opt_box_autoadd_wire_declare_transaction_content(
+          deserializer,
+        );
+    var var_deploy = sse_decode_opt_box_autoadd_wire_deploy_transaction_content(
+      deserializer,
+    );
+    var var_deployAccount =
+        sse_decode_opt_box_autoadd_wire_deploy_account_transaction_content(
+          deserializer,
+        );
+    return WireTransactionContent(
+      kind: var_kind,
+      invoke: var_invoke,
+      l1Handler: var_l1Handler,
+      declare: var_declare,
+      deploy: var_deploy,
+      deployAccount: var_deployAccount,
+    );
+  }
+
+  @protected
+  WireTransactionContentKind sse_decode_wire_transaction_content_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTransactionContentKind.values[inner];
+  }
+
+  @protected
+  WireTransactionFinalityStatus sse_decode_wire_transaction_finality_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTransactionFinalityStatus.values[inner];
+  }
+
+  @protected
+  WireTransactionKind sse_decode_wire_transaction_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTransactionKind.values[inner];
+  }
+
+  @protected
+  WireTransactionReceipt sse_decode_wire_transaction_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_transaction_receipt_kind(deserializer);
+    var var_invoke = sse_decode_opt_box_autoadd_wire_invoke_transaction_receipt(
+      deserializer,
+    );
+    var var_l1Handler =
+        sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+          deserializer,
+        );
+    var var_declare =
+        sse_decode_opt_box_autoadd_wire_declare_transaction_receipt(
+          deserializer,
+        );
+    var var_deploy = sse_decode_opt_box_autoadd_wire_deploy_transaction_receipt(
+      deserializer,
+    );
+    var var_deployAccount =
+        sse_decode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+          deserializer,
+        );
+    return WireTransactionReceipt(
+      kind: var_kind,
+      invoke: var_invoke,
+      l1Handler: var_l1Handler,
+      declare: var_declare,
+      deploy: var_deploy,
+      deployAccount: var_deployAccount,
+    );
+  }
+
+  @protected
+  WireTransactionReceiptKind sse_decode_wire_transaction_receipt_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTransactionReceiptKind.values[inner];
+  }
+
+  @protected
+  WireTransactionReceiptWithBlockInfo
+  sse_decode_wire_transaction_receipt_with_block_info(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_receipt = sse_decode_wire_transaction_receipt(deserializer);
+    var var_block = sse_decode_wire_receipt_block(deserializer);
+    return WireTransactionReceiptWithBlockInfo(
+      receipt: var_receipt,
+      block: var_block,
+    );
+  }
+
+  @protected
+  WireTransactionStatus sse_decode_wire_transaction_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_transaction_status_kind(deserializer);
+    var var_preConfirmed = sse_decode_opt_box_autoadd_wire_execution_result(
+      deserializer,
+    );
+    var var_acceptedOnL2 = sse_decode_opt_box_autoadd_wire_execution_result(
+      deserializer,
+    );
+    var var_acceptedOnL1 = sse_decode_opt_box_autoadd_wire_execution_result(
+      deserializer,
+    );
+    return WireTransactionStatus(
+      kind: var_kind,
+      preConfirmed: var_preConfirmed,
+      acceptedOnL2: var_acceptedOnL2,
+      acceptedOnL1: var_acceptedOnL1,
+    );
+  }
+
+  @protected
+  WireTransactionStatusKind sse_decode_wire_transaction_status_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTransactionStatusKind.values[inner];
+  }
+
+  @protected
+  WireTransactionTrace sse_decode_wire_transaction_trace(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_wire_transaction_trace_kind(deserializer);
+    var var_invoke = sse_decode_opt_box_autoadd_wire_invoke_transaction_trace(
+      deserializer,
+    );
+    var var_deployAccount =
+        sse_decode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+          deserializer,
+        );
+    var var_l1Handler =
+        sse_decode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+          deserializer,
+        );
+    var var_declare = sse_decode_opt_box_autoadd_wire_declare_transaction_trace(
+      deserializer,
+    );
+    return WireTransactionTrace(
+      kind: var_kind,
+      invoke: var_invoke,
+      deployAccount: var_deployAccount,
+      l1Handler: var_l1Handler,
+      declare: var_declare,
+    );
+  }
+
+  @protected
+  WireTransactionTraceKind sse_decode_wire_transaction_trace_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireTransactionTraceKind.values[inner];
+  }
+
+  @protected
+  WireTransactionTraceWithHash sse_decode_wire_transaction_trace_with_hash(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactionHash = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_traceRoot = sse_decode_wire_transaction_trace(deserializer);
+    return WireTransactionTraceWithHash(
+      transactionHash: var_transactionHash,
+      traceRoot: var_traceRoot,
+    );
+  }
+
+  @protected
+  WireTransactionWithReceipt sse_decode_wire_transaction_with_receipt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transaction = sse_decode_wire_transaction_content(deserializer);
+    var var_receipt = sse_decode_wire_transaction_receipt(deserializer);
+    return WireTransactionWithReceipt(
+      transaction: var_transaction,
+      receipt: var_receipt,
     );
   }
 
@@ -1125,6 +12923,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as NativeHeadsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    NativeHttpProvider self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeHttpProviderImpl).frbInternalSseEncode(move: true),
       serializer,
     );
   }
@@ -1170,6 +12981,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    NativeHttpProvider self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeHttpProviderImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeSession(
     NativeSession self,
     SseSerializer serializer,
@@ -1203,6 +13027,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as NativeHeadsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    NativeHttpProvider self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeHttpProviderImpl).frbInternalSseEncode(move: null),
       serializer,
     );
   }
@@ -1263,9 +13100,348 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_box_autoadd_i_32(int self, SseSerializer serializer) {
+  void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self, serializer);
+    sse_encode_u_16(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_u_64(BigInt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_binary_node(
+    WireBinaryNode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_binary_node(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_id(
+    WireBlockId self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_id(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_with_receipts(
+    WireBlockWithReceipts self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_with_receipts(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_with_tx_hashes(
+    WireBlockWithTxHashes self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_with_tx_hashes(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_block_with_txs(
+    WireBlockWithTxs self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_with_txs(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_compressed_legacy_contract_class(
+    WireCompressedLegacyContractClass self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_compressed_legacy_contract_class(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction(
+    WireDeclareTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_content(
+    WireDeclareTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_receipt(
+    WireDeclareTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_receipt(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_trace(
+    WireDeclareTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_trace(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_0(
+    WireDeclareTransactionV0 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_0(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_0_content(
+    WireDeclareTransactionV0Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_0_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_1(
+    WireDeclareTransactionV1 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_1(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_1_content(
+    WireDeclareTransactionV1Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_1_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_2(
+    WireDeclareTransactionV2 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_2(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_2_content(
+    WireDeclareTransactionV2Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_2_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_3(
+    WireDeclareTransactionV3 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_3(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_declare_transaction_v_3_content(
+    WireDeclareTransactionV3Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_v_3_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction(
+    WireDeployAccountTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_content(
+    WireDeployAccountTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_receipt(
+    WireDeployAccountTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_receipt(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_trace(
+    WireDeployAccountTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_trace(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_1(
+    WireDeployAccountTransactionV1 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_v_1(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    WireDeployAccountTransactionV1Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_v_1_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_3(
+    WireDeployAccountTransactionV3 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_v_3(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    WireDeployAccountTransactionV3Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_v_3_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_transaction(
+    WireDeployTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_transaction(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_transaction_content(
+    WireDeployTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_transaction_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_transaction_receipt(
+    WireDeployTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_transaction_receipt(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_edge_node(
+    WireEdgeNode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_edge_node(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_event_query(
+    WireEventQuery self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_event_query(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_execution_result(
+    WireExecutionResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_execution_result(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_execution_result_reverted(
+    WireExecutionResultReverted self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_execution_result_reverted(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_flattened_sierra_class(
+    WireFlattenedSierraClass self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_flattened_sierra_class(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_function_call(
+    WireFunctionCall self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_function_call(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_function_invocation(
+    WireFunctionInvocation self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_function_invocation(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_function_state_mutability(
+    WireFunctionStateMutability self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_function_state_mutability(self, serializer);
   }
 
   @protected
@@ -1275,6 +13451,289 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_wire_header(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_http_options(
+    WireHttpOptions self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_http_options(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction(
+    WireInvokeTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_content(
+    WireInvokeTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_receipt(
+    WireInvokeTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_receipt(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_trace(
+    WireInvokeTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_trace(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_0(
+    WireInvokeTransactionV0 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_v_0(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_0_content(
+    WireInvokeTransactionV0Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_v_0_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_1(
+    WireInvokeTransactionV1 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_v_1(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_1_content(
+    WireInvokeTransactionV1Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_v_1_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_3(
+    WireInvokeTransactionV3 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_v_3(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_invoke_transaction_v_3_content(
+    WireInvokeTransactionV3Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_v_3_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction(
+    WireL1HandlerTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_l_1_handler_transaction(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction_content(
+    WireL1HandlerTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_l_1_handler_transaction_content(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction_receipt(
+    WireL1HandlerTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_l_1_handler_transaction_receipt(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_l_1_handler_transaction_trace(
+    WireL1HandlerTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_l_1_handler_transaction_trace(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_legacy_event_abi_entry(
+    WireLegacyEventAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_event_abi_entry(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_legacy_function_abi_entry(
+    WireLegacyFunctionAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_function_abi_entry(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_legacy_struct_abi_entry(
+    WireLegacyStructAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_struct_abi_entry(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    WirePreConfirmedBlockWithReceipts self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_pre_confirmed_block_with_receipts(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    WirePreConfirmedBlockWithTxHashes self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_pre_confirmed_block_with_tx_hashes(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_block_with_txs(
+    WirePreConfirmedBlockWithTxs self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_pre_confirmed_block_with_txs(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_pre_confirmed_state_update(
+    WirePreConfirmedStateUpdate self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_pre_confirmed_state_update(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_receipt_block_block(
+    WireReceiptBlockBlock self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_receipt_block_block(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_receipt_block_pre_confirmed(
+    WireReceiptBlockPreConfirmed self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_receipt_block_pre_confirmed(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_reverted_invocation(
+    WireRevertedInvocation self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_reverted_invocation(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_state_diff(
+    WireStateDiff self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_state_diff(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_state_update(
+    WireStateUpdate self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_state_update(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_storage_result(
+    WireStorageResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_storage_result(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_sync_status(
+    WireSyncStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_sync_status(self, serializer);
+  }
+
+  @protected
+  void
+  sse_encode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    WireTraceBlockTransactionsResultTracesWithInitialReads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_trace_block_transactions_result_traces_with_initial_reads(
+      self,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_trace_unavailable_status(
+    WireTraceUnavailableStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_trace_unavailable_status(self, serializer);
   }
 
   @protected
@@ -1290,6 +13749,54 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_list_list_prim_u_8_strict(
+    List<List<Uint8List>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_list_prim_u_8_strict(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_prim_u_8_strict(
+    List<Uint8List> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_prim_u_8_strict(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_wire_merkle_proof_node(
+    List<List<WireMerkleProofNode>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_wire_merkle_proof_node(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_prim_u_8_loose(
+    List<int> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
+  }
+
+  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
     SseSerializer serializer,
@@ -1300,20 +13807,897 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_wire_contract_leaf_data(
+    List<WireContractLeafData> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_contract_leaf_data(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_contract_storage_diff_item(
+    List<WireContractStorageDiffItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_contract_storage_diff_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_declared_class_item(
+    List<WireDeclaredClassItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_declared_class_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_deployed_contract_item(
+    List<WireDeployedContractItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_deployed_contract_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_emitted_event(
+    List<WireEmittedEvent> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_emitted_event(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_event(
+    List<WireEvent> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_event(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_function_invocation(
+    List<WireFunctionInvocation> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_function_invocation(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_http_header(
+    List<WireHttpHeader> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_http_header(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_initial_reads_class_hash_entry(
+    List<WireInitialReadsClassHashEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_initial_reads_class_hash_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_initial_reads_declared_contract_entry(
+    List<WireInitialReadsDeclaredContractEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_initial_reads_declared_contract_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_initial_reads_nonce_entry(
+    List<WireInitialReadsNonceEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_initial_reads_nonce_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_initial_reads_storage_entry(
+    List<WireInitialReadsStorageEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_initial_reads_storage_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_legacy_contract_abi_entry(
+    List<WireLegacyContractAbiEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_legacy_contract_abi_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_legacy_contract_entry_point(
+    List<WireLegacyContractEntryPoint> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_legacy_contract_entry_point(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_legacy_struct_member(
+    List<WireLegacyStructMember> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_legacy_struct_member(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_legacy_typed_parameter(
+    List<WireLegacyTypedParameter> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_legacy_typed_parameter(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_merkle_proof_node(
+    List<WireMerkleProofNode> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_merkle_proof_node(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_message_status(
+    List<WireMessageStatus> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_message_status(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_migrated_compiled_class_item(
+    List<WireMigratedCompiledClassItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_migrated_compiled_class_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_msg_to_l_1(
+    List<WireMsgToL1> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_msg_to_l_1(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_nonce_update(
+    List<WireNonceUpdate> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_nonce_update(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_ordered_event(
+    List<WireOrderedEvent> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_ordered_event(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_ordered_message(
+    List<WireOrderedMessage> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_ordered_message(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_proof_storage_keys(
+    List<WireProofStorageKeys> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_proof_storage_keys(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_replaced_class_item(
+    List<WireReplacedClassItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_replaced_class_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_sierra_entry_point(
+    List<WireSierraEntryPoint> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_sierra_entry_point(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_storage_entry(
+    List<WireStorageEntry> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_storage_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_transaction(
+    List<WireTransaction> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_transaction(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_transaction_trace_with_hash(
+    List<WireTransactionTraceWithHash> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_transaction_trace_with_hash(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_transaction_with_receipt(
+    List<WireTransactionWithReceipt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_transaction_with_receipt(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_native_error(NativeError self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_fault_kind(self.kind, serializer);
     sse_encode_String(self.operation, serializer);
-    sse_encode_opt_box_autoadd_i_32(self.code, serializer);
+    sse_encode_opt_String(self.code, serializer);
+    sse_encode_opt_box_autoadd_u_16(self.httpStatus, serializer);
+    sse_encode_opt_String(self.rpcMessage, serializer);
+    sse_encode_opt_box_autoadd_wire_trace_unavailable_status(
+      self.traceStatus,
+      serializer,
+    );
   }
 
   @protected
-  void sse_encode_opt_box_autoadd_i_32(int? self, SseSerializer serializer) {
+  void sse_encode_opt_String(String? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
     if (self != null) {
-      sse_encode_box_autoadd_i_32(self, serializer);
+      sse_encode_String(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_16(int? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_u_16(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_64(BigInt? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_u_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_binary_node(
+    WireBinaryNode? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_binary_node(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_id(
+    WireBlockId? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_block_id(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_with_receipts(
+    WireBlockWithReceipts? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_block_with_receipts(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_with_tx_hashes(
+    WireBlockWithTxHashes? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_block_with_tx_hashes(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_block_with_txs(
+    WireBlockWithTxs? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_block_with_txs(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+    WireCompressedLegacyContractClass? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_compressed_legacy_contract_class(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction(
+    WireDeclareTransaction? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_content(
+    WireDeclareTransactionContent? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_content(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_receipt(
+    WireDeclareTransactionReceipt? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_receipt(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_trace(
+    WireDeclareTransactionTrace? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_trace(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_0(
+    WireDeclareTransactionV0? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_0(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+    WireDeclareTransactionV0Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_0_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_1(
+    WireDeclareTransactionV1? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_1(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+    WireDeclareTransactionV1Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_1_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_2(
+    WireDeclareTransactionV2? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_2(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+    WireDeclareTransactionV2Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_2_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_3(
+    WireDeclareTransactionV3? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_3(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+    WireDeclareTransactionV3Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_transaction_v_3_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction(
+    WireDeployAccountTransaction? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_content(
+    WireDeployAccountTransactionContent? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+    WireDeployAccountTransactionReceipt? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_receipt(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+    WireDeployAccountTransactionTrace? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_trace(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+    WireDeployAccountTransactionV1? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_v_1(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+    WireDeployAccountTransactionV1Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_v_1_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+    WireDeployAccountTransactionV3? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_v_3(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    WireDeployAccountTransactionV3Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_transaction(
+    WireDeployTransaction? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_transaction(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_transaction_content(
+    WireDeployTransactionContent? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_transaction_content(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_transaction_receipt(
+    WireDeployTransactionReceipt? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_transaction_receipt(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_edge_node(
+    WireEdgeNode? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_edge_node(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_execution_result(
+    WireExecutionResult? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_execution_result(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_execution_result_reverted(
+    WireExecutionResultReverted? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_execution_result_reverted(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_flattened_sierra_class(
+    WireFlattenedSierraClass? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_flattened_sierra_class(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_function_invocation(
+    WireFunctionInvocation? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_function_invocation(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_function_state_mutability(
+    WireFunctionStateMutability? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_function_state_mutability(self, serializer);
     }
   }
 
@@ -1331,9 +14715,575 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction(
+    WireInvokeTransaction? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_content(
+    WireInvokeTransactionContent? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_content(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_receipt(
+    WireInvokeTransactionReceipt? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_receipt(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_trace(
+    WireInvokeTransactionTrace? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_trace(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_0(
+    WireInvokeTransactionV0? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_v_0(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+    WireInvokeTransactionV0Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_v_0_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_1(
+    WireInvokeTransactionV1? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_v_1(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+    WireInvokeTransactionV1Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_v_1_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3(
+    WireInvokeTransactionV3? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_v_3(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+    WireInvokeTransactionV3Content? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_transaction_v_3_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction(
+    WireL1HandlerTransaction? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_l_1_handler_transaction(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+    WireL1HandlerTransactionContent? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_l_1_handler_transaction_content(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+    WireL1HandlerTransactionReceipt? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_l_1_handler_transaction_receipt(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+    WireL1HandlerTransactionTrace? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_l_1_handler_transaction_trace(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_legacy_event_abi_entry(
+    WireLegacyEventAbiEntry? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_legacy_event_abi_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_legacy_function_abi_entry(
+    WireLegacyFunctionAbiEntry? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_legacy_function_abi_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_legacy_struct_abi_entry(
+    WireLegacyStructAbiEntry? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_legacy_struct_abi_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+    WirePreConfirmedBlockWithReceipts? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_pre_confirmed_block_with_receipts(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+    WirePreConfirmedBlockWithTxHashes? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(
+    WirePreConfirmedBlockWithTxs? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_pre_confirmed_block_with_txs(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_pre_confirmed_state_update(
+    WirePreConfirmedStateUpdate? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_pre_confirmed_state_update(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_receipt_block_block(
+    WireReceiptBlockBlock? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_receipt_block_block(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+    WireReceiptBlockPreConfirmed? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_receipt_block_pre_confirmed(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_reverted_invocation(
+    WireRevertedInvocation? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_reverted_invocation(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_state_diff(
+    WireStateDiff? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_state_diff(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_state_update(
+    WireStateUpdate? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_state_update(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_storage_result(
+    WireStorageResult? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_storage_result(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_sync_status(
+    WireSyncStatus? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_sync_status(self, serializer);
+    }
+  }
+
+  @protected
+  void
+  sse_encode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+    WireTraceBlockTransactionsResultTracesWithInitialReads? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_trace_unavailable_status(
+    WireTraceUnavailableStatus? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_trace_unavailable_status(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_list_list_prim_u_8_strict(
+    List<List<Uint8List>>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_list_list_prim_u_8_strict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_list_prim_u_8_strict(
+    List<Uint8List>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_list_prim_u_8_strict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_prim_u_8_strict(
+    Uint8List? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_prim_u_8_strict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_class_hash_entry(
+    List<WireInitialReadsClassHashEntry>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_initial_reads_class_hash_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_declared_contract_entry(
+    List<WireInitialReadsDeclaredContractEntry>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_initial_reads_declared_contract_entry(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_nonce_entry(
+    List<WireInitialReadsNonceEntry>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_initial_reads_nonce_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_initial_reads_storage_entry(
+    List<WireInitialReadsStorageEntry>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_initial_reads_storage_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_legacy_contract_abi_entry(
+    List<WireLegacyContractAbiEntry>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_legacy_contract_abi_entry(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_migrated_compiled_class_item(
+    List<WireMigratedCompiledClassItem>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_migrated_compiled_class_item(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_wire_transaction_trace_with_hash(
+    List<WireTransactionTraceWithHash>? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_wire_transaction_trace_with_hash(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_socket_state(SocketState self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_u_16(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint16(self);
+  }
+
+  @protected
+  void sse_encode_u_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint32(self);
   }
 
   @protected
@@ -1360,12 +15310,2218 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_wire_binary_node(
+    WireBinaryNode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.left, serializer);
+    sse_encode_list_prim_u_8_strict(self.right, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_block_hash_and_number(
+    WireBlockHashAndNumber self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_block_id(WireBlockId self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_u_64(self.number, serializer);
+    sse_encode_opt_list_prim_u_8_strict(self.hash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_block_kind(
+    WireBlockKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_block_status(
+    WireBlockStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_block_with_receipts(
+    WireBlockWithReceipts self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_status(self.status, serializer);
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.parentHash, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+    sse_encode_list_prim_u_8_strict(self.newRoot, serializer);
+    sse_encode_u_64(self.timestamp, serializer);
+    sse_encode_list_prim_u_8_strict(self.sequencerAddress, serializer);
+    sse_encode_wire_resource_price(self.l1GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l2GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l1DataGasPrice, serializer);
+    sse_encode_wire_l_1_data_availability_mode(self.l1DaMode, serializer);
+    sse_encode_String(self.starknetVersion, serializer);
+    sse_encode_list_prim_u_8_strict(self.eventCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.transactionCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.receiptCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.stateDiffCommitment, serializer);
+    sse_encode_u_64(self.eventCount, serializer);
+    sse_encode_u_64(self.transactionCount, serializer);
+    sse_encode_u_64(self.stateDiffLength, serializer);
+    sse_encode_list_wire_transaction_with_receipt(
+      self.transactions,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_block_with_tx_hashes(
+    WireBlockWithTxHashes self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_status(self.status, serializer);
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.parentHash, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+    sse_encode_list_prim_u_8_strict(self.newRoot, serializer);
+    sse_encode_u_64(self.timestamp, serializer);
+    sse_encode_list_prim_u_8_strict(self.sequencerAddress, serializer);
+    sse_encode_wire_resource_price(self.l1GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l2GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l1DataGasPrice, serializer);
+    sse_encode_wire_l_1_data_availability_mode(self.l1DaMode, serializer);
+    sse_encode_String(self.starknetVersion, serializer);
+    sse_encode_list_prim_u_8_strict(self.eventCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.transactionCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.receiptCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.stateDiffCommitment, serializer);
+    sse_encode_u_64(self.eventCount, serializer);
+    sse_encode_u_64(self.transactionCount, serializer);
+    sse_encode_u_64(self.stateDiffLength, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.transactions, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_block_with_txs(
+    WireBlockWithTxs self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_block_status(self.status, serializer);
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.parentHash, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+    sse_encode_list_prim_u_8_strict(self.newRoot, serializer);
+    sse_encode_u_64(self.timestamp, serializer);
+    sse_encode_list_prim_u_8_strict(self.sequencerAddress, serializer);
+    sse_encode_wire_resource_price(self.l1GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l2GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l1DataGasPrice, serializer);
+    sse_encode_wire_l_1_data_availability_mode(self.l1DaMode, serializer);
+    sse_encode_String(self.starknetVersion, serializer);
+    sse_encode_list_prim_u_8_strict(self.eventCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.transactionCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.receiptCommitment, serializer);
+    sse_encode_list_prim_u_8_strict(self.stateDiffCommitment, serializer);
+    sse_encode_u_64(self.eventCount, serializer);
+    sse_encode_u_64(self.transactionCount, serializer);
+    sse_encode_u_64(self.stateDiffLength, serializer);
+    sse_encode_list_wire_transaction(self.transactions, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_call_type(WireCallType self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_compressed_legacy_contract_class(
+    WireCompressedLegacyContractClass self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.program, serializer);
+    sse_encode_wire_legacy_entry_points_by_type(
+      self.entryPointsByType,
+      serializer,
+    );
+    sse_encode_opt_list_wire_legacy_contract_abi_entry(self.abi, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_contract_class(
+    WireContractClass self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_contract_class_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_flattened_sierra_class(
+      self.sierra,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_compressed_legacy_contract_class(
+      self.legacy,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_contract_class_kind(
+    WireContractClassKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_contract_leaf_data(
+    WireContractLeafData self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_opt_list_prim_u_8_strict(self.storageRoot, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_contract_storage_diff_item(
+    WireContractStorageDiffItem self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.address, serializer);
+    sse_encode_list_wire_storage_entry(self.storageEntries, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_contracts_proof(
+    WireContractsProof self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_merkle_proof_node(self.nodes, serializer);
+    sse_encode_list_wire_contract_leaf_data(
+      self.contractLeavesData,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_data_availability_mode(
+    WireDataAvailabilityMode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction(
+    WireDeclareTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_0(
+      self.v0,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_1(
+      self.v1,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_2(
+      self.v2,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_3(
+      self.v3,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_content(
+    WireDeclareTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_declare_transaction_content_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_0_content(
+      self.v0,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_1_content(
+      self.v1,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_2_content(
+      self.v2,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_v_3_content(
+      self.v3,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_content_kind(
+    WireDeclareTransactionContentKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_kind(
+    WireDeclareTransactionKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_receipt(
+    WireDeclareTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_fee_payment(self.actualFee, serializer);
+    sse_encode_wire_transaction_finality_status(
+      self.finalityStatus,
+      serializer,
+    );
+    sse_encode_list_wire_msg_to_l_1(self.messagesSent, serializer);
+    sse_encode_list_wire_event(self.events, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+    sse_encode_wire_execution_result(self.executionResult, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_trace(
+    WireDeclareTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.validateInvocation,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.feeTransferInvocation,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_state_diff(self.stateDiff, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_0(
+    WireDeclareTransactionV0 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_0_content(
+    WireDeclareTransactionV0Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_1(
+    WireDeclareTransactionV1 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_1_content(
+    WireDeclareTransactionV1Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_2(
+    WireDeclareTransactionV2 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.compiledClassHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_2_content(
+    WireDeclareTransactionV2Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.compiledClassHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_3(
+    WireDeclareTransactionV3 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.compiledClassHash, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_wire_resource_bounds_mapping(self.resourceBounds, serializer);
+    sse_encode_u_64(self.tip, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.paymasterData, serializer);
+    sse_encode_list_list_prim_u_8_strict(
+      self.accountDeploymentData,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.nonceDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.feeDataAvailabilityMode,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_declare_transaction_v_3_content(
+    WireDeclareTransactionV3Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.compiledClassHash, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_wire_resource_bounds_mapping(self.resourceBounds, serializer);
+    sse_encode_u_64(self.tip, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.paymasterData, serializer);
+    sse_encode_list_list_prim_u_8_strict(
+      self.accountDeploymentData,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.nonceDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.feeDataAvailabilityMode,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_declared_class_item(
+    WireDeclaredClassItem self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.compiledClassHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction(
+    WireDeployAccountTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_1(
+      self.v1,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3(
+      self.v3,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_content(
+    WireDeployAccountTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_deploy_account_transaction_content_kind(
+      self.kind,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_1_content(
+      self.v1,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+      self.v3,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_content_kind(
+    WireDeployAccountTransactionContentKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_kind(
+    WireDeployAccountTransactionKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_receipt(
+    WireDeployAccountTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_fee_payment(self.actualFee, serializer);
+    sse_encode_wire_transaction_finality_status(
+      self.finalityStatus,
+      serializer,
+    );
+    sse_encode_list_wire_msg_to_l_1(self.messagesSent, serializer);
+    sse_encode_list_wire_event(self.events, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+    sse_encode_wire_execution_result(self.executionResult, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_trace(
+    WireDeployAccountTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.validateInvocation,
+      serializer,
+    );
+    sse_encode_wire_function_invocation(self.constructorInvocation, serializer);
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.feeTransferInvocation,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_state_diff(self.stateDiff, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_1(
+    WireDeployAccountTransactionV1 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddressSalt, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.constructorCalldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_1_content(
+    WireDeployAccountTransactionV1Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddressSalt, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.constructorCalldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_3(
+    WireDeployAccountTransactionV3 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddressSalt, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.constructorCalldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_wire_resource_bounds_mapping(self.resourceBounds, serializer);
+    sse_encode_u_64(self.tip, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.paymasterData, serializer);
+    sse_encode_wire_data_availability_mode(
+      self.nonceDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.feeDataAvailabilityMode,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_deploy_account_transaction_v_3_content(
+    WireDeployAccountTransactionV3Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddressSalt, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.constructorCalldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_wire_resource_bounds_mapping(self.resourceBounds, serializer);
+    sse_encode_u_64(self.tip, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.paymasterData, serializer);
+    sse_encode_wire_data_availability_mode(
+      self.nonceDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.feeDataAvailabilityMode,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_deploy_transaction(
+    WireDeployTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.version, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddressSalt, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.constructorCalldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_transaction_content(
+    WireDeployTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.version, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddressSalt, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.constructorCalldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deploy_transaction_receipt(
+    WireDeployTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_fee_payment(self.actualFee, serializer);
+    sse_encode_wire_transaction_finality_status(
+      self.finalityStatus,
+      serializer,
+    );
+    sse_encode_list_wire_msg_to_l_1(self.messagesSent, serializer);
+    sse_encode_list_wire_event(self.events, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+    sse_encode_wire_execution_result(self.executionResult, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_deployed_contract_item(
+    WireDeployedContractItem self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.address, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_edge_node(WireEdgeNode self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.path, serializer);
+    sse_encode_u_64(self.length, serializer);
+    sse_encode_list_prim_u_8_strict(self.child, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_emitted_event(
+    WireEmittedEvent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.fromAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.keys, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.data, serializer);
+    sse_encode_opt_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_opt_box_autoadd_u_64(self.blockNumber, serializer);
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_u_64(self.transactionIndex, serializer);
+    sse_encode_u_64(self.eventIndex, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_entry_point_type(
+    WireEntryPointType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_entry_points_by_type(
+    WireEntryPointsByType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_sierra_entry_point(self.constructor, serializer);
+    sse_encode_list_wire_sierra_entry_point(self.external_, serializer);
+    sse_encode_list_wire_sierra_entry_point(self.l1Handler, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_event(WireEvent self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.fromAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.keys, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.data, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_event_query(
+    WireEventQuery self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_wire_block_id(self.fromBlock, serializer);
+    sse_encode_opt_box_autoadd_wire_block_id(self.toBlock, serializer);
+    sse_encode_opt_list_list_prim_u_8_strict(self.addresses, serializer);
+    sse_encode_opt_list_list_list_prim_u_8_strict(self.keys, serializer);
+    sse_encode_opt_String(self.continuationToken, serializer);
+    sse_encode_u_32(self.chunkSize, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_events_page(
+    WireEventsPage self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_emitted_event(self.events, serializer);
+    sse_encode_opt_String(self.continuationToken, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_execute_invocation(
+    WireExecuteInvocation self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_execute_invocation_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.success,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_reverted_invocation(
+      self.reverted,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_execute_invocation_kind(
+    WireExecuteInvocationKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_execution_resources(
+    WireExecutionResources self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.l1Gas, serializer);
+    sse_encode_u_64(self.l1DataGas, serializer);
+    sse_encode_u_64(self.l2Gas, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_execution_result(
+    WireExecutionResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_execution_result_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_execution_result_reverted(
+      self.reverted,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_execution_result_kind(
+    WireExecutionResultKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_execution_result_reverted(
+    WireExecutionResultReverted self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.reason, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_fee_payment(
+    WireFeePayment self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.amount, serializer);
+    sse_encode_wire_price_unit(self.unit, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_flattened_sierra_class(
+    WireFlattenedSierraClass self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_list_prim_u_8_strict(self.sierraProgram, serializer);
+    sse_encode_String(self.contractClassVersion, serializer);
+    sse_encode_wire_entry_points_by_type(self.entryPointsByType, serializer);
+    sse_encode_String(self.abi, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_function_call(
+    WireFunctionCall self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.address, serializer);
+    sse_encode_list_prim_u_8_strict(self.selector, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_function_invocation(
+    WireFunctionInvocation self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.entryPointSelector, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.callerAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_wire_entry_point_type(self.entryPointType, serializer);
+    sse_encode_wire_call_type(self.callType, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.result, serializer);
+    sse_encode_list_wire_function_invocation(self.calls, serializer);
+    sse_encode_list_wire_ordered_event(self.events, serializer);
+    sse_encode_list_wire_ordered_message(self.messages, serializer);
+    sse_encode_wire_inner_call_execution_resources(
+      self.executionResources,
+      serializer,
+    );
+    sse_encode_bool(self.isReverted, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_function_state_mutability(
+    WireFunctionStateMutability self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_get_storage_at_result(
+    WireGetStorageAtResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_get_storage_at_result_kind(self.kind, serializer);
+    sse_encode_opt_list_prim_u_8_strict(self.value, serializer);
+    sse_encode_opt_box_autoadd_wire_storage_result(
+      self.valueWithMetadata,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_get_storage_at_result_kind(
+    WireGetStorageAtResultKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_global_roots(
+    WireGlobalRoots self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractsTreeRoot, serializer);
+    sse_encode_list_prim_u_8_strict(self.classesTreeRoot, serializer);
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+  }
+
+  @protected
   void sse_encode_wire_header(WireHeader self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_64(self.number, serializer);
     sse_encode_u_64(self.timestamp, serializer);
     sse_encode_list_prim_u_8_strict(self.hash, serializer);
     sse_encode_list_prim_u_8_strict(self.parent, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_http_header(
+    WireHttpHeader self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.value, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_http_options(
+    WireHttpOptions self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.endpoint, serializer);
+    sse_encode_bool(self.allowLocalHttp, serializer);
+    sse_encode_u_32(self.requestTimeoutMs, serializer);
+    sse_encode_u_32(self.connectTimeoutMs, serializer);
+    sse_encode_u_32(self.maxResponseBytes, serializer);
+    sse_encode_u_8(self.maxAttempts, serializer);
+    sse_encode_list_wire_http_header(self.headers, serializer);
+    sse_encode_String(self.userAgent, serializer);
+    sse_encode_bool(self.verifyVersion, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_initial_reads(
+    WireInitialReads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_list_wire_initial_reads_storage_entry(
+      self.storage,
+      serializer,
+    );
+    sse_encode_opt_list_wire_initial_reads_nonce_entry(self.nonces, serializer);
+    sse_encode_opt_list_wire_initial_reads_class_hash_entry(
+      self.classHashes,
+      serializer,
+    );
+    sse_encode_opt_list_wire_initial_reads_declared_contract_entry(
+      self.declaredContracts,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_initial_reads_class_hash_entry(
+    WireInitialReadsClassHashEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_initial_reads_declared_contract_entry(
+    WireInitialReadsDeclaredContractEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_bool(self.isDeclared, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_initial_reads_nonce_entry(
+    WireInitialReadsNonceEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_initial_reads_storage_entry(
+    WireInitialReadsStorageEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_String(self.key, serializer);
+    sse_encode_list_prim_u_8_strict(self.value, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_inner_call_execution_resources(
+    WireInnerCallExecutionResources self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.l1Gas, serializer);
+    sse_encode_u_64(self.l2Gas, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction(
+    WireInvokeTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_v_0(self.v0, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_v_1(self.v1, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3(self.v3, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_content(
+    WireInvokeTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_invoke_transaction_content_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_v_0_content(
+      self.v0,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_v_1_content(
+      self.v1,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+      self.v3,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_content_kind(
+    WireInvokeTransactionContentKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_kind(
+    WireInvokeTransactionKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_receipt(
+    WireInvokeTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_fee_payment(self.actualFee, serializer);
+    sse_encode_wire_transaction_finality_status(
+      self.finalityStatus,
+      serializer,
+    );
+    sse_encode_list_wire_msg_to_l_1(self.messagesSent, serializer);
+    sse_encode_list_wire_event(self.events, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+    sse_encode_wire_execution_result(self.executionResult, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_trace(
+    WireInvokeTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.validateInvocation,
+      serializer,
+    );
+    sse_encode_wire_execute_invocation(self.executeInvocation, serializer);
+    sse_encode_opt_box_autoadd_wire_function_invocation(
+      self.feeTransferInvocation,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_state_diff(self.stateDiff, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_0(
+    WireInvokeTransactionV0 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.entryPointSelector, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_0_content(
+    WireInvokeTransactionV0Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.entryPointSelector, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_1(
+    WireInvokeTransactionV1 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_1_content(
+    WireInvokeTransactionV1Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxFee, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_3(
+    WireInvokeTransactionV3 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_wire_resource_bounds_mapping(self.resourceBounds, serializer);
+    sse_encode_u_64(self.tip, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.paymasterData, serializer);
+    sse_encode_list_list_prim_u_8_strict(
+      self.accountDeploymentData,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.nonceDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.feeDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_opt_list_list_prim_u_8_strict(self.proofFacts, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_invoke_transaction_v_3_content(
+    WireInvokeTransactionV3Content self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.senderAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.signature, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+    sse_encode_wire_resource_bounds_mapping(self.resourceBounds, serializer);
+    sse_encode_u_64(self.tip, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.paymasterData, serializer);
+    sse_encode_list_list_prim_u_8_strict(
+      self.accountDeploymentData,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.nonceDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_wire_data_availability_mode(
+      self.feeDataAvailabilityMode,
+      serializer,
+    );
+    sse_encode_opt_list_list_prim_u_8_strict(self.proofFacts, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_l_1_data_availability_mode(
+    WireL1DataAvailabilityMode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction(
+    WireL1HandlerTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.version, serializer);
+    sse_encode_u_64(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.entryPointSelector, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction_content(
+    WireL1HandlerTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.version, serializer);
+    sse_encode_u_64(self.nonce, serializer);
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.entryPointSelector, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.calldata, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction_receipt(
+    WireL1HandlerTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.messageHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_fee_payment(self.actualFee, serializer);
+    sse_encode_wire_transaction_finality_status(
+      self.finalityStatus,
+      serializer,
+    );
+    sse_encode_list_wire_msg_to_l_1(self.messagesSent, serializer);
+    sse_encode_list_wire_event(self.events, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+    sse_encode_wire_execution_result(self.executionResult, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_l_1_handler_transaction_trace(
+    WireL1HandlerTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_execute_invocation(self.functionInvocation, serializer);
+    sse_encode_opt_box_autoadd_wire_state_diff(self.stateDiff, serializer);
+    sse_encode_wire_execution_resources(self.executionResources, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_contract_abi_entry(
+    WireLegacyContractAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_contract_abi_entry_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_legacy_function_abi_entry(
+      self.function,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_legacy_event_abi_entry(
+      self.event,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_legacy_struct_abi_entry(
+      self.entryStruct,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_legacy_contract_abi_entry_kind(
+    WireLegacyContractAbiEntryKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_contract_entry_point(
+    WireLegacyContractEntryPoint self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.offset, serializer);
+    sse_encode_list_prim_u_8_strict(self.selector, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_entry_points_by_type(
+    WireLegacyEntryPointsByType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_legacy_contract_entry_point(
+      self.constructor,
+      serializer,
+    );
+    sse_encode_list_wire_legacy_contract_entry_point(
+      self.external_,
+      serializer,
+    );
+    sse_encode_list_wire_legacy_contract_entry_point(
+      self.l1Handler,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_legacy_event_abi_entry(
+    WireLegacyEventAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_event_abi_type(self.abiType, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_list_wire_legacy_typed_parameter(self.keys, serializer);
+    sse_encode_list_wire_legacy_typed_parameter(self.data, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_event_abi_type(
+    WireLegacyEventAbiType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_function_abi_entry(
+    WireLegacyFunctionAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_function_abi_type(self.abiType, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_list_wire_legacy_typed_parameter(self.inputs, serializer);
+    sse_encode_list_wire_legacy_typed_parameter(self.outputs, serializer);
+    sse_encode_opt_box_autoadd_wire_function_state_mutability(
+      self.stateMutability,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_legacy_function_abi_type(
+    WireLegacyFunctionAbiType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_struct_abi_entry(
+    WireLegacyStructAbiEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_legacy_struct_abi_type(self.abiType, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_u_64(self.size, serializer);
+    sse_encode_list_wire_legacy_struct_member(self.members, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_struct_abi_type(
+    WireLegacyStructAbiType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_struct_member(
+    WireLegacyStructMember self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.abiType, serializer);
+    sse_encode_u_64(self.offset, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_legacy_typed_parameter(
+    WireLegacyTypedParameter self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.abiType, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_receipts(
+    WireMaybePreConfirmedBlockWithReceipts self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+      self.kind,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_block_with_receipts(self.block, serializer);
+    sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_receipts(
+      self.preConfirmedBlock,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_receipts_kind(
+    WireMaybePreConfirmedBlockWithReceiptsKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_tx_hashes(
+    WireMaybePreConfirmedBlockWithTxHashes self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+      self.kind,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_block_with_tx_hashes(
+      self.block,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_tx_hashes(
+      self.preConfirmedBlock,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_tx_hashes_kind(
+    WireMaybePreConfirmedBlockWithTxHashesKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_txs(
+    WireMaybePreConfirmedBlockWithTxs self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_maybe_pre_confirmed_block_with_txs_kind(
+      self.kind,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_block_with_txs(self.block, serializer);
+    sse_encode_opt_box_autoadd_wire_pre_confirmed_block_with_txs(
+      self.preConfirmedBlock,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_block_with_txs_kind(
+    WireMaybePreConfirmedBlockWithTxsKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_state_update(
+    WireMaybePreConfirmedStateUpdate self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_maybe_pre_confirmed_state_update_kind(
+      self.kind,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_state_update(self.update, serializer);
+    sse_encode_opt_box_autoadd_wire_pre_confirmed_state_update(
+      self.preConfirmedUpdate,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_maybe_pre_confirmed_state_update_kind(
+    WireMaybePreConfirmedStateUpdateKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_merkle_node(
+    WireMerkleNode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_merkle_node_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_binary_node(self.binaryNode, serializer);
+    sse_encode_opt_box_autoadd_wire_edge_node(self.edgeNode, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_merkle_node_kind(
+    WireMerkleNodeKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_merkle_proof_node(
+    WireMerkleProofNode self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.hash, serializer);
+    sse_encode_wire_merkle_node(self.node, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_message_status(
+    WireMessageStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_transaction_finality_status(
+      self.finalityStatus,
+      serializer,
+    );
+    sse_encode_wire_execution_result(self.executionResult, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_migrated_compiled_class_item(
+    WireMigratedCompiledClassItem self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.compiledClassHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_msg_to_l_1(WireMsgToL1 self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.fromAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.toAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.payload, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_nonce_update(
+    WireNonceUpdate self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.nonce, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_ordered_event(
+    WireOrderedEvent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.order, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.keys, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.data, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_ordered_message(
+    WireOrderedMessage self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.order, serializer);
+    sse_encode_list_prim_u_8_strict(self.fromAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.toAddress, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.payload, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_pre_confirmed_block_with_receipts(
+    WirePreConfirmedBlockWithReceipts self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_transaction_with_receipt(
+      self.transactions,
+      serializer,
+    );
+    sse_encode_u_64(self.blockNumber, serializer);
+    sse_encode_u_64(self.timestamp, serializer);
+    sse_encode_list_prim_u_8_strict(self.sequencerAddress, serializer);
+    sse_encode_wire_resource_price(self.l1GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l2GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l1DataGasPrice, serializer);
+    sse_encode_wire_l_1_data_availability_mode(self.l1DaMode, serializer);
+    sse_encode_String(self.starknetVersion, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_pre_confirmed_block_with_tx_hashes(
+    WirePreConfirmedBlockWithTxHashes self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_list_prim_u_8_strict(self.transactions, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+    sse_encode_u_64(self.timestamp, serializer);
+    sse_encode_list_prim_u_8_strict(self.sequencerAddress, serializer);
+    sse_encode_wire_resource_price(self.l1GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l2GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l1DataGasPrice, serializer);
+    sse_encode_wire_l_1_data_availability_mode(self.l1DaMode, serializer);
+    sse_encode_String(self.starknetVersion, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_pre_confirmed_block_with_txs(
+    WirePreConfirmedBlockWithTxs self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_transaction(self.transactions, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+    sse_encode_u_64(self.timestamp, serializer);
+    sse_encode_list_prim_u_8_strict(self.sequencerAddress, serializer);
+    sse_encode_wire_resource_price(self.l1GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l2GasPrice, serializer);
+    sse_encode_wire_resource_price(self.l1DataGasPrice, serializer);
+    sse_encode_wire_l_1_data_availability_mode(self.l1DaMode, serializer);
+    sse_encode_String(self.starknetVersion, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_pre_confirmed_state_update(
+    WirePreConfirmedStateUpdate self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_list_prim_u_8_strict(self.oldRoot, serializer);
+    sse_encode_wire_state_diff(self.stateDiff, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_price_unit(
+    WirePriceUnit self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_proof_storage_keys(
+    WireProofStorageKeys self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.address, serializer);
+    sse_encode_list_list_prim_u_8_strict(self.keys, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_receipt_block(
+    WireReceiptBlock self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_receipt_block_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_receipt_block_pre_confirmed(
+      self.preConfirmed,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_receipt_block_block(self.block, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_receipt_block_block(
+    WireReceiptBlockBlock self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_u_64(self.blockNumber, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_receipt_block_kind(
+    WireReceiptBlockKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_receipt_block_pre_confirmed(
+    WireReceiptBlockPreConfirmed self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.blockNumber, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_replaced_class_item(
+    WireReplacedClassItem self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.contractAddress, serializer);
+    sse_encode_list_prim_u_8_strict(self.classHash, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_resource_bounds(
+    WireResourceBounds self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.maxAmount, serializer);
+    sse_encode_list_prim_u_8_strict(self.maxPricePerUnit, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_resource_bounds_mapping(
+    WireResourceBoundsMapping self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_resource_bounds(self.l1Gas, serializer);
+    sse_encode_wire_resource_bounds(self.l1DataGas, serializer);
+    sse_encode_wire_resource_bounds(self.l2Gas, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_resource_price(
+    WireResourcePrice self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.priceInFri, serializer);
+    sse_encode_list_prim_u_8_strict(self.priceInWei, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_reverted_invocation(
+    WireRevertedInvocation self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.revertReason, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_sierra_entry_point(
+    WireSierraEntryPoint self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.selector, serializer);
+    sse_encode_u_64(self.functionIdx, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_state_diff(
+    WireStateDiff self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_contract_storage_diff_item(
+      self.storageDiffs,
+      serializer,
+    );
+    sse_encode_list_list_prim_u_8_strict(
+      self.deprecatedDeclaredClasses,
+      serializer,
+    );
+    sse_encode_list_wire_declared_class_item(self.declaredClasses, serializer);
+    sse_encode_opt_list_wire_migrated_compiled_class_item(
+      self.migratedCompiledClasses,
+      serializer,
+    );
+    sse_encode_list_wire_deployed_contract_item(
+      self.deployedContracts,
+      serializer,
+    );
+    sse_encode_list_wire_replaced_class_item(self.replacedClasses, serializer);
+    sse_encode_list_wire_nonce_update(self.nonces, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_state_update(
+    WireStateUpdate self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.blockHash, serializer);
+    sse_encode_list_prim_u_8_strict(self.oldRoot, serializer);
+    sse_encode_list_prim_u_8_strict(self.newRoot, serializer);
+    sse_encode_wire_state_diff(self.stateDiff, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_storage_entry(
+    WireStorageEntry self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.key, serializer);
+    sse_encode_list_prim_u_8_strict(self.value, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_storage_proof(
+    WireStorageProof self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_merkle_proof_node(self.classesProof, serializer);
+    sse_encode_wire_contracts_proof(self.contractsProof, serializer);
+    sse_encode_list_list_wire_merkle_proof_node(
+      self.contractsStorageProofs,
+      serializer,
+    );
+    sse_encode_wire_global_roots(self.globalRoots, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_storage_result(
+    WireStorageResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.value, serializer);
+    sse_encode_u_64(self.lastUpdateBlock, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_sync_status(
+    WireSyncStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.startingBlockHash, serializer);
+    sse_encode_u_64(self.startingBlockNum, serializer);
+    sse_encode_list_prim_u_8_strict(self.currentBlockHash, serializer);
+    sse_encode_u_64(self.currentBlockNum, serializer);
+    sse_encode_list_prim_u_8_strict(self.highestBlockHash, serializer);
+    sse_encode_u_64(self.highestBlockNum, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_sync_status_type(
+    WireSyncStatusType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_sync_status_type_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_sync_status(self.syncing, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_sync_status_type_kind(
+    WireSyncStatusTypeKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_trace_block_transactions_result(
+    WireTraceBlockTransactionsResult self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_trace_block_transactions_result_kind(self.kind, serializer);
+    sse_encode_opt_list_wire_transaction_trace_with_hash(
+      self.traces,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_trace_block_transactions_result_traces_with_initial_reads(
+      self.tracesWithInitialReads,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_trace_block_transactions_result_kind(
+    WireTraceBlockTransactionsResultKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void
+  sse_encode_wire_trace_block_transactions_result_traces_with_initial_reads(
+    WireTraceBlockTransactionsResultTracesWithInitialReads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_transaction_trace_with_hash(self.traces, serializer);
+    sse_encode_wire_initial_reads(self.initialReads, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_trace_unavailable_status(
+    WireTraceUnavailableStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction(
+    WireTransaction self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction(self.invoke, serializer);
+    sse_encode_opt_box_autoadd_wire_l_1_handler_transaction(
+      self.l1Handler,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction(
+      self.declare,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_transaction(self.deploy, serializer);
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction(
+      self.deployAccount,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_transaction_content(
+    WireTransactionContent self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_content_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_content(
+      self.invoke,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_content(
+      self.l1Handler,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_content(
+      self.declare,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_transaction_content(
+      self.deploy,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_content(
+      self.deployAccount,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_transaction_content_kind(
+    WireTransactionContentKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_finality_status(
+    WireTransactionFinalityStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_kind(
+    WireTransactionKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_receipt(
+    WireTransactionReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_receipt_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_receipt(
+      self.invoke,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_receipt(
+      self.l1Handler,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_receipt(
+      self.declare,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_transaction_receipt(
+      self.deploy,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_receipt(
+      self.deployAccount,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_transaction_receipt_kind(
+    WireTransactionReceiptKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_receipt_with_block_info(
+    WireTransactionReceiptWithBlockInfo self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_receipt(self.receipt, serializer);
+    sse_encode_wire_receipt_block(self.block, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_status(
+    WireTransactionStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_status_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_execution_result(
+      self.preConfirmed,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_execution_result(
+      self.acceptedOnL2,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_execution_result(
+      self.acceptedOnL1,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_transaction_status_kind(
+    WireTransactionStatusKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_trace(
+    WireTransactionTrace self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_trace_kind(self.kind, serializer);
+    sse_encode_opt_box_autoadd_wire_invoke_transaction_trace(
+      self.invoke,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_deploy_account_transaction_trace(
+      self.deployAccount,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_l_1_handler_transaction_trace(
+      self.l1Handler,
+      serializer,
+    );
+    sse_encode_opt_box_autoadd_wire_declare_transaction_trace(
+      self.declare,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_transaction_trace_kind(
+    WireTransactionTraceKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_trace_with_hash(
+    WireTransactionTraceWithHash self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_8_strict(self.transactionHash, serializer);
+    sse_encode_wire_transaction_trace(self.traceRoot, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_transaction_with_receipt(
+    WireTransactionWithReceipt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_content(self.transaction, serializer);
+    sse_encode_wire_transaction_receipt(self.receipt, serializer);
   }
 
   @protected
@@ -1402,6 +17558,225 @@ class NativeHeadsImpl extends RustOpaque implements NativeHeads {
 
   Future<WireHeader?> nextHeader() =>
       RustLib.instance.api.crateApiNativeHeadsNextHeader(that: this);
+}
+
+@sealed
+class NativeHttpProviderImpl extends RustOpaque implements NativeHttpProvider {
+  // Not to be used by end users
+  NativeHttpProviderImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  NativeHttpProviderImpl.frbInternalSseDecode(
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_NativeHttpProvider,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_NativeHttpProvider,
+    rustArcDecrementStrongCountPtr: RustLib
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeHttpProviderPtr,
+  );
+
+  Future<WireBlockHashAndNumber> blockHashAndNumber() => RustLib.instance.api
+      .crateHttpApiNativeHttpProviderBlockHashAndNumber(that: this);
+
+  Future<BigInt> blockNumber() => RustLib.instance.api
+      .crateHttpApiNativeHttpProviderBlockNumber(that: this);
+
+  Future<List<Uint8List>> call({
+    required WireFunctionCall request,
+    required WireBlockId id,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderCall(
+    that: this,
+    request: request,
+    id: id,
+  );
+
+  Future<Uint8List> chainId() =>
+      RustLib.instance.api.crateHttpApiNativeHttpProviderChainId(that: this);
+
+  Future<void> close() =>
+      RustLib.instance.api.crateHttpApiNativeHttpProviderClose(that: this);
+
+  Future<BigInt> getBlockTransactionCount({required WireBlockId id}) => RustLib
+      .instance
+      .api
+      .crateHttpApiNativeHttpProviderGetBlockTransactionCount(
+        that: this,
+        id: id,
+      );
+
+  Future<WireMaybePreConfirmedBlockWithReceipts> getBlockWithReceipts({
+    required WireBlockId id,
+    required bool proofFacts,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetBlockWithReceipts(
+    that: this,
+    id: id,
+    proofFacts: proofFacts,
+  );
+
+  Future<WireMaybePreConfirmedBlockWithTxHashes> getBlockWithTxHashes({
+    required WireBlockId id,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetBlockWithTxHashes(
+    that: this,
+    id: id,
+  );
+
+  Future<WireMaybePreConfirmedBlockWithTxs> getBlockWithTxs({
+    required WireBlockId id,
+    required bool proofFacts,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetBlockWithTxs(
+    that: this,
+    id: id,
+    proofFacts: proofFacts,
+  );
+
+  Future<WireContractClass> getClass({
+    required WireBlockId id,
+    required List<int> hash,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetClass(
+    that: this,
+    id: id,
+    hash: hash,
+  );
+
+  Future<WireContractClass> getClassAt({
+    required WireBlockId id,
+    required List<int> address,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetClassAt(
+    that: this,
+    id: id,
+    address: address,
+  );
+
+  Future<Uint8List> getClassHashAt({
+    required WireBlockId id,
+    required List<int> address,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetClassHashAt(
+    that: this,
+    id: id,
+    address: address,
+  );
+
+  Future<WireEventsPage> getEvents({required WireEventQuery query}) => RustLib
+      .instance
+      .api
+      .crateHttpApiNativeHttpProviderGetEvents(that: this, query: query);
+
+  Future<List<WireMessageStatus>> getMessagesStatus({
+    required List<int> l1Hash,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetMessagesStatus(
+    that: this,
+    l1Hash: l1Hash,
+  );
+
+  Future<Uint8List> getNonce({
+    required WireBlockId id,
+    required List<int> address,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetNonce(
+    that: this,
+    id: id,
+    address: address,
+  );
+
+  Future<WireMaybePreConfirmedStateUpdate> getStateUpdate({
+    required WireBlockId id,
+    List<Uint8List>? addresses,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetStateUpdate(
+    that: this,
+    id: id,
+    addresses: addresses,
+  );
+
+  Future<WireGetStorageAtResult> getStorageAt({
+    required List<int> address,
+    required List<int> storageKey,
+    required WireBlockId id,
+    required bool includeLastUpdate,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetStorageAt(
+    that: this,
+    address: address,
+    storageKey: storageKey,
+    id: id,
+    includeLastUpdate: includeLastUpdate,
+  );
+
+  Future<WireStorageProof> getStorageProof({
+    required WireBlockId id,
+    required List<Uint8List> classHashes,
+    required List<Uint8List> addresses,
+    required List<WireProofStorageKeys> groups,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetStorageProof(
+    that: this,
+    id: id,
+    classHashes: classHashes,
+    addresses: addresses,
+    groups: groups,
+  );
+
+  Future<WireTransaction> getTransactionByBlockIdAndIndex({
+    required WireBlockId id,
+    required BigInt index,
+    required bool proofFacts,
+  }) => RustLib.instance.api
+      .crateHttpApiNativeHttpProviderGetTransactionByBlockIdAndIndex(
+        that: this,
+        id: id,
+        index: index,
+        proofFacts: proofFacts,
+      );
+
+  Future<WireTransaction> getTransactionByHash({
+    required List<int> hash,
+    required bool proofFacts,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetTransactionByHash(
+    that: this,
+    hash: hash,
+    proofFacts: proofFacts,
+  );
+
+  Future<WireTransactionReceiptWithBlockInfo> getTransactionReceipt({
+    required List<int> hash,
+  }) =>
+      RustLib.instance.api.crateHttpApiNativeHttpProviderGetTransactionReceipt(
+        that: this,
+        hash: hash,
+      );
+
+  Future<WireTransactionStatus> getTransactionStatus({
+    required List<int> hash,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderGetTransactionStatus(
+    that: this,
+    hash: hash,
+  );
+
+  Future<WireVersion> specVersion() => RustLib.instance.api
+      .crateHttpApiNativeHttpProviderSpecVersion(that: this);
+
+  Future<WireSyncStatusType> syncing() =>
+      RustLib.instance.api.crateHttpApiNativeHttpProviderSyncing(that: this);
+
+  Future<WireTraceBlockTransactionsResult> traceBlockTransactions({
+    required WireBlockId id,
+    required bool initialReads,
+  }) =>
+      RustLib.instance.api.crateHttpApiNativeHttpProviderTraceBlockTransactions(
+        that: this,
+        id: id,
+        initialReads: initialReads,
+      );
+
+  Future<WireTransactionTrace> traceTransaction({required List<int> hash}) =>
+      RustLib.instance.api.crateHttpApiNativeHttpProviderTraceTransaction(
+        that: this,
+        hash: hash,
+      );
 }
 
 @sealed

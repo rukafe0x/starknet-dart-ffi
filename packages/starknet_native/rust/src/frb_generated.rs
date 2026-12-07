@@ -28,6 +28,7 @@
 // Section: imports
 
 use crate::api::*;
+use crate::http_api::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
@@ -40,7 +41,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1470658647;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 34942694;
 
 // Section: executor
 
@@ -151,6 +152,1591 @@ fn wire__crate__api__NativeHeads_next_header_impl(
                         let api_that_guard = api_that_guard.unwrap();
                         let output_ok =
                             crate::api::NativeHeads::next_header(&*api_that_guard).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_block_hash_and_number_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_block_hash_and_number",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::block_hash_and_number(
+                            &*api_that_guard,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_block_number_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_block_number",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::block_number(&*api_that_guard)
+                                .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_call_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_call",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_request = <crate::http_api::WireFunctionCall>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::call(
+                            &*api_that_guard,
+                            api_request,
+                            api_id,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_chain_id_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_chain_id",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::chain_id(&*api_that_guard).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_close_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_close",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = Ok::<_, ()>({
+                            crate::http_api::NativeHttpProvider::close(&*api_that_guard).await;
+                        })?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_block_transaction_count_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_block_transaction_count",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::get_block_transaction_count(
+                                &*api_that_guard,
+                                api_id,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_block_with_receipts_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_block_with_receipts",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_proof_facts = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::get_block_with_receipts(
+                                &*api_that_guard,
+                                api_id,
+                                api_proof_facts,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_block_with_tx_hashes_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_block_with_tx_hashes",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::get_block_with_tx_hashes(
+                                &*api_that_guard,
+                                api_id,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_block_with_txs_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_block_with_txs",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_proof_facts = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_block_with_txs(
+                            &*api_that_guard,
+                            api_id,
+                            api_proof_facts,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_class_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_class",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_class(
+                            &*api_that_guard,
+                            api_id,
+                            api_hash,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_class_at_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_class_at",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_address = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_class_at(
+                            &*api_that_guard,
+                            api_id,
+                            api_address,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_class_hash_at_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_class_hash_at",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_address = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_class_hash_at(
+                            &*api_that_guard,
+                            api_id,
+                            api_address,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_events_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_events",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_query = <crate::http_api::WireEventQuery>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_events(
+                            &*api_that_guard,
+                            api_query,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_messages_status_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_messages_status",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_l1_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_messages_status(
+                            &*api_that_guard,
+                            api_l1_hash,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_nonce_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_nonce",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_address = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_nonce(
+                            &*api_that_guard,
+                            api_id,
+                            api_address,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_state_update_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_state_update",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_addresses = <Option<Vec<Vec<u8>>>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_state_update(
+                            &*api_that_guard,
+                            api_id,
+                            api_addresses,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_storage_at_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_storage_at",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_address = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_storage_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_include_last_update = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_storage_at(
+                            &*api_that_guard,
+                            api_address,
+                            api_storage_key,
+                            api_id,
+                            api_include_last_update,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_storage_proof_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_storage_proof",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_class_hashes = <Vec<Vec<u8>>>::sse_decode(&mut deserializer);
+            let api_addresses = <Vec<Vec<u8>>>::sse_decode(&mut deserializer);
+            let api_groups =
+                <Vec<crate::http_api::WireProofStorageKeys>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::get_storage_proof(
+                            &*api_that_guard,
+                            api_id,
+                            api_class_hashes,
+                            api_addresses,
+                            api_groups,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_transaction_by_block_id_and_index_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "NativeHttpProvider_get_transaction_by_block_id_and_index", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>>::sse_decode(&mut deserializer);
+let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+let api_index = <u64>::sse_decode(&mut deserializer);
+let api_proof_facts = <bool>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
+                    transform_result_sse::<_, crate::api::NativeError>((move || async move {
+                        let mut api_that_guard = None;
+let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
+        for i in decode_indices_ {
+            match i {
+                0 => api_that_guard = Some(api_that.lockable_decode_async_ref().await),
+                _ => unreachable!(),
+            }
+        }
+        let api_that_guard = api_that_guard.unwrap();
+ let output_ok = crate::http_api::NativeHttpProvider::get_transaction_by_block_id_and_index(&*api_that_guard, api_id, api_index, api_proof_facts).await?;   std::result::Result::Ok(output_ok)
+                    })().await)
+                } })
+}
+fn wire__crate__http_api__NativeHttpProvider_get_transaction_by_hash_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_transaction_by_hash",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_proof_facts = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::get_transaction_by_hash(
+                                &*api_that_guard,
+                                api_hash,
+                                api_proof_facts,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_transaction_receipt_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_transaction_receipt",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::get_transaction_receipt(
+                                &*api_that_guard,
+                                api_hash,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_get_transaction_status_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_get_transaction_status",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::get_transaction_status(
+                                &*api_that_guard,
+                                api_hash,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_open_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_open",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_options = <crate::http_api::WireHttpOptions>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::open(api_options).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_spec_version_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_spec_version",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::spec_version(&*api_that_guard)
+                                .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_syncing_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_syncing",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::syncing(&*api_that_guard).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_trace_block_transactions_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_trace_block_transactions",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <crate::http_api::WireBlockId>::sse_decode(&mut deserializer);
+            let api_initial_reads = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok =
+                            crate::http_api::NativeHttpProvider::trace_block_transactions(
+                                &*api_that_guard,
+                                api_id,
+                                api_initial_reads,
+                            )
+                            .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeHttpProvider_trace_transaction_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeHttpProvider_trace_transaction",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+            >>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeHttpProvider::trace_transaction(
+                            &*api_that_guard,
+                            api_hash,
+                        )
+                        .await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -737,11 +2323,1605 @@ fn wire__crate__api__bridge_version_impl(
         },
     )
 }
+fn wire__crate__rpc_models__wire_contract_class_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_contract_class_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireContractClass::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_contract_class_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_contract_class_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireContractClassKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_declare_transaction_content_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_declare_transaction_content_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireDeclareTransactionContent::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_declare_transaction_content_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_declare_transaction_content_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireDeclareTransactionContentKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_declare_transaction_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_declare_transaction_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireDeclareTransaction::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_declare_transaction_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_declare_transaction_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireDeclareTransactionKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_deploy_account_transaction_content_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_deploy_account_transaction_content_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireDeployAccountTransactionContent::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_deploy_account_transaction_content_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_deploy_account_transaction_content_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireDeployAccountTransactionContentKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_deploy_account_transaction_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_deploy_account_transaction_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireDeployAccountTransaction::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_deploy_account_transaction_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_deploy_account_transaction_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireDeployAccountTransactionKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_execute_invocation_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_execute_invocation_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireExecuteInvocation::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_execute_invocation_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_execute_invocation_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireExecuteInvocationKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_execution_result_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_execution_result_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireExecutionResult::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_execution_result_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_execution_result_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireExecutionResultKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_get_storage_at_result_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_get_storage_at_result_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireGetStorageAtResult::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_get_storage_at_result_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_get_storage_at_result_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireGetStorageAtResultKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_invoke_transaction_content_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_invoke_transaction_content_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireInvokeTransactionContent::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_invoke_transaction_content_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_invoke_transaction_content_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireInvokeTransactionContentKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_invoke_transaction_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_invoke_transaction_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireInvokeTransaction::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_invoke_transaction_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_invoke_transaction_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireInvokeTransactionKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_legacy_contract_abi_entry_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_legacy_contract_abi_entry_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireLegacyContractAbiEntry::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_legacy_contract_abi_entry_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_legacy_contract_abi_entry_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireLegacyContractAbiEntryKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_block_with_receipts_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_block_with_receipts_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_block_with_tx_hashes_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_block_with_tx_hashes_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_block_with_txs_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedBlockWithTxs::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_block_with_txs_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_state_update_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedStateUpdate::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_maybe_pre_confirmed_state_update_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireMaybePreConfirmedStateUpdateKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_merkle_node_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_merkle_node_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireMerkleNode::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_merkle_node_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_merkle_node_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireMerkleNodeKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_receipt_block_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_receipt_block_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireReceiptBlock::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_receipt_block_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_receipt_block_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireReceiptBlockKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_sync_status_type_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_sync_status_type_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireSyncStatusType::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_sync_status_type_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_sync_status_type_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireSyncStatusTypeKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_trace_block_transactions_result_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_trace_block_transactions_result_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireTraceBlockTransactionsResult::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_trace_block_transactions_result_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_trace_block_transactions_result_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::rpc_models::WireTraceBlockTransactionsResultKind::default(),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_content_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_content_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionContent::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_content_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_content_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionContentKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireTransaction::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::rpc_models::WireTransactionKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_receipt_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_receipt_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionReceipt::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_receipt_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_receipt_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionReceiptKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_status_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_status_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionStatus::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_status_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_status_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionStatusKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_trace_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_trace_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionTrace::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__rpc_models__wire_transaction_trace_kind_default_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "wire_transaction_trace_kind_default",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::rpc_models::WireTransactionTraceKind::default())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 
 // Section: related_funcs
 
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHeads>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeSession>
@@ -770,6 +3950,16 @@ impl SseDecode for NativeHeads {
     }
 }
 
+impl SseDecode for NativeHttpProvider {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
 impl SseDecode for NativeSession {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -792,6 +3982,16 @@ impl SseDecode for NativeStates {
 
 impl SseDecode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHeads>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -858,6 +4058,14 @@ impl SseDecode for crate::api::FaultKind {
             5 => crate::api::FaultKind::Protocol,
             6 => crate::api::FaultKind::Overflow,
             7 => crate::api::FaultKind::Disconnected,
+            8 => crate::api::FaultKind::InvalidParameters,
+            9 => crate::api::FaultKind::Dns,
+            10 => crate::api::FaultKind::Tls,
+            11 => crate::api::FaultKind::Http,
+            12 => crate::api::FaultKind::RateLimited,
+            13 => crate::api::FaultKind::Unsupported,
+            14 => crate::api::FaultKind::Compatibility,
+            15 => crate::api::FaultKind::Decode,
             _ => unreachable!("Invalid variant for FaultKind: {}", inner),
         };
     }
@@ -867,6 +4075,44 @@ impl SseDecode for i32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         deserializer.cursor.read_i32::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for Vec<Vec<Vec<u8>>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<Vec<Vec<u8>>>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<Vec<u8>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<Vec<u8>>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<Vec<crate::rpc_models::WireMerkleProofNode>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<Vec<crate::rpc_models::WireMerkleProofNode>>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
     }
 }
 
@@ -882,25 +4128,915 @@ impl SseDecode for Vec<u8> {
     }
 }
 
+impl SseDecode for Vec<crate::rpc_models::WireContractLeafData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireContractLeafData>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireContractStorageDiffItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireContractStorageDiffItem>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireDeclaredClassItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireDeclaredClassItem>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireDeployedContractItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireDeployedContractItem>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireEmittedEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireEmittedEvent>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireEvent>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireFunctionInvocation> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireFunctionInvocation>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::http_api::WireHttpHeader> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::http_api::WireHttpHeader>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireInitialReadsClassHashEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(
+                <crate::rpc_models::WireInitialReadsClassHashEntry>::sse_decode(deserializer),
+            );
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(
+                <crate::rpc_models::WireInitialReadsDeclaredContractEntry>::sse_decode(
+                    deserializer,
+                ),
+            );
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireInitialReadsNonceEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireInitialReadsNonceEntry>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireInitialReadsStorageEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireInitialReadsStorageEntry>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireLegacyContractAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireLegacyContractAbiEntry>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireLegacyContractEntryPoint> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireLegacyContractEntryPoint>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireLegacyStructMember> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireLegacyStructMember>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireLegacyTypedParameter> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireLegacyTypedParameter>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireMerkleProofNode> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireMerkleProofNode>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireMessageStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireMessageStatus>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireMigratedCompiledClassItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireMigratedCompiledClassItem>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireMsgToL1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireMsgToL1>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireNonceUpdate> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireNonceUpdate>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireOrderedEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireOrderedEvent>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireOrderedMessage> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireOrderedMessage>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::http_api::WireProofStorageKeys> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::http_api::WireProofStorageKeys>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireReplacedClassItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireReplacedClassItem>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireSierraEntryPoint> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireSierraEntryPoint>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireStorageEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireStorageEntry>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireTransaction>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireTransactionTraceWithHash> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireTransactionTraceWithHash>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::rpc_models::WireTransactionWithReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::rpc_models::WireTransactionWithReceipt>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for crate::api::NativeError {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_kind = <crate::api::FaultKind>::sse_decode(deserializer);
         let mut var_operation = <String>::sse_decode(deserializer);
-        let mut var_code = <Option<i32>>::sse_decode(deserializer);
+        let mut var_code = <Option<String>>::sse_decode(deserializer);
+        let mut var_httpStatus = <Option<u16>>::sse_decode(deserializer);
+        let mut var_rpcMessage = <Option<String>>::sse_decode(deserializer);
+        let mut var_traceStatus =
+            <Option<crate::api::WireTraceUnavailableStatus>>::sse_decode(deserializer);
         return crate::api::NativeError {
             kind: var_kind,
             operation: var_operation,
             code: var_code,
+            http_status: var_httpStatus,
+            rpc_message: var_rpcMessage,
+            trace_status: var_traceStatus,
         };
     }
 }
 
-impl SseDecode for Option<i32> {
+impl SseDecode for Option<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
-            return Some(<i32>::sse_decode(deserializer));
+            return Some(<String>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<u16> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<u16>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<u64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<u64>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireBinaryNode> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireBinaryNode>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::http_api::WireBlockId> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::http_api::WireBlockId>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireBlockWithReceipts> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireBlockWithReceipts>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireBlockWithTxHashes> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireBlockWithTxHashes>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireBlockWithTxs> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireBlockWithTxs>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireCompressedLegacyContractClass> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireCompressedLegacyContractClass>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireDeclareTransaction>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionContent>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionReceipt>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionTrace>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV0> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireDeclareTransactionV0>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV0Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionV0Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireDeclareTransactionV1>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV1Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionV1Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV2> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireDeclareTransactionV2>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV2Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionV2Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV3> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireDeclareTransactionV3>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeclareTransactionV3Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeclareTransactionV3Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransaction>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionContent>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionReceipt>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionTrace>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionV1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionV1>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionV1Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionV1Content>::sse_decode(
+                    deserializer,
+                ),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionV3> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionV3>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployAccountTransactionV3Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployAccountTransactionV3Content>::sse_decode(
+                    deserializer,
+                ),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireDeployTransaction>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployTransactionContent>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireDeployTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireDeployTransactionReceipt>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireEdgeNode> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireEdgeNode>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireExecutionResult> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireExecutionResult>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireExecutionResultReverted> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireExecutionResultReverted>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireFlattenedSierraClass> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireFlattenedSierraClass>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireFunctionInvocation> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireFunctionInvocation>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireFunctionStateMutability> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireFunctionStateMutability>::sse_decode(deserializer),
+            );
         } else {
             return None;
         }
@@ -912,6 +5048,518 @@ impl SseDecode for Option<crate::api::WireHeader> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::WireHeader>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireInvokeTransaction>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireInvokeTransactionContent>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireInvokeTransactionReceipt>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireInvokeTransactionTrace>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionV0> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireInvokeTransactionV0>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionV0Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireInvokeTransactionV0Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionV1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireInvokeTransactionV1>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionV1Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireInvokeTransactionV1Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionV3> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireInvokeTransactionV3>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireInvokeTransactionV3Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireInvokeTransactionV3Content>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireL1HandlerTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireL1HandlerTransaction>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireL1HandlerTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireL1HandlerTransactionContent>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireL1HandlerTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireL1HandlerTransactionReceipt>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireL1HandlerTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireL1HandlerTransactionTrace>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireLegacyEventAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireLegacyEventAbiEntry>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireLegacyFunctionAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireLegacyFunctionAbiEntry>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireLegacyStructAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireLegacyStructAbiEntry>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WirePreConfirmedBlockWithReceipts> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WirePreConfirmedBlockWithReceipts>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WirePreConfirmedBlockWithTxHashes> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WirePreConfirmedBlockWithTxHashes>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WirePreConfirmedBlockWithTxs> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WirePreConfirmedBlockWithTxs>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WirePreConfirmedStateUpdate> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WirePreConfirmedStateUpdate>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireReceiptBlockBlock> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireReceiptBlockBlock>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireReceiptBlockPreConfirmed> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <crate::rpc_models::WireReceiptBlockPreConfirmed>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireRevertedInvocation> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireRevertedInvocation>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireStateDiff> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireStateDiff>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireStateUpdate> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireStateUpdate>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireStorageResult> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireStorageResult>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::rpc_models::WireSyncStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireSyncStatus>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode
+    for Option<crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::WireTraceUnavailableStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::WireTraceUnavailableStatus>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<Vec<Vec<u8>>>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<Vec<Vec<u8>>>>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<Vec<u8>>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<Vec<u8>>>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<u8>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<u8>>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireInitialReadsClassHashEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <Vec<crate::rpc_models::WireInitialReadsClassHashEntry>>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<
+                crate::rpc_models::WireInitialReadsDeclaredContractEntry,
+            >>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireInitialReadsNonceEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <Vec<crate::rpc_models::WireInitialReadsNonceEntry>>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireInitialReadsStorageEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <Vec<crate::rpc_models::WireInitialReadsStorageEntry>>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireLegacyContractAbiEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <Vec<crate::rpc_models::WireLegacyContractAbiEntry>>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireMigratedCompiledClassItem>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <Vec<crate::rpc_models::WireMigratedCompiledClassItem>>::sse_decode(deserializer),
+            );
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::rpc_models::WireTransactionTraceWithHash>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(
+                <Vec<crate::rpc_models::WireTransactionTraceWithHash>>::sse_decode(deserializer),
+            );
         } else {
             return None;
         }
@@ -930,6 +5578,20 @@ impl SseDecode for crate::api::SocketState {
             4 => crate::api::SocketState::Disconnected,
             _ => unreachable!("Invalid variant for SocketState: {}", inner),
         };
+    }
+}
+
+impl SseDecode for u16 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_u16::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for u32 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_u32::<NativeEndian>().unwrap()
     }
 }
 
@@ -959,6 +5621,1271 @@ impl SseDecode for usize {
     }
 }
 
+impl SseDecode for crate::rpc_models::WireBinaryNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_left = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_right = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireBinaryNode {
+            left: var_left,
+            right: var_right,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireBlockHashAndNumber {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireBlockHashAndNumber {
+            block_hash: var_blockHash,
+            block_number: var_blockNumber,
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireBlockId {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::http_api::WireBlockKind>::sse_decode(deserializer);
+        let mut var_number = <Option<u64>>::sse_decode(deserializer);
+        let mut var_hash = <Option<Vec<u8>>>::sse_decode(deserializer);
+        return crate::http_api::WireBlockId {
+            kind: var_kind,
+            number: var_number,
+            hash: var_hash,
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireBlockKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::http_api::WireBlockKind::Latest,
+            1 => crate::http_api::WireBlockKind::L1Accepted,
+            2 => crate::http_api::WireBlockKind::PreConfirmed,
+            3 => crate::http_api::WireBlockKind::Number,
+            4 => crate::http_api::WireBlockKind::Hash,
+            _ => unreachable!("Invalid variant for WireBlockKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireBlockStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireBlockStatus::PreConfirmed,
+            1 => crate::rpc_models::WireBlockStatus::AcceptedOnL2,
+            2 => crate::rpc_models::WireBlockStatus::AcceptedOnL1,
+            _ => unreachable!("Invalid variant for WireBlockStatus: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireBlockWithReceipts {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_status = <crate::rpc_models::WireBlockStatus>::sse_decode(deserializer);
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_parentHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        let mut var_newRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_timestamp = <u64>::sse_decode(deserializer);
+        let mut var_sequencerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_l1GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l2GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DataGasPrice =
+            <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DaMode =
+            <crate::rpc_models::WireL1DataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_starknetVersion = <String>::sse_decode(deserializer);
+        let mut var_eventCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_transactionCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_receiptCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_stateDiffCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_eventCount = <u64>::sse_decode(deserializer);
+        let mut var_transactionCount = <u64>::sse_decode(deserializer);
+        let mut var_stateDiffLength = <u64>::sse_decode(deserializer);
+        let mut var_transactions =
+            <Vec<crate::rpc_models::WireTransactionWithReceipt>>::sse_decode(deserializer);
+        return crate::rpc_models::WireBlockWithReceipts {
+            status: var_status,
+            block_hash: var_blockHash,
+            parent_hash: var_parentHash,
+            block_number: var_blockNumber,
+            new_root: var_newRoot,
+            timestamp: var_timestamp,
+            sequencer_address: var_sequencerAddress,
+            l1_gas_price: var_l1GasPrice,
+            l2_gas_price: var_l2GasPrice,
+            l1_data_gas_price: var_l1DataGasPrice,
+            l1_da_mode: var_l1DaMode,
+            starknet_version: var_starknetVersion,
+            event_commitment: var_eventCommitment,
+            transaction_commitment: var_transactionCommitment,
+            receipt_commitment: var_receiptCommitment,
+            state_diff_commitment: var_stateDiffCommitment,
+            event_count: var_eventCount,
+            transaction_count: var_transactionCount,
+            state_diff_length: var_stateDiffLength,
+            transactions: var_transactions,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireBlockWithTxHashes {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_status = <crate::rpc_models::WireBlockStatus>::sse_decode(deserializer);
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_parentHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        let mut var_newRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_timestamp = <u64>::sse_decode(deserializer);
+        let mut var_sequencerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_l1GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l2GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DataGasPrice =
+            <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DaMode =
+            <crate::rpc_models::WireL1DataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_starknetVersion = <String>::sse_decode(deserializer);
+        let mut var_eventCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_transactionCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_receiptCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_stateDiffCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_eventCount = <u64>::sse_decode(deserializer);
+        let mut var_transactionCount = <u64>::sse_decode(deserializer);
+        let mut var_stateDiffLength = <u64>::sse_decode(deserializer);
+        let mut var_transactions = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireBlockWithTxHashes {
+            status: var_status,
+            block_hash: var_blockHash,
+            parent_hash: var_parentHash,
+            block_number: var_blockNumber,
+            new_root: var_newRoot,
+            timestamp: var_timestamp,
+            sequencer_address: var_sequencerAddress,
+            l1_gas_price: var_l1GasPrice,
+            l2_gas_price: var_l2GasPrice,
+            l1_data_gas_price: var_l1DataGasPrice,
+            l1_da_mode: var_l1DaMode,
+            starknet_version: var_starknetVersion,
+            event_commitment: var_eventCommitment,
+            transaction_commitment: var_transactionCommitment,
+            receipt_commitment: var_receiptCommitment,
+            state_diff_commitment: var_stateDiffCommitment,
+            event_count: var_eventCount,
+            transaction_count: var_transactionCount,
+            state_diff_length: var_stateDiffLength,
+            transactions: var_transactions,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireBlockWithTxs {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_status = <crate::rpc_models::WireBlockStatus>::sse_decode(deserializer);
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_parentHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        let mut var_newRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_timestamp = <u64>::sse_decode(deserializer);
+        let mut var_sequencerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_l1GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l2GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DataGasPrice =
+            <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DaMode =
+            <crate::rpc_models::WireL1DataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_starknetVersion = <String>::sse_decode(deserializer);
+        let mut var_eventCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_transactionCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_receiptCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_stateDiffCommitment = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_eventCount = <u64>::sse_decode(deserializer);
+        let mut var_transactionCount = <u64>::sse_decode(deserializer);
+        let mut var_stateDiffLength = <u64>::sse_decode(deserializer);
+        let mut var_transactions =
+            <Vec<crate::rpc_models::WireTransaction>>::sse_decode(deserializer);
+        return crate::rpc_models::WireBlockWithTxs {
+            status: var_status,
+            block_hash: var_blockHash,
+            parent_hash: var_parentHash,
+            block_number: var_blockNumber,
+            new_root: var_newRoot,
+            timestamp: var_timestamp,
+            sequencer_address: var_sequencerAddress,
+            l1_gas_price: var_l1GasPrice,
+            l2_gas_price: var_l2GasPrice,
+            l1_data_gas_price: var_l1DataGasPrice,
+            l1_da_mode: var_l1DaMode,
+            starknet_version: var_starknetVersion,
+            event_commitment: var_eventCommitment,
+            transaction_commitment: var_transactionCommitment,
+            receipt_commitment: var_receiptCommitment,
+            state_diff_commitment: var_stateDiffCommitment,
+            event_count: var_eventCount,
+            transaction_count: var_transactionCount,
+            state_diff_length: var_stateDiffLength,
+            transactions: var_transactions,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireCallType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireCallType::LibraryCall,
+            1 => crate::rpc_models::WireCallType::Call,
+            2 => crate::rpc_models::WireCallType::Delegate,
+            _ => unreachable!("Invalid variant for WireCallType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireCompressedLegacyContractClass {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_program = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointsByType =
+            <crate::rpc_models::WireLegacyEntryPointsByType>::sse_decode(deserializer);
+        let mut var_abi =
+            <Option<Vec<crate::rpc_models::WireLegacyContractAbiEntry>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireCompressedLegacyContractClass {
+            program: var_program,
+            entry_points_by_type: var_entryPointsByType,
+            abi: var_abi,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireContractClass {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireContractClassKind>::sse_decode(deserializer);
+        let mut var_sierra =
+            <Option<crate::rpc_models::WireFlattenedSierraClass>>::sse_decode(deserializer);
+        let mut var_legacy =
+            <Option<crate::rpc_models::WireCompressedLegacyContractClass>>::sse_decode(
+                deserializer,
+            );
+        return crate::rpc_models::WireContractClass {
+            kind: var_kind,
+            sierra: var_sierra,
+            legacy: var_legacy,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireContractClassKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireContractClassKind::Sierra,
+            1 => crate::rpc_models::WireContractClassKind::Legacy,
+            _ => unreachable!("Invalid variant for WireContractClassKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireContractLeafData {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_storageRoot = <Option<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireContractLeafData {
+            nonce: var_nonce,
+            class_hash: var_classHash,
+            storage_root: var_storageRoot,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireContractStorageDiffItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_address = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_storageEntries =
+            <Vec<crate::rpc_models::WireStorageEntry>>::sse_decode(deserializer);
+        return crate::rpc_models::WireContractStorageDiffItem {
+            address: var_address,
+            storage_entries: var_storageEntries,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireContractsProof {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_nodes = <Vec<crate::rpc_models::WireMerkleProofNode>>::sse_decode(deserializer);
+        let mut var_contractLeavesData =
+            <Vec<crate::rpc_models::WireContractLeafData>>::sse_decode(deserializer);
+        return crate::rpc_models::WireContractsProof {
+            nodes: var_nodes,
+            contract_leaves_data: var_contractLeavesData,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDataAvailabilityMode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireDataAvailabilityMode::L1,
+            1 => crate::rpc_models::WireDataAvailabilityMode::L2,
+            _ => unreachable!("Invalid variant for WireDataAvailabilityMode: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireDeclareTransactionKind>::sse_decode(deserializer);
+        let mut var_v0 =
+            <Option<crate::rpc_models::WireDeclareTransactionV0>>::sse_decode(deserializer);
+        let mut var_v1 =
+            <Option<crate::rpc_models::WireDeclareTransactionV1>>::sse_decode(deserializer);
+        let mut var_v2 =
+            <Option<crate::rpc_models::WireDeclareTransactionV2>>::sse_decode(deserializer);
+        let mut var_v3 =
+            <Option<crate::rpc_models::WireDeclareTransactionV3>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransaction {
+            kind: var_kind,
+            v0: var_v0,
+            v1: var_v1,
+            v2: var_v2,
+            v3: var_v3,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireDeclareTransactionContentKind>::sse_decode(deserializer);
+        let mut var_v0 =
+            <Option<crate::rpc_models::WireDeclareTransactionV0Content>>::sse_decode(deserializer);
+        let mut var_v1 =
+            <Option<crate::rpc_models::WireDeclareTransactionV1Content>>::sse_decode(deserializer);
+        let mut var_v2 =
+            <Option<crate::rpc_models::WireDeclareTransactionV2Content>>::sse_decode(deserializer);
+        let mut var_v3 =
+            <Option<crate::rpc_models::WireDeclareTransactionV3Content>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionContent {
+            kind: var_kind,
+            v0: var_v0,
+            v1: var_v1,
+            v2: var_v2,
+            v3: var_v3,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireDeclareTransactionContentKind::V0,
+            1 => crate::rpc_models::WireDeclareTransactionContentKind::V1,
+            2 => crate::rpc_models::WireDeclareTransactionContentKind::V2,
+            3 => crate::rpc_models::WireDeclareTransactionContentKind::V3,
+            _ => unreachable!(
+                "Invalid variant for WireDeclareTransactionContentKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireDeclareTransactionKind::V0,
+            1 => crate::rpc_models::WireDeclareTransactionKind::V1,
+            2 => crate::rpc_models::WireDeclareTransactionKind::V2,
+            3 => crate::rpc_models::WireDeclareTransactionKind::V3,
+            _ => unreachable!("Invalid variant for WireDeclareTransactionKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_actualFee = <crate::rpc_models::WireFeePayment>::sse_decode(deserializer);
+        let mut var_finalityStatus =
+            <crate::rpc_models::WireTransactionFinalityStatus>::sse_decode(deserializer);
+        let mut var_messagesSent = <Vec<crate::rpc_models::WireMsgToL1>>::sse_decode(deserializer);
+        let mut var_events = <Vec<crate::rpc_models::WireEvent>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        let mut var_executionResult =
+            <crate::rpc_models::WireExecutionResult>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionReceipt {
+            transaction_hash: var_transactionHash,
+            actual_fee: var_actualFee,
+            finality_status: var_finalityStatus,
+            messages_sent: var_messagesSent,
+            events: var_events,
+            execution_resources: var_executionResources,
+            execution_result: var_executionResult,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_validateInvocation =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_feeTransferInvocation =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_stateDiff =
+            <Option<crate::rpc_models::WireStateDiff>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionTrace {
+            validate_invocation: var_validateInvocation,
+            fee_transfer_invocation: var_feeTransferInvocation,
+            state_diff: var_stateDiff,
+            execution_resources: var_executionResources,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV0 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV0 {
+            transaction_hash: var_transactionHash,
+            sender_address: var_senderAddress,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV0Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV0Content {
+            sender_address: var_senderAddress,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV1 {
+            transaction_hash: var_transactionHash,
+            sender_address: var_senderAddress,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV1Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV1Content {
+            sender_address: var_senderAddress,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV2 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_compiledClassHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV2 {
+            transaction_hash: var_transactionHash,
+            sender_address: var_senderAddress,
+            compiled_class_hash: var_compiledClassHash,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV2Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_compiledClassHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV2Content {
+            sender_address: var_senderAddress,
+            compiled_class_hash: var_compiledClassHash,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV3 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_compiledClassHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_resourceBounds =
+            <crate::rpc_models::WireResourceBoundsMapping>::sse_decode(deserializer);
+        let mut var_tip = <u64>::sse_decode(deserializer);
+        let mut var_paymasterData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_accountDeploymentData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonceDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_feeDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV3 {
+            transaction_hash: var_transactionHash,
+            sender_address: var_senderAddress,
+            compiled_class_hash: var_compiledClassHash,
+            signature: var_signature,
+            nonce: var_nonce,
+            class_hash: var_classHash,
+            resource_bounds: var_resourceBounds,
+            tip: var_tip,
+            paymaster_data: var_paymasterData,
+            account_deployment_data: var_accountDeploymentData,
+            nonce_data_availability_mode: var_nonceDataAvailabilityMode,
+            fee_data_availability_mode: var_feeDataAvailabilityMode,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclareTransactionV3Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_compiledClassHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_resourceBounds =
+            <crate::rpc_models::WireResourceBoundsMapping>::sse_decode(deserializer);
+        let mut var_tip = <u64>::sse_decode(deserializer);
+        let mut var_paymasterData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_accountDeploymentData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonceDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_feeDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclareTransactionV3Content {
+            sender_address: var_senderAddress,
+            compiled_class_hash: var_compiledClassHash,
+            signature: var_signature,
+            nonce: var_nonce,
+            class_hash: var_classHash,
+            resource_bounds: var_resourceBounds,
+            tip: var_tip,
+            paymaster_data: var_paymasterData,
+            account_deployment_data: var_accountDeploymentData,
+            nonce_data_availability_mode: var_nonceDataAvailabilityMode,
+            fee_data_availability_mode: var_feeDataAvailabilityMode,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeclaredClassItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_compiledClassHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeclaredClassItem {
+            class_hash: var_classHash,
+            compiled_class_hash: var_compiledClassHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireDeployAccountTransactionKind>::sse_decode(deserializer);
+        let mut var_v1 =
+            <Option<crate::rpc_models::WireDeployAccountTransactionV1>>::sse_decode(deserializer);
+        let mut var_v3 =
+            <Option<crate::rpc_models::WireDeployAccountTransactionV3>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransaction {
+            kind: var_kind,
+            v1: var_v1,
+            v3: var_v3,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireDeployAccountTransactionContentKind>::sse_decode(deserializer);
+        let mut var_v1 =
+            <Option<crate::rpc_models::WireDeployAccountTransactionV1Content>>::sse_decode(
+                deserializer,
+            );
+        let mut var_v3 =
+            <Option<crate::rpc_models::WireDeployAccountTransactionV3Content>>::sse_decode(
+                deserializer,
+            );
+        return crate::rpc_models::WireDeployAccountTransactionContent {
+            kind: var_kind,
+            v1: var_v1,
+            v3: var_v3,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireDeployAccountTransactionContentKind::V1,
+            1 => crate::rpc_models::WireDeployAccountTransactionContentKind::V3,
+            _ => unreachable!(
+                "Invalid variant for WireDeployAccountTransactionContentKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireDeployAccountTransactionKind::V1,
+            1 => crate::rpc_models::WireDeployAccountTransactionKind::V3,
+            _ => unreachable!(
+                "Invalid variant for WireDeployAccountTransactionKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_actualFee = <crate::rpc_models::WireFeePayment>::sse_decode(deserializer);
+        let mut var_finalityStatus =
+            <crate::rpc_models::WireTransactionFinalityStatus>::sse_decode(deserializer);
+        let mut var_messagesSent = <Vec<crate::rpc_models::WireMsgToL1>>::sse_decode(deserializer);
+        let mut var_events = <Vec<crate::rpc_models::WireEvent>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        let mut var_executionResult =
+            <crate::rpc_models::WireExecutionResult>::sse_decode(deserializer);
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransactionReceipt {
+            transaction_hash: var_transactionHash,
+            actual_fee: var_actualFee,
+            finality_status: var_finalityStatus,
+            messages_sent: var_messagesSent,
+            events: var_events,
+            execution_resources: var_executionResources,
+            execution_result: var_executionResult,
+            contract_address: var_contractAddress,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_validateInvocation =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_constructorInvocation =
+            <crate::rpc_models::WireFunctionInvocation>::sse_decode(deserializer);
+        let mut var_feeTransferInvocation =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_stateDiff =
+            <Option<crate::rpc_models::WireStateDiff>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransactionTrace {
+            validate_invocation: var_validateInvocation,
+            constructor_invocation: var_constructorInvocation,
+            fee_transfer_invocation: var_feeTransferInvocation,
+            state_diff: var_stateDiff,
+            execution_resources: var_executionResources,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionV1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_contractAddressSalt = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_constructorCalldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransactionV1 {
+            transaction_hash: var_transactionHash,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+            contract_address_salt: var_contractAddressSalt,
+            constructor_calldata: var_constructorCalldata,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionV1Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_contractAddressSalt = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_constructorCalldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransactionV1Content {
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+            contract_address_salt: var_contractAddressSalt,
+            constructor_calldata: var_constructorCalldata,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionV3 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_contractAddressSalt = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_constructorCalldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_resourceBounds =
+            <crate::rpc_models::WireResourceBoundsMapping>::sse_decode(deserializer);
+        let mut var_tip = <u64>::sse_decode(deserializer);
+        let mut var_paymasterData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonceDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_feeDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransactionV3 {
+            transaction_hash: var_transactionHash,
+            signature: var_signature,
+            nonce: var_nonce,
+            contract_address_salt: var_contractAddressSalt,
+            constructor_calldata: var_constructorCalldata,
+            class_hash: var_classHash,
+            resource_bounds: var_resourceBounds,
+            tip: var_tip,
+            paymaster_data: var_paymasterData,
+            nonce_data_availability_mode: var_nonceDataAvailabilityMode,
+            fee_data_availability_mode: var_feeDataAvailabilityMode,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployAccountTransactionV3Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_contractAddressSalt = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_constructorCalldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_resourceBounds =
+            <crate::rpc_models::WireResourceBoundsMapping>::sse_decode(deserializer);
+        let mut var_tip = <u64>::sse_decode(deserializer);
+        let mut var_paymasterData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonceDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_feeDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployAccountTransactionV3Content {
+            signature: var_signature,
+            nonce: var_nonce,
+            contract_address_salt: var_contractAddressSalt,
+            constructor_calldata: var_constructorCalldata,
+            class_hash: var_classHash,
+            resource_bounds: var_resourceBounds,
+            tip: var_tip,
+            paymaster_data: var_paymasterData,
+            nonce_data_availability_mode: var_nonceDataAvailabilityMode,
+            fee_data_availability_mode: var_feeDataAvailabilityMode,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_version = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_contractAddressSalt = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_constructorCalldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployTransaction {
+            transaction_hash: var_transactionHash,
+            version: var_version,
+            contract_address_salt: var_contractAddressSalt,
+            constructor_calldata: var_constructorCalldata,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_version = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_contractAddressSalt = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_constructorCalldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployTransactionContent {
+            version: var_version,
+            contract_address_salt: var_contractAddressSalt,
+            constructor_calldata: var_constructorCalldata,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_actualFee = <crate::rpc_models::WireFeePayment>::sse_decode(deserializer);
+        let mut var_finalityStatus =
+            <crate::rpc_models::WireTransactionFinalityStatus>::sse_decode(deserializer);
+        let mut var_messagesSent = <Vec<crate::rpc_models::WireMsgToL1>>::sse_decode(deserializer);
+        let mut var_events = <Vec<crate::rpc_models::WireEvent>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        let mut var_executionResult =
+            <crate::rpc_models::WireExecutionResult>::sse_decode(deserializer);
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployTransactionReceipt {
+            transaction_hash: var_transactionHash,
+            actual_fee: var_actualFee,
+            finality_status: var_finalityStatus,
+            messages_sent: var_messagesSent,
+            events: var_events,
+            execution_resources: var_executionResources,
+            execution_result: var_executionResult,
+            contract_address: var_contractAddress,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireDeployedContractItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_address = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireDeployedContractItem {
+            address: var_address,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireEdgeNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_path = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_length = <u64>::sse_decode(deserializer);
+        let mut var_child = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireEdgeNode {
+            path: var_path,
+            length: var_length,
+            child: var_child,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireEmittedEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fromAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_keys = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_data = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_blockHash = <Option<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_blockNumber = <Option<u64>>::sse_decode(deserializer);
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_transactionIndex = <u64>::sse_decode(deserializer);
+        let mut var_eventIndex = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireEmittedEvent {
+            from_address: var_fromAddress,
+            keys: var_keys,
+            data: var_data,
+            block_hash: var_blockHash,
+            block_number: var_blockNumber,
+            transaction_hash: var_transactionHash,
+            transaction_index: var_transactionIndex,
+            event_index: var_eventIndex,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireEntryPointType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireEntryPointType::External,
+            1 => crate::rpc_models::WireEntryPointType::L1Handler,
+            2 => crate::rpc_models::WireEntryPointType::Constructor,
+            _ => unreachable!("Invalid variant for WireEntryPointType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireEntryPointsByType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_constructor =
+            <Vec<crate::rpc_models::WireSierraEntryPoint>>::sse_decode(deserializer);
+        let mut var_external_ =
+            <Vec<crate::rpc_models::WireSierraEntryPoint>>::sse_decode(deserializer);
+        let mut var_l1Handler =
+            <Vec<crate::rpc_models::WireSierraEntryPoint>>::sse_decode(deserializer);
+        return crate::rpc_models::WireEntryPointsByType {
+            constructor: var_constructor,
+            external: var_external_,
+            l1_handler: var_l1Handler,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fromAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_keys = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_data = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireEvent {
+            from_address: var_fromAddress,
+            keys: var_keys,
+            data: var_data,
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireEventQuery {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fromBlock = <Option<crate::http_api::WireBlockId>>::sse_decode(deserializer);
+        let mut var_toBlock = <Option<crate::http_api::WireBlockId>>::sse_decode(deserializer);
+        let mut var_addresses = <Option<Vec<Vec<u8>>>>::sse_decode(deserializer);
+        let mut var_keys = <Option<Vec<Vec<Vec<u8>>>>>::sse_decode(deserializer);
+        let mut var_continuationToken = <Option<String>>::sse_decode(deserializer);
+        let mut var_chunkSize = <u32>::sse_decode(deserializer);
+        return crate::http_api::WireEventQuery {
+            from_block: var_fromBlock,
+            to_block: var_toBlock,
+            addresses: var_addresses,
+            keys: var_keys,
+            continuation_token: var_continuationToken,
+            chunk_size: var_chunkSize,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireEventsPage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_events = <Vec<crate::rpc_models::WireEmittedEvent>>::sse_decode(deserializer);
+        let mut var_continuationToken = <Option<String>>::sse_decode(deserializer);
+        return crate::rpc_models::WireEventsPage {
+            events: var_events,
+            continuation_token: var_continuationToken,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireExecuteInvocation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireExecuteInvocationKind>::sse_decode(deserializer);
+        let mut var_success =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_reverted =
+            <Option<crate::rpc_models::WireRevertedInvocation>>::sse_decode(deserializer);
+        return crate::rpc_models::WireExecuteInvocation {
+            kind: var_kind,
+            success: var_success,
+            reverted: var_reverted,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireExecuteInvocationKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireExecuteInvocationKind::Success,
+            1 => crate::rpc_models::WireExecuteInvocationKind::Reverted,
+            _ => unreachable!("Invalid variant for WireExecuteInvocationKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireExecutionResources {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_l1Gas = <u64>::sse_decode(deserializer);
+        let mut var_l1DataGas = <u64>::sse_decode(deserializer);
+        let mut var_l2Gas = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireExecutionResources {
+            l1_gas: var_l1Gas,
+            l1_data_gas: var_l1DataGas,
+            l2_gas: var_l2Gas,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireExecutionResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireExecutionResultKind>::sse_decode(deserializer);
+        let mut var_reverted =
+            <Option<crate::rpc_models::WireExecutionResultReverted>>::sse_decode(deserializer);
+        return crate::rpc_models::WireExecutionResult {
+            kind: var_kind,
+            reverted: var_reverted,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireExecutionResultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireExecutionResultKind::Succeeded,
+            1 => crate::rpc_models::WireExecutionResultKind::Reverted,
+            _ => unreachable!("Invalid variant for WireExecutionResultKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireExecutionResultReverted {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_reason = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WireExecutionResultReverted { reason: var_reason };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireFeePayment {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_amount = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_unit = <crate::rpc_models::WirePriceUnit>::sse_decode(deserializer);
+        return crate::rpc_models::WireFeePayment {
+            amount: var_amount,
+            unit: var_unit,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireFlattenedSierraClass {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_sierraProgram = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_contractClassVersion = <String>::sse_decode(deserializer);
+        let mut var_entryPointsByType =
+            <crate::rpc_models::WireEntryPointsByType>::sse_decode(deserializer);
+        let mut var_abi = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WireFlattenedSierraClass {
+            sierra_program: var_sierraProgram,
+            contract_class_version: var_contractClassVersion,
+            entry_points_by_type: var_entryPointsByType,
+            abi: var_abi,
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireFunctionCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_address = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_selector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::http_api::WireFunctionCall {
+            address: var_address,
+            selector: var_selector,
+            calldata: var_calldata,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireFunctionInvocation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointSelector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_callerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointType =
+            <crate::rpc_models::WireEntryPointType>::sse_decode(deserializer);
+        let mut var_callType = <crate::rpc_models::WireCallType>::sse_decode(deserializer);
+        let mut var_result = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_calls =
+            <Vec<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_events = <Vec<crate::rpc_models::WireOrderedEvent>>::sse_decode(deserializer);
+        let mut var_messages =
+            <Vec<crate::rpc_models::WireOrderedMessage>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireInnerCallExecutionResources>::sse_decode(deserializer);
+        let mut var_isReverted = <bool>::sse_decode(deserializer);
+        return crate::rpc_models::WireFunctionInvocation {
+            contract_address: var_contractAddress,
+            entry_point_selector: var_entryPointSelector,
+            calldata: var_calldata,
+            caller_address: var_callerAddress,
+            class_hash: var_classHash,
+            entry_point_type: var_entryPointType,
+            call_type: var_callType,
+            result: var_result,
+            calls: var_calls,
+            events: var_events,
+            messages: var_messages,
+            execution_resources: var_executionResources,
+            is_reverted: var_isReverted,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireFunctionStateMutability {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireFunctionStateMutability::View,
+            _ => unreachable!("Invalid variant for WireFunctionStateMutability: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireGetStorageAtResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireGetStorageAtResultKind>::sse_decode(deserializer);
+        let mut var_value = <Option<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_valueWithMetadata =
+            <Option<crate::rpc_models::WireStorageResult>>::sse_decode(deserializer);
+        return crate::rpc_models::WireGetStorageAtResult {
+            kind: var_kind,
+            value: var_value,
+            value_with_metadata: var_valueWithMetadata,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireGetStorageAtResultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireGetStorageAtResultKind::Value,
+            1 => crate::rpc_models::WireGetStorageAtResultKind::ValueWithMetadata,
+            _ => unreachable!("Invalid variant for WireGetStorageAtResultKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireGlobalRoots {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractsTreeRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classesTreeRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireGlobalRoots {
+            contracts_tree_root: var_contractsTreeRoot,
+            classes_tree_root: var_classesTreeRoot,
+            block_hash: var_blockHash,
+        };
+    }
+}
+
 impl SseDecode for crate::api::WireHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -971,6 +6898,1610 @@ impl SseDecode for crate::api::WireHeader {
             timestamp: var_timestamp,
             hash: var_hash,
             parent: var_parent,
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireHttpHeader {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_value = <String>::sse_decode(deserializer);
+        return crate::http_api::WireHttpHeader {
+            name: var_name,
+            value: var_value,
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireHttpOptions {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_endpoint = <String>::sse_decode(deserializer);
+        let mut var_allowLocalHttp = <bool>::sse_decode(deserializer);
+        let mut var_requestTimeoutMs = <u32>::sse_decode(deserializer);
+        let mut var_connectTimeoutMs = <u32>::sse_decode(deserializer);
+        let mut var_maxResponseBytes = <u32>::sse_decode(deserializer);
+        let mut var_maxAttempts = <u8>::sse_decode(deserializer);
+        let mut var_headers = <Vec<crate::http_api::WireHttpHeader>>::sse_decode(deserializer);
+        let mut var_userAgent = <String>::sse_decode(deserializer);
+        let mut var_verifyVersion = <bool>::sse_decode(deserializer);
+        return crate::http_api::WireHttpOptions {
+            endpoint: var_endpoint,
+            allow_local_http: var_allowLocalHttp,
+            request_timeout_ms: var_requestTimeoutMs,
+            connect_timeout_ms: var_connectTimeoutMs,
+            max_response_bytes: var_maxResponseBytes,
+            max_attempts: var_maxAttempts,
+            headers: var_headers,
+            user_agent: var_userAgent,
+            verify_version: var_verifyVersion,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInitialReads {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_storage =
+            <Option<Vec<crate::rpc_models::WireInitialReadsStorageEntry>>>::sse_decode(
+                deserializer,
+            );
+        let mut var_nonces =
+            <Option<Vec<crate::rpc_models::WireInitialReadsNonceEntry>>>::sse_decode(deserializer);
+        let mut var_classHashes =
+            <Option<Vec<crate::rpc_models::WireInitialReadsClassHashEntry>>>::sse_decode(
+                deserializer,
+            );
+        let mut var_declaredContracts = <Option<
+            Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry>,
+        >>::sse_decode(deserializer);
+        return crate::rpc_models::WireInitialReads {
+            storage: var_storage,
+            nonces: var_nonces,
+            class_hashes: var_classHashes,
+            declared_contracts: var_declaredContracts,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInitialReadsClassHashEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInitialReadsClassHashEntry {
+            contract_address: var_contractAddress,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInitialReadsDeclaredContractEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_isDeclared = <bool>::sse_decode(deserializer);
+        return crate::rpc_models::WireInitialReadsDeclaredContractEntry {
+            class_hash: var_classHash,
+            is_declared: var_isDeclared,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInitialReadsNonceEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInitialReadsNonceEntry {
+            contract_address: var_contractAddress,
+            nonce: var_nonce,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInitialReadsStorageEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_key = <String>::sse_decode(deserializer);
+        let mut var_value = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInitialReadsStorageEntry {
+            contract_address: var_contractAddress,
+            key: var_key,
+            value: var_value,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInnerCallExecutionResources {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_l1Gas = <u64>::sse_decode(deserializer);
+        let mut var_l2Gas = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireInnerCallExecutionResources {
+            l1_gas: var_l1Gas,
+            l2_gas: var_l2Gas,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireInvokeTransactionKind>::sse_decode(deserializer);
+        let mut var_v0 =
+            <Option<crate::rpc_models::WireInvokeTransactionV0>>::sse_decode(deserializer);
+        let mut var_v1 =
+            <Option<crate::rpc_models::WireInvokeTransactionV1>>::sse_decode(deserializer);
+        let mut var_v3 =
+            <Option<crate::rpc_models::WireInvokeTransactionV3>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransaction {
+            kind: var_kind,
+            v0: var_v0,
+            v1: var_v1,
+            v3: var_v3,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireInvokeTransactionContentKind>::sse_decode(deserializer);
+        let mut var_v0 =
+            <Option<crate::rpc_models::WireInvokeTransactionV0Content>>::sse_decode(deserializer);
+        let mut var_v1 =
+            <Option<crate::rpc_models::WireInvokeTransactionV1Content>>::sse_decode(deserializer);
+        let mut var_v3 =
+            <Option<crate::rpc_models::WireInvokeTransactionV3Content>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionContent {
+            kind: var_kind,
+            v0: var_v0,
+            v1: var_v1,
+            v3: var_v3,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireInvokeTransactionContentKind::V0,
+            1 => crate::rpc_models::WireInvokeTransactionContentKind::V1,
+            2 => crate::rpc_models::WireInvokeTransactionContentKind::V3,
+            _ => unreachable!(
+                "Invalid variant for WireInvokeTransactionContentKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireInvokeTransactionKind::V0,
+            1 => crate::rpc_models::WireInvokeTransactionKind::V1,
+            2 => crate::rpc_models::WireInvokeTransactionKind::V3,
+            _ => unreachable!("Invalid variant for WireInvokeTransactionKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_actualFee = <crate::rpc_models::WireFeePayment>::sse_decode(deserializer);
+        let mut var_finalityStatus =
+            <crate::rpc_models::WireTransactionFinalityStatus>::sse_decode(deserializer);
+        let mut var_messagesSent = <Vec<crate::rpc_models::WireMsgToL1>>::sse_decode(deserializer);
+        let mut var_events = <Vec<crate::rpc_models::WireEvent>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        let mut var_executionResult =
+            <crate::rpc_models::WireExecutionResult>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionReceipt {
+            transaction_hash: var_transactionHash,
+            actual_fee: var_actualFee,
+            finality_status: var_finalityStatus,
+            messages_sent: var_messagesSent,
+            events: var_events,
+            execution_resources: var_executionResources,
+            execution_result: var_executionResult,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_validateInvocation =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_executeInvocation =
+            <crate::rpc_models::WireExecuteInvocation>::sse_decode(deserializer);
+        let mut var_feeTransferInvocation =
+            <Option<crate::rpc_models::WireFunctionInvocation>>::sse_decode(deserializer);
+        let mut var_stateDiff =
+            <Option<crate::rpc_models::WireStateDiff>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionTrace {
+            validate_invocation: var_validateInvocation,
+            execute_invocation: var_executeInvocation,
+            fee_transfer_invocation: var_feeTransferInvocation,
+            state_diff: var_stateDiff,
+            execution_resources: var_executionResources,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionV0 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointSelector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionV0 {
+            transaction_hash: var_transactionHash,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            contract_address: var_contractAddress,
+            entry_point_selector: var_entryPointSelector,
+            calldata: var_calldata,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionV0Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointSelector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionV0Content {
+            max_fee: var_maxFee,
+            signature: var_signature,
+            contract_address: var_contractAddress,
+            entry_point_selector: var_entryPointSelector,
+            calldata: var_calldata,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionV1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionV1 {
+            transaction_hash: var_transactionHash,
+            sender_address: var_senderAddress,
+            calldata: var_calldata,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionV1Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_maxFee = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionV1Content {
+            sender_address: var_senderAddress,
+            calldata: var_calldata,
+            max_fee: var_maxFee,
+            signature: var_signature,
+            nonce: var_nonce,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionV3 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_resourceBounds =
+            <crate::rpc_models::WireResourceBoundsMapping>::sse_decode(deserializer);
+        let mut var_tip = <u64>::sse_decode(deserializer);
+        let mut var_paymasterData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_accountDeploymentData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonceDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_feeDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_proofFacts = <Option<Vec<Vec<u8>>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionV3 {
+            transaction_hash: var_transactionHash,
+            sender_address: var_senderAddress,
+            calldata: var_calldata,
+            signature: var_signature,
+            nonce: var_nonce,
+            resource_bounds: var_resourceBounds,
+            tip: var_tip,
+            paymaster_data: var_paymasterData,
+            account_deployment_data: var_accountDeploymentData,
+            nonce_data_availability_mode: var_nonceDataAvailabilityMode,
+            fee_data_availability_mode: var_feeDataAvailabilityMode,
+            proof_facts: var_proofFacts,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireInvokeTransactionV3Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_senderAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_signature = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_resourceBounds =
+            <crate::rpc_models::WireResourceBoundsMapping>::sse_decode(deserializer);
+        let mut var_tip = <u64>::sse_decode(deserializer);
+        let mut var_paymasterData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_accountDeploymentData = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_nonceDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_feeDataAvailabilityMode =
+            <crate::rpc_models::WireDataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_proofFacts = <Option<Vec<Vec<u8>>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireInvokeTransactionV3Content {
+            sender_address: var_senderAddress,
+            calldata: var_calldata,
+            signature: var_signature,
+            nonce: var_nonce,
+            resource_bounds: var_resourceBounds,
+            tip: var_tip,
+            paymaster_data: var_paymasterData,
+            account_deployment_data: var_accountDeploymentData,
+            nonce_data_availability_mode: var_nonceDataAvailabilityMode,
+            fee_data_availability_mode: var_feeDataAvailabilityMode,
+            proof_facts: var_proofFacts,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireL1DataAvailabilityMode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireL1DataAvailabilityMode::Blob,
+            1 => crate::rpc_models::WireL1DataAvailabilityMode::Calldata,
+            _ => unreachable!("Invalid variant for WireL1DataAvailabilityMode: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireL1HandlerTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_version = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_nonce = <u64>::sse_decode(deserializer);
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointSelector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireL1HandlerTransaction {
+            transaction_hash: var_transactionHash,
+            version: var_version,
+            nonce: var_nonce,
+            contract_address: var_contractAddress,
+            entry_point_selector: var_entryPointSelector,
+            calldata: var_calldata,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireL1HandlerTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_version = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_nonce = <u64>::sse_decode(deserializer);
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_entryPointSelector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_calldata = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireL1HandlerTransactionContent {
+            version: var_version,
+            nonce: var_nonce,
+            contract_address: var_contractAddress,
+            entry_point_selector: var_entryPointSelector,
+            calldata: var_calldata,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireL1HandlerTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_messageHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_actualFee = <crate::rpc_models::WireFeePayment>::sse_decode(deserializer);
+        let mut var_finalityStatus =
+            <crate::rpc_models::WireTransactionFinalityStatus>::sse_decode(deserializer);
+        let mut var_messagesSent = <Vec<crate::rpc_models::WireMsgToL1>>::sse_decode(deserializer);
+        let mut var_events = <Vec<crate::rpc_models::WireEvent>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        let mut var_executionResult =
+            <crate::rpc_models::WireExecutionResult>::sse_decode(deserializer);
+        return crate::rpc_models::WireL1HandlerTransactionReceipt {
+            message_hash: var_messageHash,
+            transaction_hash: var_transactionHash,
+            actual_fee: var_actualFee,
+            finality_status: var_finalityStatus,
+            messages_sent: var_messagesSent,
+            events: var_events,
+            execution_resources: var_executionResources,
+            execution_result: var_executionResult,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireL1HandlerTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_functionInvocation =
+            <crate::rpc_models::WireExecuteInvocation>::sse_decode(deserializer);
+        let mut var_stateDiff =
+            <Option<crate::rpc_models::WireStateDiff>>::sse_decode(deserializer);
+        let mut var_executionResources =
+            <crate::rpc_models::WireExecutionResources>::sse_decode(deserializer);
+        return crate::rpc_models::WireL1HandlerTransactionTrace {
+            function_invocation: var_functionInvocation,
+            state_diff: var_stateDiff,
+            execution_resources: var_executionResources,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyContractAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireLegacyContractAbiEntryKind>::sse_decode(deserializer);
+        let mut var_function =
+            <Option<crate::rpc_models::WireLegacyFunctionAbiEntry>>::sse_decode(deserializer);
+        let mut var_event =
+            <Option<crate::rpc_models::WireLegacyEventAbiEntry>>::sse_decode(deserializer);
+        let mut var_entryStruct =
+            <Option<crate::rpc_models::WireLegacyStructAbiEntry>>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyContractAbiEntry {
+            kind: var_kind,
+            function: var_function,
+            event: var_event,
+            entry_struct: var_entryStruct,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyContractAbiEntryKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireLegacyContractAbiEntryKind::Function,
+            1 => crate::rpc_models::WireLegacyContractAbiEntryKind::Event,
+            2 => crate::rpc_models::WireLegacyContractAbiEntryKind::Struct,
+            _ => unreachable!(
+                "Invalid variant for WireLegacyContractAbiEntryKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyContractEntryPoint {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_offset = <u64>::sse_decode(deserializer);
+        let mut var_selector = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyContractEntryPoint {
+            offset: var_offset,
+            selector: var_selector,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyEntryPointsByType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_constructor =
+            <Vec<crate::rpc_models::WireLegacyContractEntryPoint>>::sse_decode(deserializer);
+        let mut var_external_ =
+            <Vec<crate::rpc_models::WireLegacyContractEntryPoint>>::sse_decode(deserializer);
+        let mut var_l1Handler =
+            <Vec<crate::rpc_models::WireLegacyContractEntryPoint>>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyEntryPointsByType {
+            constructor: var_constructor,
+            external: var_external_,
+            l1_handler: var_l1Handler,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyEventAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_abiType = <crate::rpc_models::WireLegacyEventAbiType>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_keys =
+            <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_decode(deserializer);
+        let mut var_data =
+            <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyEventAbiEntry {
+            abi_type: var_abiType,
+            name: var_name,
+            keys: var_keys,
+            data: var_data,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyEventAbiType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireLegacyEventAbiType::Event,
+            _ => unreachable!("Invalid variant for WireLegacyEventAbiType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyFunctionAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_abiType =
+            <crate::rpc_models::WireLegacyFunctionAbiType>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_inputs =
+            <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_decode(deserializer);
+        let mut var_outputs =
+            <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_decode(deserializer);
+        let mut var_stateMutability =
+            <Option<crate::rpc_models::WireFunctionStateMutability>>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyFunctionAbiEntry {
+            abi_type: var_abiType,
+            name: var_name,
+            inputs: var_inputs,
+            outputs: var_outputs,
+            state_mutability: var_stateMutability,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyFunctionAbiType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireLegacyFunctionAbiType::Function,
+            1 => crate::rpc_models::WireLegacyFunctionAbiType::L1Handler,
+            2 => crate::rpc_models::WireLegacyFunctionAbiType::Constructor,
+            _ => unreachable!("Invalid variant for WireLegacyFunctionAbiType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyStructAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_abiType =
+            <crate::rpc_models::WireLegacyStructAbiType>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_size = <u64>::sse_decode(deserializer);
+        let mut var_members =
+            <Vec<crate::rpc_models::WireLegacyStructMember>>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyStructAbiEntry {
+            abi_type: var_abiType,
+            name: var_name,
+            size: var_size,
+            members: var_members,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyStructAbiType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireLegacyStructAbiType::Struct,
+            _ => unreachable!("Invalid variant for WireLegacyStructAbiType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyStructMember {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_abiType = <String>::sse_decode(deserializer);
+        let mut var_offset = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyStructMember {
+            name: var_name,
+            abi_type: var_abiType,
+            offset: var_offset,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireLegacyTypedParameter {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_abiType = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WireLegacyTypedParameter {
+            name: var_name,
+            abi_type: var_abiType,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind>::sse_decode(
+                deserializer,
+            );
+        let mut var_block =
+            <Option<crate::rpc_models::WireBlockWithReceipts>>::sse_decode(deserializer);
+        let mut var_preConfirmedBlock = <Option<
+            crate::rpc_models::WirePreConfirmedBlockWithReceipts,
+        >>::sse_decode(deserializer);
+        return crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts {
+            kind: var_kind,
+            block: var_block,
+            pre_confirmed_block: var_preConfirmedBlock,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind::Block,
+            1 => crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind::PreConfirmedBlock,
+            _ => unreachable!(
+                "Invalid variant for WireMaybePreConfirmedBlockWithReceiptsKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind>::sse_decode(
+                deserializer,
+            );
+        let mut var_block =
+            <Option<crate::rpc_models::WireBlockWithTxHashes>>::sse_decode(deserializer);
+        let mut var_preConfirmedBlock = <Option<
+            crate::rpc_models::WirePreConfirmedBlockWithTxHashes,
+        >>::sse_decode(deserializer);
+        return crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes {
+            kind: var_kind,
+            block: var_block,
+            pre_confirmed_block: var_preConfirmedBlock,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind::Block,
+            1 => crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind::PreConfirmedBlock,
+            _ => unreachable!(
+                "Invalid variant for WireMaybePreConfirmedBlockWithTxHashesKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxs {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind>::sse_decode(deserializer);
+        let mut var_block = <Option<crate::rpc_models::WireBlockWithTxs>>::sse_decode(deserializer);
+        let mut var_preConfirmedBlock =
+            <Option<crate::rpc_models::WirePreConfirmedBlockWithTxs>>::sse_decode(deserializer);
+        return crate::rpc_models::WireMaybePreConfirmedBlockWithTxs {
+            kind: var_kind,
+            block: var_block,
+            pre_confirmed_block: var_preConfirmedBlock,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind::Block,
+            1 => crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind::PreConfirmedBlock,
+            _ => unreachable!(
+                "Invalid variant for WireMaybePreConfirmedBlockWithTxsKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedStateUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireMaybePreConfirmedStateUpdateKind>::sse_decode(deserializer);
+        let mut var_update = <Option<crate::rpc_models::WireStateUpdate>>::sse_decode(deserializer);
+        let mut var_preConfirmedUpdate =
+            <Option<crate::rpc_models::WirePreConfirmedStateUpdate>>::sse_decode(deserializer);
+        return crate::rpc_models::WireMaybePreConfirmedStateUpdate {
+            kind: var_kind,
+            update: var_update,
+            pre_confirmed_update: var_preConfirmedUpdate,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMaybePreConfirmedStateUpdateKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireMaybePreConfirmedStateUpdateKind::Update,
+            1 => crate::rpc_models::WireMaybePreConfirmedStateUpdateKind::PreConfirmedUpdate,
+            _ => unreachable!(
+                "Invalid variant for WireMaybePreConfirmedStateUpdateKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMerkleNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireMerkleNodeKind>::sse_decode(deserializer);
+        let mut var_binaryNode =
+            <Option<crate::rpc_models::WireBinaryNode>>::sse_decode(deserializer);
+        let mut var_edgeNode = <Option<crate::rpc_models::WireEdgeNode>>::sse_decode(deserializer);
+        return crate::rpc_models::WireMerkleNode {
+            kind: var_kind,
+            binary_node: var_binaryNode,
+            edge_node: var_edgeNode,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMerkleNodeKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireMerkleNodeKind::BinaryNode,
+            1 => crate::rpc_models::WireMerkleNodeKind::EdgeNode,
+            _ => unreachable!("Invalid variant for WireMerkleNodeKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMerkleProofNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_hash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_node = <crate::rpc_models::WireMerkleNode>::sse_decode(deserializer);
+        return crate::rpc_models::WireMerkleProofNode {
+            hash: var_hash,
+            node: var_node,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMessageStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_finalityStatus =
+            <crate::rpc_models::WireTransactionFinalityStatus>::sse_decode(deserializer);
+        let mut var_executionResult =
+            <crate::rpc_models::WireExecutionResult>::sse_decode(deserializer);
+        return crate::rpc_models::WireMessageStatus {
+            transaction_hash: var_transactionHash,
+            finality_status: var_finalityStatus,
+            execution_result: var_executionResult,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMigratedCompiledClassItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_compiledClassHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireMigratedCompiledClassItem {
+            class_hash: var_classHash,
+            compiled_class_hash: var_compiledClassHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireMsgToL1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fromAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_toAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_payload = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireMsgToL1 {
+            from_address: var_fromAddress,
+            to_address: var_toAddress,
+            payload: var_payload,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireNonceUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_nonce = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireNonceUpdate {
+            contract_address: var_contractAddress,
+            nonce: var_nonce,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireOrderedEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_order = <u64>::sse_decode(deserializer);
+        let mut var_keys = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_data = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireOrderedEvent {
+            order: var_order,
+            keys: var_keys,
+            data: var_data,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireOrderedMessage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_order = <u64>::sse_decode(deserializer);
+        let mut var_fromAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_toAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_payload = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::rpc_models::WireOrderedMessage {
+            order: var_order,
+            from_address: var_fromAddress,
+            to_address: var_toAddress,
+            payload: var_payload,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WirePreConfirmedBlockWithReceipts {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactions =
+            <Vec<crate::rpc_models::WireTransactionWithReceipt>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        let mut var_timestamp = <u64>::sse_decode(deserializer);
+        let mut var_sequencerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_l1GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l2GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DataGasPrice =
+            <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DaMode =
+            <crate::rpc_models::WireL1DataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_starknetVersion = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WirePreConfirmedBlockWithReceipts {
+            transactions: var_transactions,
+            block_number: var_blockNumber,
+            timestamp: var_timestamp,
+            sequencer_address: var_sequencerAddress,
+            l1_gas_price: var_l1GasPrice,
+            l2_gas_price: var_l2GasPrice,
+            l1_data_gas_price: var_l1DataGasPrice,
+            l1_da_mode: var_l1DaMode,
+            starknet_version: var_starknetVersion,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WirePreConfirmedBlockWithTxHashes {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactions = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        let mut var_timestamp = <u64>::sse_decode(deserializer);
+        let mut var_sequencerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_l1GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l2GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DataGasPrice =
+            <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DaMode =
+            <crate::rpc_models::WireL1DataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_starknetVersion = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WirePreConfirmedBlockWithTxHashes {
+            transactions: var_transactions,
+            block_number: var_blockNumber,
+            timestamp: var_timestamp,
+            sequencer_address: var_sequencerAddress,
+            l1_gas_price: var_l1GasPrice,
+            l2_gas_price: var_l2GasPrice,
+            l1_data_gas_price: var_l1DataGasPrice,
+            l1_da_mode: var_l1DaMode,
+            starknet_version: var_starknetVersion,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WirePreConfirmedBlockWithTxs {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactions =
+            <Vec<crate::rpc_models::WireTransaction>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        let mut var_timestamp = <u64>::sse_decode(deserializer);
+        let mut var_sequencerAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_l1GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l2GasPrice = <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DataGasPrice =
+            <crate::rpc_models::WireResourcePrice>::sse_decode(deserializer);
+        let mut var_l1DaMode =
+            <crate::rpc_models::WireL1DataAvailabilityMode>::sse_decode(deserializer);
+        let mut var_starknetVersion = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WirePreConfirmedBlockWithTxs {
+            transactions: var_transactions,
+            block_number: var_blockNumber,
+            timestamp: var_timestamp,
+            sequencer_address: var_sequencerAddress,
+            l1_gas_price: var_l1GasPrice,
+            l2_gas_price: var_l2GasPrice,
+            l1_data_gas_price: var_l1DataGasPrice,
+            l1_da_mode: var_l1DaMode,
+            starknet_version: var_starknetVersion,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WirePreConfirmedStateUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_oldRoot = <Option<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_stateDiff = <crate::rpc_models::WireStateDiff>::sse_decode(deserializer);
+        return crate::rpc_models::WirePreConfirmedStateUpdate {
+            old_root: var_oldRoot,
+            state_diff: var_stateDiff,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WirePriceUnit {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WirePriceUnit::Wei,
+            1 => crate::rpc_models::WirePriceUnit::Fri,
+            _ => unreachable!("Invalid variant for WirePriceUnit: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::http_api::WireProofStorageKeys {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_address = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_keys = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        return crate::http_api::WireProofStorageKeys {
+            address: var_address,
+            keys: var_keys,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireReceiptBlock {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireReceiptBlockKind>::sse_decode(deserializer);
+        let mut var_preConfirmed =
+            <Option<crate::rpc_models::WireReceiptBlockPreConfirmed>>::sse_decode(deserializer);
+        let mut var_block =
+            <Option<crate::rpc_models::WireReceiptBlockBlock>>::sse_decode(deserializer);
+        return crate::rpc_models::WireReceiptBlock {
+            kind: var_kind,
+            pre_confirmed: var_preConfirmed,
+            block: var_block,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireReceiptBlockBlock {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireReceiptBlockBlock {
+            block_hash: var_blockHash,
+            block_number: var_blockNumber,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireReceiptBlockKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireReceiptBlockKind::PreConfirmed,
+            1 => crate::rpc_models::WireReceiptBlockKind::Block,
+            _ => unreachable!("Invalid variant for WireReceiptBlockKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireReceiptBlockPreConfirmed {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_blockNumber = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireReceiptBlockPreConfirmed {
+            block_number: var_blockNumber,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireReplacedClassItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_contractAddress = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_classHash = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireReplacedClassItem {
+            contract_address: var_contractAddress,
+            class_hash: var_classHash,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireResourceBounds {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_maxAmount = <u64>::sse_decode(deserializer);
+        let mut var_maxPricePerUnit = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireResourceBounds {
+            max_amount: var_maxAmount,
+            max_price_per_unit: var_maxPricePerUnit,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireResourceBoundsMapping {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_l1Gas = <crate::rpc_models::WireResourceBounds>::sse_decode(deserializer);
+        let mut var_l1DataGas = <crate::rpc_models::WireResourceBounds>::sse_decode(deserializer);
+        let mut var_l2Gas = <crate::rpc_models::WireResourceBounds>::sse_decode(deserializer);
+        return crate::rpc_models::WireResourceBoundsMapping {
+            l1_gas: var_l1Gas,
+            l1_data_gas: var_l1DataGas,
+            l2_gas: var_l2Gas,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireResourcePrice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_priceInFri = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_priceInWei = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireResourcePrice {
+            price_in_fri: var_priceInFri,
+            price_in_wei: var_priceInWei,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireRevertedInvocation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_revertReason = <String>::sse_decode(deserializer);
+        return crate::rpc_models::WireRevertedInvocation {
+            revert_reason: var_revertReason,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireSierraEntryPoint {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_selector = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_functionIdx = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireSierraEntryPoint {
+            selector: var_selector,
+            function_idx: var_functionIdx,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireStateDiff {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_storageDiffs =
+            <Vec<crate::rpc_models::WireContractStorageDiffItem>>::sse_decode(deserializer);
+        let mut var_deprecatedDeclaredClasses = <Vec<Vec<u8>>>::sse_decode(deserializer);
+        let mut var_declaredClasses =
+            <Vec<crate::rpc_models::WireDeclaredClassItem>>::sse_decode(deserializer);
+        let mut var_migratedCompiledClasses = <Option<
+            Vec<crate::rpc_models::WireMigratedCompiledClassItem>,
+        >>::sse_decode(deserializer);
+        let mut var_deployedContracts =
+            <Vec<crate::rpc_models::WireDeployedContractItem>>::sse_decode(deserializer);
+        let mut var_replacedClasses =
+            <Vec<crate::rpc_models::WireReplacedClassItem>>::sse_decode(deserializer);
+        let mut var_nonces = <Vec<crate::rpc_models::WireNonceUpdate>>::sse_decode(deserializer);
+        return crate::rpc_models::WireStateDiff {
+            storage_diffs: var_storageDiffs,
+            deprecated_declared_classes: var_deprecatedDeclaredClasses,
+            declared_classes: var_declaredClasses,
+            migrated_compiled_classes: var_migratedCompiledClasses,
+            deployed_contracts: var_deployedContracts,
+            replaced_classes: var_replacedClasses,
+            nonces: var_nonces,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireStateUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_blockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_oldRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_newRoot = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_stateDiff = <crate::rpc_models::WireStateDiff>::sse_decode(deserializer);
+        return crate::rpc_models::WireStateUpdate {
+            block_hash: var_blockHash,
+            old_root: var_oldRoot,
+            new_root: var_newRoot,
+            state_diff: var_stateDiff,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireStorageEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_key = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_value = <Vec<u8>>::sse_decode(deserializer);
+        return crate::rpc_models::WireStorageEntry {
+            key: var_key,
+            value: var_value,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireStorageProof {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_classesProof =
+            <Vec<crate::rpc_models::WireMerkleProofNode>>::sse_decode(deserializer);
+        let mut var_contractsProof =
+            <crate::rpc_models::WireContractsProof>::sse_decode(deserializer);
+        let mut var_contractsStorageProofs =
+            <Vec<Vec<crate::rpc_models::WireMerkleProofNode>>>::sse_decode(deserializer);
+        let mut var_globalRoots = <crate::rpc_models::WireGlobalRoots>::sse_decode(deserializer);
+        return crate::rpc_models::WireStorageProof {
+            classes_proof: var_classesProof,
+            contracts_proof: var_contractsProof,
+            contracts_storage_proofs: var_contractsStorageProofs,
+            global_roots: var_globalRoots,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireStorageResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_value = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_lastUpdateBlock = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireStorageResult {
+            value: var_value,
+            last_update_block: var_lastUpdateBlock,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireSyncStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_startingBlockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_startingBlockNum = <u64>::sse_decode(deserializer);
+        let mut var_currentBlockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_currentBlockNum = <u64>::sse_decode(deserializer);
+        let mut var_highestBlockHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_highestBlockNum = <u64>::sse_decode(deserializer);
+        return crate::rpc_models::WireSyncStatus {
+            starting_block_hash: var_startingBlockHash,
+            starting_block_num: var_startingBlockNum,
+            current_block_hash: var_currentBlockHash,
+            current_block_num: var_currentBlockNum,
+            highest_block_hash: var_highestBlockHash,
+            highest_block_num: var_highestBlockNum,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireSyncStatusType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireSyncStatusTypeKind>::sse_decode(deserializer);
+        let mut var_syncing = <Option<crate::rpc_models::WireSyncStatus>>::sse_decode(deserializer);
+        return crate::rpc_models::WireSyncStatusType {
+            kind: var_kind,
+            syncing: var_syncing,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireSyncStatusTypeKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireSyncStatusTypeKind::Syncing,
+            1 => crate::rpc_models::WireSyncStatusTypeKind::NotSyncing,
+            _ => unreachable!("Invalid variant for WireSyncStatusTypeKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTraceBlockTransactionsResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireTraceBlockTransactionsResultKind>::sse_decode(deserializer);
+        let mut var_traces =
+            <Option<Vec<crate::rpc_models::WireTransactionTraceWithHash>>>::sse_decode(
+                deserializer,
+            );
+        let mut var_tracesWithInitialReads = <Option<
+            crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads,
+        >>::sse_decode(deserializer);
+        return crate::rpc_models::WireTraceBlockTransactionsResult {
+            kind: var_kind,
+            traces: var_traces,
+            traces_with_initial_reads: var_tracesWithInitialReads,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTraceBlockTransactionsResultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTraceBlockTransactionsResultKind::Traces,
+            1 => crate::rpc_models::WireTraceBlockTransactionsResultKind::TracesWithInitialReads,
+            _ => unreachable!(
+                "Invalid variant for WireTraceBlockTransactionsResultKind: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_traces =
+            <Vec<crate::rpc_models::WireTransactionTraceWithHash>>::sse_decode(deserializer);
+        let mut var_initialReads = <crate::rpc_models::WireInitialReads>::sse_decode(deserializer);
+        return crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads {
+            traces: var_traces,
+            initial_reads: var_initialReads,
+        };
+    }
+}
+
+impl SseDecode for crate::api::WireTraceUnavailableStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::WireTraceUnavailableStatus::Received,
+            1 => crate::api::WireTraceUnavailableStatus::Rejected,
+            _ => unreachable!("Invalid variant for WireTraceUnavailableStatus: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireTransactionKind>::sse_decode(deserializer);
+        let mut var_invoke =
+            <Option<crate::rpc_models::WireInvokeTransaction>>::sse_decode(deserializer);
+        let mut var_l1Handler =
+            <Option<crate::rpc_models::WireL1HandlerTransaction>>::sse_decode(deserializer);
+        let mut var_declare =
+            <Option<crate::rpc_models::WireDeclareTransaction>>::sse_decode(deserializer);
+        let mut var_deploy =
+            <Option<crate::rpc_models::WireDeployTransaction>>::sse_decode(deserializer);
+        let mut var_deployAccount =
+            <Option<crate::rpc_models::WireDeployAccountTransaction>>::sse_decode(deserializer);
+        return crate::rpc_models::WireTransaction {
+            kind: var_kind,
+            invoke: var_invoke,
+            l1_handler: var_l1Handler,
+            declare: var_declare,
+            deploy: var_deploy,
+            deploy_account: var_deployAccount,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireTransactionContentKind>::sse_decode(deserializer);
+        let mut var_invoke =
+            <Option<crate::rpc_models::WireInvokeTransactionContent>>::sse_decode(deserializer);
+        let mut var_l1Handler =
+            <Option<crate::rpc_models::WireL1HandlerTransactionContent>>::sse_decode(deserializer);
+        let mut var_declare =
+            <Option<crate::rpc_models::WireDeclareTransactionContent>>::sse_decode(deserializer);
+        let mut var_deploy =
+            <Option<crate::rpc_models::WireDeployTransactionContent>>::sse_decode(deserializer);
+        let mut var_deployAccount =
+            <Option<crate::rpc_models::WireDeployAccountTransactionContent>>::sse_decode(
+                deserializer,
+            );
+        return crate::rpc_models::WireTransactionContent {
+            kind: var_kind,
+            invoke: var_invoke,
+            l1_handler: var_l1Handler,
+            declare: var_declare,
+            deploy: var_deploy,
+            deploy_account: var_deployAccount,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTransactionContentKind::Invoke,
+            1 => crate::rpc_models::WireTransactionContentKind::L1Handler,
+            2 => crate::rpc_models::WireTransactionContentKind::Declare,
+            3 => crate::rpc_models::WireTransactionContentKind::Deploy,
+            4 => crate::rpc_models::WireTransactionContentKind::DeployAccount,
+            _ => unreachable!("Invalid variant for WireTransactionContentKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionFinalityStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTransactionFinalityStatus::PreConfirmed,
+            1 => crate::rpc_models::WireTransactionFinalityStatus::AcceptedOnL2,
+            2 => crate::rpc_models::WireTransactionFinalityStatus::AcceptedOnL1,
+            _ => unreachable!(
+                "Invalid variant for WireTransactionFinalityStatus: {}",
+                inner
+            ),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTransactionKind::Invoke,
+            1 => crate::rpc_models::WireTransactionKind::L1Handler,
+            2 => crate::rpc_models::WireTransactionKind::Declare,
+            3 => crate::rpc_models::WireTransactionKind::Deploy,
+            4 => crate::rpc_models::WireTransactionKind::DeployAccount,
+            _ => unreachable!("Invalid variant for WireTransactionKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind =
+            <crate::rpc_models::WireTransactionReceiptKind>::sse_decode(deserializer);
+        let mut var_invoke =
+            <Option<crate::rpc_models::WireInvokeTransactionReceipt>>::sse_decode(deserializer);
+        let mut var_l1Handler =
+            <Option<crate::rpc_models::WireL1HandlerTransactionReceipt>>::sse_decode(deserializer);
+        let mut var_declare =
+            <Option<crate::rpc_models::WireDeclareTransactionReceipt>>::sse_decode(deserializer);
+        let mut var_deploy =
+            <Option<crate::rpc_models::WireDeployTransactionReceipt>>::sse_decode(deserializer);
+        let mut var_deployAccount =
+            <Option<crate::rpc_models::WireDeployAccountTransactionReceipt>>::sse_decode(
+                deserializer,
+            );
+        return crate::rpc_models::WireTransactionReceipt {
+            kind: var_kind,
+            invoke: var_invoke,
+            l1_handler: var_l1Handler,
+            declare: var_declare,
+            deploy: var_deploy,
+            deploy_account: var_deployAccount,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionReceiptKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTransactionReceiptKind::Invoke,
+            1 => crate::rpc_models::WireTransactionReceiptKind::L1Handler,
+            2 => crate::rpc_models::WireTransactionReceiptKind::Declare,
+            3 => crate::rpc_models::WireTransactionReceiptKind::Deploy,
+            4 => crate::rpc_models::WireTransactionReceiptKind::DeployAccount,
+            _ => unreachable!("Invalid variant for WireTransactionReceiptKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionReceiptWithBlockInfo {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_receipt = <crate::rpc_models::WireTransactionReceipt>::sse_decode(deserializer);
+        let mut var_block = <crate::rpc_models::WireReceiptBlock>::sse_decode(deserializer);
+        return crate::rpc_models::WireTransactionReceiptWithBlockInfo {
+            receipt: var_receipt,
+            block: var_block,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireTransactionStatusKind>::sse_decode(deserializer);
+        let mut var_preConfirmed =
+            <Option<crate::rpc_models::WireExecutionResult>>::sse_decode(deserializer);
+        let mut var_acceptedOnL2 =
+            <Option<crate::rpc_models::WireExecutionResult>>::sse_decode(deserializer);
+        let mut var_acceptedOnL1 =
+            <Option<crate::rpc_models::WireExecutionResult>>::sse_decode(deserializer);
+        return crate::rpc_models::WireTransactionStatus {
+            kind: var_kind,
+            pre_confirmed: var_preConfirmed,
+            accepted_on_l2: var_acceptedOnL2,
+            accepted_on_l1: var_acceptedOnL1,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionStatusKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTransactionStatusKind::Received,
+            1 => crate::rpc_models::WireTransactionStatusKind::Candidate,
+            2 => crate::rpc_models::WireTransactionStatusKind::PreConfirmed,
+            3 => crate::rpc_models::WireTransactionStatusKind::AcceptedOnL2,
+            4 => crate::rpc_models::WireTransactionStatusKind::AcceptedOnL1,
+            _ => unreachable!("Invalid variant for WireTransactionStatusKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::rpc_models::WireTransactionTraceKind>::sse_decode(deserializer);
+        let mut var_invoke =
+            <Option<crate::rpc_models::WireInvokeTransactionTrace>>::sse_decode(deserializer);
+        let mut var_deployAccount =
+            <Option<crate::rpc_models::WireDeployAccountTransactionTrace>>::sse_decode(
+                deserializer,
+            );
+        let mut var_l1Handler =
+            <Option<crate::rpc_models::WireL1HandlerTransactionTrace>>::sse_decode(deserializer);
+        let mut var_declare =
+            <Option<crate::rpc_models::WireDeclareTransactionTrace>>::sse_decode(deserializer);
+        return crate::rpc_models::WireTransactionTrace {
+            kind: var_kind,
+            invoke: var_invoke,
+            deploy_account: var_deployAccount,
+            l1_handler: var_l1Handler,
+            declare: var_declare,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionTraceKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::rpc_models::WireTransactionTraceKind::Invoke,
+            1 => crate::rpc_models::WireTransactionTraceKind::DeployAccount,
+            2 => crate::rpc_models::WireTransactionTraceKind::L1Handler,
+            3 => crate::rpc_models::WireTransactionTraceKind::Declare,
+            _ => unreachable!("Invalid variant for WireTransactionTraceKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionTraceWithHash {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transactionHash = <Vec<u8>>::sse_decode(deserializer);
+        let mut var_traceRoot = <crate::rpc_models::WireTransactionTrace>::sse_decode(deserializer);
+        return crate::rpc_models::WireTransactionTraceWithHash {
+            transaction_hash: var_transactionHash,
+            trace_root: var_traceRoot,
+        };
+    }
+}
+
+impl SseDecode for crate::rpc_models::WireTransactionWithReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_transaction =
+            <crate::rpc_models::WireTransactionContent>::sse_decode(deserializer);
+        let mut var_receipt = <crate::rpc_models::WireTransactionReceipt>::sse_decode(deserializer);
+        return crate::rpc_models::WireTransactionWithReceipt {
+            transaction: var_transaction,
+            receipt: var_receipt,
         };
     }
 }
@@ -1002,16 +8533,459 @@ fn pde_ffi_dispatcher_primary_impl(
     match func_id {
         1 => wire__crate__api__NativeHeads_cancel_impl(port, ptr, rust_vec_len, data_len),
         2 => wire__crate__api__NativeHeads_next_header_impl(port, ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__NativeSession_block_number_impl(port, ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__NativeSession_chain_id_impl(port, ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__NativeSession_close_impl(port, ptr, rust_vec_len, data_len),
-        6 => wire__crate__api__NativeSession_disconnect_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__NativeSession_new_heads_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__crate__api__NativeSession_observe_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__NativeSession_open_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__NativeSession_spec_version_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__NativeStates_cancel_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__NativeStates_changes_impl(port, ptr, rust_vec_len, data_len),
+        3 => wire__crate__http_api__NativeHttpProvider_block_hash_and_number_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        4 => wire__crate__http_api__NativeHttpProvider_block_number_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        5 => wire__crate__http_api__NativeHttpProvider_call_impl(port, ptr, rust_vec_len, data_len),
+        6 => wire__crate__http_api__NativeHttpProvider_chain_id_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        7 => {
+            wire__crate__http_api__NativeHttpProvider_close_impl(port, ptr, rust_vec_len, data_len)
+        }
+        8 => wire__crate__http_api__NativeHttpProvider_get_block_transaction_count_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        9 => wire__crate__http_api__NativeHttpProvider_get_block_with_receipts_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        10 => wire__crate__http_api__NativeHttpProvider_get_block_with_tx_hashes_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        11 => wire__crate__http_api__NativeHttpProvider_get_block_with_txs_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        12 => wire__crate__http_api__NativeHttpProvider_get_class_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        13 => wire__crate__http_api__NativeHttpProvider_get_class_at_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        14 => wire__crate__http_api__NativeHttpProvider_get_class_hash_at_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        15 => wire__crate__http_api__NativeHttpProvider_get_events_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        16 => wire__crate__http_api__NativeHttpProvider_get_messages_status_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        17 => wire__crate__http_api__NativeHttpProvider_get_nonce_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        18 => wire__crate__http_api__NativeHttpProvider_get_state_update_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        19 => wire__crate__http_api__NativeHttpProvider_get_storage_at_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        20 => wire__crate__http_api__NativeHttpProvider_get_storage_proof_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        21 => wire__crate__http_api__NativeHttpProvider_get_transaction_by_block_id_and_index_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        22 => wire__crate__http_api__NativeHttpProvider_get_transaction_by_hash_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        23 => wire__crate__http_api__NativeHttpProvider_get_transaction_receipt_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        24 => wire__crate__http_api__NativeHttpProvider_get_transaction_status_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        25 => {
+            wire__crate__http_api__NativeHttpProvider_open_impl(port, ptr, rust_vec_len, data_len)
+        }
+        26 => wire__crate__http_api__NativeHttpProvider_spec_version_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        27 => wire__crate__http_api__NativeHttpProvider_syncing_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        28 => wire__crate__http_api__NativeHttpProvider_trace_block_transactions_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        29 => wire__crate__http_api__NativeHttpProvider_trace_transaction_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        30 => wire__crate__api__NativeSession_block_number_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__NativeSession_chain_id_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__NativeSession_close_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__NativeSession_disconnect_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__NativeSession_new_heads_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__NativeSession_observe_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__NativeSession_open_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__NativeSession_spec_version_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__NativeStates_cancel_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__NativeStates_changes_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__crate__rpc_models__wire_contract_class_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        42 => wire__crate__rpc_models__wire_contract_class_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        43 => wire__crate__rpc_models__wire_declare_transaction_content_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        44 => wire__crate__rpc_models__wire_declare_transaction_content_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        45 => wire__crate__rpc_models__wire_declare_transaction_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        46 => wire__crate__rpc_models__wire_declare_transaction_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        47 => wire__crate__rpc_models__wire_deploy_account_transaction_content_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        48 => wire__crate__rpc_models__wire_deploy_account_transaction_content_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        49 => wire__crate__rpc_models__wire_deploy_account_transaction_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        50 => wire__crate__rpc_models__wire_deploy_account_transaction_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        51 => wire__crate__rpc_models__wire_execute_invocation_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        52 => wire__crate__rpc_models__wire_execute_invocation_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        53 => wire__crate__rpc_models__wire_execution_result_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        54 => wire__crate__rpc_models__wire_execution_result_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        55 => wire__crate__rpc_models__wire_get_storage_at_result_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        56 => wire__crate__rpc_models__wire_get_storage_at_result_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        57 => wire__crate__rpc_models__wire_invoke_transaction_content_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        58 => wire__crate__rpc_models__wire_invoke_transaction_content_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        59 => wire__crate__rpc_models__wire_invoke_transaction_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        60 => wire__crate__rpc_models__wire_invoke_transaction_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        61 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        62 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        63 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        64 => {
+            wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_kind_default_impl(
+                port,
+                ptr,
+                rust_vec_len,
+                data_len,
+            )
+        }
+        65 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        66 => {
+            wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_kind_default_impl(
+                port,
+                ptr,
+                rust_vec_len,
+                data_len,
+            )
+        }
+        67 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        68 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        69 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        70 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        71 => wire__crate__rpc_models__wire_merkle_node_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        72 => wire__crate__rpc_models__wire_merkle_node_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        73 => wire__crate__rpc_models__wire_receipt_block_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        74 => wire__crate__rpc_models__wire_receipt_block_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        75 => wire__crate__rpc_models__wire_sync_status_type_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        76 => wire__crate__rpc_models__wire_sync_status_type_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        77 => wire__crate__rpc_models__wire_trace_block_transactions_result_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        78 => wire__crate__rpc_models__wire_trace_block_transactions_result_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        79 => wire__crate__rpc_models__wire_transaction_content_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        80 => wire__crate__rpc_models__wire_transaction_content_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        81 => wire__crate__rpc_models__wire_transaction_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        82 => wire__crate__rpc_models__wire_transaction_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        83 => wire__crate__rpc_models__wire_transaction_receipt_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        84 => wire__crate__rpc_models__wire_transaction_receipt_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        85 => wire__crate__rpc_models__wire_transaction_status_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        86 => wire__crate__rpc_models__wire_transaction_status_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        87 => wire__crate__rpc_models__wire_transaction_trace_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        88 => wire__crate__rpc_models__wire_transaction_trace_kind_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         _ => unreachable!(),
     }
 }
@@ -1024,7 +8998,7 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        13 => wire__crate__api__bridge_version_impl(ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__bridge_version_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -1042,6 +9016,24 @@ impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<
 
 impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<NativeHeads>> for NativeHeads {
     fn into_into_dart(self) -> FrbWrapper<NativeHeads> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<NativeHttpProvider> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<NativeHttpProvider>
+{
+}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<NativeHttpProvider>> for NativeHttpProvider {
+    fn into_into_dart(self) -> FrbWrapper<NativeHttpProvider> {
         self.into()
     }
 }
@@ -1088,6 +9080,14 @@ impl flutter_rust_bridge::IntoDart for crate::api::FaultKind {
             Self::Protocol => 5.into_dart(),
             Self::Overflow => 6.into_dart(),
             Self::Disconnected => 7.into_dart(),
+            Self::InvalidParameters => 8.into_dart(),
+            Self::Dns => 9.into_dart(),
+            Self::Tls => 10.into_dart(),
+            Self::Http => 11.into_dart(),
+            Self::RateLimited => 12.into_dart(),
+            Self::Unsupported => 13.into_dart(),
+            Self::Compatibility => 14.into_dart(),
+            Self::Decode => 15.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -1105,6 +9105,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::NativeError {
             self.kind.into_into_dart().into_dart(),
             self.operation.into_into_dart().into_dart(),
             self.code.into_into_dart().into_dart(),
+            self.http_status.into_into_dart().into_dart(),
+            self.rpc_message.into_into_dart().into_dart(),
+            self.trace_status.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -1135,6 +9138,1589 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::SocketState> for crate::api::
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireBinaryNode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.left.into_into_dart().into_dart(),
+            self.right.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireBinaryNode
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireBinaryNode>
+    for crate::rpc_models::WireBinaryNode
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireBinaryNode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireBlockHashAndNumber {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.block_hash.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireBlockHashAndNumber
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireBlockHashAndNumber>
+    for crate::rpc_models::WireBlockHashAndNumber
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireBlockHashAndNumber {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireBlockId {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.number.into_into_dart().into_dart(),
+            self.hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::http_api::WireBlockId {}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireBlockId>
+    for crate::http_api::WireBlockId
+{
+    fn into_into_dart(self) -> crate::http_api::WireBlockId {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireBlockKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Latest => 0.into_dart(),
+            Self::L1Accepted => 1.into_dart(),
+            Self::PreConfirmed => 2.into_dart(),
+            Self::Number => 3.into_dart(),
+            Self::Hash => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::http_api::WireBlockKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireBlockKind>
+    for crate::http_api::WireBlockKind
+{
+    fn into_into_dart(self) -> crate::http_api::WireBlockKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireBlockStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::PreConfirmed => 0.into_dart(),
+            Self::AcceptedOnL2 => 1.into_dart(),
+            Self::AcceptedOnL1 => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireBlockStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireBlockStatus>
+    for crate::rpc_models::WireBlockStatus
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireBlockStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireBlockWithReceipts {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.status.into_into_dart().into_dart(),
+            self.block_hash.into_into_dart().into_dart(),
+            self.parent_hash.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.new_root.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sequencer_address.into_into_dart().into_dart(),
+            self.l1_gas_price.into_into_dart().into_dart(),
+            self.l2_gas_price.into_into_dart().into_dart(),
+            self.l1_data_gas_price.into_into_dart().into_dart(),
+            self.l1_da_mode.into_into_dart().into_dart(),
+            self.starknet_version.into_into_dart().into_dart(),
+            self.event_commitment.into_into_dart().into_dart(),
+            self.transaction_commitment.into_into_dart().into_dart(),
+            self.receipt_commitment.into_into_dart().into_dart(),
+            self.state_diff_commitment.into_into_dart().into_dart(),
+            self.event_count.into_into_dart().into_dart(),
+            self.transaction_count.into_into_dart().into_dart(),
+            self.state_diff_length.into_into_dart().into_dart(),
+            self.transactions.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireBlockWithReceipts
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireBlockWithReceipts>
+    for crate::rpc_models::WireBlockWithReceipts
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireBlockWithReceipts {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireBlockWithTxHashes {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.status.into_into_dart().into_dart(),
+            self.block_hash.into_into_dart().into_dart(),
+            self.parent_hash.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.new_root.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sequencer_address.into_into_dart().into_dart(),
+            self.l1_gas_price.into_into_dart().into_dart(),
+            self.l2_gas_price.into_into_dart().into_dart(),
+            self.l1_data_gas_price.into_into_dart().into_dart(),
+            self.l1_da_mode.into_into_dart().into_dart(),
+            self.starknet_version.into_into_dart().into_dart(),
+            self.event_commitment.into_into_dart().into_dart(),
+            self.transaction_commitment.into_into_dart().into_dart(),
+            self.receipt_commitment.into_into_dart().into_dart(),
+            self.state_diff_commitment.into_into_dart().into_dart(),
+            self.event_count.into_into_dart().into_dart(),
+            self.transaction_count.into_into_dart().into_dart(),
+            self.state_diff_length.into_into_dart().into_dart(),
+            self.transactions.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireBlockWithTxHashes
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireBlockWithTxHashes>
+    for crate::rpc_models::WireBlockWithTxHashes
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireBlockWithTxHashes {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireBlockWithTxs {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.status.into_into_dart().into_dart(),
+            self.block_hash.into_into_dart().into_dart(),
+            self.parent_hash.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.new_root.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sequencer_address.into_into_dart().into_dart(),
+            self.l1_gas_price.into_into_dart().into_dart(),
+            self.l2_gas_price.into_into_dart().into_dart(),
+            self.l1_data_gas_price.into_into_dart().into_dart(),
+            self.l1_da_mode.into_into_dart().into_dart(),
+            self.starknet_version.into_into_dart().into_dart(),
+            self.event_commitment.into_into_dart().into_dart(),
+            self.transaction_commitment.into_into_dart().into_dart(),
+            self.receipt_commitment.into_into_dart().into_dart(),
+            self.state_diff_commitment.into_into_dart().into_dart(),
+            self.event_count.into_into_dart().into_dart(),
+            self.transaction_count.into_into_dart().into_dart(),
+            self.state_diff_length.into_into_dart().into_dart(),
+            self.transactions.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireBlockWithTxs
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireBlockWithTxs>
+    for crate::rpc_models::WireBlockWithTxs
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireBlockWithTxs {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireCallType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::LibraryCall => 0.into_dart(),
+            Self::Call => 1.into_dart(),
+            Self::Delegate => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireCallType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireCallType>
+    for crate::rpc_models::WireCallType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireCallType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireCompressedLegacyContractClass {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.program.into_into_dart().into_dart(),
+            self.entry_points_by_type.into_into_dart().into_dart(),
+            self.abi.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireCompressedLegacyContractClass
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireCompressedLegacyContractClass>
+    for crate::rpc_models::WireCompressedLegacyContractClass
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireCompressedLegacyContractClass {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireContractClass {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.sierra.into_into_dart().into_dart(),
+            self.legacy.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireContractClass
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireContractClass>
+    for crate::rpc_models::WireContractClass
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireContractClass {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireContractClassKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Sierra => 0.into_dart(),
+            Self::Legacy => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireContractClassKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireContractClassKind>
+    for crate::rpc_models::WireContractClassKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireContractClassKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireContractLeafData {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+            self.storage_root.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireContractLeafData
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireContractLeafData>
+    for crate::rpc_models::WireContractLeafData
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireContractLeafData {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireContractStorageDiffItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.address.into_into_dart().into_dart(),
+            self.storage_entries.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireContractStorageDiffItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireContractStorageDiffItem>
+    for crate::rpc_models::WireContractStorageDiffItem
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireContractStorageDiffItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireContractsProof {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.nodes.into_into_dart().into_dart(),
+            self.contract_leaves_data.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireContractsProof
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireContractsProof>
+    for crate::rpc_models::WireContractsProof
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireContractsProof {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDataAvailabilityMode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::L1 => 0.into_dart(),
+            Self::L2 => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDataAvailabilityMode
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDataAvailabilityMode>
+    for crate::rpc_models::WireDataAvailabilityMode
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDataAvailabilityMode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransaction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.v0.into_into_dart().into_dart(),
+            self.v1.into_into_dart().into_dart(),
+            self.v2.into_into_dart().into_dart(),
+            self.v3.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransaction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransaction>
+    for crate::rpc_models::WireDeclareTransaction
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransaction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionContent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.v0.into_into_dart().into_dart(),
+            self.v1.into_into_dart().into_dart(),
+            self.v2.into_into_dart().into_dart(),
+            self.v3.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionContent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionContent>
+    for crate::rpc_models::WireDeclareTransactionContent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionContent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionContentKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::V0 => 0.into_dart(),
+            Self::V1 => 1.into_dart(),
+            Self::V2 => 2.into_dart(),
+            Self::V3 => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionContentKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionContentKind>
+    for crate::rpc_models::WireDeclareTransactionContentKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionContentKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::V0 => 0.into_dart(),
+            Self::V1 => 1.into_dart(),
+            Self::V2 => 2.into_dart(),
+            Self::V3 => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionKind>
+    for crate::rpc_models::WireDeclareTransactionKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.actual_fee.into_into_dart().into_dart(),
+            self.finality_status.into_into_dart().into_dart(),
+            self.messages_sent.into_into_dart().into_dart(),
+            self.events.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+            self.execution_result.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionReceipt>
+    for crate::rpc_models::WireDeclareTransactionReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionReceipt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionTrace {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.validate_invocation.into_into_dart().into_dart(),
+            self.fee_transfer_invocation.into_into_dart().into_dart(),
+            self.state_diff.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionTrace
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionTrace>
+    for crate::rpc_models::WireDeclareTransactionTrace
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionTrace {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV0 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.sender_address.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV0
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV0>
+    for crate::rpc_models::WireDeclareTransactionV0
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV0 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV0Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sender_address.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV0Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV0Content>
+    for crate::rpc_models::WireDeclareTransactionV0Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV0Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV1 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.sender_address.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV1
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV1>
+    for crate::rpc_models::WireDeclareTransactionV1
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV1 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV1Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sender_address.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV1Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV1Content>
+    for crate::rpc_models::WireDeclareTransactionV1Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV1Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV2 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.sender_address.into_into_dart().into_dart(),
+            self.compiled_class_hash.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV2
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV2>
+    for crate::rpc_models::WireDeclareTransactionV2
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV2 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV2Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sender_address.into_into_dart().into_dart(),
+            self.compiled_class_hash.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV2Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV2Content>
+    for crate::rpc_models::WireDeclareTransactionV2Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV2Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV3 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.sender_address.into_into_dart().into_dart(),
+            self.compiled_class_hash.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+            self.resource_bounds.into_into_dart().into_dart(),
+            self.tip.into_into_dart().into_dart(),
+            self.paymaster_data.into_into_dart().into_dart(),
+            self.account_deployment_data.into_into_dart().into_dart(),
+            self.nonce_data_availability_mode
+                .into_into_dart()
+                .into_dart(),
+            self.fee_data_availability_mode.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV3
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV3>
+    for crate::rpc_models::WireDeclareTransactionV3
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV3 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclareTransactionV3Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sender_address.into_into_dart().into_dart(),
+            self.compiled_class_hash.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+            self.resource_bounds.into_into_dart().into_dart(),
+            self.tip.into_into_dart().into_dart(),
+            self.paymaster_data.into_into_dart().into_dart(),
+            self.account_deployment_data.into_into_dart().into_dart(),
+            self.nonce_data_availability_mode
+                .into_into_dart()
+                .into_dart(),
+            self.fee_data_availability_mode.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclareTransactionV3Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclareTransactionV3Content>
+    for crate::rpc_models::WireDeclareTransactionV3Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclareTransactionV3Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeclaredClassItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.class_hash.into_into_dart().into_dart(),
+            self.compiled_class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeclaredClassItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeclaredClassItem>
+    for crate::rpc_models::WireDeclaredClassItem
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeclaredClassItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransaction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.v1.into_into_dart().into_dart(),
+            self.v3.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransaction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransaction>
+    for crate::rpc_models::WireDeployAccountTransaction
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransaction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionContent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.v1.into_into_dart().into_dart(),
+            self.v3.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionContent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionContent>
+    for crate::rpc_models::WireDeployAccountTransactionContent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionContent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionContentKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::V1 => 0.into_dart(),
+            Self::V3 => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionContentKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionContentKind>
+    for crate::rpc_models::WireDeployAccountTransactionContentKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionContentKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::V1 => 0.into_dart(),
+            Self::V3 => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionKind>
+    for crate::rpc_models::WireDeployAccountTransactionKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.actual_fee.into_into_dart().into_dart(),
+            self.finality_status.into_into_dart().into_dart(),
+            self.messages_sent.into_into_dart().into_dart(),
+            self.events.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+            self.execution_result.into_into_dart().into_dart(),
+            self.contract_address.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionReceipt>
+    for crate::rpc_models::WireDeployAccountTransactionReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionReceipt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionTrace {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.validate_invocation.into_into_dart().into_dart(),
+            self.constructor_invocation.into_into_dart().into_dart(),
+            self.fee_transfer_invocation.into_into_dart().into_dart(),
+            self.state_diff.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionTrace
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionTrace>
+    for crate::rpc_models::WireDeployAccountTransactionTrace
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionTrace {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionV1 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.contract_address_salt.into_into_dart().into_dart(),
+            self.constructor_calldata.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionV1
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionV1>
+    for crate::rpc_models::WireDeployAccountTransactionV1
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionV1 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionV1Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.contract_address_salt.into_into_dart().into_dart(),
+            self.constructor_calldata.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionV1Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionV1Content>
+    for crate::rpc_models::WireDeployAccountTransactionV1Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionV1Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionV3 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.contract_address_salt.into_into_dart().into_dart(),
+            self.constructor_calldata.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+            self.resource_bounds.into_into_dart().into_dart(),
+            self.tip.into_into_dart().into_dart(),
+            self.paymaster_data.into_into_dart().into_dart(),
+            self.nonce_data_availability_mode
+                .into_into_dart()
+                .into_dart(),
+            self.fee_data_availability_mode.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionV3
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionV3>
+    for crate::rpc_models::WireDeployAccountTransactionV3
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionV3 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployAccountTransactionV3Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.contract_address_salt.into_into_dart().into_dart(),
+            self.constructor_calldata.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+            self.resource_bounds.into_into_dart().into_dart(),
+            self.tip.into_into_dart().into_dart(),
+            self.paymaster_data.into_into_dart().into_dart(),
+            self.nonce_data_availability_mode
+                .into_into_dart()
+                .into_dart(),
+            self.fee_data_availability_mode.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployAccountTransactionV3Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployAccountTransactionV3Content>
+    for crate::rpc_models::WireDeployAccountTransactionV3Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployAccountTransactionV3Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployTransaction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.version.into_into_dart().into_dart(),
+            self.contract_address_salt.into_into_dart().into_dart(),
+            self.constructor_calldata.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployTransaction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployTransaction>
+    for crate::rpc_models::WireDeployTransaction
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployTransaction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployTransactionContent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.version.into_into_dart().into_dart(),
+            self.contract_address_salt.into_into_dart().into_dart(),
+            self.constructor_calldata.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployTransactionContent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployTransactionContent>
+    for crate::rpc_models::WireDeployTransactionContent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployTransactionContent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployTransactionReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.actual_fee.into_into_dart().into_dart(),
+            self.finality_status.into_into_dart().into_dart(),
+            self.messages_sent.into_into_dart().into_dart(),
+            self.events.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+            self.execution_result.into_into_dart().into_dart(),
+            self.contract_address.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployTransactionReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployTransactionReceipt>
+    for crate::rpc_models::WireDeployTransactionReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployTransactionReceipt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireDeployedContractItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.address.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireDeployedContractItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireDeployedContractItem>
+    for crate::rpc_models::WireDeployedContractItem
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireDeployedContractItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireEdgeNode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.path.into_into_dart().into_dart(),
+            self.length.into_into_dart().into_dart(),
+            self.child.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireEdgeNode
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireEdgeNode>
+    for crate::rpc_models::WireEdgeNode
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireEdgeNode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireEmittedEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from_address.into_into_dart().into_dart(),
+            self.keys.into_into_dart().into_dart(),
+            self.data.into_into_dart().into_dart(),
+            self.block_hash.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.transaction_index.into_into_dart().into_dart(),
+            self.event_index.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireEmittedEvent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireEmittedEvent>
+    for crate::rpc_models::WireEmittedEvent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireEmittedEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireEntryPointType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::External => 0.into_dart(),
+            Self::L1Handler => 1.into_dart(),
+            Self::Constructor => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireEntryPointType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireEntryPointType>
+    for crate::rpc_models::WireEntryPointType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireEntryPointType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireEntryPointsByType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.constructor.into_into_dart().into_dart(),
+            self.external.into_into_dart().into_dart(),
+            self.l1_handler.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireEntryPointsByType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireEntryPointsByType>
+    for crate::rpc_models::WireEntryPointsByType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireEntryPointsByType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from_address.into_into_dart().into_dart(),
+            self.keys.into_into_dart().into_dart(),
+            self.data.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::rpc_models::WireEvent {}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireEvent>
+    for crate::rpc_models::WireEvent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireEventQuery {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from_block.into_into_dart().into_dart(),
+            self.to_block.into_into_dart().into_dart(),
+            self.addresses.into_into_dart().into_dart(),
+            self.keys.into_into_dart().into_dart(),
+            self.continuation_token.into_into_dart().into_dart(),
+            self.chunk_size.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::http_api::WireEventQuery
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireEventQuery>
+    for crate::http_api::WireEventQuery
+{
+    fn into_into_dart(self) -> crate::http_api::WireEventQuery {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireEventsPage {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.events.into_into_dart().into_dart(),
+            self.continuation_token.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireEventsPage
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireEventsPage>
+    for crate::rpc_models::WireEventsPage
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireEventsPage {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireExecuteInvocation {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.success.into_into_dart().into_dart(),
+            self.reverted.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireExecuteInvocation
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireExecuteInvocation>
+    for crate::rpc_models::WireExecuteInvocation
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireExecuteInvocation {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireExecuteInvocationKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Success => 0.into_dart(),
+            Self::Reverted => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireExecuteInvocationKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireExecuteInvocationKind>
+    for crate::rpc_models::WireExecuteInvocationKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireExecuteInvocationKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireExecutionResources {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.l1_gas.into_into_dart().into_dart(),
+            self.l1_data_gas.into_into_dart().into_dart(),
+            self.l2_gas.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireExecutionResources
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireExecutionResources>
+    for crate::rpc_models::WireExecutionResources
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireExecutionResources {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireExecutionResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.reverted.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireExecutionResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireExecutionResult>
+    for crate::rpc_models::WireExecutionResult
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireExecutionResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireExecutionResultKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Succeeded => 0.into_dart(),
+            Self::Reverted => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireExecutionResultKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireExecutionResultKind>
+    for crate::rpc_models::WireExecutionResultKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireExecutionResultKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireExecutionResultReverted {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [self.reason.into_into_dart().into_dart()].into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireExecutionResultReverted
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireExecutionResultReverted>
+    for crate::rpc_models::WireExecutionResultReverted
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireExecutionResultReverted {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireFeePayment {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.amount.into_into_dart().into_dart(),
+            self.unit.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireFeePayment
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireFeePayment>
+    for crate::rpc_models::WireFeePayment
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireFeePayment {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireFlattenedSierraClass {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sierra_program.into_into_dart().into_dart(),
+            self.contract_class_version.into_into_dart().into_dart(),
+            self.entry_points_by_type.into_into_dart().into_dart(),
+            self.abi.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireFlattenedSierraClass
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireFlattenedSierraClass>
+    for crate::rpc_models::WireFlattenedSierraClass
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireFlattenedSierraClass {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireFunctionCall {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.address.into_into_dart().into_dart(),
+            self.selector.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::http_api::WireFunctionCall
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireFunctionCall>
+    for crate::http_api::WireFunctionCall
+{
+    fn into_into_dart(self) -> crate::http_api::WireFunctionCall {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireFunctionInvocation {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contract_address.into_into_dart().into_dart(),
+            self.entry_point_selector.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+            self.caller_address.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+            self.entry_point_type.into_into_dart().into_dart(),
+            self.call_type.into_into_dart().into_dart(),
+            self.result.into_into_dart().into_dart(),
+            self.calls.into_into_dart().into_dart(),
+            self.events.into_into_dart().into_dart(),
+            self.messages.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+            self.is_reverted.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireFunctionInvocation
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireFunctionInvocation>
+    for crate::rpc_models::WireFunctionInvocation
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireFunctionInvocation {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireFunctionStateMutability {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::View => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireFunctionStateMutability
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireFunctionStateMutability>
+    for crate::rpc_models::WireFunctionStateMutability
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireFunctionStateMutability {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireGetStorageAtResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+            self.value_with_metadata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireGetStorageAtResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireGetStorageAtResult>
+    for crate::rpc_models::WireGetStorageAtResult
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireGetStorageAtResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireGetStorageAtResultKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Value => 0.into_dart(),
+            Self::ValueWithMetadata => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireGetStorageAtResultKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireGetStorageAtResultKind>
+    for crate::rpc_models::WireGetStorageAtResultKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireGetStorageAtResultKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireGlobalRoots {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contracts_tree_root.into_into_dart().into_dart(),
+            self.classes_tree_root.into_into_dart().into_dart(),
+            self.block_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireGlobalRoots
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireGlobalRoots>
+    for crate::rpc_models::WireGlobalRoots
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireGlobalRoots {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::WireHeader {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -1149,6 +10735,2193 @@ impl flutter_rust_bridge::IntoDart for crate::api::WireHeader {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::WireHeader {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::WireHeader> for crate::api::WireHeader {
     fn into_into_dart(self) -> crate::api::WireHeader {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireHttpHeader {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::http_api::WireHttpHeader
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireHttpHeader>
+    for crate::http_api::WireHttpHeader
+{
+    fn into_into_dart(self) -> crate::http_api::WireHttpHeader {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireHttpOptions {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.endpoint.into_into_dart().into_dart(),
+            self.allow_local_http.into_into_dart().into_dart(),
+            self.request_timeout_ms.into_into_dart().into_dart(),
+            self.connect_timeout_ms.into_into_dart().into_dart(),
+            self.max_response_bytes.into_into_dart().into_dart(),
+            self.max_attempts.into_into_dart().into_dart(),
+            self.headers.into_into_dart().into_dart(),
+            self.user_agent.into_into_dart().into_dart(),
+            self.verify_version.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::http_api::WireHttpOptions
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireHttpOptions>
+    for crate::http_api::WireHttpOptions
+{
+    fn into_into_dart(self) -> crate::http_api::WireHttpOptions {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInitialReads {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.storage.into_into_dart().into_dart(),
+            self.nonces.into_into_dart().into_dart(),
+            self.class_hashes.into_into_dart().into_dart(),
+            self.declared_contracts.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInitialReads
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInitialReads>
+    for crate::rpc_models::WireInitialReads
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInitialReads {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInitialReadsClassHashEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contract_address.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInitialReadsClassHashEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInitialReadsClassHashEntry>
+    for crate::rpc_models::WireInitialReadsClassHashEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInitialReadsClassHashEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInitialReadsDeclaredContractEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.class_hash.into_into_dart().into_dart(),
+            self.is_declared.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInitialReadsDeclaredContractEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInitialReadsDeclaredContractEntry>
+    for crate::rpc_models::WireInitialReadsDeclaredContractEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInitialReadsDeclaredContractEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInitialReadsNonceEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contract_address.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInitialReadsNonceEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInitialReadsNonceEntry>
+    for crate::rpc_models::WireInitialReadsNonceEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInitialReadsNonceEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInitialReadsStorageEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contract_address.into_into_dart().into_dart(),
+            self.key.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInitialReadsStorageEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInitialReadsStorageEntry>
+    for crate::rpc_models::WireInitialReadsStorageEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInitialReadsStorageEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInnerCallExecutionResources {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.l1_gas.into_into_dart().into_dart(),
+            self.l2_gas.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInnerCallExecutionResources
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInnerCallExecutionResources>
+    for crate::rpc_models::WireInnerCallExecutionResources
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInnerCallExecutionResources {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransaction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.v0.into_into_dart().into_dart(),
+            self.v1.into_into_dart().into_dart(),
+            self.v3.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransaction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransaction>
+    for crate::rpc_models::WireInvokeTransaction
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransaction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionContent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.v0.into_into_dart().into_dart(),
+            self.v1.into_into_dart().into_dart(),
+            self.v3.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionContent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionContent>
+    for crate::rpc_models::WireInvokeTransactionContent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionContent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionContentKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::V0 => 0.into_dart(),
+            Self::V1 => 1.into_dart(),
+            Self::V3 => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionContentKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionContentKind>
+    for crate::rpc_models::WireInvokeTransactionContentKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionContentKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::V0 => 0.into_dart(),
+            Self::V1 => 1.into_dart(),
+            Self::V3 => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionKind>
+    for crate::rpc_models::WireInvokeTransactionKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.actual_fee.into_into_dart().into_dart(),
+            self.finality_status.into_into_dart().into_dart(),
+            self.messages_sent.into_into_dart().into_dart(),
+            self.events.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+            self.execution_result.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionReceipt>
+    for crate::rpc_models::WireInvokeTransactionReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionReceipt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionTrace {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.validate_invocation.into_into_dart().into_dart(),
+            self.execute_invocation.into_into_dart().into_dart(),
+            self.fee_transfer_invocation.into_into_dart().into_dart(),
+            self.state_diff.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionTrace
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionTrace>
+    for crate::rpc_models::WireInvokeTransactionTrace
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionTrace {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionV0 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.contract_address.into_into_dart().into_dart(),
+            self.entry_point_selector.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionV0
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionV0>
+    for crate::rpc_models::WireInvokeTransactionV0
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionV0 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionV0Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.contract_address.into_into_dart().into_dart(),
+            self.entry_point_selector.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionV0Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionV0Content>
+    for crate::rpc_models::WireInvokeTransactionV0Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionV0Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionV1 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.sender_address.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionV1
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionV1>
+    for crate::rpc_models::WireInvokeTransactionV1
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionV1 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionV1Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sender_address.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+            self.max_fee.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionV1Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionV1Content>
+    for crate::rpc_models::WireInvokeTransactionV1Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionV1Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionV3 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.sender_address.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.resource_bounds.into_into_dart().into_dart(),
+            self.tip.into_into_dart().into_dart(),
+            self.paymaster_data.into_into_dart().into_dart(),
+            self.account_deployment_data.into_into_dart().into_dart(),
+            self.nonce_data_availability_mode
+                .into_into_dart()
+                .into_dart(),
+            self.fee_data_availability_mode.into_into_dart().into_dart(),
+            self.proof_facts.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionV3
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionV3>
+    for crate::rpc_models::WireInvokeTransactionV3
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionV3 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireInvokeTransactionV3Content {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.sender_address.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+            self.signature.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.resource_bounds.into_into_dart().into_dart(),
+            self.tip.into_into_dart().into_dart(),
+            self.paymaster_data.into_into_dart().into_dart(),
+            self.account_deployment_data.into_into_dart().into_dart(),
+            self.nonce_data_availability_mode
+                .into_into_dart()
+                .into_dart(),
+            self.fee_data_availability_mode.into_into_dart().into_dart(),
+            self.proof_facts.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireInvokeTransactionV3Content
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireInvokeTransactionV3Content>
+    for crate::rpc_models::WireInvokeTransactionV3Content
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireInvokeTransactionV3Content {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireL1DataAvailabilityMode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Blob => 0.into_dart(),
+            Self::Calldata => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireL1DataAvailabilityMode
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireL1DataAvailabilityMode>
+    for crate::rpc_models::WireL1DataAvailabilityMode
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireL1DataAvailabilityMode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireL1HandlerTransaction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.version.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.contract_address.into_into_dart().into_dart(),
+            self.entry_point_selector.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireL1HandlerTransaction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireL1HandlerTransaction>
+    for crate::rpc_models::WireL1HandlerTransaction
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireL1HandlerTransaction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireL1HandlerTransactionContent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.version.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+            self.contract_address.into_into_dart().into_dart(),
+            self.entry_point_selector.into_into_dart().into_dart(),
+            self.calldata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireL1HandlerTransactionContent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireL1HandlerTransactionContent>
+    for crate::rpc_models::WireL1HandlerTransactionContent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireL1HandlerTransactionContent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireL1HandlerTransactionReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.message_hash.into_into_dart().into_dart(),
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.actual_fee.into_into_dart().into_dart(),
+            self.finality_status.into_into_dart().into_dart(),
+            self.messages_sent.into_into_dart().into_dart(),
+            self.events.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+            self.execution_result.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireL1HandlerTransactionReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireL1HandlerTransactionReceipt>
+    for crate::rpc_models::WireL1HandlerTransactionReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireL1HandlerTransactionReceipt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireL1HandlerTransactionTrace {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.function_invocation.into_into_dart().into_dart(),
+            self.state_diff.into_into_dart().into_dart(),
+            self.execution_resources.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireL1HandlerTransactionTrace
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireL1HandlerTransactionTrace>
+    for crate::rpc_models::WireL1HandlerTransactionTrace
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireL1HandlerTransactionTrace {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyContractAbiEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.function.into_into_dart().into_dart(),
+            self.event.into_into_dart().into_dart(),
+            self.entry_struct.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyContractAbiEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyContractAbiEntry>
+    for crate::rpc_models::WireLegacyContractAbiEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyContractAbiEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyContractAbiEntryKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Function => 0.into_dart(),
+            Self::Event => 1.into_dart(),
+            Self::Struct => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyContractAbiEntryKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyContractAbiEntryKind>
+    for crate::rpc_models::WireLegacyContractAbiEntryKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyContractAbiEntryKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyContractEntryPoint {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.offset.into_into_dart().into_dart(),
+            self.selector.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyContractEntryPoint
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyContractEntryPoint>
+    for crate::rpc_models::WireLegacyContractEntryPoint
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyContractEntryPoint {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyEntryPointsByType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.constructor.into_into_dart().into_dart(),
+            self.external.into_into_dart().into_dart(),
+            self.l1_handler.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyEntryPointsByType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyEntryPointsByType>
+    for crate::rpc_models::WireLegacyEntryPointsByType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyEntryPointsByType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyEventAbiEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.abi_type.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.keys.into_into_dart().into_dart(),
+            self.data.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyEventAbiEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyEventAbiEntry>
+    for crate::rpc_models::WireLegacyEventAbiEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyEventAbiEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyEventAbiType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Event => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyEventAbiType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyEventAbiType>
+    for crate::rpc_models::WireLegacyEventAbiType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyEventAbiType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyFunctionAbiEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.abi_type.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.inputs.into_into_dart().into_dart(),
+            self.outputs.into_into_dart().into_dart(),
+            self.state_mutability.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyFunctionAbiEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyFunctionAbiEntry>
+    for crate::rpc_models::WireLegacyFunctionAbiEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyFunctionAbiEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyFunctionAbiType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Function => 0.into_dart(),
+            Self::L1Handler => 1.into_dart(),
+            Self::Constructor => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyFunctionAbiType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyFunctionAbiType>
+    for crate::rpc_models::WireLegacyFunctionAbiType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyFunctionAbiType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyStructAbiEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.abi_type.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.size.into_into_dart().into_dart(),
+            self.members.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyStructAbiEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyStructAbiEntry>
+    for crate::rpc_models::WireLegacyStructAbiEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyStructAbiEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyStructAbiType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Struct => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyStructAbiType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyStructAbiType>
+    for crate::rpc_models::WireLegacyStructAbiType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyStructAbiType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyStructMember {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.abi_type.into_into_dart().into_dart(),
+            self.offset.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyStructMember
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyStructMember>
+    for crate::rpc_models::WireLegacyStructMember
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyStructMember {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireLegacyTypedParameter {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.abi_type.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireLegacyTypedParameter
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireLegacyTypedParameter>
+    for crate::rpc_models::WireLegacyTypedParameter
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireLegacyTypedParameter {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.block.into_into_dart().into_dart(),
+            self.pre_confirmed_block.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts>
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Block => 0.into_dart(),
+            Self::PreConfirmedBlock => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind>
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.block.into_into_dart().into_dart(),
+            self.pre_confirmed_block.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes>
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Block => 0.into_dart(),
+            Self::PreConfirmedBlock => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind>
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMaybePreConfirmedBlockWithTxs {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.block.into_into_dart().into_dart(),
+            self.pre_confirmed_block.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxs
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedBlockWithTxs>
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxs
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedBlockWithTxs {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Block => 0.into_dart(),
+            Self::PreConfirmedBlock => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind>
+    for crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMaybePreConfirmedStateUpdate {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.update.into_into_dart().into_dart(),
+            self.pre_confirmed_update.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedStateUpdate
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedStateUpdate>
+    for crate::rpc_models::WireMaybePreConfirmedStateUpdate
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedStateUpdate {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMaybePreConfirmedStateUpdateKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Update => 0.into_dart(),
+            Self::PreConfirmedUpdate => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMaybePreConfirmedStateUpdateKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMaybePreConfirmedStateUpdateKind>
+    for crate::rpc_models::WireMaybePreConfirmedStateUpdateKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMaybePreConfirmedStateUpdateKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMerkleNode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.binary_node.into_into_dart().into_dart(),
+            self.edge_node.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMerkleNode
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMerkleNode>
+    for crate::rpc_models::WireMerkleNode
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMerkleNode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMerkleNodeKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::BinaryNode => 0.into_dart(),
+            Self::EdgeNode => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMerkleNodeKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMerkleNodeKind>
+    for crate::rpc_models::WireMerkleNodeKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMerkleNodeKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMerkleProofNode {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.hash.into_into_dart().into_dart(),
+            self.node.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMerkleProofNode
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMerkleProofNode>
+    for crate::rpc_models::WireMerkleProofNode
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMerkleProofNode {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMessageStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.finality_status.into_into_dart().into_dart(),
+            self.execution_result.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMessageStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMessageStatus>
+    for crate::rpc_models::WireMessageStatus
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMessageStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMigratedCompiledClassItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.class_hash.into_into_dart().into_dart(),
+            self.compiled_class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMigratedCompiledClassItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMigratedCompiledClassItem>
+    for crate::rpc_models::WireMigratedCompiledClassItem
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMigratedCompiledClassItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireMsgToL1 {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from_address.into_into_dart().into_dart(),
+            self.to_address.into_into_dart().into_dart(),
+            self.payload.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireMsgToL1
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireMsgToL1>
+    for crate::rpc_models::WireMsgToL1
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireMsgToL1 {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireNonceUpdate {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contract_address.into_into_dart().into_dart(),
+            self.nonce.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireNonceUpdate
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireNonceUpdate>
+    for crate::rpc_models::WireNonceUpdate
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireNonceUpdate {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireOrderedEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.order.into_into_dart().into_dart(),
+            self.keys.into_into_dart().into_dart(),
+            self.data.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireOrderedEvent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireOrderedEvent>
+    for crate::rpc_models::WireOrderedEvent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireOrderedEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireOrderedMessage {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.order.into_into_dart().into_dart(),
+            self.from_address.into_into_dart().into_dart(),
+            self.to_address.into_into_dart().into_dart(),
+            self.payload.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireOrderedMessage
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireOrderedMessage>
+    for crate::rpc_models::WireOrderedMessage
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireOrderedMessage {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WirePreConfirmedBlockWithReceipts {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transactions.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sequencer_address.into_into_dart().into_dart(),
+            self.l1_gas_price.into_into_dart().into_dart(),
+            self.l2_gas_price.into_into_dart().into_dart(),
+            self.l1_data_gas_price.into_into_dart().into_dart(),
+            self.l1_da_mode.into_into_dart().into_dart(),
+            self.starknet_version.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WirePreConfirmedBlockWithReceipts
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WirePreConfirmedBlockWithReceipts>
+    for crate::rpc_models::WirePreConfirmedBlockWithReceipts
+{
+    fn into_into_dart(self) -> crate::rpc_models::WirePreConfirmedBlockWithReceipts {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WirePreConfirmedBlockWithTxHashes {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transactions.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sequencer_address.into_into_dart().into_dart(),
+            self.l1_gas_price.into_into_dart().into_dart(),
+            self.l2_gas_price.into_into_dart().into_dart(),
+            self.l1_data_gas_price.into_into_dart().into_dart(),
+            self.l1_da_mode.into_into_dart().into_dart(),
+            self.starknet_version.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WirePreConfirmedBlockWithTxHashes
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WirePreConfirmedBlockWithTxHashes>
+    for crate::rpc_models::WirePreConfirmedBlockWithTxHashes
+{
+    fn into_into_dart(self) -> crate::rpc_models::WirePreConfirmedBlockWithTxHashes {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WirePreConfirmedBlockWithTxs {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transactions.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sequencer_address.into_into_dart().into_dart(),
+            self.l1_gas_price.into_into_dart().into_dart(),
+            self.l2_gas_price.into_into_dart().into_dart(),
+            self.l1_data_gas_price.into_into_dart().into_dart(),
+            self.l1_da_mode.into_into_dart().into_dart(),
+            self.starknet_version.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WirePreConfirmedBlockWithTxs
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WirePreConfirmedBlockWithTxs>
+    for crate::rpc_models::WirePreConfirmedBlockWithTxs
+{
+    fn into_into_dart(self) -> crate::rpc_models::WirePreConfirmedBlockWithTxs {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WirePreConfirmedStateUpdate {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.old_root.into_into_dart().into_dart(),
+            self.state_diff.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WirePreConfirmedStateUpdate
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WirePreConfirmedStateUpdate>
+    for crate::rpc_models::WirePreConfirmedStateUpdate
+{
+    fn into_into_dart(self) -> crate::rpc_models::WirePreConfirmedStateUpdate {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WirePriceUnit {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Wei => 0.into_dart(),
+            Self::Fri => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WirePriceUnit
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WirePriceUnit>
+    for crate::rpc_models::WirePriceUnit
+{
+    fn into_into_dart(self) -> crate::rpc_models::WirePriceUnit {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::http_api::WireProofStorageKeys {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.address.into_into_dart().into_dart(),
+            self.keys.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::http_api::WireProofStorageKeys
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::http_api::WireProofStorageKeys>
+    for crate::http_api::WireProofStorageKeys
+{
+    fn into_into_dart(self) -> crate::http_api::WireProofStorageKeys {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireReceiptBlock {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.pre_confirmed.into_into_dart().into_dart(),
+            self.block.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireReceiptBlock
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireReceiptBlock>
+    for crate::rpc_models::WireReceiptBlock
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireReceiptBlock {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireReceiptBlockBlock {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.block_hash.into_into_dart().into_dart(),
+            self.block_number.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireReceiptBlockBlock
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireReceiptBlockBlock>
+    for crate::rpc_models::WireReceiptBlockBlock
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireReceiptBlockBlock {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireReceiptBlockKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::PreConfirmed => 0.into_dart(),
+            Self::Block => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireReceiptBlockKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireReceiptBlockKind>
+    for crate::rpc_models::WireReceiptBlockKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireReceiptBlockKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireReceiptBlockPreConfirmed {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [self.block_number.into_into_dart().into_dart()].into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireReceiptBlockPreConfirmed
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireReceiptBlockPreConfirmed>
+    for crate::rpc_models::WireReceiptBlockPreConfirmed
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireReceiptBlockPreConfirmed {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireReplacedClassItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.contract_address.into_into_dart().into_dart(),
+            self.class_hash.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireReplacedClassItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireReplacedClassItem>
+    for crate::rpc_models::WireReplacedClassItem
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireReplacedClassItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireResourceBounds {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.max_amount.into_into_dart().into_dart(),
+            self.max_price_per_unit.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireResourceBounds
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireResourceBounds>
+    for crate::rpc_models::WireResourceBounds
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireResourceBounds {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireResourceBoundsMapping {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.l1_gas.into_into_dart().into_dart(),
+            self.l1_data_gas.into_into_dart().into_dart(),
+            self.l2_gas.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireResourceBoundsMapping
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireResourceBoundsMapping>
+    for crate::rpc_models::WireResourceBoundsMapping
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireResourceBoundsMapping {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireResourcePrice {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.price_in_fri.into_into_dart().into_dart(),
+            self.price_in_wei.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireResourcePrice
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireResourcePrice>
+    for crate::rpc_models::WireResourcePrice
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireResourcePrice {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireRevertedInvocation {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [self.revert_reason.into_into_dart().into_dart()].into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireRevertedInvocation
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireRevertedInvocation>
+    for crate::rpc_models::WireRevertedInvocation
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireRevertedInvocation {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireSierraEntryPoint {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.selector.into_into_dart().into_dart(),
+            self.function_idx.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireSierraEntryPoint
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireSierraEntryPoint>
+    for crate::rpc_models::WireSierraEntryPoint
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireSierraEntryPoint {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireStateDiff {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.storage_diffs.into_into_dart().into_dart(),
+            self.deprecated_declared_classes
+                .into_into_dart()
+                .into_dart(),
+            self.declared_classes.into_into_dart().into_dart(),
+            self.migrated_compiled_classes.into_into_dart().into_dart(),
+            self.deployed_contracts.into_into_dart().into_dart(),
+            self.replaced_classes.into_into_dart().into_dart(),
+            self.nonces.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireStateDiff
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireStateDiff>
+    for crate::rpc_models::WireStateDiff
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireStateDiff {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireStateUpdate {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.block_hash.into_into_dart().into_dart(),
+            self.old_root.into_into_dart().into_dart(),
+            self.new_root.into_into_dart().into_dart(),
+            self.state_diff.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireStateUpdate
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireStateUpdate>
+    for crate::rpc_models::WireStateUpdate
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireStateUpdate {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireStorageEntry {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.key.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireStorageEntry
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireStorageEntry>
+    for crate::rpc_models::WireStorageEntry
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireStorageEntry {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireStorageProof {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.classes_proof.into_into_dart().into_dart(),
+            self.contracts_proof.into_into_dart().into_dart(),
+            self.contracts_storage_proofs.into_into_dart().into_dart(),
+            self.global_roots.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireStorageProof
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireStorageProof>
+    for crate::rpc_models::WireStorageProof
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireStorageProof {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireStorageResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.value.into_into_dart().into_dart(),
+            self.last_update_block.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireStorageResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireStorageResult>
+    for crate::rpc_models::WireStorageResult
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireStorageResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireSyncStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.starting_block_hash.into_into_dart().into_dart(),
+            self.starting_block_num.into_into_dart().into_dart(),
+            self.current_block_hash.into_into_dart().into_dart(),
+            self.current_block_num.into_into_dart().into_dart(),
+            self.highest_block_hash.into_into_dart().into_dart(),
+            self.highest_block_num.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireSyncStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireSyncStatus>
+    for crate::rpc_models::WireSyncStatus
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireSyncStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireSyncStatusType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.syncing.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireSyncStatusType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireSyncStatusType>
+    for crate::rpc_models::WireSyncStatusType
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireSyncStatusType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireSyncStatusTypeKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Syncing => 0.into_dart(),
+            Self::NotSyncing => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireSyncStatusTypeKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireSyncStatusTypeKind>
+    for crate::rpc_models::WireSyncStatusTypeKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireSyncStatusTypeKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTraceBlockTransactionsResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.traces.into_into_dart().into_dart(),
+            self.traces_with_initial_reads.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTraceBlockTransactionsResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTraceBlockTransactionsResult>
+    for crate::rpc_models::WireTraceBlockTransactionsResult
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTraceBlockTransactionsResult {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTraceBlockTransactionsResultKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Traces => 0.into_dart(),
+            Self::TracesWithInitialReads => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTraceBlockTransactionsResultKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTraceBlockTransactionsResultKind>
+    for crate::rpc_models::WireTraceBlockTransactionsResultKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTraceBlockTransactionsResultKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.traces.into_into_dart().into_dart(),
+            self.initial_reads.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads,
+    > for crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads
+{
+    fn into_into_dart(
+        self,
+    ) -> crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::WireTraceUnavailableStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Received => 0.into_dart(),
+            Self::Rejected => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::WireTraceUnavailableStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::WireTraceUnavailableStatus>
+    for crate::api::WireTraceUnavailableStatus
+{
+    fn into_into_dart(self) -> crate::api::WireTraceUnavailableStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransaction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.invoke.into_into_dart().into_dart(),
+            self.l1_handler.into_into_dart().into_dart(),
+            self.declare.into_into_dart().into_dart(),
+            self.deploy.into_into_dart().into_dart(),
+            self.deploy_account.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransaction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransaction>
+    for crate::rpc_models::WireTransaction
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransaction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionContent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.invoke.into_into_dart().into_dart(),
+            self.l1_handler.into_into_dart().into_dart(),
+            self.declare.into_into_dart().into_dart(),
+            self.deploy.into_into_dart().into_dart(),
+            self.deploy_account.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionContent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionContent>
+    for crate::rpc_models::WireTransactionContent
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionContent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionContentKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Invoke => 0.into_dart(),
+            Self::L1Handler => 1.into_dart(),
+            Self::Declare => 2.into_dart(),
+            Self::Deploy => 3.into_dart(),
+            Self::DeployAccount => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionContentKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionContentKind>
+    for crate::rpc_models::WireTransactionContentKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionContentKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionFinalityStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::PreConfirmed => 0.into_dart(),
+            Self::AcceptedOnL2 => 1.into_dart(),
+            Self::AcceptedOnL1 => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionFinalityStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionFinalityStatus>
+    for crate::rpc_models::WireTransactionFinalityStatus
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionFinalityStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Invoke => 0.into_dart(),
+            Self::L1Handler => 1.into_dart(),
+            Self::Declare => 2.into_dart(),
+            Self::Deploy => 3.into_dart(),
+            Self::DeployAccount => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionKind>
+    for crate::rpc_models::WireTransactionKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.invoke.into_into_dart().into_dart(),
+            self.l1_handler.into_into_dart().into_dart(),
+            self.declare.into_into_dart().into_dart(),
+            self.deploy.into_into_dart().into_dart(),
+            self.deploy_account.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionReceipt>
+    for crate::rpc_models::WireTransactionReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionReceipt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionReceiptKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Invoke => 0.into_dart(),
+            Self::L1Handler => 1.into_dart(),
+            Self::Declare => 2.into_dart(),
+            Self::Deploy => 3.into_dart(),
+            Self::DeployAccount => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionReceiptKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionReceiptKind>
+    for crate::rpc_models::WireTransactionReceiptKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionReceiptKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionReceiptWithBlockInfo {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.receipt.into_into_dart().into_dart(),
+            self.block.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionReceiptWithBlockInfo
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionReceiptWithBlockInfo>
+    for crate::rpc_models::WireTransactionReceiptWithBlockInfo
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionReceiptWithBlockInfo {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.pre_confirmed.into_into_dart().into_dart(),
+            self.accepted_on_l2.into_into_dart().into_dart(),
+            self.accepted_on_l1.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionStatus>
+    for crate::rpc_models::WireTransactionStatus
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionStatusKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Received => 0.into_dart(),
+            Self::Candidate => 1.into_dart(),
+            Self::PreConfirmed => 2.into_dart(),
+            Self::AcceptedOnL2 => 3.into_dart(),
+            Self::AcceptedOnL1 => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionStatusKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionStatusKind>
+    for crate::rpc_models::WireTransactionStatusKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionStatusKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionTrace {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.invoke.into_into_dart().into_dart(),
+            self.deploy_account.into_into_dart().into_dart(),
+            self.l1_handler.into_into_dart().into_dart(),
+            self.declare.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionTrace
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionTrace>
+    for crate::rpc_models::WireTransactionTrace
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionTrace {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionTraceKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Invoke => 0.into_dart(),
+            Self::DeployAccount => 1.into_dart(),
+            Self::L1Handler => 2.into_dart(),
+            Self::Declare => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionTraceKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionTraceKind>
+    for crate::rpc_models::WireTransactionTraceKind
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionTraceKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionTraceWithHash {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction_hash.into_into_dart().into_dart(),
+            self.trace_root.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionTraceWithHash
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionTraceWithHash>
+    for crate::rpc_models::WireTransactionTraceWithHash
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionTraceWithHash {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::rpc_models::WireTransactionWithReceipt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.transaction.into_into_dart().into_dart(),
+            self.receipt.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::rpc_models::WireTransactionWithReceipt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::rpc_models::WireTransactionWithReceipt>
+    for crate::rpc_models::WireTransactionWithReceipt
+{
+    fn into_into_dart(self) -> crate::rpc_models::WireTransactionWithReceipt {
         self
     }
 }
@@ -1185,6 +12958,13 @@ impl SseEncode for NativeHeads {
     }
 }
 
+impl SseEncode for NativeHttpProvider {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
 impl SseEncode for NativeSession {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1201,6 +12981,17 @@ impl SseEncode for NativeStates {
 
 impl SseEncode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHeads>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1268,6 +13059,14 @@ impl SseEncode for crate::api::FaultKind {
                 crate::api::FaultKind::Protocol => 5,
                 crate::api::FaultKind::Overflow => 6,
                 crate::api::FaultKind::Disconnected => 7,
+                crate::api::FaultKind::InvalidParameters => 8,
+                crate::api::FaultKind::Dns => 9,
+                crate::api::FaultKind::Tls => 10,
+                crate::api::FaultKind::Http => 11,
+                crate::api::FaultKind::RateLimited => 12,
+                crate::api::FaultKind::Unsupported => 13,
+                crate::api::FaultKind::Compatibility => 14,
+                crate::api::FaultKind::Decode => 15,
                 _ => {
                     unimplemented!("");
                 }
@@ -1284,6 +13083,36 @@ impl SseEncode for i32 {
     }
 }
 
+impl SseEncode for Vec<Vec<Vec<u8>>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <Vec<Vec<u8>>>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<Vec<u8>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <Vec<u8>>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<Vec<crate::rpc_models::WireMerkleProofNode>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <Vec<crate::rpc_models::WireMerkleProofNode>>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1294,21 +13123,700 @@ impl SseEncode for Vec<u8> {
     }
 }
 
+impl SseEncode for Vec<crate::rpc_models::WireContractLeafData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireContractLeafData>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireContractStorageDiffItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireContractStorageDiffItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireDeclaredClassItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireDeclaredClassItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireDeployedContractItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireDeployedContractItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireEmittedEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireEmittedEvent>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireEvent>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireFunctionInvocation> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireFunctionInvocation>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::http_api::WireHttpHeader> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::http_api::WireHttpHeader>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireInitialReadsClassHashEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireInitialReadsClassHashEntry>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireInitialReadsDeclaredContractEntry>::sse_encode(
+                item, serializer,
+            );
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireInitialReadsNonceEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireInitialReadsNonceEntry>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireInitialReadsStorageEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireInitialReadsStorageEntry>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireLegacyContractAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireLegacyContractAbiEntry>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireLegacyContractEntryPoint> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireLegacyContractEntryPoint>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireLegacyStructMember> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireLegacyStructMember>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireLegacyTypedParameter> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireLegacyTypedParameter>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireMerkleProofNode> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireMerkleProofNode>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireMessageStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireMessageStatus>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireMigratedCompiledClassItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireMigratedCompiledClassItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireMsgToL1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireMsgToL1>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireNonceUpdate> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireNonceUpdate>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireOrderedEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireOrderedEvent>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireOrderedMessage> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireOrderedMessage>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::http_api::WireProofStorageKeys> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::http_api::WireProofStorageKeys>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireReplacedClassItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireReplacedClassItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireSierraEntryPoint> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireSierraEntryPoint>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireStorageEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireStorageEntry>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireTransaction>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireTransactionTraceWithHash> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireTransactionTraceWithHash>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::rpc_models::WireTransactionWithReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::rpc_models::WireTransactionWithReceipt>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for crate::api::NativeError {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <crate::api::FaultKind>::sse_encode(self.kind, serializer);
         <String>::sse_encode(self.operation, serializer);
-        <Option<i32>>::sse_encode(self.code, serializer);
+        <Option<String>>::sse_encode(self.code, serializer);
+        <Option<u16>>::sse_encode(self.http_status, serializer);
+        <Option<String>>::sse_encode(self.rpc_message, serializer);
+        <Option<crate::api::WireTraceUnavailableStatus>>::sse_encode(self.trace_status, serializer);
     }
 }
 
-impl SseEncode for Option<i32> {
+impl SseEncode for Option<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
-            <i32>::sse_encode(value, serializer);
+            <String>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<u16> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <u16>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<u64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <u64>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireBinaryNode> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireBinaryNode>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::http_api::WireBlockId> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::http_api::WireBlockId>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireBlockWithReceipts> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireBlockWithReceipts>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireBlockWithTxHashes> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireBlockWithTxHashes>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireBlockWithTxs> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireBlockWithTxs>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireCompressedLegacyContractClass> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireCompressedLegacyContractClass>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransaction>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionContent>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionReceipt>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionTrace>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV0> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV0>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV0Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV0Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV1>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV1Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV1Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV2> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV2>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV2Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV2Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV3> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV3>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeclareTransactionV3Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeclareTransactionV3Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransaction>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionContent>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionReceipt>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionTrace>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionV1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionV1>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionV1Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionV1Content>::sse_encode(
+                value, serializer,
+            );
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionV3> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionV3>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployAccountTransactionV3Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployAccountTransactionV3Content>::sse_encode(
+                value, serializer,
+            );
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployTransaction>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployTransactionContent>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireDeployTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireDeployTransactionReceipt>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireEdgeNode> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireEdgeNode>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireExecutionResult> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireExecutionResult>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireExecutionResultReverted> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireExecutionResultReverted>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireFlattenedSierraClass> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireFlattenedSierraClass>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireFunctionInvocation> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireFunctionInvocation>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireFunctionStateMutability> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireFunctionStateMutability>::sse_encode(value, serializer);
         }
     }
 }
@@ -1319,6 +13827,412 @@ impl SseEncode for Option<crate::api::WireHeader> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::WireHeader>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransaction>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionContent>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionReceipt>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionTrace>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionV0> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionV0>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionV0Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionV0Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionV1> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionV1>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionV1Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionV1Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionV3> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionV3>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireInvokeTransactionV3Content> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireInvokeTransactionV3Content>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireL1HandlerTransaction> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireL1HandlerTransaction>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireL1HandlerTransactionContent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireL1HandlerTransactionContent>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireL1HandlerTransactionReceipt> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireL1HandlerTransactionReceipt>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireL1HandlerTransactionTrace> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireL1HandlerTransactionTrace>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireLegacyEventAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireLegacyEventAbiEntry>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireLegacyFunctionAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireLegacyFunctionAbiEntry>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireLegacyStructAbiEntry> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireLegacyStructAbiEntry>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WirePreConfirmedBlockWithReceipts> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WirePreConfirmedBlockWithReceipts>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WirePreConfirmedBlockWithTxHashes> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WirePreConfirmedBlockWithTxHashes>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WirePreConfirmedBlockWithTxs> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WirePreConfirmedBlockWithTxs>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WirePreConfirmedStateUpdate> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WirePreConfirmedStateUpdate>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireReceiptBlockBlock> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireReceiptBlockBlock>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireReceiptBlockPreConfirmed> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireReceiptBlockPreConfirmed>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireRevertedInvocation> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireRevertedInvocation>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireStateDiff> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireStateDiff>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireStateUpdate> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireStateUpdate>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireStorageResult> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireStorageResult>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::rpc_models::WireSyncStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireSyncStatus>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode
+    for Option<crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads>::sse_encode(
+                value, serializer,
+            );
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::WireTraceUnavailableStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::WireTraceUnavailableStatus>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<Vec<Vec<u8>>>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<Vec<Vec<u8>>>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<Vec<u8>>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<Vec<u8>>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<u8>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<u8>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireInitialReadsClassHashEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireInitialReadsClassHashEntry>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry>>::sse_encode(
+                value, serializer,
+            );
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireInitialReadsNonceEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireInitialReadsNonceEntry>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireInitialReadsStorageEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireInitialReadsStorageEntry>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireLegacyContractAbiEntry>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireLegacyContractAbiEntry>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireMigratedCompiledClassItem>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireMigratedCompiledClassItem>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::rpc_models::WireTransactionTraceWithHash>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::rpc_models::WireTransactionTraceWithHash>>::sse_encode(value, serializer);
         }
     }
 }
@@ -1339,6 +14253,20 @@ impl SseEncode for crate::api::SocketState {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for u16 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_u16::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for u32 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_u32::<NativeEndian>(self).unwrap();
     }
 }
 
@@ -1371,6 +14299,963 @@ impl SseEncode for usize {
     }
 }
 
+impl SseEncode for crate::rpc_models::WireBinaryNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.left, serializer);
+        <Vec<u8>>::sse_encode(self.right, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireBlockHashAndNumber {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+    }
+}
+
+impl SseEncode for crate::http_api::WireBlockId {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::http_api::WireBlockKind>::sse_encode(self.kind, serializer);
+        <Option<u64>>::sse_encode(self.number, serializer);
+        <Option<Vec<u8>>>::sse_encode(self.hash, serializer);
+    }
+}
+
+impl SseEncode for crate::http_api::WireBlockKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::http_api::WireBlockKind::Latest => 0,
+                crate::http_api::WireBlockKind::L1Accepted => 1,
+                crate::http_api::WireBlockKind::PreConfirmed => 2,
+                crate::http_api::WireBlockKind::Number => 3,
+                crate::http_api::WireBlockKind::Hash => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireBlockStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireBlockStatus::PreConfirmed => 0,
+                crate::rpc_models::WireBlockStatus::AcceptedOnL2 => 1,
+                crate::rpc_models::WireBlockStatus::AcceptedOnL1 => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireBlockWithReceipts {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireBlockStatus>::sse_encode(self.status, serializer);
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+        <Vec<u8>>::sse_encode(self.parent_hash, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+        <Vec<u8>>::sse_encode(self.new_root, serializer);
+        <u64>::sse_encode(self.timestamp, serializer);
+        <Vec<u8>>::sse_encode(self.sequencer_address, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l2_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_data_gas_price, serializer);
+        <crate::rpc_models::WireL1DataAvailabilityMode>::sse_encode(self.l1_da_mode, serializer);
+        <String>::sse_encode(self.starknet_version, serializer);
+        <Vec<u8>>::sse_encode(self.event_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.transaction_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.receipt_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.state_diff_commitment, serializer);
+        <u64>::sse_encode(self.event_count, serializer);
+        <u64>::sse_encode(self.transaction_count, serializer);
+        <u64>::sse_encode(self.state_diff_length, serializer);
+        <Vec<crate::rpc_models::WireTransactionWithReceipt>>::sse_encode(
+            self.transactions,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireBlockWithTxHashes {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireBlockStatus>::sse_encode(self.status, serializer);
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+        <Vec<u8>>::sse_encode(self.parent_hash, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+        <Vec<u8>>::sse_encode(self.new_root, serializer);
+        <u64>::sse_encode(self.timestamp, serializer);
+        <Vec<u8>>::sse_encode(self.sequencer_address, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l2_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_data_gas_price, serializer);
+        <crate::rpc_models::WireL1DataAvailabilityMode>::sse_encode(self.l1_da_mode, serializer);
+        <String>::sse_encode(self.starknet_version, serializer);
+        <Vec<u8>>::sse_encode(self.event_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.transaction_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.receipt_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.state_diff_commitment, serializer);
+        <u64>::sse_encode(self.event_count, serializer);
+        <u64>::sse_encode(self.transaction_count, serializer);
+        <u64>::sse_encode(self.state_diff_length, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.transactions, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireBlockWithTxs {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireBlockStatus>::sse_encode(self.status, serializer);
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+        <Vec<u8>>::sse_encode(self.parent_hash, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+        <Vec<u8>>::sse_encode(self.new_root, serializer);
+        <u64>::sse_encode(self.timestamp, serializer);
+        <Vec<u8>>::sse_encode(self.sequencer_address, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l2_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_data_gas_price, serializer);
+        <crate::rpc_models::WireL1DataAvailabilityMode>::sse_encode(self.l1_da_mode, serializer);
+        <String>::sse_encode(self.starknet_version, serializer);
+        <Vec<u8>>::sse_encode(self.event_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.transaction_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.receipt_commitment, serializer);
+        <Vec<u8>>::sse_encode(self.state_diff_commitment, serializer);
+        <u64>::sse_encode(self.event_count, serializer);
+        <u64>::sse_encode(self.transaction_count, serializer);
+        <u64>::sse_encode(self.state_diff_length, serializer);
+        <Vec<crate::rpc_models::WireTransaction>>::sse_encode(self.transactions, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireCallType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireCallType::LibraryCall => 0,
+                crate::rpc_models::WireCallType::Call => 1,
+                crate::rpc_models::WireCallType::Delegate => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireCompressedLegacyContractClass {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.program, serializer);
+        <crate::rpc_models::WireLegacyEntryPointsByType>::sse_encode(
+            self.entry_points_by_type,
+            serializer,
+        );
+        <Option<Vec<crate::rpc_models::WireLegacyContractAbiEntry>>>::sse_encode(
+            self.abi, serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireContractClass {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireContractClassKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireFlattenedSierraClass>>::sse_encode(self.sierra, serializer);
+        <Option<crate::rpc_models::WireCompressedLegacyContractClass>>::sse_encode(
+            self.legacy,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireContractClassKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireContractClassKind::Sierra => 0,
+                crate::rpc_models::WireContractClassKind::Legacy => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireContractLeafData {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <Option<Vec<u8>>>::sse_encode(self.storage_root, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireContractStorageDiffItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.address, serializer);
+        <Vec<crate::rpc_models::WireStorageEntry>>::sse_encode(self.storage_entries, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireContractsProof {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireMerkleProofNode>>::sse_encode(self.nodes, serializer);
+        <Vec<crate::rpc_models::WireContractLeafData>>::sse_encode(
+            self.contract_leaves_data,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDataAvailabilityMode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireDataAvailabilityMode::L1 => 0,
+                crate::rpc_models::WireDataAvailabilityMode::L2 => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireDeclareTransactionKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireDeclareTransactionV0>>::sse_encode(self.v0, serializer);
+        <Option<crate::rpc_models::WireDeclareTransactionV1>>::sse_encode(self.v1, serializer);
+        <Option<crate::rpc_models::WireDeclareTransactionV2>>::sse_encode(self.v2, serializer);
+        <Option<crate::rpc_models::WireDeclareTransactionV3>>::sse_encode(self.v3, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireDeclareTransactionContentKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireDeclareTransactionV0Content>>::sse_encode(
+            self.v0, serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransactionV1Content>>::sse_encode(
+            self.v1, serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransactionV2Content>>::sse_encode(
+            self.v2, serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransactionV3Content>>::sse_encode(
+            self.v3, serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireDeclareTransactionContentKind::V0 => 0,
+                crate::rpc_models::WireDeclareTransactionContentKind::V1 => 1,
+                crate::rpc_models::WireDeclareTransactionContentKind::V2 => 2,
+                crate::rpc_models::WireDeclareTransactionContentKind::V3 => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireDeclareTransactionKind::V0 => 0,
+                crate::rpc_models::WireDeclareTransactionKind::V1 => 1,
+                crate::rpc_models::WireDeclareTransactionKind::V2 => 2,
+                crate::rpc_models::WireDeclareTransactionKind::V3 => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireFeePayment>::sse_encode(self.actual_fee, serializer);
+        <crate::rpc_models::WireTransactionFinalityStatus>::sse_encode(
+            self.finality_status,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireMsgToL1>>::sse_encode(self.messages_sent, serializer);
+        <Vec<crate::rpc_models::WireEvent>>::sse_encode(self.events, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+        <crate::rpc_models::WireExecutionResult>::sse_encode(self.execution_result, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(
+            self.validate_invocation,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(
+            self.fee_transfer_invocation,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireStateDiff>>::sse_encode(self.state_diff, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV0 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV0Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV1Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV2 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.compiled_class_hash, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV2Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.compiled_class_hash, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV3 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.compiled_class_hash, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <crate::rpc_models::WireResourceBoundsMapping>::sse_encode(
+            self.resource_bounds,
+            serializer,
+        );
+        <u64>::sse_encode(self.tip, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.paymaster_data, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.account_deployment_data, serializer);
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.nonce_data_availability_mode,
+            serializer,
+        );
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.fee_data_availability_mode,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclareTransactionV3Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<u8>>::sse_encode(self.compiled_class_hash, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <crate::rpc_models::WireResourceBoundsMapping>::sse_encode(
+            self.resource_bounds,
+            serializer,
+        );
+        <u64>::sse_encode(self.tip, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.paymaster_data, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.account_deployment_data, serializer);
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.nonce_data_availability_mode,
+            serializer,
+        );
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.fee_data_availability_mode,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeclaredClassItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <Vec<u8>>::sse_encode(self.compiled_class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireDeployAccountTransactionKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireDeployAccountTransactionV1>>::sse_encode(
+            self.v1, serializer,
+        );
+        <Option<crate::rpc_models::WireDeployAccountTransactionV3>>::sse_encode(
+            self.v3, serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireDeployAccountTransactionContentKind>::sse_encode(
+            self.kind, serializer,
+        );
+        <Option<crate::rpc_models::WireDeployAccountTransactionV1Content>>::sse_encode(
+            self.v1, serializer,
+        );
+        <Option<crate::rpc_models::WireDeployAccountTransactionV3Content>>::sse_encode(
+            self.v3, serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireDeployAccountTransactionContentKind::V1 => 0,
+                crate::rpc_models::WireDeployAccountTransactionContentKind::V3 => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireDeployAccountTransactionKind::V1 => 0,
+                crate::rpc_models::WireDeployAccountTransactionKind::V3 => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireFeePayment>::sse_encode(self.actual_fee, serializer);
+        <crate::rpc_models::WireTransactionFinalityStatus>::sse_encode(
+            self.finality_status,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireMsgToL1>>::sse_encode(self.messages_sent, serializer);
+        <Vec<crate::rpc_models::WireEvent>>::sse_encode(self.events, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+        <crate::rpc_models::WireExecutionResult>::sse_encode(self.execution_result, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(
+            self.validate_invocation,
+            serializer,
+        );
+        <crate::rpc_models::WireFunctionInvocation>::sse_encode(
+            self.constructor_invocation,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(
+            self.fee_transfer_invocation,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireStateDiff>>::sse_encode(self.state_diff, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionV1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address_salt, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.constructor_calldata, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionV1Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address_salt, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.constructor_calldata, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionV3 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address_salt, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.constructor_calldata, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <crate::rpc_models::WireResourceBoundsMapping>::sse_encode(
+            self.resource_bounds,
+            serializer,
+        );
+        <u64>::sse_encode(self.tip, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.paymaster_data, serializer);
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.nonce_data_availability_mode,
+            serializer,
+        );
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.fee_data_availability_mode,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployAccountTransactionV3Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address_salt, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.constructor_calldata, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <crate::rpc_models::WireResourceBoundsMapping>::sse_encode(
+            self.resource_bounds,
+            serializer,
+        );
+        <u64>::sse_encode(self.tip, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.paymaster_data, serializer);
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.nonce_data_availability_mode,
+            serializer,
+        );
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.fee_data_availability_mode,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.version, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address_salt, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.constructor_calldata, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.version, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address_salt, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.constructor_calldata, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireFeePayment>::sse_encode(self.actual_fee, serializer);
+        <crate::rpc_models::WireTransactionFinalityStatus>::sse_encode(
+            self.finality_status,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireMsgToL1>>::sse_encode(self.messages_sent, serializer);
+        <Vec<crate::rpc_models::WireEvent>>::sse_encode(self.events, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+        <crate::rpc_models::WireExecutionResult>::sse_encode(self.execution_result, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireDeployedContractItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.address, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireEdgeNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.path, serializer);
+        <u64>::sse_encode(self.length, serializer);
+        <Vec<u8>>::sse_encode(self.child, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireEmittedEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.from_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.keys, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.data, serializer);
+        <Option<Vec<u8>>>::sse_encode(self.block_hash, serializer);
+        <Option<u64>>::sse_encode(self.block_number, serializer);
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <u64>::sse_encode(self.transaction_index, serializer);
+        <u64>::sse_encode(self.event_index, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireEntryPointType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireEntryPointType::External => 0,
+                crate::rpc_models::WireEntryPointType::L1Handler => 1,
+                crate::rpc_models::WireEntryPointType::Constructor => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireEntryPointsByType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireSierraEntryPoint>>::sse_encode(self.constructor, serializer);
+        <Vec<crate::rpc_models::WireSierraEntryPoint>>::sse_encode(self.external, serializer);
+        <Vec<crate::rpc_models::WireSierraEntryPoint>>::sse_encode(self.l1_handler, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.from_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.keys, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.data, serializer);
+    }
+}
+
+impl SseEncode for crate::http_api::WireEventQuery {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::http_api::WireBlockId>>::sse_encode(self.from_block, serializer);
+        <Option<crate::http_api::WireBlockId>>::sse_encode(self.to_block, serializer);
+        <Option<Vec<Vec<u8>>>>::sse_encode(self.addresses, serializer);
+        <Option<Vec<Vec<Vec<u8>>>>>::sse_encode(self.keys, serializer);
+        <Option<String>>::sse_encode(self.continuation_token, serializer);
+        <u32>::sse_encode(self.chunk_size, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireEventsPage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireEmittedEvent>>::sse_encode(self.events, serializer);
+        <Option<String>>::sse_encode(self.continuation_token, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireExecuteInvocation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireExecuteInvocationKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(self.success, serializer);
+        <Option<crate::rpc_models::WireRevertedInvocation>>::sse_encode(self.reverted, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireExecuteInvocationKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireExecuteInvocationKind::Success => 0,
+                crate::rpc_models::WireExecuteInvocationKind::Reverted => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireExecutionResources {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.l1_gas, serializer);
+        <u64>::sse_encode(self.l1_data_gas, serializer);
+        <u64>::sse_encode(self.l2_gas, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireExecutionResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireExecutionResultKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireExecutionResultReverted>>::sse_encode(
+            self.reverted,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireExecutionResultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireExecutionResultKind::Succeeded => 0,
+                crate::rpc_models::WireExecutionResultKind::Reverted => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireExecutionResultReverted {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.reason, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireFeePayment {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.amount, serializer);
+        <crate::rpc_models::WirePriceUnit>::sse_encode(self.unit, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireFlattenedSierraClass {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<Vec<u8>>>::sse_encode(self.sierra_program, serializer);
+        <String>::sse_encode(self.contract_class_version, serializer);
+        <crate::rpc_models::WireEntryPointsByType>::sse_encode(
+            self.entry_points_by_type,
+            serializer,
+        );
+        <String>::sse_encode(self.abi, serializer);
+    }
+}
+
+impl SseEncode for crate::http_api::WireFunctionCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.address, serializer);
+        <Vec<u8>>::sse_encode(self.selector, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireFunctionInvocation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.entry_point_selector, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+        <Vec<u8>>::sse_encode(self.caller_address, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <crate::rpc_models::WireEntryPointType>::sse_encode(self.entry_point_type, serializer);
+        <crate::rpc_models::WireCallType>::sse_encode(self.call_type, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.result, serializer);
+        <Vec<crate::rpc_models::WireFunctionInvocation>>::sse_encode(self.calls, serializer);
+        <Vec<crate::rpc_models::WireOrderedEvent>>::sse_encode(self.events, serializer);
+        <Vec<crate::rpc_models::WireOrderedMessage>>::sse_encode(self.messages, serializer);
+        <crate::rpc_models::WireInnerCallExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+        <bool>::sse_encode(self.is_reverted, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireFunctionStateMutability {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireFunctionStateMutability::View => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireGetStorageAtResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireGetStorageAtResultKind>::sse_encode(self.kind, serializer);
+        <Option<Vec<u8>>>::sse_encode(self.value, serializer);
+        <Option<crate::rpc_models::WireStorageResult>>::sse_encode(
+            self.value_with_metadata,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireGetStorageAtResultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireGetStorageAtResultKind::Value => 0,
+                crate::rpc_models::WireGetStorageAtResultKind::ValueWithMetadata => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireGlobalRoots {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contracts_tree_root, serializer);
+        <Vec<u8>>::sse_encode(self.classes_tree_root, serializer);
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+    }
+}
+
 impl SseEncode for crate::api::WireHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1378,6 +15263,1295 @@ impl SseEncode for crate::api::WireHeader {
         <u64>::sse_encode(self.timestamp, serializer);
         <Vec<u8>>::sse_encode(self.hash, serializer);
         <Vec<u8>>::sse_encode(self.parent, serializer);
+    }
+}
+
+impl SseEncode for crate::http_api::WireHttpHeader {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.value, serializer);
+    }
+}
+
+impl SseEncode for crate::http_api::WireHttpOptions {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.endpoint, serializer);
+        <bool>::sse_encode(self.allow_local_http, serializer);
+        <u32>::sse_encode(self.request_timeout_ms, serializer);
+        <u32>::sse_encode(self.connect_timeout_ms, serializer);
+        <u32>::sse_encode(self.max_response_bytes, serializer);
+        <u8>::sse_encode(self.max_attempts, serializer);
+        <Vec<crate::http_api::WireHttpHeader>>::sse_encode(self.headers, serializer);
+        <String>::sse_encode(self.user_agent, serializer);
+        <bool>::sse_encode(self.verify_version, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInitialReads {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<Vec<crate::rpc_models::WireInitialReadsStorageEntry>>>::sse_encode(
+            self.storage,
+            serializer,
+        );
+        <Option<Vec<crate::rpc_models::WireInitialReadsNonceEntry>>>::sse_encode(
+            self.nonces,
+            serializer,
+        );
+        <Option<Vec<crate::rpc_models::WireInitialReadsClassHashEntry>>>::sse_encode(
+            self.class_hashes,
+            serializer,
+        );
+        <Option<Vec<crate::rpc_models::WireInitialReadsDeclaredContractEntry>>>::sse_encode(
+            self.declared_contracts,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInitialReadsClassHashEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInitialReadsDeclaredContractEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <bool>::sse_encode(self.is_declared, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInitialReadsNonceEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInitialReadsStorageEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <String>::sse_encode(self.key, serializer);
+        <Vec<u8>>::sse_encode(self.value, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInnerCallExecutionResources {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.l1_gas, serializer);
+        <u64>::sse_encode(self.l2_gas, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireInvokeTransactionKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionV0>>::sse_encode(self.v0, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionV1>>::sse_encode(self.v1, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionV3>>::sse_encode(self.v3, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireInvokeTransactionContentKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionV0Content>>::sse_encode(
+            self.v0, serializer,
+        );
+        <Option<crate::rpc_models::WireInvokeTransactionV1Content>>::sse_encode(
+            self.v1, serializer,
+        );
+        <Option<crate::rpc_models::WireInvokeTransactionV3Content>>::sse_encode(
+            self.v3, serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireInvokeTransactionContentKind::V0 => 0,
+                crate::rpc_models::WireInvokeTransactionContentKind::V1 => 1,
+                crate::rpc_models::WireInvokeTransactionContentKind::V3 => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireInvokeTransactionKind::V0 => 0,
+                crate::rpc_models::WireInvokeTransactionKind::V1 => 1,
+                crate::rpc_models::WireInvokeTransactionKind::V3 => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireFeePayment>::sse_encode(self.actual_fee, serializer);
+        <crate::rpc_models::WireTransactionFinalityStatus>::sse_encode(
+            self.finality_status,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireMsgToL1>>::sse_encode(self.messages_sent, serializer);
+        <Vec<crate::rpc_models::WireEvent>>::sse_encode(self.events, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+        <crate::rpc_models::WireExecutionResult>::sse_encode(self.execution_result, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(
+            self.validate_invocation,
+            serializer,
+        );
+        <crate::rpc_models::WireExecuteInvocation>::sse_encode(self.execute_invocation, serializer);
+        <Option<crate::rpc_models::WireFunctionInvocation>>::sse_encode(
+            self.fee_transfer_invocation,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireStateDiff>>::sse_encode(self.state_diff, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionV0 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.entry_point_selector, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionV0Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.entry_point_selector, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionV1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionV1Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+        <Vec<u8>>::sse_encode(self.max_fee, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionV3 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <crate::rpc_models::WireResourceBoundsMapping>::sse_encode(
+            self.resource_bounds,
+            serializer,
+        );
+        <u64>::sse_encode(self.tip, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.paymaster_data, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.account_deployment_data, serializer);
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.nonce_data_availability_mode,
+            serializer,
+        );
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.fee_data_availability_mode,
+            serializer,
+        );
+        <Option<Vec<Vec<u8>>>>::sse_encode(self.proof_facts, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireInvokeTransactionV3Content {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.sender_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.signature, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+        <crate::rpc_models::WireResourceBoundsMapping>::sse_encode(
+            self.resource_bounds,
+            serializer,
+        );
+        <u64>::sse_encode(self.tip, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.paymaster_data, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.account_deployment_data, serializer);
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.nonce_data_availability_mode,
+            serializer,
+        );
+        <crate::rpc_models::WireDataAvailabilityMode>::sse_encode(
+            self.fee_data_availability_mode,
+            serializer,
+        );
+        <Option<Vec<Vec<u8>>>>::sse_encode(self.proof_facts, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireL1DataAvailabilityMode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireL1DataAvailabilityMode::Blob => 0,
+                crate::rpc_models::WireL1DataAvailabilityMode::Calldata => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireL1HandlerTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <Vec<u8>>::sse_encode(self.version, serializer);
+        <u64>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.entry_point_selector, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireL1HandlerTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.version, serializer);
+        <u64>::sse_encode(self.nonce, serializer);
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.entry_point_selector, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.calldata, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireL1HandlerTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.message_hash, serializer);
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireFeePayment>::sse_encode(self.actual_fee, serializer);
+        <crate::rpc_models::WireTransactionFinalityStatus>::sse_encode(
+            self.finality_status,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireMsgToL1>>::sse_encode(self.messages_sent, serializer);
+        <Vec<crate::rpc_models::WireEvent>>::sse_encode(self.events, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+        <crate::rpc_models::WireExecutionResult>::sse_encode(self.execution_result, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireL1HandlerTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireExecuteInvocation>::sse_encode(
+            self.function_invocation,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireStateDiff>>::sse_encode(self.state_diff, serializer);
+        <crate::rpc_models::WireExecutionResources>::sse_encode(
+            self.execution_resources,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyContractAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireLegacyContractAbiEntryKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireLegacyFunctionAbiEntry>>::sse_encode(
+            self.function,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireLegacyEventAbiEntry>>::sse_encode(self.event, serializer);
+        <Option<crate::rpc_models::WireLegacyStructAbiEntry>>::sse_encode(
+            self.entry_struct,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyContractAbiEntryKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireLegacyContractAbiEntryKind::Function => 0,
+                crate::rpc_models::WireLegacyContractAbiEntryKind::Event => 1,
+                crate::rpc_models::WireLegacyContractAbiEntryKind::Struct => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyContractEntryPoint {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.offset, serializer);
+        <Vec<u8>>::sse_encode(self.selector, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyEntryPointsByType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireLegacyContractEntryPoint>>::sse_encode(
+            self.constructor,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireLegacyContractEntryPoint>>::sse_encode(
+            self.external,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireLegacyContractEntryPoint>>::sse_encode(
+            self.l1_handler,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyEventAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireLegacyEventAbiType>::sse_encode(self.abi_type, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_encode(self.keys, serializer);
+        <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_encode(self.data, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyEventAbiType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireLegacyEventAbiType::Event => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyFunctionAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireLegacyFunctionAbiType>::sse_encode(self.abi_type, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_encode(self.inputs, serializer);
+        <Vec<crate::rpc_models::WireLegacyTypedParameter>>::sse_encode(self.outputs, serializer);
+        <Option<crate::rpc_models::WireFunctionStateMutability>>::sse_encode(
+            self.state_mutability,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyFunctionAbiType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireLegacyFunctionAbiType::Function => 0,
+                crate::rpc_models::WireLegacyFunctionAbiType::L1Handler => 1,
+                crate::rpc_models::WireLegacyFunctionAbiType::Constructor => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyStructAbiEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireLegacyStructAbiType>::sse_encode(self.abi_type, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <u64>::sse_encode(self.size, serializer);
+        <Vec<crate::rpc_models::WireLegacyStructMember>>::sse_encode(self.members, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyStructAbiType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireLegacyStructAbiType::Struct => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyStructMember {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.abi_type, serializer);
+        <u64>::sse_encode(self.offset, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireLegacyTypedParameter {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.abi_type, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedBlockWithReceipts {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind>::sse_encode(
+            self.kind, serializer,
+        );
+        <Option<crate::rpc_models::WireBlockWithReceipts>>::sse_encode(self.block, serializer);
+        <Option<crate::rpc_models::WirePreConfirmedBlockWithReceipts>>::sse_encode(
+            self.pre_confirmed_block,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(match self {crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind::Block => { 0 }
+crate::rpc_models::WireMaybePreConfirmedBlockWithReceiptsKind::PreConfirmedBlock => { 1 }
+ _ => { unimplemented!(""); }}, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashes {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind>::sse_encode(
+            self.kind, serializer,
+        );
+        <Option<crate::rpc_models::WireBlockWithTxHashes>>::sse_encode(self.block, serializer);
+        <Option<crate::rpc_models::WirePreConfirmedBlockWithTxHashes>>::sse_encode(
+            self.pre_confirmed_block,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(match self {crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind::Block => { 0 }
+crate::rpc_models::WireMaybePreConfirmedBlockWithTxHashesKind::PreConfirmedBlock => { 1 }
+ _ => { unimplemented!(""); }}, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxs {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind>::sse_encode(
+            self.kind, serializer,
+        );
+        <Option<crate::rpc_models::WireBlockWithTxs>>::sse_encode(self.block, serializer);
+        <Option<crate::rpc_models::WirePreConfirmedBlockWithTxs>>::sse_encode(
+            self.pre_confirmed_block,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind::Block => 0,
+                crate::rpc_models::WireMaybePreConfirmedBlockWithTxsKind::PreConfirmedBlock => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedStateUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireMaybePreConfirmedStateUpdateKind>::sse_encode(
+            self.kind, serializer,
+        );
+        <Option<crate::rpc_models::WireStateUpdate>>::sse_encode(self.update, serializer);
+        <Option<crate::rpc_models::WirePreConfirmedStateUpdate>>::sse_encode(
+            self.pre_confirmed_update,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMaybePreConfirmedStateUpdateKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireMaybePreConfirmedStateUpdateKind::Update => 0,
+                crate::rpc_models::WireMaybePreConfirmedStateUpdateKind::PreConfirmedUpdate => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMerkleNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireMerkleNodeKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireBinaryNode>>::sse_encode(self.binary_node, serializer);
+        <Option<crate::rpc_models::WireEdgeNode>>::sse_encode(self.edge_node, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMerkleNodeKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireMerkleNodeKind::BinaryNode => 0,
+                crate::rpc_models::WireMerkleNodeKind::EdgeNode => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMerkleProofNode {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.hash, serializer);
+        <crate::rpc_models::WireMerkleNode>::sse_encode(self.node, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMessageStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireTransactionFinalityStatus>::sse_encode(
+            self.finality_status,
+            serializer,
+        );
+        <crate::rpc_models::WireExecutionResult>::sse_encode(self.execution_result, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMigratedCompiledClassItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+        <Vec<u8>>::sse_encode(self.compiled_class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireMsgToL1 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.from_address, serializer);
+        <Vec<u8>>::sse_encode(self.to_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.payload, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireNonceUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.nonce, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireOrderedEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.order, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.keys, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.data, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireOrderedMessage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.order, serializer);
+        <Vec<u8>>::sse_encode(self.from_address, serializer);
+        <Vec<u8>>::sse_encode(self.to_address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.payload, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WirePreConfirmedBlockWithReceipts {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireTransactionWithReceipt>>::sse_encode(
+            self.transactions,
+            serializer,
+        );
+        <u64>::sse_encode(self.block_number, serializer);
+        <u64>::sse_encode(self.timestamp, serializer);
+        <Vec<u8>>::sse_encode(self.sequencer_address, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l2_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_data_gas_price, serializer);
+        <crate::rpc_models::WireL1DataAvailabilityMode>::sse_encode(self.l1_da_mode, serializer);
+        <String>::sse_encode(self.starknet_version, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WirePreConfirmedBlockWithTxHashes {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<Vec<u8>>>::sse_encode(self.transactions, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+        <u64>::sse_encode(self.timestamp, serializer);
+        <Vec<u8>>::sse_encode(self.sequencer_address, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l2_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_data_gas_price, serializer);
+        <crate::rpc_models::WireL1DataAvailabilityMode>::sse_encode(self.l1_da_mode, serializer);
+        <String>::sse_encode(self.starknet_version, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WirePreConfirmedBlockWithTxs {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireTransaction>>::sse_encode(self.transactions, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+        <u64>::sse_encode(self.timestamp, serializer);
+        <Vec<u8>>::sse_encode(self.sequencer_address, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l2_gas_price, serializer);
+        <crate::rpc_models::WireResourcePrice>::sse_encode(self.l1_data_gas_price, serializer);
+        <crate::rpc_models::WireL1DataAvailabilityMode>::sse_encode(self.l1_da_mode, serializer);
+        <String>::sse_encode(self.starknet_version, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WirePreConfirmedStateUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<Vec<u8>>>::sse_encode(self.old_root, serializer);
+        <crate::rpc_models::WireStateDiff>::sse_encode(self.state_diff, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WirePriceUnit {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WirePriceUnit::Wei => 0,
+                crate::rpc_models::WirePriceUnit::Fri => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::http_api::WireProofStorageKeys {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.address, serializer);
+        <Vec<Vec<u8>>>::sse_encode(self.keys, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireReceiptBlock {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireReceiptBlockKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireReceiptBlockPreConfirmed>>::sse_encode(
+            self.pre_confirmed,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireReceiptBlockBlock>>::sse_encode(self.block, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireReceiptBlockBlock {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+        <u64>::sse_encode(self.block_number, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireReceiptBlockKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireReceiptBlockKind::PreConfirmed => 0,
+                crate::rpc_models::WireReceiptBlockKind::Block => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireReceiptBlockPreConfirmed {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.block_number, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireReplacedClassItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.contract_address, serializer);
+        <Vec<u8>>::sse_encode(self.class_hash, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireResourceBounds {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u64>::sse_encode(self.max_amount, serializer);
+        <Vec<u8>>::sse_encode(self.max_price_per_unit, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireResourceBoundsMapping {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireResourceBounds>::sse_encode(self.l1_gas, serializer);
+        <crate::rpc_models::WireResourceBounds>::sse_encode(self.l1_data_gas, serializer);
+        <crate::rpc_models::WireResourceBounds>::sse_encode(self.l2_gas, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireResourcePrice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.price_in_fri, serializer);
+        <Vec<u8>>::sse_encode(self.price_in_wei, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireRevertedInvocation {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.revert_reason, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireSierraEntryPoint {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.selector, serializer);
+        <u64>::sse_encode(self.function_idx, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireStateDiff {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireContractStorageDiffItem>>::sse_encode(
+            self.storage_diffs,
+            serializer,
+        );
+        <Vec<Vec<u8>>>::sse_encode(self.deprecated_declared_classes, serializer);
+        <Vec<crate::rpc_models::WireDeclaredClassItem>>::sse_encode(
+            self.declared_classes,
+            serializer,
+        );
+        <Option<Vec<crate::rpc_models::WireMigratedCompiledClassItem>>>::sse_encode(
+            self.migrated_compiled_classes,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireDeployedContractItem>>::sse_encode(
+            self.deployed_contracts,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireReplacedClassItem>>::sse_encode(
+            self.replaced_classes,
+            serializer,
+        );
+        <Vec<crate::rpc_models::WireNonceUpdate>>::sse_encode(self.nonces, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireStateUpdate {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.block_hash, serializer);
+        <Vec<u8>>::sse_encode(self.old_root, serializer);
+        <Vec<u8>>::sse_encode(self.new_root, serializer);
+        <crate::rpc_models::WireStateDiff>::sse_encode(self.state_diff, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireStorageEntry {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.key, serializer);
+        <Vec<u8>>::sse_encode(self.value, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireStorageProof {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireMerkleProofNode>>::sse_encode(self.classes_proof, serializer);
+        <crate::rpc_models::WireContractsProof>::sse_encode(self.contracts_proof, serializer);
+        <Vec<Vec<crate::rpc_models::WireMerkleProofNode>>>::sse_encode(
+            self.contracts_storage_proofs,
+            serializer,
+        );
+        <crate::rpc_models::WireGlobalRoots>::sse_encode(self.global_roots, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireStorageResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.value, serializer);
+        <u64>::sse_encode(self.last_update_block, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireSyncStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.starting_block_hash, serializer);
+        <u64>::sse_encode(self.starting_block_num, serializer);
+        <Vec<u8>>::sse_encode(self.current_block_hash, serializer);
+        <u64>::sse_encode(self.current_block_num, serializer);
+        <Vec<u8>>::sse_encode(self.highest_block_hash, serializer);
+        <u64>::sse_encode(self.highest_block_num, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireSyncStatusType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireSyncStatusTypeKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireSyncStatus>>::sse_encode(self.syncing, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireSyncStatusTypeKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireSyncStatusTypeKind::Syncing => 0,
+                crate::rpc_models::WireSyncStatusTypeKind::NotSyncing => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTraceBlockTransactionsResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTraceBlockTransactionsResultKind>::sse_encode(
+            self.kind, serializer,
+        );
+        <Option<Vec<crate::rpc_models::WireTransactionTraceWithHash>>>::sse_encode(
+            self.traces,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads>>::sse_encode(self.traces_with_initial_reads, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTraceBlockTransactionsResultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTraceBlockTransactionsResultKind::Traces => 0,
+                crate::rpc_models::WireTraceBlockTransactionsResultKind::TracesWithInitialReads => {
+                    1
+                }
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTraceBlockTransactionsResultTracesWithInitialReads {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::rpc_models::WireTransactionTraceWithHash>>::sse_encode(self.traces, serializer);
+        <crate::rpc_models::WireInitialReads>::sse_encode(self.initial_reads, serializer);
+    }
+}
+
+impl SseEncode for crate::api::WireTraceUnavailableStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::WireTraceUnavailableStatus::Received => 0,
+                crate::api::WireTraceUnavailableStatus::Rejected => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransaction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireInvokeTransaction>>::sse_encode(self.invoke, serializer);
+        <Option<crate::rpc_models::WireL1HandlerTransaction>>::sse_encode(
+            self.l1_handler,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransaction>>::sse_encode(self.declare, serializer);
+        <Option<crate::rpc_models::WireDeployTransaction>>::sse_encode(self.deploy, serializer);
+        <Option<crate::rpc_models::WireDeployAccountTransaction>>::sse_encode(
+            self.deploy_account,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionContent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionContentKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionContent>>::sse_encode(
+            self.invoke,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireL1HandlerTransactionContent>>::sse_encode(
+            self.l1_handler,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransactionContent>>::sse_encode(
+            self.declare,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeployTransactionContent>>::sse_encode(
+            self.deploy,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeployAccountTransactionContent>>::sse_encode(
+            self.deploy_account,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionContentKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTransactionContentKind::Invoke => 0,
+                crate::rpc_models::WireTransactionContentKind::L1Handler => 1,
+                crate::rpc_models::WireTransactionContentKind::Declare => 2,
+                crate::rpc_models::WireTransactionContentKind::Deploy => 3,
+                crate::rpc_models::WireTransactionContentKind::DeployAccount => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionFinalityStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTransactionFinalityStatus::PreConfirmed => 0,
+                crate::rpc_models::WireTransactionFinalityStatus::AcceptedOnL2 => 1,
+                crate::rpc_models::WireTransactionFinalityStatus::AcceptedOnL1 => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTransactionKind::Invoke => 0,
+                crate::rpc_models::WireTransactionKind::L1Handler => 1,
+                crate::rpc_models::WireTransactionKind::Declare => 2,
+                crate::rpc_models::WireTransactionKind::Deploy => 3,
+                crate::rpc_models::WireTransactionKind::DeployAccount => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionReceiptKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionReceipt>>::sse_encode(
+            self.invoke,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireL1HandlerTransactionReceipt>>::sse_encode(
+            self.l1_handler,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransactionReceipt>>::sse_encode(
+            self.declare,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeployTransactionReceipt>>::sse_encode(
+            self.deploy,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeployAccountTransactionReceipt>>::sse_encode(
+            self.deploy_account,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionReceiptKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTransactionReceiptKind::Invoke => 0,
+                crate::rpc_models::WireTransactionReceiptKind::L1Handler => 1,
+                crate::rpc_models::WireTransactionReceiptKind::Declare => 2,
+                crate::rpc_models::WireTransactionReceiptKind::Deploy => 3,
+                crate::rpc_models::WireTransactionReceiptKind::DeployAccount => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionReceiptWithBlockInfo {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionReceipt>::sse_encode(self.receipt, serializer);
+        <crate::rpc_models::WireReceiptBlock>::sse_encode(self.block, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionStatusKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireExecutionResult>>::sse_encode(
+            self.pre_confirmed,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireExecutionResult>>::sse_encode(
+            self.accepted_on_l2,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireExecutionResult>>::sse_encode(
+            self.accepted_on_l1,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionStatusKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTransactionStatusKind::Received => 0,
+                crate::rpc_models::WireTransactionStatusKind::Candidate => 1,
+                crate::rpc_models::WireTransactionStatusKind::PreConfirmed => 2,
+                crate::rpc_models::WireTransactionStatusKind::AcceptedOnL2 => 3,
+                crate::rpc_models::WireTransactionStatusKind::AcceptedOnL1 => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionTrace {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionTraceKind>::sse_encode(self.kind, serializer);
+        <Option<crate::rpc_models::WireInvokeTransactionTrace>>::sse_encode(
+            self.invoke,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeployAccountTransactionTrace>>::sse_encode(
+            self.deploy_account,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireL1HandlerTransactionTrace>>::sse_encode(
+            self.l1_handler,
+            serializer,
+        );
+        <Option<crate::rpc_models::WireDeclareTransactionTrace>>::sse_encode(
+            self.declare,
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionTraceKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::rpc_models::WireTransactionTraceKind::Invoke => 0,
+                crate::rpc_models::WireTransactionTraceKind::DeployAccount => 1,
+                crate::rpc_models::WireTransactionTraceKind::L1Handler => 2,
+                crate::rpc_models::WireTransactionTraceKind::Declare => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionTraceWithHash {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u8>>::sse_encode(self.transaction_hash, serializer);
+        <crate::rpc_models::WireTransactionTrace>::sse_encode(self.trace_root, serializer);
+    }
+}
+
+impl SseEncode for crate::rpc_models::WireTransactionWithReceipt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::rpc_models::WireTransactionContent>::sse_encode(self.transaction, serializer);
+        <crate::rpc_models::WireTransactionReceipt>::sse_encode(self.receipt, serializer);
     }
 }
 
@@ -1400,6 +16574,7 @@ mod io {
 
     use super::*;
     use crate::api::*;
+    use crate::http_api::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
@@ -1422,6 +16597,20 @@ mod io {
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHeads>>::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_starknet_native_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_starknet_native_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]

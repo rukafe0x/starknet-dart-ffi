@@ -7,6 +7,9 @@ import 'package:starknet_native/starknet_native.dart' as native;
 
 part 'src/client.dart';
 part 'src/stream.dart';
+part 'src/rpc/types.dart';
+part 'src/rpc/models.dart';
+part 'src/rpc/provider.dart';
 
 final class ProviderOptions {
   final Uri httpUrl;
@@ -28,14 +31,34 @@ enum FailureKind {
   protocol,
   overflow,
   disconnected,
+  invalidParameters,
+  dns,
+  tls,
+  http,
+  rateLimited,
+  unsupported,
+  compatibility,
+  decode,
   bridge,
 }
+
+enum TraceUnavailableStatus { received, rejected }
 
 final class StarknetException implements Exception {
   final FailureKind kind;
   final String operation;
   final int? rpcCode;
-  const StarknetException(this.kind, this.operation, [this.rpcCode]);
+  final int? httpStatus;
+  final String? rpcMessage;
+  final TraceUnavailableStatus? traceStatus;
+  const StarknetException(
+    this.kind,
+    this.operation, [
+    this.rpcCode,
+    this.httpStatus,
+    this.rpcMessage,
+    this.traceStatus,
+  ]);
   @override
   String toString() =>
       'StarknetException($operation, ${kind.name}${rpcCode == null ? '' : ', $rpcCode'})';
@@ -50,9 +73,24 @@ final class RpcVersion {
 }
 
 class Felt {
+  static final modulus =
+      (BigInt.one << 251) + (BigInt.from(17) << 192) + BigInt.one;
   final Uint8List bytes;
   Felt._(Uint8List value)
     : bytes = Uint8List.fromList(value).asUnmodifiableView();
+  Felt._fromWire(Uint8List value) : this._(value);
+  factory Felt.fromBigInt(BigInt value) => Felt._(_checkedBytes(value));
+  factory Felt.fromInt(int value) => Felt.fromBigInt(BigInt.from(value));
+  factory Felt.fromHex(String value) => Felt.fromBigInt(_parseHex(value));
+  static Uint8List _checkedBytes(BigInt value) {
+    if (value.isNegative || value >= modulus) {
+      throw RangeError('Felt must be in the Starknet field');
+    }
+    return _fixedBytes(value, 32);
+  }
+
+  BigInt toBigInt() => _unsignedBytes(bytes);
+  String toCanonicalHex() => '0x${toBigInt().toRadixString(16)}';
   String toHex() =>
       '0x${bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join()}';
   @override
@@ -76,6 +114,8 @@ class Felt {
 
 final class ChainId extends Felt {
   ChainId._(super.value) : super._();
+  factory ChainId.fromHex(String value) =>
+      ChainId._(Felt._checkedBytes(_parseHex(value)));
 }
 
 final class BlockHeader {
