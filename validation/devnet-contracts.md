@@ -21,6 +21,8 @@ dart run melos run devnet:start
 
 Set `STARKNET_DEVNET_BIN` to an absolute path to Devnet 0.12.0 to use that executable in the Devnet commands. To restore an existing snapshot without the local toolchain, `devnet:start` can use the pinned Docker image.
 
+The separate signed-write suite, `bash validation/write_devnet.sh prebuilt`, also uses the project-local Devnet from `starknet:setup`. It honors `STARKNET_DEVNET_BIN` and can use the pinned Docker image if neither binary is available.
+
 | Contract | Seeded value |
 | --- | --- |
 | Counter | `get_current_count` returns 1. The `increment` entry point takes no arguments. |
@@ -41,6 +43,6 @@ The test seeds two independent Devnets with `sncast` and compares their contract
 - Project-local installation and both repeat runs passed on WSL Linux x64. The repeat runs reused the installed tools and preserved the WSL shell profile. Foundry's requirements check passed with Scarb 2.18.0 and Universal Sierra Compiler 2.12.0.
 - The checked-in Linux CI step ran verbatim on WSL, including verification of the asdf 0.18.0 archive, the Scarb build, and the full deployment and restore suite.
 - `sncast` declarations and deployments on Devnet 0.12.0 reproduced all four Sierra hashes, compiled class hashes, and addresses from the existing baseline. The signed Counter increment passed through Dart 3.14.2, and a fresh restore returned the count to 1. A deliberately corrupted scratch state file was rejected in the snapshot checksum check.
-- The existing `bash validation/write_devnet.sh prebuilt` suite passed on the same host, including its JIT and relocated AOT read checks and independently signed invoke, declare, and deploy-account checks. Windows Dart format and analysis passed for the contract smoke driver.
+- `bash validation/write_devnet.sh prebuilt` passed on WSL without Docker or a `STARKNET_DEVNET_BIN` override. It selected the project-local Devnet and passed the JIT and relocated AOT read checks and independently signed invoke, declare, and deploy-account checks. Windows Dart format and analysis passed for the contract smoke driver.
 - Scarb 2.6.2 built all four contracts with the checked-in dependency lock. [Artifact comparison](fixtures/cairo-2.6.2/README.md)
 - The hosted workflow and the optional Docker restore remain pending verification.

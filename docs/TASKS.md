@@ -16,6 +16,7 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 - Verified the HTTP/WS vertical slice, acknowledged cancellation with a live sibling stream, bounded overflow, and Android release behavior through ARM64 translation. [Validation evidence](../validation/README.md)
 - Added the saved Devnet fixture workflow and verified all four restored classes and a signed Counter increment through Dart on WSL Linux x64. [Contract fixture results](../validation/devnet-contracts.md)
 - Added project-local asdf installation and verified repeatable `sncast` deployments, stable fixture hashes and addresses, and the Scarb build on WSL Linux x64. [Starknet toolchain](../validation/devnet-contracts.md)
+- Added automatic project-local Devnet selection to the signed-write validation command. [Devnet test commands](../validation/devnet-contracts.md)
 
 ## Read provider follow-up
 
@@ -27,6 +28,6 @@ Phases 2 and 3 delivered the [read-only RPC provider](http-provider.md) at `d7a2
 
 ## Phase 2B and 3B follow-up
 
-- The working tree implements the three v3 HTTP writes. Local mock, signed Devnet, prebuilt consumer and release benchmark evidence are in the [validation record](../validation/phase-2b-3b.md).
+- Local mock, signed Devnet, prebuilt consumer and release benchmark evidence for all three v3 HTTP writes is in the [validation record](../validation/phase-2b-3b.md).
 - Qualify the candidate in hosted CI and repeat native distribution checks for supported targets. Preserve physical Android and Apple linkage gates. Keep omitted-ABI and invoke proof wire coverage while tracking additional signed live-node cases separately.
 - Verify the dedicated four-contract Melos suite in hosted Linux CI. Its acceptance checks cover the pinned asdf installation, the Scarb build, reproducible `sncast` deployments, all four restored states, and a mined Counter increment through the public Dart SDK. [Contract fixture commands](../validation/devnet-contracts.md)

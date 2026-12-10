@@ -56,7 +56,7 @@ dart run bin/main.dart --inspect TRANSACTION_HASH http://127.0.0.1:5050/rpc
 
 To try the Flutter invoke flow, run from `examples/flutter_app` with `flutter run --dart-define=STARKNET_LOCAL_WRITES=true`. Connect to local Devnet, paste an externally prepared invoke object, and explicitly submit it. Both examples distinguish an unknown outcome from a rejection. [Write API and outcomes](docs/http-provider.md#prepared-transaction-submission)
 
-With Node 22 or later and Docker on Linux x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The test harness uses a fresh digest-pinned Devnet, its development accounts and a separately locked fixture tool.
+With Node 22 or later on Linux x64 or WSL x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The harness starts a fresh Devnet using `STARKNET_DEVNET_BIN` when set, the project-local binary from `starknet:setup` when installed, or the digest-pinned Docker image.
 
 On Linux or WSL, run `dart run melos run starknet:setup` with an existing asdf installation to install the pinned Starknet tools. Then run `dart run melos run devnet:setup` to deploy the four Cairo fixtures with `sncast` and save the baseline. Use `devnet:start` to restore it for manual examples or `devnet:test-contracts` to exercise deployment, restore, and a Counter increment through the Dart SDK. [Prerequisites and saved addresses](validation/devnet-contracts.md)
 

@@ -25,7 +25,7 @@ Linux x64 prebuilt packaging and the translated Android ARM64 release passed loc
 
 ## Phase 2B and 3B write provider
 
-Invoke, declare, and deploy-account submission are implemented in the working tree. The three v3 methods share the HTTP provider and use a dedicated single-send path. Windows native-backed Dart and Rust tests passed, including pooled send counting and FRB transfer of large classes. The Linux x64 relocated prebuilt consumer passed all three independently signed submissions, read regressions, and checksum validation without Rust build tools. [Write API](http-provider.md#prepared-transaction-submission) · [Validation](../validation/phase-2b-3b.md)
+Invoke, declare, and deploy-account submission are implemented. The three v3 methods share the HTTP provider and use a dedicated single-send path. Windows native-backed Dart and Rust tests passed, including pooled send counting and FRB transfer of large classes. The Linux x64 relocated prebuilt consumer passed all three independently signed submissions, read regressions, and checksum validation without Rust build tools. The signed-write harness can use the project-local Devnet installed by Melos. [Write API](http-provider.md#prepared-transaction-submission) · [Validation](../validation/phase-2b-3b.md)
 
 Omitted ABI is verified in conformance fixtures. The signed Devnet declaration used a supplied ABI. Live invoke proof acceptance and post-quantum account workflows remain future qualification. Hosted CI and inherited platform release gates are still open.
 

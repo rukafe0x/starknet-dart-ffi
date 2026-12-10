@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- Made the signed-write validation suite use the Devnet binary installed by Melos when available, so WSL users can run it without Docker. [Devnet test commands](../validation/devnet-contracts.md)
 - Added a project-local asdf toolchain through Melos and migrated the four fixture declarations and deployments to `sncast` in local runs and Linux CI. [Tool versions and commands](../validation/devnet-contracts.md)
 - Added four Cairo contract fixtures and Melos commands to seed, save, and restore their Devnet state. Added a Linux CI suite for independent deployments, state restoration, and a signed Counter invoke through the Dart SDK. [Devnet fixtures](../validation/devnet-contracts.md)
 

@@ -4,6 +4,17 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 mode=${1:-source}
 [[ $mode == source || $mode == prebuilt ]]
+
+devnet_bin=${STARKNET_DEVNET_BIN:-}
+if [[ -z $devnet_bin ]]; then
+    installed=$(bash "$root/validation/starknet_toolchain.sh" path starknet-devnet)
+    if [[ -x $installed ]]; then devnet_bin=$installed; fi
+fi
+if [[ -z $devnet_bin ]] && ! command -v docker >/dev/null; then
+    printf '%s\n' 'Run dart run melos run starknet:setup, set STARKNET_DEVNET_BIN, or install Docker to run the write fixture.' >&2
+    exit 1
+fi
+
 scratch=$(mktemp -d)
 pid=
 container=
@@ -34,9 +45,9 @@ if [[ $mode == source ]]; then
     (cd "$root/examples/dart_cli" && dart build cli --target=bin/main.dart --output="$scratch/cli")
 fi
 
-if [[ -n ${STARKNET_DEVNET_BIN:-} ]]; then
+if [[ -n $devnet_bin ]]; then
     port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
-    "$STARKNET_DEVNET_BIN" --host 127.0.0.1 --port "$port" --seed 42 --accounts 2 --block-generation-on demand >"$scratch/devnet.log" 2>&1 &
+    "$devnet_bin" --host 127.0.0.1 --port "$port" --seed 42 --accounts 2 --block-generation-on demand >"$scratch/devnet.log" 2>&1 &
     pid=$!
     addr="127.0.0.1:$port"
 else
