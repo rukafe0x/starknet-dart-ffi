@@ -1,6 +1,6 @@
 # Starknet SDK for Dart and Flutter
 
-The Starknet SDK provides typed, read-only JSON-RPC over HTTP and HTTPS through Rust. The Dart CLI and Flutter app use the same `RpcProvider` API for blocks, transactions, receipts, contract reads, events, storage proofs, and historical traces. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
+The Starknet SDK provides typed JSON-RPC over HTTP and HTTPS through Rust. The Dart CLI and Flutter app use the same `RpcProvider` API for reads and can submit externally prepared v3 invoke, declare, and deploy-account transactions. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
 
 ## Run locally
 
@@ -45,6 +45,20 @@ dart run examples/dart_cli/bin/main.dart http://127.0.0.1:5050/rpc
 ```
 
 The CLI reads the latest block, looks up its first transaction when available, and requests an event page. To demonstrate storage and read-only calls, append a contract address, storage key, entry-point selector, and optionally comma-separated calldata. The Flutter example defaults to the Android emulator's host address and offers typed block, transaction, and contract reads. The Phase 1 Flutter example is available with `flutter run --release --target lib/phase1_main.dart`.
+
+To submit a prepared signed transaction to local Devnet, pass its v3 transaction object as a JSON file.
+
+```bash
+cd examples/dart_cli
+dart run bin/main.dart --submit prepared.json http://127.0.0.1:5050/rpc
+dart run bin/main.dart --inspect TRANSACTION_HASH http://127.0.0.1:5050/rpc
+```
+
+To try the Flutter invoke flow, run from `examples/flutter_app` with `flutter run --dart-define=STARKNET_LOCAL_WRITES=true`. Connect to local Devnet, paste an externally prepared invoke object, and explicitly submit it. Both examples distinguish an unknown outcome from a rejection. [Write API and outcomes](docs/http-provider.md#prepared-transaction-submission)
+
+With Node 22 or later and Docker on Linux x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The test harness uses a fresh digest-pinned Devnet, its development accounts and a separately locked fixture tool.
+
+On Linux or WSL, run `dart run melos run starknet:setup` with an existing asdf installation to install the pinned Starknet tools. Then run `dart run melos run devnet:setup` to deploy the four Cairo fixtures with `sncast` and save the baseline. Use `devnet:start` to restore it for manual examples or `devnet:test-contracts` to exercise deployment, restore, and a Counter increment through the Dart SDK. [Prerequisites and saved addresses](validation/devnet-contracts.md)
 
 For the Android release integration on a connected development device, run `bash validation/devnet.sh 0.12.0 bash tool/android_devnet.sh DEVICE_SERIAL` on the Linux Docker host with ADB and Flutter installed. It builds and launches the sample test APK and checks its completion message.
 
