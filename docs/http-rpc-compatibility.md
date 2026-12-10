@@ -1,6 +1,8 @@
-# Read-only HTTP RPC compatibility
+# HTTP RPC compatibility
 
 The target is RPC 0.10.2 for every row. This audit compares the tagged OpenRPC method definitions with the published `starknet-rust-providers` and `starknet-rust-core` 0.20.1 sources and the Phase 1 implementation. Devnet 0.12.0 is the primary integration target. Each row distinguishes Devnet evidence from upstream API availability. [Core spec](https://github.com/starkware-libs/starknet-specs/blob/v0.10.2/api/starknet_api_openrpc.json) · [Trace spec](https://github.com/starkware-libs/starknet-specs/blob/v0.10.2/api/starknet_trace_api_openrpc.json) · [Upstream source](https://github.com/software-mansion/starknet-rust/tree/60f1959c98ad08f5da54b16d3faea59699408007)
+
+## Read methods
 
 | Group | RPC method | Upstream support | Rust request → response | Dart method → result | FFI | Unit | Devnet 0.12.0 | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -32,4 +34,14 @@ The target is RPC 0.10.2 for every row. This audit compares the tagged OpenRPC m
 
 The general block ID accepts a hash, number, or the `latest`, `l1_accepted`, and `pre_confirmed` tags. Proof and block trace requests take a confirmed block ID and exclude `pre_confirmed`. The trace API also specifies an optional initial-reads response for `traceBlockTransactions`. Transaction and storage reads can request optional response fields through the flags defined in the pinned schema.
 
-The Phase 1 hosted Linux job stopped at binding import ordering. Normalize generated Rust before the CI comparison and record repeated generation evidence. The iOS native linker failure needs a macOS/Xcode reproduction. The current distribution builds the Rust library from source via Dart build hooks. No-Rust consumer validation requires precompiled per-target artifacts and remains a release gate. [Current state](CURRENT_STATE.md) · [Packaging ADR](adr/0005-native-packaging.md)
+The Phase 1 hosted Linux job stopped at binding import ordering. The generator script now formats generated Rust, with local reproduction evidence. Hosted CI and the iOS native linker diagnosis remain open. The build hook supports source and checksum-verified prebuilt assets. Isolated no-Rust consumption passed for the Linux x64 prebuilt, with more targets pending. [Current state](CURRENT_STATE.md) · [Packaging ADR](adr/0005-native-packaging.md)
+
+## Write methods
+
+| RPC 0.10.2 method | Version | Upstream representation | SDK status |
+| --- | --- | --- | --- |
+| `starknet_addInvokeTransaction` | 3 | Full typed request and result, including optional invoke proof fields | Implemented, signed Devnet pass |
+| `starknet_addDeclareTransaction` | 3 | SDK adapter preserves omitted ABI. Entry-point indexes fit u64. | Implemented, signed Devnet pass with ABI |
+| `starknet_addDeployAccountTransaction` | 3 | Full typed request and result | Implemented, signed Devnet pass |
+
+See the [write compatibility matrix](write-rpc-compatibility.md) for named parameters, field types and error codes, and the [validation record](../validation/phase-2b-3b.md) for the signed runs and outstanding verification.

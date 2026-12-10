@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "3f1720a8f7b1094993144ca2ba92e840b7f98d29",
+  "contracts": {
+    "counter": {
+      "artifact": "contract2_Counter",
+      "sierraSha256": "465fea1b41fdf284bffafff08d9c5a79b78e563a40f6b29137089f0abed288b2",
+      "casmSha256": "68c72bf6e698d5bb05455d92f9c98d20cdb6bc4d9bdb2a750de0bf91642cbef4"
+    },
+    "hello": {
+      "artifact": "contract2_hello",
+      "sierraSha256": "b1d07ebb67267e4e4efec054dd6c34672602a5118ed7d8ad0c7b1fac865f2fd7",
+      "casmSha256": "5a01acc4bf8f7cf373ab0d3b4bd53bb0d912f573556df59c8642cdf022ca9e6a"
+    },
+    "myToken": {
+      "artifact": "contract2_MyToken",
+      "sierraSha256": "10bacf25f10a7fd727927f2e7945fe113ebcd7ce83bb318aff0dce1b30693331",
+      "casmSha256": "5e1cf0b88df9c0326b65559986c6d96be2847e3a4b673fc6c762c9b0b7a77244"
+    },
+    "l2Receiver": {
+      "artifact": "l1_l2_receiver",
+      "sierraSha256": "3708807323e1a0e339a8a65026bd57ce6bc1c854e47f07e24c5d011c7d6b85c2",
+      "casmSha256": "a84314fd7d1fcb0a4261e1fc89b022d03fe4983265f5dafbf61c57bea69cf380"
+    }
+  }
+}

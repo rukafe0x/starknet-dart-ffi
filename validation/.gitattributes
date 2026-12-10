@@ -1,0 +1,2 @@
+contract_devnet.sh text eol=lf
+starknet_toolchain.sh text eol=lf

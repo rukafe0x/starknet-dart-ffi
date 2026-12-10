@@ -26,6 +26,8 @@ cp "$root/tool/http_devnet_smoke.dart" bin/http_smoke.dart
 cp "$root/benchmarks/phase1.dart" bin/benchmark.dart
 cp "$root/benchmarks/http_rpc.dart" bin/http_benchmark.dart
 cp "$root/examples/dart_cli/bin/main.dart" bin/example.dart
+mkdir -p lib
+cp "$root/examples/dart_cli/lib/prepared_transaction.dart" lib/prepared_transaction.dart
 dart pub get
 dart run bin/http_smoke.dart "$1"
 dart run bin/smoke.dart "$1"

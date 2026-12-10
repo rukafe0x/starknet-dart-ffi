@@ -1,6 +1,6 @@
 # SDK tasks
 
-Use the [approved Phase 1 plan](phase-1-plan.md) for scope and acceptance criteria. This shortlist tracks implementation and validation work by priority. The [latest handoff](HANDOFF.md) identifies the resume point.
+Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [approved Phase 2B and 3B plan](phase-2b-3b-plan.md) for write submission. This shortlist tracks work by priority. The [latest handoff](HANDOFF.md) identifies the resume point.
 
 ## Open in priority order
 
@@ -14,11 +14,19 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for scope and acceptance criter
 - Qualified the native asset loader and FRB lifecycle on Windows and in an independent Linux Dart consumer.
 - Built the Rust engine, typed Dart facade, CLI and Flutter examples, dependency locks, and initial CI.
 - Verified the HTTP/WS vertical slice, acknowledged cancellation with a live sibling stream, bounded overflow, and Android release behavior through ARM64 translation. [Validation evidence](../validation/README.md)
+- Added the saved Devnet fixture workflow and verified all four restored classes and a signed Counter increment through Dart on WSL Linux x64. [Contract fixture results](../validation/devnet-contracts.md)
+- Added project-local asdf installation and verified repeatable `sncast` deployments, stable fixture hashes and addresses, and the Scarb build on WSL Linux x64. [Starknet toolchain](../validation/devnet-contracts.md)
 
-## Active work
+## Read provider follow-up
 
-Phase 2 and 3 implement the [read-only RPC provider](http-provider.md). The current acceptance and follow-up status is in the [RPC compatibility matrix](http-rpc-compatibility.md) and [handoff](HANDOFF.md).
+Phases 2 and 3 delivered the [read-only RPC provider](http-provider.md) at `d7a2a9f`. The [RPC compatibility matrix](http-rpc-compatibility.md) records acceptance and follow-up status.
 
 - Obtain a hosted CI run with the normalized binding generation and expanded HTTP tests. The original hosted failure remains historical evidence until a new run verifies the fix.
 - Qualify release-native artifacts for each target before packaging. The iOS linker diagnosis and native ARM64 Android runtime gates are carried over from Phase 1.
 - Use a node fixture with a real L1-to-L2 message or a proof-capable node if live validation of those response types becomes available. Keep deterministic mock coverage for both.
+
+## Phase 2B and 3B follow-up
+
+- The working tree implements the three v3 HTTP writes. Local mock, signed Devnet, prebuilt consumer and release benchmark evidence are in the [validation record](../validation/phase-2b-3b.md).
+- Qualify the candidate in hosted CI and repeat native distribution checks for supported targets. Preserve physical Android and Apple linkage gates. Keep omitted-ABI and invoke proof wire coverage while tracking additional signed live-node cases separately.
+- Verify the dedicated four-contract Melos suite in hosted Linux CI. Its acceptance checks cover the pinned asdf installation, the Scarb build, reproducible `sncast` deployments, all four restored states, and a mined Counter increment through the public Dart SDK. [Contract fixture commands](../validation/devnet-contracts.md)

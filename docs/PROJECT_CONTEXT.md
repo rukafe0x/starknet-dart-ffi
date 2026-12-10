@@ -1,12 +1,12 @@
 # Project context
 
-This project is a greenfield Rust-powered Starknet SDK for Dart and Flutter. Phase 1 establishes typed JSON-RPC and persistent new-block notifications across Dart and Rust. Phase 2 and 3 extend the workspace with an [HTTP-only read provider](http-provider.md) and typed protocol responses. Account abstraction, signing, transaction submission, and post-quantum support belong to later phases. The project is independent of the existing Starknet Dart SDK.
+This project is a greenfield Rust-powered Starknet SDK for Dart and Flutter. Phase 1 establishes typed JSON-RPC and persistent new-block notifications across Dart and Rust. Phases 2 through 3B extend the workspace with [typed HTTP RPC reads and submission](http-provider.md). Submission takes externally prepared v3 transactions. Account abstraction, signing, and post-quantum account integration belong to later phases. The project is independent of the existing Starknet Dart SDK.
 
 ## Code map
 
 - [Public Dart API](../packages/starknet/lib/starknet.dart) defines the public client, data models, exceptions, futures, and streams. [Client methods](../packages/starknet/lib/src/client.dart) translate native results into those types.
 - [Native loader](../packages/starknet_native/lib/starknet_native.dart) resolves the Dart code asset and initializes FRB. The [Rust bridge](../packages/starknet_native/rust/src/api.rs) maps engine results to wire types. The generated Dart and Rust bindings ship with the native package.
-- [Dart RPC provider](../packages/starknet/lib/src/rpc/provider.dart) exposes read methods and disposal. Its [Rust bridge entry point](../packages/starknet_native/rust/src/http_api.rs) forwards them to the [reusable HTTP provider](../packages/starknet_native/rust/crates/sn-engine/src/provider.rs).
+- [Dart RPC provider](../packages/starknet/lib/src/rpc/provider.dart) exposes reads, submissions and disposal. Its [Rust bridge entry point](../packages/starknet_native/rust/src/http_api.rs) forwards them to the [reusable HTTP provider](../packages/starknet_native/rust/crates/sn-engine/src/provider.rs) and its [submission operations](../packages/starknet_native/rust/crates/sn-engine/src/submissions.rs).
 - [Rust engine](../packages/starknet_native/rust/crates/sn-engine/src/lib.rs) owns the reusable HTTP provider, socket lifecycle, network policy, and cancellation. The independent crate lives inside the native package's Cargo workspace so the source asset can build from a standalone package.
 - [CLI](../examples/dart_cli/bin/main.dart) and [Flutter app](../examples/flutter_app/lib/main.dart) consume the same public SDK. [Validation notes](../validation/README.md) distinguish isolated fixture runs from production SDK runs.
 

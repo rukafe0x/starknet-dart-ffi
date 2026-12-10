@@ -2,13 +2,18 @@ mod error;
 mod http;
 mod provider;
 mod reads;
+mod submissions;
 #[cfg(feature = "ws")]
 mod ws;
 
-pub use error::{Error, Kind, Result, TraceUnavailableStatus};
+pub use error::{
+    Error, Kind, Result, RpcDataKind, RpcDataNode, RpcDetails, SubmissionFailure,
+    SubmissionOutcome, TraceUnavailableStatus,
+};
 pub use provider::{HttpOptions, ReadProvider, protocol};
 use reqwest::Url;
 use std::{net::IpAddr, sync::Arc, time::Duration};
+pub use submissions::{DeclareV3, DeployAccountV3, InvokeV3, SierraClass, V3Fields};
 #[cfg(feature = "ws")]
 use tokio_util::sync::CancellationToken;
 #[cfg(feature = "ws")]

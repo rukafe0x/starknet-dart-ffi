@@ -1,6 +1,15 @@
 # Project changelog
 
+## 2026-12-10
+
+- Added a project-local asdf toolchain through Melos and migrated the four fixture declarations and deployments to `sncast` in local runs and Linux CI. [Tool versions and commands](../validation/devnet-contracts.md)
+- Added four Cairo contract fixtures and Melos commands to seed, save, and restore their Devnet state. Added a Linux CI suite for independent deployments, state restoration, and a signed Counter invoke through the Dart SDK. [Devnet fixtures](../validation/devnet-contracts.md)
+
 ## 2026-12-07
+
+- Implemented typed v3 invoke, declare and deploy-account HTTP submission with one send per attempt, bounded structured diagnostics and local prepared-transaction examples. Verified signed submissions through a relocated Linux x64 prebuilt consumer. [Write validation](../validation/phase-2b-3b.md)
+
+- Drafted the Phase 2B and 3B write RPC plan, verified the pinned write schema against the installed Rust types, and recorded isolated Devnet route evidence. [Write RPC plan](phase-2b-3b-plan.md)
 
 - Added the Phase 2 and 3 HTTP provider, typed protocol values and responses, explicit event pagination, historical traces, and source and checksum-verified prebuilt consumer paths. [HTTP provider reference](http-provider.md)
 - Added shared agent instructions, a Claude Code import, a project map, and a persistent handoff with prioritized release checks.

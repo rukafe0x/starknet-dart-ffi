@@ -32,3 +32,7 @@ Use release builds and document commit, toolchain, CPU, OS, ABI, allocator, code
 | Engine initialization | Separate process/library load, isolate FRB initialization and creation of the Rust session. Report cold first call and warm repeat. Measure first network connect separately. |
 | Native library size | Record stripped file size, packaged size and per-ABI contribution on Linux, Android and iOS, including symbol retention and debug-symbol sidecars where relevant. |
 | HTTP latency and concurrency | Use loopback mock and Devnet with warm reusable HTTP connection. Collect Rust provider latency and server timing separately from Dart and FFI processing. Compare concurrency 1, 4, 16, 32 and saturation. Measure cold TCP/TLS separately and avoid treating loopback as production network performance. |
+
+## Phase 2B and 3B write tests
+
+The [write validation plan](write-rpc-validation-plan.md) covers pinned schema fixtures, transport fault injection and send counting, typed FRB tests, isolated signed Devnet fixtures, read regressions, platform packaging checks, and performance measurements. See [recorded results](../validation/phase-2b-3b.md) for the qualified paths and pending target checks.

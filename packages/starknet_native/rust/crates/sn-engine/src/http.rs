@@ -1,13 +1,18 @@
-use crate::{Error, Kind, Result, TraceUnavailableStatus};
+use crate::{
+    Error, Kind, Result, SubmissionOutcome, TraceUnavailableStatus,
+    submissions::{MAX_WRITE_BYTES, WriteMethod, rpc_details},
+};
 use reqwest::{Client, StatusCode, Url, header::RETRY_AFTER};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::Value;
+use serde_json::value::RawValue;
 use starknet_rust_providers::{
     ProviderError, ProviderRequestData,
     jsonrpc::{JsonRpcClientError, JsonRpcError, JsonRpcMethod, JsonRpcResponse, JsonRpcTransport},
 };
 use std::{
     fmt,
+    io::{self, Write},
     time::{Duration, SystemTime},
 };
 
@@ -16,6 +21,7 @@ pub(crate) struct Transport {
     client: Client,
     max_body: usize,
     max_attempts: u8,
+    secrets: Vec<String>,
 }
 
 impl fmt::Debug for Transport {
@@ -45,25 +51,54 @@ struct Envelope<'a> {
 }
 
 impl Transport {
-    pub(crate) fn new(url: Url, client: Client, max_body: usize, max_attempts: u8) -> Self {
+    pub(crate) fn new(
+        url: Url,
+        client: Client,
+        max_body: usize,
+        max_attempts: u8,
+        mut secrets: Vec<String>,
+    ) -> Self {
+        secrets.extend(
+            url.path_segments()
+                .into_iter()
+                .flatten()
+                .filter(|part| part.len() >= 12)
+                .map(str::to_owned),
+        );
+        secrets.extend(
+            url.query_pairs()
+                .map(|(_, value)| value.into_owned())
+                .filter(|s| !s.is_empty()),
+        );
+        if let Some(query) = url.query() {
+            secrets.extend(
+                query
+                    .split('&')
+                    .filter_map(|pair| pair.split_once('='))
+                    .map(|(_, value)| value)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned),
+            );
+        }
         Self {
             url,
             client,
             max_body,
             max_attempts,
+            secrets,
         }
+    }
+
+    fn post(&self, body: Vec<u8>) -> reqwest::RequestBuilder {
+        self.client
+            .post(self.url.clone())
+            .header("Content-Type", "application/json")
+            .body(body)
     }
 
     async fn response(&self, body: Vec<u8>) -> Result<reqwest::Response> {
         for attempt in 1..=self.max_attempts {
-            let (error, retryable, retry_after) = match self
-                .client
-                .post(self.url.clone())
-                .header("Content-Type", "application/json")
-                .body(body.clone())
-                .send()
-                .await
-            {
+            let (error, retryable, retry_after) = match self.post(body.clone()).send().await {
                 Ok(response) if response.status().is_success() => return Ok(response),
                 Ok(response) => {
                     let status = response.status();
@@ -104,6 +139,172 @@ impl Transport {
         }
         unreachable!("HTTP options reject zero attempts")
     }
+
+    async fn read_body(&self, mut response: reqwest::Response) -> Result<Vec<u8>> {
+        let invalid = || Error::new(Kind::Protocol, "http");
+        if response
+            .content_length()
+            .is_some_and(|n| n > self.max_body as u64)
+        {
+            return Err(invalid());
+        }
+        let mut bytes = Vec::new();
+        while let Some(chunk) = response
+            .chunk()
+            .await
+            .map_err(|error| transport_error(&error))?
+        {
+            if chunk.len() > self.max_body - bytes.len() {
+                return Err(invalid());
+            }
+            bytes.extend_from_slice(&chunk);
+        }
+        Ok(bytes)
+    }
+
+    pub(crate) async fn write<R: DeserializeOwned>(
+        &self,
+        method: WriteMethod,
+        body: Vec<u8>,
+    ) -> Result<R> {
+        let op = method.operation();
+        let unknown = |error: Error| error.submission(op, SubmissionOutcome::Unknown, None);
+        let response = self
+            .post(body)
+            .send()
+            .await
+            .map_err(|e| unknown(transport_error(&e)))?;
+        let status = response.status();
+        let http_error = || Error {
+            http_status: Some(status.as_u16()),
+            ..Error::new(
+                if status == StatusCode::TOO_MANY_REQUESTS {
+                    Kind::RateLimited
+                } else {
+                    Kind::Http
+                },
+                op,
+            )
+        };
+        let bytes = self.read_body(response).await.map_err(|error| {
+            unknown(if status.is_success() {
+                error
+            } else {
+                http_error()
+            })
+        })?;
+        let invalid = || {
+            unknown(if status.is_success() {
+                Error::new(Kind::Protocol, op)
+            } else {
+                http_error()
+            })
+        };
+        let envelope: WriteEnvelope<'_> = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
+        if envelope.jsonrpc != "2.0" || envelope.id != 1 {
+            return Err(invalid());
+        }
+        match (envelope.result, envelope.error) {
+            (Some(result), None) if status.is_success() => {
+                if !method.valid_result(result) {
+                    return Err(unknown(Error::new(Kind::Decode, op)));
+                }
+                serde_json::from_str(result.get())
+                    .map_err(|_| unknown(Error::new(Kind::Decode, op)))
+            }
+            (None, Some(error)) => {
+                let error: WriteRpcError<'_> =
+                    serde_json::from_str(error.get()).map_err(|_| invalid())?;
+                let mut mapped = if status.is_success() {
+                    remote_error(JsonRpcError {
+                        code: error.code,
+                        message: String::new(),
+                        data: None,
+                    })
+                } else {
+                    http_error()
+                };
+                mapped.code = Some(error.code);
+                let outcome = if status.is_success() && method.rejects(error.code) {
+                    SubmissionOutcome::Rejected
+                } else {
+                    SubmissionOutcome::Unknown
+                };
+                let details = rpc_details(error.message, error.data, &self.secrets);
+                Err(mapped.submission(op, outcome, Some(details)))
+            }
+            _ => Err(invalid()),
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct WriteEnvelope<'a> {
+    jsonrpc: &'a str,
+    id: u64,
+    #[serde(borrow, default, deserialize_with = "present_raw")]
+    result: Option<&'a RawValue>,
+    #[serde(borrow, default, deserialize_with = "present_raw")]
+    error: Option<&'a RawValue>,
+}
+
+#[derive(Deserialize)]
+struct WriteRpcError<'a> {
+    code: i64,
+    message: String,
+    #[serde(borrow, default, deserialize_with = "present_raw")]
+    data: Option<&'a RawValue>,
+}
+
+fn present_raw<'de, D: serde::Deserializer<'de>>(
+    de: D,
+) -> std::result::Result<Option<&'de RawValue>, D::Error> {
+    <&RawValue>::deserialize(de).map(Some)
+}
+
+#[derive(Default)]
+struct BoundedBody {
+    bytes: Vec<u8>,
+    overflow: bool,
+}
+
+impl Write for BoundedBody {
+    fn write(&mut self, part: &[u8]) -> io::Result<usize> {
+        if part.len() > MAX_WRITE_BYTES - self.bytes.len() {
+            self.overflow = true;
+            return Err(io::Error::other("write body limit"));
+        }
+        self.bytes.extend_from_slice(part);
+        Ok(part.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+pub(crate) fn encode_write(method: WriteMethod, params: impl Serialize) -> Result<Vec<u8>> {
+    let mut writer = BoundedBody::default();
+    serde_json::to_writer(
+        &mut writer,
+        &Request {
+            jsonrpc: "2.0",
+            id: 1,
+            method: method.rpc(),
+            params,
+        },
+    )
+    .map_err(|_| {
+        Error::new(
+            if writer.overflow {
+                Kind::Overflow
+            } else {
+                Kind::Protocol
+            },
+            method.operation(),
+        )
+    })?;
+    Ok(writer.bytes)
 }
 
 fn parse_retry_after(text: &str) -> Option<Duration> {
@@ -205,6 +406,14 @@ impl JsonRpcTransport for Transport {
         P: Serialize + Send + Sync,
         R: DeserializeOwned + Send,
     {
+        if matches!(
+            method,
+            JsonRpcMethod::AddInvokeTransaction
+                | JsonRpcMethod::AddDeclareTransaction
+                | JsonRpcMethod::AddDeployAccountTransaction
+        ) {
+            return Err(Error::new(Kind::Configuration, "http"));
+        }
         let invalid = || Error::new(Kind::Protocol, "http");
         let body = serde_json::to_vec(&Request {
             jsonrpc: "2.0",
@@ -213,24 +422,7 @@ impl JsonRpcTransport for Transport {
             params,
         })
         .map_err(|_| invalid())?;
-        let mut response = self.response(body).await?;
-        if response
-            .content_length()
-            .is_some_and(|n| n > self.max_body as u64)
-        {
-            return Err(invalid());
-        }
-        let mut bytes = Vec::new();
-        while let Some(chunk) = response
-            .chunk()
-            .await
-            .map_err(|error| transport_error(&error))?
-        {
-            if chunk.len() > self.max_body - bytes.len() {
-                return Err(invalid());
-            }
-            bytes.extend_from_slice(&chunk);
-        }
+        let bytes = self.read_body(self.response(body).await?).await?;
         let envelope: Envelope<'_> = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
         if envelope.jsonrpc != "2.0" || envelope.id != 1 {
             return Err(invalid());

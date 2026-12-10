@@ -1,10 +1,26 @@
 part of '../starknet.dart';
 
-Future<T> _call<T>(String op, Future<T> Function() action) async {
+Future<T> _call<T>(
+  String op,
+  Future<T> Function() action, {
+  bool submitting = false,
+}) async {
   try {
     return await action();
   } on native.NativeError catch (e) {
     final kind = FailureKind.values.byName(e.kind.name);
+    final submission = e.submission;
+    if (submission != null) {
+      throw StarknetException._submission(
+        kind,
+        e.operation,
+        SubmissionOutcome.values.byName(submission.outcome.name),
+        rpcCode: int.tryParse(e.code ?? ''),
+        httpStatus: e.httpStatus,
+        rpcMessage: e.rpcMessage,
+        submissionRpcDetails: _submissionDetails(submission.details),
+      );
+    }
     throw StarknetException(
       kind,
       e.operation,
@@ -22,6 +38,13 @@ Future<T> _call<T>(String op, Future<T> Function() action) async {
   } on StarknetException {
     rethrow;
   } catch (_) {
+    if (submitting) {
+      throw StarknetException._submission(
+        FailureKind.bridge,
+        op,
+        SubmissionOutcome.unknown,
+      );
+    }
     throw StarknetException(FailureKind.bridge, op);
   }
 }

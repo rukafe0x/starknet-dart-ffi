@@ -7,5 +7,6 @@ Use the [architecture decision records](adr/README.md) for rationale, alternativ
 - [Rust-owned networking](adr/0007-networking.md) records the decision to retain upstream protocol types and use bounded WebSocket transport. Use the [execution evidence](../validation/README.md) for Devnet results.
 - [Cryptographic agility](adr/0008-cryptographic-agility.md) preserves room for later signer and account designs.
 - [Typed HTTP bridge records and binary felts](adr/0009-http-rpc-wire-types.md) documents the Phase 2 and 3 response representation.
+- [HTTP write submission](adr/0010-http-write-submission.md) records the write egress and outcome policy, the omitted-ABI adapter and the native artifact approach for Phase 2B and 3B.
 
 For an experiment, record what was tried, the observed result, and the reason the project kept or rejected that approach. Keep routine test output with validation evidence.

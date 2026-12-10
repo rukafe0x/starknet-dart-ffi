@@ -33,11 +33,15 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: cargo fmt --manifest-path packages/starknet_native/rust/Cargo.toml --all -- --check
       - run: cargo clippy --locked --workspace --all-targets --manifest-path packages/starknet_native/rust/Cargo.toml -- -D warnings
-      - run: dart format --output=none --set-exit-if-changed packages/starknet/lib packages/starknet/test packages/starknet_native/lib packages/starknet_native/hook examples/dart_cli/bin examples/flutter_app/lib examples/flutter_app/tool benchmarks tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+      - run: dart format --output=none --set-exit-if-changed packages/starknet/lib packages/starknet/test packages/starknet_native/lib packages/starknet_native/hook examples/dart_cli/bin examples/dart_cli/lib examples/dart_cli/tool examples/flutter_app/lib examples/flutter_app/tool benchmarks tool/devnet_smoke.dart tool/http_devnet_smoke.dart
       - run: cargo test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
-      - run: dart analyze packages examples/dart_cli examples/flutter_app/lib
+      - run: dart analyze packages examples/dart_cli examples/flutter_app/lib benchmarks
       - run: dart test
         working-directory: packages/starknet
+      - if: runner.os == 'Linux'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
       - if: runner.os == 'Linux'
         shell: bash
         run: |
@@ -55,7 +59,21 @@ jobs:
           export PATH="$RUNNER_TEMP/dart-sdk/bin:$PATH"
           bash validation/devnet.sh 0.12.0 bash tool/standalone.sh
           bash validation/devnet.sh 0.12.0 bash tool/prebuilt_consumer.sh
+          bash validation/write_devnet.sh prebuilt
           bash validation/devnet.sh 0.11.0
+      - name: Test saved Devnet contract fixtures
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          asdf_home=$(mktemp -d "$RUNNER_TEMP/asdf.XXXXXX")
+          asdf_archive=asdf-v0.18.0-linux-amd64.tar.gz
+          curl -fsSL --retry 3 --max-time 120 "https://github.com/asdf-vm/asdf/releases/download/v0.18.0/$asdf_archive" -o "$asdf_home/$asdf_archive"
+          (cd "$asdf_home" && echo "4d3007070166cb0a652af26c3f0462b021e04cb26c4ab13894d13689da89f5b8  $asdf_archive" | sha256sum -c -)
+          tar -xzf "$asdf_home/$asdf_archive" -C "$asdf_home"
+          export PATH="$asdf_home:$PATH"
+          dart run melos run starknet:setup
+          dart run melos run contracts:build
+          dart run melos run devnet:test-contracts
       - if: runner.os == 'Linux'
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"

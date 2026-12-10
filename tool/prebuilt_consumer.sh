@@ -29,11 +29,16 @@ dependency_overrides:
 YAML
 cp "$root/tool/http_devnet_smoke.dart" bin/smoke.dart
 dart_bin=$(dirname "$(command -v dart)")
-export PATH="$dart_bin:/usr/bin:/bin"
-if command -v cargo >/dev/null || command -v rustup >/dev/null; then
-    echo 'The consumer test requires a PATH without Rust or Cargo' >&2
-    exit 1
+if [[ -n "${SN_WRITE_FIXTURE_SCRATCH:-}" ]]; then
+    node_bin=$(command -v node)
 fi
+export PATH="$dart_bin:/usr/bin:/bin"
+for tool in rustc cargo rustup flutter_rust_bridge_codegen; do
+    if command -v "$tool" >/dev/null; then
+        echo "The prebuilt consumer PATH contains $tool" >&2
+        exit 1
+    fi
+done
 test ! -d "$scratch/native/rust"
 dart pub get
 # Exercise the hook in a fresh consumer with an invalid digest before using
@@ -49,3 +54,18 @@ dart run bin/smoke.dart "$1"
 dart build cli --target=bin/smoke.dart --output="$scratch/out"
 mv "$scratch/out/bundle" "$scratch/relocated"
 (cd "$scratch" && "$scratch/relocated/bin/smoke" "$1")
+if [[ -n ${SN_WRITE_FIXTURE_SCRATCH:-} ]]; then
+    mkdir -p lib
+    cp "$root/examples/dart_cli/lib/prepared_transaction.dart" lib/
+    cp "$root/examples/dart_cli/bin/main.dart" bin/submit.dart
+    dart build cli --target=bin/submit.dart --output="$scratch/submit"
+    mv "$scratch/submit/bundle" "$scratch/relocated-submit"
+    (
+        cd "$scratch"
+        "$node_bin" "$SN_WRITE_FIXTURE_SCRATCH/fixture/devnet.mjs" "$1" \
+            "$SN_WRITE_FIXTURE_SCRATCH" "$scratch/relocated-submit/bin/submit"
+    )
+    cp "$root/benchmarks/http_rpc.dart" "$root/benchmarks/write_rpc.dart" bin/
+    dart build cli --target=bin/write_rpc.dart --output="$scratch/write-benchmark"
+    "$scratch/write-benchmark/bundle/bin/write_rpc"
+fi

@@ -209,6 +209,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_box_autoadd_wire_declare_transaction_v_3_content(dynamic raw);
 
   @protected
+  WireDeclareV3 dco_decode_box_autoadd_wire_declare_v_3(dynamic raw);
+
+  @protected
   WireDeployAccountTransaction
   dco_decode_box_autoadd_wire_deploy_account_transaction(dynamic raw);
 
@@ -241,6 +244,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireDeployAccountTransactionV3Content
   dco_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountV3 dco_decode_box_autoadd_wire_deploy_account_v_3(
     dynamic raw,
   );
 
@@ -338,6 +346,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_box_autoadd_wire_invoke_transaction_v_3_content(dynamic raw);
 
   @protected
+  WireInvokeV3 dco_decode_box_autoadd_wire_invoke_v_3(dynamic raw);
+
+  @protected
   WireL1HandlerTransaction dco_decode_box_autoadd_wire_l_1_handler_transaction(
     dynamic raw,
   );
@@ -399,6 +410,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireRpcDetails dco_decode_box_autoadd_wire_rpc_details(dynamic raw);
+
+  @protected
   WireStateDiff dco_decode_box_autoadd_wire_state_diff(dynamic raw);
 
   @protected
@@ -419,6 +433,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireTraceUnavailableStatus
   dco_decode_box_autoadd_wire_trace_unavailable_status(dynamic raw);
+
+  @protected
+  WireSubmissionFailure dco_decode_box_wire_submission_failure(dynamic raw);
 
   @protected
   FaultKind dco_decode_fault_kind(dynamic raw);
@@ -541,6 +558,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<WireReplacedClassItem> dco_decode_list_wire_replaced_class_item(
     dynamic raw,
   );
+
+  @protected
+  List<WireRpcDataNode> dco_decode_list_wire_rpc_data_node(dynamic raw);
 
   @protected
   List<WireSierraEntryPoint> dco_decode_list_wire_sierra_entry_point(
@@ -830,6 +850,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireRpcDetails? dco_decode_opt_box_autoadd_wire_rpc_details(dynamic raw);
+
+  @protected
   WireStateDiff? dco_decode_opt_box_autoadd_wire_state_diff(dynamic raw);
 
   @protected
@@ -852,6 +875,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireTraceUnavailableStatus?
   dco_decode_opt_box_autoadd_wire_trace_unavailable_status(dynamic raw);
+
+  @protected
+  WireSubmissionFailure? dco_decode_opt_box_wire_submission_failure(
+    dynamic raw,
+  );
 
   @protected
   List<List<Uint8List>>? dco_decode_opt_list_list_list_prim_u_8_strict(
@@ -887,6 +915,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   List<WireMigratedCompiledClassItem>?
   dco_decode_opt_list_wire_migrated_compiled_class_item(dynamic raw);
+
+  @protected
+  List<WireRpcDataNode>? dco_decode_opt_list_wire_rpc_data_node(dynamic raw);
 
   @protected
   List<WireTransactionTraceWithHash>?
@@ -965,6 +996,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireDataAvailabilityMode dco_decode_wire_data_availability_mode(dynamic raw);
 
   @protected
+  WireDeclareResult dco_decode_wire_declare_result(dynamic raw);
+
+  @protected
   WireDeclareTransaction dco_decode_wire_declare_transaction(dynamic raw);
 
   @protected
@@ -1020,7 +1054,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_wire_declare_transaction_v_3_content(dynamic raw);
 
   @protected
+  WireDeclareV3 dco_decode_wire_declare_v_3(dynamic raw);
+
+  @protected
   WireDeclaredClassItem dco_decode_wire_declared_class_item(dynamic raw);
+
+  @protected
+  WireDeployAccountResult dco_decode_wire_deploy_account_result(dynamic raw);
 
   @protected
   WireDeployAccountTransaction dco_decode_wire_deploy_account_transaction(
@@ -1064,6 +1104,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireDeployAccountTransactionV3Content
   dco_decode_wire_deploy_account_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireDeployAccountV3 dco_decode_wire_deploy_account_v_3(dynamic raw);
 
   @protected
   WireDeployTransaction dco_decode_wire_deploy_transaction(dynamic raw);
@@ -1188,6 +1231,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_wire_inner_call_execution_resources(dynamic raw);
 
   @protected
+  WireInvokeResult dco_decode_wire_invoke_result(dynamic raw);
+
+  @protected
   WireInvokeTransaction dco_decode_wire_invoke_transaction(dynamic raw);
 
   @protected
@@ -1237,6 +1283,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireInvokeTransactionV3Content dco_decode_wire_invoke_transaction_v_3_content(
     dynamic raw,
   );
+
+  @protected
+  WireInvokeV3 dco_decode_wire_invoke_v_3(dynamic raw);
 
   @protected
   WireL1DataAvailabilityMode dco_decode_wire_l_1_data_availability_mode(
@@ -1424,6 +1473,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireRevertedInvocation dco_decode_wire_reverted_invocation(dynamic raw);
 
   @protected
+  WireRpcDataKind dco_decode_wire_rpc_data_kind(dynamic raw);
+
+  @protected
+  WireRpcDataNode dco_decode_wire_rpc_data_node(dynamic raw);
+
+  @protected
+  WireRpcDetails dco_decode_wire_rpc_details(dynamic raw);
+
+  @protected
+  WireSierraClassForSubmission dco_decode_wire_sierra_class_for_submission(
+    dynamic raw,
+  );
+
+  @protected
   WireSierraEntryPoint dco_decode_wire_sierra_entry_point(dynamic raw);
 
   @protected
@@ -1440,6 +1503,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WireStorageResult dco_decode_wire_storage_result(dynamic raw);
+
+  @protected
+  WireSubmissionFailure dco_decode_wire_submission_failure(dynamic raw);
+
+  @protected
+  WireSubmissionOutcome dco_decode_wire_submission_outcome(dynamic raw);
 
   @protected
   WireSyncStatus dco_decode_wire_sync_status(dynamic raw);
@@ -1523,6 +1592,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireTransactionWithReceipt dco_decode_wire_transaction_with_receipt(
     dynamic raw,
   );
+
+  @protected
+  WireV3Fields dco_decode_wire_v_3_fields(dynamic raw);
 
   @protected
   WireVersion dco_decode_wire_version(dynamic raw);
@@ -1718,6 +1790,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireDeclareV3 sse_decode_box_autoadd_wire_declare_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireDeployAccountTransaction
   sse_decode_box_autoadd_wire_deploy_account_transaction(
     SseDeserializer deserializer,
@@ -1762,6 +1839,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireDeployAccountTransactionV3Content
   sse_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountV3 sse_decode_box_autoadd_wire_deploy_account_v_3(
     SseDeserializer deserializer,
   );
 
@@ -1889,6 +1971,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireInvokeV3 sse_decode_box_autoadd_wire_invoke_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireL1HandlerTransaction sse_decode_box_autoadd_wire_l_1_handler_transaction(
     SseDeserializer deserializer,
   );
@@ -1968,6 +2055,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireRpcDetails sse_decode_box_autoadd_wire_rpc_details(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireStateDiff sse_decode_box_autoadd_wire_state_diff(
     SseDeserializer deserializer,
   );
@@ -1996,6 +2088,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireTraceUnavailableStatus
   sse_decode_box_autoadd_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSubmissionFailure sse_decode_box_wire_submission_failure(
     SseDeserializer deserializer,
   );
 
@@ -2148,6 +2245,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<WireReplacedClassItem> sse_decode_list_wire_replaced_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireRpcDataNode> sse_decode_list_wire_rpc_data_node(
     SseDeserializer deserializer,
   );
 
@@ -2535,6 +2637,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireRpcDetails? sse_decode_opt_box_autoadd_wire_rpc_details(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireStateDiff? sse_decode_opt_box_autoadd_wire_state_diff(
     SseDeserializer deserializer,
   );
@@ -2563,6 +2670,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireTraceUnavailableStatus?
   sse_decode_opt_box_autoadd_wire_trace_unavailable_status(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSubmissionFailure? sse_decode_opt_box_wire_submission_failure(
     SseDeserializer deserializer,
   );
 
@@ -2612,6 +2724,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   List<WireMigratedCompiledClassItem>?
   sse_decode_opt_list_wire_migrated_compiled_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireRpcDataNode>? sse_decode_opt_list_wire_rpc_data_node(
     SseDeserializer deserializer,
   );
 
@@ -2712,6 +2829,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireDeclareResult sse_decode_wire_declare_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireDeclareTransaction sse_decode_wire_declare_transaction(
     SseDeserializer deserializer,
   );
@@ -2779,7 +2901,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   sse_decode_wire_declare_transaction_v_3_content(SseDeserializer deserializer);
 
   @protected
+  WireDeclareV3 sse_decode_wire_declare_v_3(SseDeserializer deserializer);
+
+  @protected
   WireDeclaredClassItem sse_decode_wire_declared_class_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountResult sse_decode_wire_deploy_account_result(
     SseDeserializer deserializer,
   );
 
@@ -2835,6 +2965,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireDeployAccountTransactionV3Content
   sse_decode_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountV3 sse_decode_wire_deploy_account_v_3(
     SseDeserializer deserializer,
   );
 
@@ -2985,6 +3120,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   sse_decode_wire_inner_call_execution_resources(SseDeserializer deserializer);
 
   @protected
+  WireInvokeResult sse_decode_wire_invoke_result(SseDeserializer deserializer);
+
+  @protected
   WireInvokeTransaction sse_decode_wire_invoke_transaction(
     SseDeserializer deserializer,
   );
@@ -3042,6 +3180,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireInvokeTransactionV3Content sse_decode_wire_invoke_transaction_v_3_content(
     SseDeserializer deserializer,
   );
+
+  @protected
+  WireInvokeV3 sse_decode_wire_invoke_v_3(SseDeserializer deserializer);
 
   @protected
   WireL1DataAvailabilityMode sse_decode_wire_l_1_data_availability_mode(
@@ -3285,6 +3426,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireRpcDataKind sse_decode_wire_rpc_data_kind(SseDeserializer deserializer);
+
+  @protected
+  WireRpcDataNode sse_decode_wire_rpc_data_node(SseDeserializer deserializer);
+
+  @protected
+  WireRpcDetails sse_decode_wire_rpc_details(SseDeserializer deserializer);
+
+  @protected
+  WireSierraClassForSubmission sse_decode_wire_sierra_class_for_submission(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireSierraEntryPoint sse_decode_wire_sierra_entry_point(
     SseDeserializer deserializer,
   );
@@ -3303,6 +3458,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WireStorageResult sse_decode_wire_storage_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSubmissionFailure sse_decode_wire_submission_failure(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireSubmissionOutcome sse_decode_wire_submission_outcome(
     SseDeserializer deserializer,
   );
 
@@ -3408,6 +3573,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireTransactionWithReceipt sse_decode_wire_transaction_with_receipt(
     SseDeserializer deserializer,
   );
+
+  @protected
+  WireV3Fields sse_decode_wire_v_3_fields(SseDeserializer deserializer);
 
   @protected
   WireVersion sse_decode_wire_version(SseDeserializer deserializer);
@@ -3629,6 +3797,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_wire_declare_v_3(
+    WireDeclareV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_wire_deploy_account_transaction(
     WireDeployAccountTransaction self,
     SseSerializer serializer,
@@ -3673,6 +3847,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_wire_deploy_account_transaction_v_3_content(
     WireDeployAccountTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_deploy_account_v_3(
+    WireDeployAccountV3 self,
     SseSerializer serializer,
   );
 
@@ -3815,6 +3995,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_wire_invoke_v_3(
+    WireInvokeV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_wire_l_1_handler_transaction(
     WireL1HandlerTransaction self,
     SseSerializer serializer,
@@ -3899,6 +4085,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_wire_rpc_details(
+    WireRpcDetails self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_wire_state_diff(
     WireStateDiff self,
     SseSerializer serializer,
@@ -3932,6 +4124,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_wire_trace_unavailable_status(
     WireTraceUnavailableStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_wire_submission_failure(
+    WireSubmissionFailure self,
     SseSerializer serializer,
   );
 
@@ -4115,6 +4313,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_wire_replaced_class_item(
     List<WireReplacedClassItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_rpc_data_node(
+    List<WireRpcDataNode> self,
     SseSerializer serializer,
   );
 
@@ -4521,6 +4725,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_wire_rpc_details(
+    WireRpcDetails? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_wire_state_diff(
     WireStateDiff? self,
     SseSerializer serializer,
@@ -4554,6 +4764,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_wire_trace_unavailable_status(
     WireTraceUnavailableStatus? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_wire_submission_failure(
+    WireSubmissionFailure? self,
     SseSerializer serializer,
   );
 
@@ -4608,6 +4824,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_list_wire_migrated_compiled_class_item(
     List<WireMigratedCompiledClassItem>? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_wire_rpc_data_node(
+    List<WireRpcDataNode>? self,
     SseSerializer serializer,
   );
 
@@ -4726,6 +4948,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_wire_declare_result(
+    WireDeclareResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_wire_declare_transaction(
     WireDeclareTransaction self,
     SseSerializer serializer,
@@ -4810,8 +5038,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_wire_declare_v_3(
+    WireDeclareV3 self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_wire_declared_class_item(
     WireDeclaredClassItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_result(
+    WireDeployAccountResult self,
     SseSerializer serializer,
   );
 
@@ -4872,6 +5112,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_wire_deploy_account_transaction_v_3_content(
     WireDeployAccountTransactionV3Content self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_deploy_account_v_3(
+    WireDeployAccountV3 self,
     SseSerializer serializer,
   );
 
@@ -5071,6 +5317,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_wire_invoke_result(
+    WireInvokeResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_wire_invoke_transaction(
     WireInvokeTransaction self,
     SseSerializer serializer,
@@ -5141,6 +5393,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     WireInvokeTransactionV3Content self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_wire_invoke_v_3(WireInvokeV3 self, SseSerializer serializer);
 
   @protected
   void sse_encode_wire_l_1_data_availability_mode(
@@ -5431,6 +5686,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_wire_rpc_data_kind(
+    WireRpcDataKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_rpc_data_node(
+    WireRpcDataNode self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_rpc_details(
+    WireRpcDetails self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_sierra_class_for_submission(
+    WireSierraClassForSubmission self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_wire_sierra_entry_point(
     WireSierraEntryPoint self,
     SseSerializer serializer,
@@ -5460,6 +5739,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_wire_storage_result(
     WireStorageResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_submission_failure(
+    WireSubmissionFailure self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_submission_outcome(
+    WireSubmissionOutcome self,
     SseSerializer serializer,
   );
 
@@ -5589,6 +5880,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     WireTransactionWithReceipt self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_wire_v_3_fields(WireV3Fields self, SseSerializer serializer);
 
   @protected
   void sse_encode_wire_version(WireVersion self, SseSerializer serializer);

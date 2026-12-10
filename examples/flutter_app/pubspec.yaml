@@ -7,6 +7,7 @@ dependencies:
   flutter:
     sdk: flutter
   starknet: 0.1.0
+  starknet_cli_example: 0.1.0
   material_ui: ^1.1.0
 flutter:
   uses-material-design: true

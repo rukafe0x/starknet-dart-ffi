@@ -1241,6 +1241,15 @@ final class EntryPointsByType {
     required this.external,
     required this.l1Handler,
   });
+  factory EntryPointsByType({
+    required Iterable<SierraEntryPoint> constructor,
+    required Iterable<SierraEntryPoint> external,
+    required Iterable<SierraEntryPoint> l1Handler,
+  }) => EntryPointsByType._(
+    constructor: List.unmodifiable(constructor),
+    external: List.unmodifiable(external),
+    l1Handler: List.unmodifiable(l1Handler),
+  );
   factory EntryPointsByType._fromWire(native.WireEntryPointsByType value) =>
       EntryPointsByType._(
         constructor: List.unmodifiable(
@@ -2726,6 +2735,13 @@ final class ResourceBounds {
     required this.maxAmount,
     required this.maxPricePerUnit,
   });
+  factory ResourceBounds({
+    required BigInt maxAmount,
+    required BigInt maxPricePerUnit,
+  }) => ResourceBounds._(
+    maxAmount: _checkedUnsigned(maxAmount, 64, 'maxAmount'),
+    maxPricePerUnit: _checkedUnsigned(maxPricePerUnit, 128, 'maxPricePerUnit'),
+  );
   factory ResourceBounds._fromWire(native.WireResourceBounds value) =>
       ResourceBounds._(
         maxAmount: value.maxAmount,
@@ -2738,6 +2754,11 @@ final class ResourceBoundsMapping {
   final ResourceBounds l1DataGas;
   final ResourceBounds l2Gas;
   const ResourceBoundsMapping._({
+    required this.l1Gas,
+    required this.l1DataGas,
+    required this.l2Gas,
+  });
+  const ResourceBoundsMapping({
     required this.l1Gas,
     required this.l1DataGas,
     required this.l2Gas,
@@ -2773,6 +2794,13 @@ final class SierraEntryPoint {
   final Felt selector;
   final BigInt functionIdx;
   const SierraEntryPoint._({required this.selector, required this.functionIdx});
+  factory SierraEntryPoint({
+    required EntryPointSelector selector,
+    required BigInt functionIdx,
+  }) => SierraEntryPoint._(
+    selector: selector,
+    functionIdx: _checkedUnsigned(functionIdx, 64, 'functionIdx'),
+  );
   factory SierraEntryPoint._fromWire(native.WireSierraEntryPoint value) =>
       SierraEntryPoint._(
         selector: Felt._fromWire(value.selector),

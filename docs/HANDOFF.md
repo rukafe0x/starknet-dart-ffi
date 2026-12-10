@@ -1,20 +1,19 @@
 # Latest development handoff
 
-- **Checkpoint** 7 December 2026, 14:43 America/Santiago (UTC−03:00)
+- **Checkpoint** 10 December 2026, 16:00 America/Santiago (UTC−03:00)
 - **Agent** Codex
-- **Objective** Implement Phases 2 and 3 as a read-only Starknet HTTP and HTTPS provider.
-- **Checkout** `main` at `f915825`, tracking `origin/main`. The agent-memory documentation changes were already in the working tree. Use `git status --short` to inventory both sets of local changes.
+- **Objective** Add the approved project-local asdf setup and use Starknet Foundry to declare and deploy the four Devnet fixtures in local runs and Linux CI.
+- **Checkout** `main` at `d7a2a9f` (`Add read only rpc methods`), tracking `origin/main`. The fixture workflow and the earlier Phase 2B/3B write implementation are local working-tree changes. Use `git status --short` to inventory both.
 
-## Implemented
+## Completed
 
-- Added the reusable Rust `ReadProvider`, 25 typed RPC reads, and the Dart `RpcProvider`. Existing Phase 1 examples remain runnable. The new CLI path and Flutter screen use the HTTP API.
-- Added provider configuration, bounded retries and responses, pagination, structured errors, source and checksum-validated prebuilt hooks, tests, benchmark drivers, and CI checks.
-- The provider lives in `packages/starknet/lib/src/rpc/` and `packages/starknet_native/rust/crates/sn-engine/src/{provider,reads,http}.rs`. The bridge uses `packages/starknet_native/rust/src/{http_api,rpc_models}.rs` and the checked-in generated files. See [coverage](http-rpc-compatibility.md).
+- `.tool-versions`, `pubspec.yaml`, and `validation/starknet_toolchain.sh` define and install the pinned toolchain into the ignored `.dart_tool/starknet-tools/` directory. Foundry gets Scarb 2.18.0, while `contracts:build` uses Scarb 2.6.2 and the fixture lock. The installer isolates the upstream Foundry plugin's shell-profile hook.
+- `validation/contract_devnet.sh` resolves the installed native Devnet by default and manages isolated nodes. The fixture driver imports the temporary development account, declares and deploys with `sncast`, and verifies receipts and both class hashes. It uses Starknet.js to prepare the signed Counter call for the Dart test. Snapshot capture preserves numeric precision and atomically publishes a checksum-verified baseline.
+- `validation/fixtures/cairo-2.6.2/` contains the four sources, upstream artifact pairs and checksums, Scarb files, and OpenZeppelin's MIT notice. Scarb 2.6.2 built all four with the checked-in lock. The rebuilt receiver's Sierra uses the local package name in its ABI and debug data. Setup uses upstream artifact bytes.
+- WSL Linux x64 passed two Melos setup runs with asdf 0.16, Foundry's requirements check, the Scarb build, and the sncast-backed deployment and restore suite with Dart 3.14.2. The four fixture deployments matched the earlier baseline hashes and addresses. Dart confirmed a mined Counter increment from 1 to 2 and restored the state to 1. The current checkout has a fresh valid baseline in `.dart_tool/devnet/contracts/`.
+- The new `.github/workflows/ci.yaml` step passed verbatim under WSL, including the checksum for asdf 0.18.0. The independent `bash validation/write_devnet.sh prebuilt` regression also passed, including JIT, relocated AOT reads, and all three signed write methods. Usage and evidence are in [the Devnet guide](../validation/devnet-contracts.md).
 
-## Validation and resume
+## Resume and qualification gates
 
-- Standalone Linux JIT and relocated AOT passed live Devnet 0.12.0 reads, explicit page continuation, and historical traces. The Phase 1 WebSocket smoke passed in the same runs. The Devnet proof query returned code 42 and the synthetic L1 message lookup returned code 29. Mock tests cover typed successful responses for these cases.
-- The final Windows native-backed Dart suite passed nine tests. Linux Rust passed eight workspace tests and four HTTP-only tests, including TLS trust, hostname and untrusted-root checks. Rust formatting, Clippy, the dependency graph, and Dart analysis passed. The Linux CLI returned a block, transaction, receipt and events. The Android ARM64 release app passed through translation on an x86_64 emulator with 4 KiB pages.
-- The staged Linux x64 package rejected an incorrect checksum and passed JIT and relocated AOT with no Cargo or rustup on the consumer PATH. The six generated bindings reproduced after Windows codegen and formatting. [Validation and performance report](../validation/phase-2-3.md)
-- Run `bash tool/generate_bindings.sh` with pinned FRB and cargo-expand before comparing generated sources. Run `bash validation/devnet.sh 0.12.0 bash tool/standalone.sh` for the isolated source consumer and `bash validation/devnet.sh 0.12.0 bash tool/prebuilt_consumer.sh` for the prebuilt test with Cargo removed from the consumer's PATH.
-- Hosted CI, iOS linkage, and native ARM64 Android with 16 KiB pages remain open. The existing macOS job needs full Xcode linker diagnostics before changing the native link configuration. [Prior CI results](CURRENT_STATE.md#hosted-ci)
+1. From the workspace root on Linux x64 or WSL x64 with asdf 0.16 or newer, run `flutter pub get --enforce-lockfile`, `dart run melos run starknet:setup`, `dart run melos run contracts:build`, and `dart run melos run devnet:test-contracts`. For manual examples, use `dart run melos run devnet:setup` and `dart run melos run devnet:start`. The hosted Linux job and the optional Docker restore still need verification.
+2. Preserve the local Phase 2B/3B work and its independent regression suite. For native signature changes, use `bash tool/generate_bindings.sh` with the pinned toolchain. See [write validation](../validation/phase-2b-3b.md) and [the remaining release gates](TASKS.md) for Apple builds, native ARM64 Android, and RPC coverage.

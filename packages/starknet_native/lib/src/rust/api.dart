@@ -7,7 +7,7 @@ import 'frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
 
 String bridgeVersion() => RustLib.instance.api.crateApiBridgeVersion();
 
@@ -78,6 +78,7 @@ class NativeError implements FrbException {
   final int? httpStatus;
   final String? rpcMessage;
   final WireTraceUnavailableStatus? traceStatus;
+  final WireSubmissionFailure? submission;
 
   const NativeError({
     required this.kind,
@@ -86,6 +87,7 @@ class NativeError implements FrbException {
     this.httpStatus,
     this.rpcMessage,
     this.traceStatus,
+    this.submission,
   });
 
   @override
@@ -95,7 +97,8 @@ class NativeError implements FrbException {
       code.hashCode ^
       httpStatus.hashCode ^
       rpcMessage.hashCode ^
-      traceStatus.hashCode;
+      traceStatus.hashCode ^
+      submission.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -107,7 +110,8 @@ class NativeError implements FrbException {
           code == other.code &&
           httpStatus == other.httpStatus &&
           rpcMessage == other.rpcMessage &&
-          traceStatus == other.traceStatus;
+          traceStatus == other.traceStatus &&
+          submission == other.submission;
 }
 
 enum SocketState { idle, connecting, connected, disconnecting, disconnected }
@@ -139,6 +143,87 @@ class WireHeader {
           hash == other.hash &&
           parent == other.parent;
 }
+
+enum WireRpcDataKind {
+  nullValue,
+  boolean,
+  number,
+  stringValue,
+  arrayValue,
+  objectValue,
+}
+
+class WireRpcDataNode {
+  final String? key;
+  final WireRpcDataKind kind;
+  final String? text;
+  final int children;
+
+  const WireRpcDataNode({
+    this.key,
+    required this.kind,
+    this.text,
+    required this.children,
+  });
+
+  @override
+  int get hashCode =>
+      key.hashCode ^ kind.hashCode ^ text.hashCode ^ children.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireRpcDataNode &&
+          runtimeType == other.runtimeType &&
+          key == other.key &&
+          kind == other.kind &&
+          text == other.text &&
+          children == other.children;
+}
+
+class WireRpcDetails {
+  final String message;
+  final List<WireRpcDataNode>? data;
+  final bool redacted;
+
+  const WireRpcDetails({
+    required this.message,
+    this.data,
+    required this.redacted,
+  });
+
+  @override
+  int get hashCode => message.hashCode ^ data.hashCode ^ redacted.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireRpcDetails &&
+          runtimeType == other.runtimeType &&
+          message == other.message &&
+          data == other.data &&
+          redacted == other.redacted;
+}
+
+class WireSubmissionFailure {
+  final WireSubmissionOutcome outcome;
+  final WireRpcDetails? details;
+
+  const WireSubmissionFailure({required this.outcome, this.details});
+
+  @override
+  int get hashCode => outcome.hashCode ^ details.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireSubmissionFailure &&
+          runtimeType == other.runtimeType &&
+          outcome == other.outcome &&
+          details == other.details;
+}
+
+enum WireSubmissionOutcome { notSent, rejected, unknown }
 
 enum WireTraceUnavailableStatus { received, rejected }
 

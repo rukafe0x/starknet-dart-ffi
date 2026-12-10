@@ -27,6 +27,51 @@ pub struct Error {
     pub http_status: Option<u16>,
     pub rpc_message: Option<&'static str>,
     pub trace_status: Option<TraceUnavailableStatus>,
+    pub submission: Option<Box<SubmissionFailure>>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum SubmissionOutcome {
+    NotSent,
+    Rejected,
+    Unknown,
+}
+
+#[derive(Clone, Debug)]
+pub struct SubmissionFailure {
+    pub outcome: SubmissionOutcome,
+    pub details: Option<RpcDetails>,
+}
+
+#[derive(Clone)]
+pub struct RpcDetails {
+    pub message: String,
+    pub data: Option<Vec<RpcDataNode>>,
+    pub redacted: bool,
+}
+
+impl std::fmt::Debug for RpcDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("RpcDetails").finish_non_exhaustive()
+    }
+}
+
+#[derive(Clone)]
+pub struct RpcDataNode {
+    pub key: Option<String>,
+    pub kind: RpcDataKind,
+    pub text: Option<String>,
+    pub children: u32,
+}
+
+#[derive(Clone, Copy)]
+pub enum RpcDataKind {
+    Null,
+    Bool,
+    Number,
+    String,
+    Array,
+    Object,
 }
 #[derive(Clone, Copy, Debug)]
 pub enum TraceUnavailableStatus {
@@ -34,6 +79,10 @@ pub enum TraceUnavailableStatus {
     Rejected,
 }
 impl Error {
+    pub fn not_sent(kind: Kind, operation: &'static str) -> Self {
+        Self::new(kind, operation).submission(operation, SubmissionOutcome::NotSent, None)
+    }
+
     pub fn new(kind: Kind, operation: &'static str) -> Self {
         Self {
             kind,
@@ -42,7 +91,19 @@ impl Error {
             http_status: None,
             rpc_message: None,
             trace_status: None,
+            submission: None,
         }
+    }
+
+    pub(crate) fn submission(
+        mut self,
+        operation: &'static str,
+        outcome: SubmissionOutcome,
+        details: Option<RpcDetails>,
+    ) -> Self {
+        self.operation = operation;
+        self.submission = Some(Box::new(SubmissionFailure { outcome, details }));
+        self
     }
 }
 pub type Result<T> = std::result::Result<T, Error>;

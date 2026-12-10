@@ -43,6 +43,7 @@ pub struct ReadProvider {
     pub(crate) transport: Arc<http::Transport>,
     timeout: Duration,
     permits: Semaphore,
+    pub(crate) write_permits: Arc<Semaphore>,
     pub(crate) stop: CancellationToken,
 }
 
@@ -80,6 +81,7 @@ impl ReadProvider {
             return Err(invalid());
         }
         let mut headers = HeaderMap::new();
+        let mut secrets = Vec::new();
         for (name, value) in options.headers {
             let name = HeaderName::from_bytes(name.as_bytes()).map_err(|_| invalid())?;
             if matches!(
@@ -99,6 +101,16 @@ impl ReadProvider {
             let mut value = HeaderValue::from_str(&value).map_err(|_| invalid())?;
             // Even custom names can carry credentials.
             value.set_sensitive(true);
+            if let Ok(text) = value.to_str()
+                && !text.is_empty()
+            {
+                secrets.push(text.to_owned());
+                if let Some((_, credential)) = text.split_once(' ')
+                    && !credential.trim().is_empty()
+                {
+                    secrets.push(credential.trim().to_owned());
+                }
+            }
             headers.insert(name, value);
         }
         let client = Client::builder()
@@ -115,14 +127,26 @@ impl ReadProvider {
             client,
             options.max_response_bytes,
             options.max_attempts,
+            secrets,
         ));
         Ok(Self {
             client: JsonRpcClient::new(transport.clone()),
             transport,
             timeout: options.request_timeout,
             permits: Semaphore::new(32),
+            write_permits: Arc::new(Semaphore::new(2)),
             stop,
         })
+    }
+
+    pub(crate) fn try_request_permit(&self) -> Result<tokio::sync::SemaphorePermit<'_>> {
+        self.permits
+            .try_acquire()
+            .map_err(|_| Error::new(Kind::Overflow, "http"))
+    }
+
+    pub(crate) fn request_timeout(&self) -> Duration {
+        self.timeout
     }
 
     pub(crate) async fn guarded<T>(
@@ -133,7 +157,7 @@ impl ReadProvider {
         tokio::select! { biased;
             _ = self.stop.cancelled() => Err(Error::new(Kind::Closed, op)),
             outcome = tokio::time::timeout(self.timeout, async {
-                let _permit = self.permits.try_acquire().map_err(|_| Error::new(Kind::Overflow, op))?;
+                let _permit = self.try_request_permit().map_err(|error| Error { operation: op, ..error })?;
                 request.await
             }) => outcome.map_err(|_| Error::new(Kind::Deadline, op))?,
         }

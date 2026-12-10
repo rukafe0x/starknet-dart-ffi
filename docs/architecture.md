@@ -2,6 +2,8 @@
 
 Phase 2 and 3 add the HTTP-only `RpcProvider` to the existing Dart package. The Rust `ReadProvider` owns shared HTTP transport and public reads. The existing Phase 1 client still adds its WebSocket manager. See the [HTTP provider reference](http-provider.md) for configuration, response types, lifecycle and current validation.
 
+Phases 2B and 3B add three prepared v3 submission methods on the same HTTP provider, with typed inputs and a dedicated write egress policy. [Write design](http-write-provider-design.md) · [Implementation plan](phase-2b-3b-plan.md)
+
 [Design review](phase-1-design.md) · [Decisions](adr/README.md)
 
 ## Components and dependencies

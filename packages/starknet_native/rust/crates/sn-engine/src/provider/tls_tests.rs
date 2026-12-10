@@ -127,25 +127,44 @@ async fn verifies_tls_hostname_and_trusted_root() {
             match acceptor.accept(connection).await {
                 Ok(stream) if valid => {
                     let mut wire = BufReader::new(stream);
-                    let mut size = 0;
-                    loop {
-                        let mut line = String::new();
-                        assert!(wire.read_line(&mut line).await.unwrap() > 0);
-                        if line == "\r\n" {
-                            break;
+                    for (method, body) in [
+                        (
+                            "starknet_blockNumber",
+                            r#"{"jsonrpc":"2.0","id":1,"result":7}"#,
+                        ),
+                        (
+                            "starknet_addInvokeTransaction",
+                            r#"{"jsonrpc":"2.0","id":1,"result":{"transaction_hash":"0x8"}}"#,
+                        ),
+                    ] {
+                        let mut size = 0;
+                        loop {
+                            let mut line = String::new();
+                            assert!(wire.read_line(&mut line).await.unwrap() > 0);
+                            if line == "\r\n" {
+                                break;
+                            }
+                            if let Some(value) =
+                                line.to_ascii_lowercase().strip_prefix("content-length:")
+                            {
+                                size = value.trim().parse().unwrap();
+                            }
                         }
-                        if let Some(value) =
-                            line.to_ascii_lowercase().strip_prefix("content-length:")
-                        {
-                            size = value.trim().parse().unwrap();
-                        }
+                        let mut request = vec![0; size];
+                        wire.read_exact(&mut request).await.unwrap();
+                        let request: serde_json::Value = serde_json::from_slice(&request).unwrap();
+                        assert_eq!(request["method"], method);
+                        wire.get_mut()
+                            .write_all(
+                                format!(
+                                    "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{body}",
+                                    body.len()
+                                )
+                                .as_bytes(),
+                            )
+                            .await
+                            .unwrap();
                     }
-                    let mut request = vec![0; size];
-                    wire.read_exact(&mut request).await.unwrap();
-                    let request: serde_json::Value = serde_json::from_slice(&request).unwrap();
-                    assert_eq!(request["method"], "starknet_blockNumber");
-                    let body = r#"{"jsonrpc":"2.0","id":1,"result":7}"#;
-                    wire.get_mut().write_all(format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",body.len()).as_bytes()).await.unwrap();
                 }
                 Err(_) if !valid => {}
                 _ => panic!("unexpected TLS handshake result"),
@@ -160,7 +179,36 @@ async fn verifies_tls_hostname_and_trusted_root() {
         )
         .unwrap()
     };
-    assert_eq!(provider("localhost").block_number().await.unwrap(), 7);
+    let trusted = provider("localhost");
+    assert_eq!(trusted.block_number().await.unwrap(), 7);
+    let bounds = protocol::ResourceBounds {
+        max_amount: 0,
+        max_price_per_unit: 0,
+    };
+    let result = trusted
+        .add_invoke_transaction(crate::InvokeV3 {
+            common: crate::V3Fields {
+                signature: Vec::new(),
+                nonce: vec![0; 32],
+                resource_bounds: protocol::ResourceBoundsMapping {
+                    l1_gas: bounds.clone(),
+                    l1_data_gas: bounds.clone(),
+                    l2_gas: bounds,
+                },
+                tip: 0,
+                paymaster_data: Vec::new(),
+                nonce_data_availability_mode: protocol::DataAvailabilityMode::L1,
+                fee_data_availability_mode: protocol::DataAvailabilityMode::L1,
+            },
+            sender_address: vec![0; 32],
+            calldata: Vec::new(),
+            account_deployment_data: Vec::new(),
+            proof_facts: None,
+            proof: None,
+        })
+        .await
+        .unwrap();
+    assert_eq!(result.transaction_hash, protocol::Felt::from(8u64));
     assert_eq!(
         provider("127.0.0.1").block_number().await.unwrap_err().kind,
         Kind::Tls

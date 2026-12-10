@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:starknet/starknet.dart';
+import 'package:starknet_cli_example/prepared_transaction.dart';
 
 void main() => runApp(const MaterialApp(home: ReadOnlyScreen()));
 
@@ -13,6 +14,9 @@ class ReadOnlyScreen extends StatefulWidget {
 }
 
 class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
+  static const _enableLocalWrites = bool.fromEnvironment(
+    'STARKNET_LOCAL_WRITES',
+  );
   final _endpoint = TextEditingController(
     text: const String.fromEnvironment(
       'STARKNET_HTTP',
@@ -23,6 +27,7 @@ class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
   final _address = TextEditingController();
   final _selector = TextEditingController();
   final _calldata = TextEditingController();
+  final _preparedInvoke = TextEditingController();
 
   RpcProvider? _provider;
   bool _busy = false;
@@ -38,7 +43,15 @@ class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
       final result = await operation();
       if (mounted) setState(() => _result = result);
     } on StarknetException catch (error) {
-      if (mounted) setState(() => _result = error.toString());
+      if (mounted) {
+        setState(
+          () => _result = switch (error.submissionOutcome) {
+            SubmissionOutcome.unknown => 'Submission outcome unknown. Check the caller-known hash before trying again.',
+            final outcome? => 'Submission ${outcome.name}\n$error',
+            null => error.toString(),
+          },
+        );
+      }
     } on ParallelWaitError catch (error) {
       if (mounted) setState(() => _result = error.toString());
     } on FormatException {
@@ -115,6 +128,29 @@ class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
         : result.map((item) => item.toCanonicalHex()).join('\n');
   }
 
+  Future<String> _submitLocal() async {
+    final endpoint = Uri.parse(_endpoint.text.trim());
+    if (!PreparedTransaction.isLocalEndpoint(endpoint) ||
+        _preparedInvoke.text.length > 256 * 1024) {
+      throw const FormatException('Expected a local invoke fixture');
+    }
+    final invoke = PreparedTransaction.parse(_preparedInvoke.text).invoke();
+    final provider = _provider!;
+    final result = await provider.addInvokeTransaction(invoke);
+    final hash = result.transactionHash;
+    if (mounted) {
+      _transaction.text = hash.toCanonicalHex();
+      _preparedInvoke.clear();
+    }
+    try {
+      final status = await provider.getTransactionStatus(transactionHash: hash);
+      return 'Submitted $hash\n${status.runtimeType}';
+    } on StarknetException catch (error) {
+      if (error.rpcCode != 29) rethrow;
+      return 'Submitted $hash\nStatus is not yet available.';
+    }
+  }
+
   Future<String> _close() async {
     final provider = _provider;
     _provider = null;
@@ -131,6 +167,7 @@ class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
       _address,
       _selector,
       _calldata,
+      _preparedInvoke,
     ]) {
       input.dispose();
     }
@@ -168,6 +205,27 @@ class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
               ],
             ),
             if (connected) ...[
+              if (_enableLocalWrites &&
+                  PreparedTransaction.isLocalEndpoint(
+                    Uri.parse(_endpoint.text.trim()),
+                  )) ...[
+                TextField(
+                  controller: _preparedInvoke,
+                  enabled: !_busy,
+                  minLines: 2,
+                  maxLines: 4,
+                  decoration: const InputDecoration(
+                    labelText: 'Prepared Devnet invoke JSON',
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton(
+                    onPressed: _busy ? null : () => _run(_submitLocal),
+                    child: const Text('Submit invoke'),
+                  ),
+                ),
+              ],
               TextField(
                 controller: _transaction,
                 decoration: const InputDecoration(

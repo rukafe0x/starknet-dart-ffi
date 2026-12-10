@@ -7,3 +7,23 @@ workspace:
   - packages/starknet_native
   - examples/dart_cli
   - examples/flutter_app
+dev_dependencies:
+  melos: 8.10.2
+
+melos:
+  scripts:
+    starknet:setup:
+      description: Install the pinned Starknet tools in the project with asdf.
+      run: bash validation/starknet_toolchain.sh setup
+    contracts:build:
+      description: Rebuild the Cairo 2.6.2 fixture sources with the pinned Scarb.
+      run: bash validation/starknet_toolchain.sh build
+    devnet:setup:
+      description: Deploy all four contract fixtures and save a local snapshot.
+      run: bash validation/contract_devnet.sh setup
+    devnet:start:
+      description: Start a local Devnet from the saved contract snapshot.
+      run: bash validation/contract_devnet.sh start
+    devnet:test-contracts:
+      description: Seed, restore, and test the four contracts on isolated Devnet nodes.
+      run: bash validation/contract_devnet.sh test

@@ -51,6 +51,93 @@ pub struct WireProofStorageKeys {
     pub keys: Vec<Vec<u8>>,
 }
 
+pub struct WireV3Fields {
+    pub signature: Vec<u8>,
+    pub nonce: Vec<u8>,
+    pub resource_bounds: WireResourceBoundsMapping,
+    pub tip: u64,
+    pub paymaster_data: Vec<u8>,
+    pub nonce_data_availability_mode: WireDataAvailabilityMode,
+    pub fee_data_availability_mode: WireDataAvailabilityMode,
+}
+
+pub struct WireInvokeV3 {
+    pub common: WireV3Fields,
+    pub sender_address: Vec<u8>,
+    pub calldata: Vec<u8>,
+    pub account_deployment_data: Vec<u8>,
+    pub proof_facts: Option<Vec<u8>>,
+    pub proof: Option<String>,
+}
+
+pub struct WireInvokeResult {
+    pub transaction_hash: Vec<u8>,
+}
+
+pub struct WireDeclareV3 {
+    pub common: WireV3Fields,
+    pub sender_address: Vec<u8>,
+    pub compiled_class_hash: Vec<u8>,
+    pub account_deployment_data: Vec<u8>,
+    pub contract_class: WireSierraClassForSubmission,
+}
+
+pub struct WireSierraClassForSubmission {
+    pub sierra_program: Vec<u8>,
+    pub contract_class_version: String,
+    pub entry_points_by_type: WireEntryPointsByType,
+    pub abi: Option<String>,
+}
+
+pub struct WireDeclareResult {
+    pub transaction_hash: Vec<u8>,
+    pub class_hash: Vec<u8>,
+}
+
+pub struct WireDeployAccountV3 {
+    pub common: WireV3Fields,
+    pub class_hash: Vec<u8>,
+    pub contract_address_salt: Vec<u8>,
+    pub constructor_calldata: Vec<u8>,
+}
+
+pub struct WireDeployAccountResult {
+    pub transaction_hash: Vec<u8>,
+    pub contract_address: Vec<u8>,
+}
+
+impl WireV3Fields {
+    fn into_engine(self, op: &'static str) -> Result<engine::V3Fields, NativeError> {
+        let bounds = |wire: WireResourceBounds| -> Result<rpc::ResourceBounds, NativeError> {
+            Ok(rpc::ResourceBounds {
+                max_amount: wire.max_amount,
+                max_price_per_unit: u128::from_be_bytes(
+                    wire.max_price_per_unit.try_into().map_err(|_| {
+                        engine::Error::not_sent(engine::Kind::InvalidParameters, op)
+                    })?,
+                ),
+            })
+        };
+        let mode = |value| match value {
+            WireDataAvailabilityMode::L1 => rpc::DataAvailabilityMode::L1,
+            WireDataAvailabilityMode::L2 => rpc::DataAvailabilityMode::L2,
+        };
+        Ok(engine::V3Fields {
+            signature: self.signature,
+            nonce: self.nonce,
+            resource_bounds: rpc::ResourceBoundsMapping {
+                l1_gas: bounds(self.resource_bounds.l1_gas)?,
+                l1_data_gas: bounds(self.resource_bounds.l1_data_gas)?,
+                l2_gas: bounds(self.resource_bounds.l2_gas)?,
+            },
+            tip: self.tip,
+            paymaster_data: self.paymaster_data,
+            nonce_data_availability_mode: mode(self.nonce_data_availability_mode),
+            fee_data_availability_mode: mode(self.fee_data_availability_mode),
+        })
+    }
+}
+
 fn invalid(operation: &'static str) -> NativeError {
     engine::Error::new(engine::Kind::InvalidParameters, operation).into()
 }
@@ -138,6 +225,25 @@ impl NativeHttpProvider {
     pub async fn close(&self) {
         self.inner.close();
     }
+    pub async fn add_invoke_transaction(
+        &self,
+        tx: WireInvokeV3,
+    ) -> Result<WireInvokeResult, NativeError> {
+        let result = self
+            .inner
+            .add_invoke_transaction(engine::InvokeV3 {
+                common: tx.common.into_engine("addInvokeTransaction")?,
+                sender_address: tx.sender_address,
+                calldata: tx.calldata,
+                account_deployment_data: tx.account_deployment_data,
+                proof_facts: tx.proof_facts,
+                proof: tx.proof,
+            })
+            .await?;
+        Ok(WireInvokeResult {
+            transaction_hash: result.transaction_hash.to_bytes_be().to_vec(),
+        })
+    }
     pub async fn spec_version(&self) -> Result<WireVersion, NativeError> {
         let version = self.inner.spec_version().await?;
         Ok(WireVersion {
@@ -145,6 +251,57 @@ impl NativeHttpProvider {
             minor: version.minor,
             patch: version.patch,
             text: version.to_string(),
+        })
+    }
+    pub async fn add_declare_transaction(
+        &self,
+        tx: WireDeclareV3,
+    ) -> Result<WireDeclareResult, NativeError> {
+        let class = tx.contract_class;
+        let entries = |items: Vec<WireSierraEntryPoint>| {
+            items
+                .into_iter()
+                .map(|item| (item.selector, item.function_idx))
+                .collect()
+        };
+        let result = self
+            .inner
+            .add_declare_transaction(engine::DeclareV3 {
+                common: tx.common.into_engine("addDeclareTransaction")?,
+                sender_address: tx.sender_address,
+                compiled_class_hash: tx.compiled_class_hash,
+                account_deployment_data: tx.account_deployment_data,
+                contract_class: engine::SierraClass {
+                    sierra_program: class.sierra_program,
+                    contract_class_version: class.contract_class_version,
+                    constructor: entries(class.entry_points_by_type.constructor),
+                    external: entries(class.entry_points_by_type.external),
+                    l1_handler: entries(class.entry_points_by_type.l1_handler),
+                    abi: class.abi,
+                },
+            })
+            .await?;
+        Ok(WireDeclareResult {
+            transaction_hash: result.transaction_hash.to_bytes_be().to_vec(),
+            class_hash: result.class_hash.to_bytes_be().to_vec(),
+        })
+    }
+    pub async fn add_deploy_account_transaction(
+        &self,
+        tx: WireDeployAccountV3,
+    ) -> Result<WireDeployAccountResult, NativeError> {
+        let result = self
+            .inner
+            .add_deploy_account_transaction(engine::DeployAccountV3 {
+                common: tx.common.into_engine("addDeployAccountTransaction")?,
+                class_hash: tx.class_hash,
+                contract_address_salt: tx.contract_address_salt,
+                constructor_calldata: tx.constructor_calldata,
+            })
+            .await?;
+        Ok(WireDeployAccountResult {
+            transaction_hash: result.transaction_hash.to_bytes_be().to_vec(),
+            contract_address: result.contract_address.to_bytes_be().to_vec(),
         })
     }
     pub async fn chain_id(&self) -> Result<Vec<u8>, NativeError> {

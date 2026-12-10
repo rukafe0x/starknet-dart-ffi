@@ -10,10 +10,18 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'rpc_models.dart';
 
-// These functions are ignored because they are not marked as `pub`: `block`, `bytes32`, `confirmed`, `felt`, `felts`, `invalid`, `key`
+// These functions are ignored because they are not marked as `pub`: `block`, `bytes32`, `confirmed`, `felt`, `felts`, `into_engine`, `invalid`, `key`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>
 abstract class NativeHttpProvider implements RustOpaqueInterface {
+  Future<WireDeclareResult> addDeclareTransaction({required WireDeclareV3 tx});
+
+  Future<WireDeployAccountResult> addDeployAccountTransaction({
+    required WireDeployAccountV3 tx,
+  });
+
+  Future<WireInvokeResult> addInvokeTransaction({required WireInvokeV3 tx});
+
   Future<WireBlockHashAndNumber> blockHashAndNumber();
 
   Future<BigInt> blockNumber();
@@ -141,6 +149,114 @@ class WireBlockId {
 }
 
 enum WireBlockKind { latest, l1Accepted, preConfirmed, number, hash }
+
+class WireDeclareResult {
+  final Uint8List transactionHash;
+  final Uint8List classHash;
+
+  const WireDeclareResult({
+    required this.transactionHash,
+    required this.classHash,
+  });
+
+  @override
+  int get hashCode => transactionHash.hashCode ^ classHash.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireDeclareResult &&
+          runtimeType == other.runtimeType &&
+          transactionHash == other.transactionHash &&
+          classHash == other.classHash;
+}
+
+class WireDeclareV3 {
+  final WireV3Fields common;
+  final Uint8List senderAddress;
+  final Uint8List compiledClassHash;
+  final Uint8List accountDeploymentData;
+  final WireSierraClassForSubmission contractClass;
+
+  const WireDeclareV3({
+    required this.common,
+    required this.senderAddress,
+    required this.compiledClassHash,
+    required this.accountDeploymentData,
+    required this.contractClass,
+  });
+
+  @override
+  int get hashCode =>
+      common.hashCode ^
+      senderAddress.hashCode ^
+      compiledClassHash.hashCode ^
+      accountDeploymentData.hashCode ^
+      contractClass.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireDeclareV3 &&
+          runtimeType == other.runtimeType &&
+          common == other.common &&
+          senderAddress == other.senderAddress &&
+          compiledClassHash == other.compiledClassHash &&
+          accountDeploymentData == other.accountDeploymentData &&
+          contractClass == other.contractClass;
+}
+
+class WireDeployAccountResult {
+  final Uint8List transactionHash;
+  final Uint8List contractAddress;
+
+  const WireDeployAccountResult({
+    required this.transactionHash,
+    required this.contractAddress,
+  });
+
+  @override
+  int get hashCode => transactionHash.hashCode ^ contractAddress.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireDeployAccountResult &&
+          runtimeType == other.runtimeType &&
+          transactionHash == other.transactionHash &&
+          contractAddress == other.contractAddress;
+}
+
+class WireDeployAccountV3 {
+  final WireV3Fields common;
+  final Uint8List classHash;
+  final Uint8List contractAddressSalt;
+  final Uint8List constructorCalldata;
+
+  const WireDeployAccountV3({
+    required this.common,
+    required this.classHash,
+    required this.contractAddressSalt,
+    required this.constructorCalldata,
+  });
+
+  @override
+  int get hashCode =>
+      common.hashCode ^
+      classHash.hashCode ^
+      contractAddressSalt.hashCode ^
+      constructorCalldata.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireDeployAccountV3 &&
+          runtimeType == other.runtimeType &&
+          common == other.common &&
+          classHash == other.classHash &&
+          contractAddressSalt == other.contractAddressSalt &&
+          constructorCalldata == other.constructorCalldata;
+}
 
 class WireEventQuery {
   final WireBlockId? fromBlock;
@@ -274,6 +390,61 @@ class WireHttpOptions {
           verifyVersion == other.verifyVersion;
 }
 
+class WireInvokeResult {
+  final Uint8List transactionHash;
+
+  const WireInvokeResult({required this.transactionHash});
+
+  @override
+  int get hashCode => transactionHash.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireInvokeResult &&
+          runtimeType == other.runtimeType &&
+          transactionHash == other.transactionHash;
+}
+
+class WireInvokeV3 {
+  final WireV3Fields common;
+  final Uint8List senderAddress;
+  final Uint8List calldata;
+  final Uint8List accountDeploymentData;
+  final Uint8List? proofFacts;
+  final String? proof;
+
+  const WireInvokeV3({
+    required this.common,
+    required this.senderAddress,
+    required this.calldata,
+    required this.accountDeploymentData,
+    this.proofFacts,
+    this.proof,
+  });
+
+  @override
+  int get hashCode =>
+      common.hashCode ^
+      senderAddress.hashCode ^
+      calldata.hashCode ^
+      accountDeploymentData.hashCode ^
+      proofFacts.hashCode ^
+      proof.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireInvokeV3 &&
+          runtimeType == other.runtimeType &&
+          common == other.common &&
+          senderAddress == other.senderAddress &&
+          calldata == other.calldata &&
+          accountDeploymentData == other.accountDeploymentData &&
+          proofFacts == other.proofFacts &&
+          proof == other.proof;
+}
+
 class WireProofStorageKeys {
   final Uint8List address;
   final List<Uint8List> keys;
@@ -290,4 +461,78 @@ class WireProofStorageKeys {
           runtimeType == other.runtimeType &&
           address == other.address &&
           keys == other.keys;
+}
+
+class WireSierraClassForSubmission {
+  final Uint8List sierraProgram;
+  final String contractClassVersion;
+  final WireEntryPointsByType entryPointsByType;
+  final String? abi;
+
+  const WireSierraClassForSubmission({
+    required this.sierraProgram,
+    required this.contractClassVersion,
+    required this.entryPointsByType,
+    this.abi,
+  });
+
+  @override
+  int get hashCode =>
+      sierraProgram.hashCode ^
+      contractClassVersion.hashCode ^
+      entryPointsByType.hashCode ^
+      abi.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireSierraClassForSubmission &&
+          runtimeType == other.runtimeType &&
+          sierraProgram == other.sierraProgram &&
+          contractClassVersion == other.contractClassVersion &&
+          entryPointsByType == other.entryPointsByType &&
+          abi == other.abi;
+}
+
+class WireV3Fields {
+  final Uint8List signature;
+  final Uint8List nonce;
+  final WireResourceBoundsMapping resourceBounds;
+  final BigInt tip;
+  final Uint8List paymasterData;
+  final WireDataAvailabilityMode nonceDataAvailabilityMode;
+  final WireDataAvailabilityMode feeDataAvailabilityMode;
+
+  const WireV3Fields({
+    required this.signature,
+    required this.nonce,
+    required this.resourceBounds,
+    required this.tip,
+    required this.paymasterData,
+    required this.nonceDataAvailabilityMode,
+    required this.feeDataAvailabilityMode,
+  });
+
+  @override
+  int get hashCode =>
+      signature.hashCode ^
+      nonce.hashCode ^
+      resourceBounds.hashCode ^
+      tip.hashCode ^
+      paymasterData.hashCode ^
+      nonceDataAvailabilityMode.hashCode ^
+      feeDataAvailabilityMode.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireV3Fields &&
+          runtimeType == other.runtimeType &&
+          signature == other.signature &&
+          nonce == other.nonce &&
+          resourceBounds == other.resourceBounds &&
+          tip == other.tip &&
+          paymasterData == other.paymasterData &&
+          nonceDataAvailabilityMode == other.nonceDataAvailabilityMode &&
+          feeDataAvailabilityMode == other.feeDataAvailabilityMode;
 }

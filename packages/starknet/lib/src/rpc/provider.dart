@@ -1,6 +1,6 @@
 part of '../../starknet.dart';
 
-/// Configuration for a read-only HTTP or HTTPS connection.
+/// Configuration for an HTTP or HTTPS connection.
 final class RpcProviderOptions {
   final Uri url;
   final bool allowLocalHttp;
@@ -8,6 +8,8 @@ final class RpcProviderOptions {
   final Duration connectTimeout;
   final Map<String, String> headers;
   final String userAgent;
+
+  /// Maximum attempts for eligible reads. Each write is attempted once.
   final int maxAttempts;
   final int maxResponseBytes;
   final bool verifyRpcVersion;
@@ -52,10 +54,11 @@ final class RpcProviderOptions {
   }
 }
 
-/// A reusable Starknet provider exposing read-only HTTP and HTTPS methods.
+/// A reusable Starknet provider for HTTP and HTTPS.
 final class RpcProvider {
   final native.NativeHttpProvider _native;
   Future<void>? _closing;
+  int _writes = 0;
   RpcProvider._(this._native);
 
   static Future<RpcProvider> open(RpcProviderOptions options) async {
@@ -72,13 +75,91 @@ final class RpcProvider {
     return _call(operation, action);
   }
 
-  /// Cancels pending reads and releases the native provider. Safe to repeat.
+  /// Cancels pending requests and releases the native provider. Safe to repeat.
   Future<void> dispose() => _closing ??= _shutdown();
   Future<void> _shutdown() async {
     try {
       await _call('dispose', _native.close);
     } finally {
       _native.dispose();
+    }
+  }
+
+  /// Submits an externally prepared v3 invoke transaction.
+  Future<InvokeTransactionResult> addInvokeTransaction(
+    BroadcastedInvokeTransactionV3 transaction,
+  ) => _submit(
+    'addInvokeTransaction',
+    transaction._inputBytes,
+    transaction._wire,
+    (tx) async {
+      final result = await _native.addInvokeTransaction(tx: tx);
+      return InvokeTransactionResult._(
+        TransactionHash._fromWire(result.transactionHash),
+      );
+    },
+  );
+
+  /// Submits an externally prepared v3 Sierra class declaration.
+  Future<DeclareTransactionResult> addDeclareTransaction(
+    BroadcastedDeclareTransactionV3 transaction,
+  ) => _submit(
+    'addDeclareTransaction',
+    transaction._inputBytes,
+    transaction._wire,
+    (tx) async {
+      final result = await _native.addDeclareTransaction(tx: tx);
+      return DeclareTransactionResult._(
+        TransactionHash._fromWire(result.transactionHash),
+        ClassHash._fromWire(result.classHash),
+      );
+    },
+  );
+
+  /// Submits an externally prepared v3 account deployment.
+  Future<DeployAccountTransactionResult> addDeployAccountTransaction(
+    BroadcastedDeployAccountTransactionV3 transaction,
+  ) => _submit(
+    'addDeployAccountTransaction',
+    transaction._inputBytes,
+    transaction._wire,
+    (tx) async {
+      final result = await _native.addDeployAccountTransaction(tx: tx);
+      return DeployAccountTransactionResult._(
+        TransactionHash._fromWire(result.transactionHash),
+        ContractAddress._fromWire(result.contractAddress),
+      );
+    },
+  );
+
+  Future<T> _submit<W, T>(
+    String operation,
+    int inputBytes,
+    W Function() pack,
+    Future<T> Function(W) send,
+  ) async {
+    StarknetException notSent(FailureKind kind) =>
+        StarknetException._submission(
+          kind,
+          operation,
+          SubmissionOutcome.notSent,
+        );
+    if (_closing != null) throw notSent(FailureKind.closed);
+    if (_writes >= 2 || inputBytes > 16 * 1024 * 1024) {
+      throw notSent(FailureKind.overflow);
+    }
+    _writes++;
+    try {
+      final W wire;
+      try {
+        wire = inputBytes >= 128 * 1024 ? await Isolate.run(pack) : pack();
+      } catch (_) {
+        throw notSent(FailureKind.bridge);
+      }
+      if (_closing != null) throw notSent(FailureKind.closed);
+      return await _call(operation, () => send(wire), submitting: true);
+    } finally {
+      _writes--;
     }
   }
 

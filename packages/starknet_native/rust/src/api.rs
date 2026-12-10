@@ -34,6 +34,51 @@ pub struct NativeError {
     pub http_status: Option<u16>,
     pub rpc_message: Option<String>,
     pub trace_status: Option<WireTraceUnavailableStatus>,
+    pub submission: Option<Box<WireSubmissionFailure>>,
+}
+
+#[derive(Clone, Debug)]
+pub enum WireSubmissionOutcome {
+    NotSent,
+    Rejected,
+    Unknown,
+}
+
+#[derive(Clone, Debug)]
+pub struct WireSubmissionFailure {
+    pub outcome: WireSubmissionOutcome,
+    pub details: Option<WireRpcDetails>,
+}
+
+#[derive(Clone)]
+pub struct WireRpcDetails {
+    pub message: String,
+    pub data: Option<Vec<WireRpcDataNode>>,
+    pub redacted: bool,
+}
+
+impl std::fmt::Debug for WireRpcDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("WireRpcDetails").finish_non_exhaustive()
+    }
+}
+
+#[derive(Clone)]
+pub struct WireRpcDataNode {
+    pub key: Option<String>,
+    pub kind: WireRpcDataKind,
+    pub text: Option<String>,
+    pub children: u32,
+}
+
+#[derive(Clone)]
+pub enum WireRpcDataKind {
+    NullValue,
+    Boolean,
+    Number,
+    StringValue,
+    ArrayValue,
+    ObjectValue,
 }
 #[derive(Clone, Debug)]
 pub enum WireTraceUnavailableStatus {
@@ -69,6 +114,37 @@ impl From<engine::Error> for NativeError {
             trace_status: e.trace_status.map(|status| match status {
                 engine::TraceUnavailableStatus::Received => WireTraceUnavailableStatus::Received,
                 engine::TraceUnavailableStatus::Rejected => WireTraceUnavailableStatus::Rejected,
+            }),
+            submission: e.submission.map(|failure| {
+                Box::new(WireSubmissionFailure {
+                    outcome: match failure.outcome {
+                        engine::SubmissionOutcome::NotSent => WireSubmissionOutcome::NotSent,
+                        engine::SubmissionOutcome::Rejected => WireSubmissionOutcome::Rejected,
+                        engine::SubmissionOutcome::Unknown => WireSubmissionOutcome::Unknown,
+                    },
+                    details: failure.details.map(|details| WireRpcDetails {
+                        message: details.message,
+                        redacted: details.redacted,
+                        data: details.data.map(|nodes| {
+                            nodes
+                                .into_iter()
+                                .map(|node| WireRpcDataNode {
+                                    key: node.key,
+                                    text: node.text,
+                                    children: node.children,
+                                    kind: match node.kind {
+                                        engine::RpcDataKind::Null => WireRpcDataKind::NullValue,
+                                        engine::RpcDataKind::Bool => WireRpcDataKind::Boolean,
+                                        engine::RpcDataKind::Number => WireRpcDataKind::Number,
+                                        engine::RpcDataKind::String => WireRpcDataKind::StringValue,
+                                        engine::RpcDataKind::Array => WireRpcDataKind::ArrayValue,
+                                        engine::RpcDataKind::Object => WireRpcDataKind::ObjectValue,
+                                    },
+                                })
+                                .collect()
+                        }),
+                    }),
+                })
             }),
         }
     }
