@@ -2,6 +2,8 @@
 
 **Status** Approved on 7 December 2026. This document preserves the implementation stages and acceptance criteria.
 
+The older Devnet compatibility check described here was retired after standardizing the test suites on 0.12.0. [Active Devnet test instructions](../validation/README.md#provider-and-devnet)
+
 ## Executive summary
 
 Add the three RPC 0.10.2 v3 submission operations to the existing HTTP/HTTPS `RpcProvider` for externally prepared and signed transactions. Phase 2B adds typed request and result models. Phase 3B extends the same Rust provider and pooled transport with a write-specific policy. Invoke provides the first end-to-end test of that policy. Declare needs a Rust adapter to preserve an omitted Sierra ABI. Devnet route detection passed for all three methods. Successful signed submission, no replay after egress, large payload bounds and consumer artifacts remain implementation gates.

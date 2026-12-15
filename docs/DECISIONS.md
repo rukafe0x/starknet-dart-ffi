@@ -8,5 +8,6 @@ Use the [architecture decision records](adr/README.md) for rationale, alternativ
 - [Cryptographic agility](adr/0008-cryptographic-agility.md) preserves room for later signer and account designs.
 - [Typed HTTP bridge records and binary felts](adr/0009-http-rpc-wire-types.md) documents the Phase 2 and 3 response representation.
 - [HTTP write submission](adr/0010-http-write-submission.md) records the write egress and outcome policy, the omitted-ABI adapter and the native artifact approach for Phase 2B and 3B.
+- [Shared Devnet dump](adr/0011-devnet-dump.md) explains archive requirements, isolation and fixture regeneration.
 
 For an experiment, record what was tried, the observed result, and the reason the project kept or rejected that approach. Keep routine test output with validation evidence.

@@ -34,50 +34,58 @@ final class PreparedTransaction {
     );
   }
 
+  BroadcastedDeclareTransactionV3 declare() {
+    if (_fields['type'] != 'DECLARE') {
+      throw const FormatException('Expected a prepared declare transaction');
+    }
+    final source = _record(_fields['contract_class']);
+    final points = _record(source['entry_points_by_type']);
+    return BroadcastedDeclareTransactionV3(
+      common: _common(),
+      senderAddress: ContractAddress.fromHex(_text(_fields['sender_address'])),
+      compiledClassHash: ClassHash.fromHex(
+        _text(_fields['compiled_class_hash']),
+      ),
+      accountDeploymentData: _felts(_fields['account_deployment_data']),
+      contractClass: SierraClassForSubmission(
+        sierraProgram: _felts(source['sierra_program']),
+        contractClassVersion: _text(source['contract_class_version']),
+        entryPointsByType: EntryPointsByType(
+          constructor: _entries(points['CONSTRUCTOR']),
+          external: _entries(points['EXTERNAL']),
+          l1Handler: _entries(points['L1_HANDLER']),
+        ),
+        abi: source.containsKey('abi') ? _text(source['abi']) : null,
+      ),
+    );
+  }
+
+  BroadcastedDeployAccountTransactionV3 deployAccount() {
+    if (_fields['type'] != 'DEPLOY_ACCOUNT') {
+      throw const FormatException(
+        'Expected a prepared deploy-account transaction',
+      );
+    }
+    return BroadcastedDeployAccountTransactionV3(
+      common: _common(),
+      classHash: ClassHash.fromHex(_text(_fields['class_hash'])),
+      contractAddressSalt: Felt.fromHex(
+        _text(_fields['contract_address_salt']),
+      ),
+      constructorCalldata: Calldata(_felts(_fields['constructor_calldata'])),
+    );
+  }
+
   Future<TransactionHash> submit(RpcProvider provider) async {
     switch (_fields['type']) {
       case 'INVOKE':
         return (await provider.addInvokeTransaction(invoke())).transactionHash;
       case 'DECLARE':
-        final source = _record(_fields['contract_class']);
-        final points = _record(source['entry_points_by_type']);
-        final result = await provider.addDeclareTransaction(
-          BroadcastedDeclareTransactionV3(
-            common: _common(),
-            senderAddress: ContractAddress.fromHex(
-              _text(_fields['sender_address']),
-            ),
-            compiledClassHash: ClassHash.fromHex(
-              _text(_fields['compiled_class_hash']),
-            ),
-            accountDeploymentData: _felts(_fields['account_deployment_data']),
-            contractClass: SierraClassForSubmission(
-              sierraProgram: _felts(source['sierra_program']),
-              contractClassVersion: _text(source['contract_class_version']),
-              entryPointsByType: EntryPointsByType(
-                constructor: _entries(points['CONSTRUCTOR']),
-                external: _entries(points['EXTERNAL']),
-                l1Handler: _entries(points['L1_HANDLER']),
-              ),
-              abi: source.containsKey('abi') ? _text(source['abi']) : null,
-            ),
-          ),
-        );
-        return result.transactionHash;
+        return (await provider.addDeclareTransaction(declare()))
+            .transactionHash;
       case 'DEPLOY_ACCOUNT':
-        final result = await provider.addDeployAccountTransaction(
-          BroadcastedDeployAccountTransactionV3(
-            common: _common(),
-            classHash: ClassHash.fromHex(_text(_fields['class_hash'])),
-            contractAddressSalt: Felt.fromHex(
-              _text(_fields['contract_address_salt']),
-            ),
-            constructorCalldata: Calldata(
-              _felts(_fields['constructor_calldata']),
-            ),
-          ),
-        );
-        return result.transactionHash;
+        return (await provider.addDeployAccountTransaction(deployAccount()))
+            .transactionHash;
       default:
         throw const FormatException(
           'Expected invoke, declare or deploy account',

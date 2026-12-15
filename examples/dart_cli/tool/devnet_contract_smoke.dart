@@ -13,17 +13,15 @@ BigInt u256(List<Felt> value) {
   return value[0].toBigInt() + (value[1].toBigInt() << 128);
 }
 
-Future<void> main(List<String> args) async {
-  if (args.length < 2 || args.length > 3) {
-    throw ArgumentError('Expected an RPC URL, manifest and optional invoke');
-  }
-  final endpoint = Uri.parse(args[0]);
+Future<void> verifyContracts(
+  Uri endpoint,
+  Map<String, dynamic> manifest, {
+  Map<String, dynamic>? increment,
+}) async {
   check(
     RegExp(r'^http://127\.0\.0\.1:\d+/rpc$').hasMatch(endpoint.toString()),
     'Expected a loopback RPC URL',
   );
-  final manifest =
-      jsonDecode(await File(args[1]).readAsString()) as Map<String, dynamic>;
   final contracts = manifest['contracts'] as Map<String, dynamic>;
   final provider = await RpcProvider.open(
     RpcProviderOptions(
@@ -103,8 +101,8 @@ Future<void> main(List<String> args) async {
     );
     stdout.writeln('Restored all four contract classes and seeded values');
 
-    if (args.length == 3) {
-      final tx = PreparedTransaction.parse(await File(args[2]).readAsString());
+    if (increment != null) {
+      final tx = PreparedTransaction.parse(jsonEncode(increment));
       final submitted = await provider.addInvokeTransaction(tx.invoke());
       final result = await provider.getTransactionReceipt(
         transactionHash: submitted.transactionHash,

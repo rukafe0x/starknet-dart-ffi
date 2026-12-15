@@ -72,8 +72,9 @@ Future<void> main(List<String> args) async {
       paged.add(micros(watch));
       watch.reset();
       final result = await fixture.call(request: call, blockId: BlockId.latest);
-      if (result.length != large.length)
+      if (result.length != large.length) {
         throw StateError('Invalid benchmark fixture length');
+      }
       bulk.add(micros(watch));
     }
     final sync = Stopwatch()..start();

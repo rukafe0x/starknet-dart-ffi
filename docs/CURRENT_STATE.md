@@ -33,4 +33,14 @@ The Android ARM64 release example with the local invoke flow built and passed ZI
 
 ## Reusable Devnet contract state
 
-Melos installs a project-local asdf toolchain and uses `sncast` to deploy four pinned Cairo 2.6.2 fixtures. Setup saves an importable state file and an address manifest in the ignored `.dart_tool/devnet/contracts/` directory. Installation, the Scarb build, the deployments, the restores, and the signed Dart Counter test passed on WSL Linux x64 with Devnet 0.12.0. The Linux workflow includes the same sequence. Hosted verification is pending. [Setup and coverage](../validation/devnet-contracts.md)
+The Melos commands and individual IDE tests use Dart for tool installation, node lifecycle, dump validation and fixture preparation. Node.js signs test transactions with Starknet.js. The auxiliary declaration class is stored locally. The independent packaging, bridge and mobile validation scripts still use Bash. [Devnet validation](../validation/devnet-contracts.md#verification-on-14-december-2026)
+
+Melos installs Devnet 0.12.0 and Scarb 2.6.2 with project-local asdf. Manual startup and the contract, read and write suites restore separate instances from one repository dump with full history. The optional `devnet:setup` validates it. Only `devnet:generate-dump` redeploys the four fixtures using Starknet.js. WSL x64 verification passed and hosted verification is pending. [Setup and coverage](../validation/devnet-contracts.md)
+
+Melos `test` runs the Dart HTTP mock tests and named live cases for all 25 reads and three writes. Linux CI runs the read and write suites in separate steps. Counter uses historical block state to verify reads and a signed increment to verify writes. Positive storage-proof and L1 message-status responses use mock peers. [HTTP RPC tests](../validation/devnet-contracts.md#run-the-http-json-rpc-tests)
+
+Devnet 0.12.0 is the sole test version for CI and local validation. The signed-write runner verifies the native binary version before starting the fixture. [Provider and Devnet validation](../validation/README.md#provider-and-devnet)
+
+## Dart formatting and lint
+
+The root Melos scripts offer `format`, `format:check`, `analyze` and `lint`. CI uses the same `lint` command as contributors. The checks cover handwritten workspace Dart code and use the official recommended lints. [Contributor workflow](how-to-contribute.mdx#how-to-open-a-pull-request)

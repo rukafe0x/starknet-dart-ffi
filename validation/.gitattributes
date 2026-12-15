@@ -1,2 +1,5 @@
-contract_devnet.sh text eol=lf
-starknet_toolchain.sh text eol=lf
+fixtures/devnet-0.12.0/state.json -text -diff
+fixtures/devnet-0.12.0/contracts.json text eol=lf
+fixtures/write/*.sierra -text
+write-fixtures/*.mjs text eol=lf
+write_devnet.sh text eol=lf

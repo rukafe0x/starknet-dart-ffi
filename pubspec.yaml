@@ -8,22 +8,72 @@ workspace:
   - examples/dart_cli
   - examples/flutter_app
 dev_dependencies:
+  lints: ^6.0.0
   melos: 8.10.2
+  starknet: 0.1.0
 
 melos:
   scripts:
+    format:
+      description: Format handwritten Dart code in the workspace.
+      run: >-
+        dart format packages/starknet packages/starknet_native/hook
+        packages/starknet_native/lib/starknet_native.dart
+        examples/dart_cli/bin examples/dart_cli/lib examples/dart_cli/test examples/dart_cli/tool
+        examples/flutter_app/lib examples/flutter_app/tool benchmarks
+        tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+    format:check:
+      description: Check Dart formatting without editing files.
+      run: >-
+        dart format --output=none --set-exit-if-changed
+        packages/starknet packages/starknet_native/hook
+        packages/starknet_native/lib/starknet_native.dart
+        examples/dart_cli/bin examples/dart_cli/lib examples/dart_cli/test examples/dart_cli/tool
+        examples/flutter_app/lib examples/flutter_app/tool benchmarks
+        tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+    analyze:
+      description: Analyze workspace Dart code and fail on informational diagnostics.
+      run: >-
+        dart analyze --fatal-infos packages examples/dart_cli examples/flutter_app/lib
+        examples/flutter_app/tool benchmarks tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+    lint:
+      description: Check Dart formatting and run static analysis.
+      steps:
+        - format:check
+        - analyze
+    test:
+      description: Run the HTTP RPC mock, live read, and live write suites.
+      steps:
+        - test:unit
+        - test:read
+        - test:write
+    test:unit:
+      description: Run the Dart HTTP RPC tests with mock peers.
+      run: dart run melos exec --scope=starknet -- dart test test/read_provider_test.dart test/write_provider_test.dart
+    test:read:
+      description: Test all 25 Dart HTTP read methods on an isolated Devnet.
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/read_rpc_test.dart
+    test:write:
+      description: Test all three signed Dart HTTP write methods on an isolated Devnet.
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/write_rpc_test.dart
     starknet:setup:
       description: Install the pinned Starknet tools in the project with asdf.
-      run: bash validation/starknet_toolchain.sh setup
+      run: dart run examples/dart_cli/tool/devnet.dart install
     contracts:build:
       description: Rebuild the Cairo 2.6.2 fixture sources with the pinned Scarb.
-      run: bash validation/starknet_toolchain.sh build
+      run: dart run examples/dart_cli/tool/devnet.dart build
     devnet:setup:
-      description: Deploy all four contract fixtures and save a local snapshot.
-      run: bash validation/contract_devnet.sh setup
+      description: Verify the shared Devnet dump and its contract manifest.
+      run: dart run examples/dart_cli/tool/devnet.dart check
+    devnet:generate-dump:
+      description: Rebuild the repository dump from the pinned Cairo artifacts.
+      run: dart run examples/dart_cli/tool/devnet.dart generate
     devnet:start:
       description: Start a local Devnet from the saved contract snapshot.
-      run: bash validation/contract_devnet.sh start
+      run: dart run examples/dart_cli/tool/devnet.dart start
     devnet:test-contracts:
-      description: Seed, restore, and test the four contracts on isolated Devnet nodes.
-      run: bash validation/contract_devnet.sh test
+      description: Test the four restored contracts and reset a signed Counter increment.
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/contract_test.dart
+    test:infrastructure:
+      description: Check Devnet lifecycle and fixture integrity.
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/infrastructure

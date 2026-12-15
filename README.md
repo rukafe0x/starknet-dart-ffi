@@ -2,6 +2,8 @@
 
 The Starknet SDK provides typed JSON-RPC over HTTP and HTTPS through Rust. The Dart CLI and Flutter app use the same `RpcProvider` API for reads and can submit externally prepared v3 invoke, declare, and deploy-account transactions. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
 
+🧑‍💻 [How to contribute](docs/how-to-contribute.mdx)
+
 ## Run locally
 
 Install Flutter 3.50.2 (Dart 3.14.2), Rust 1.100.1 and a native C/C++ toolchain. Android uses JDK 21 and NDK 28.2.13676358. The Dart-only consumer requires Dart, Rust and the native toolchain. Apple device and simulator builds require Xcode.
@@ -14,6 +16,15 @@ bash validation/devnet.sh 0.12.0 bash tool/standalone.sh
 ```
 
 The last command starts the pinned local Devnet image, verifies the upstream provider, exercises the standalone Dart consumer in JIT and relocated AOT, and times synchronous bridge calls and local HTTP reads. It requires Docker on Linux amd64. For an existing local Devnet, pass its RPC URL directly to `bash tool/standalone.sh`.
+
+With [the test prerequisites](validation/devnet-contracts.md#set-up-and-run), run the HTTP RPC tests from the repo root. Setup installs Devnet and Scarb via asdf on Linux x64 or WSL x64. On other platforms it checks for a compatible Devnet binary or Docker.
+
+```bash
+dart run melos run starknet:setup
+dart run melos run test
+```
+
+`test` runs `test:unit`, `test:read`, and `test:write`. Each live suite starts and cleans up its own local Devnet. You can also [run one test directly in your IDE](docs/how-to-contribute.mdx#run-one-test-in-your-ide). Run `dart run melos run test:infrastructure` separately for snapshot and lifecycle checks. `test:unit` uses mock HTTP peers and runs independently without Devnet. [HTTP test commands and coverage](validation/devnet-contracts.md#run-the-http-json-rpc-tests)
 
 ```dart
 import 'package:starknet/starknet.dart';
@@ -56,9 +67,9 @@ dart run bin/main.dart --inspect TRANSACTION_HASH http://127.0.0.1:5050/rpc
 
 To try the Flutter invoke flow, run from `examples/flutter_app` with `flutter run --dart-define=STARKNET_LOCAL_WRITES=true`. Connect to local Devnet, paste an externally prepared invoke object, and explicitly submit it. Both examples distinguish an unknown outcome from a rejection. [Write API and outcomes](docs/http-provider.md#prepared-transaction-submission)
 
-With Node 22 or later on Linux x64 or WSL x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The harness starts a fresh Devnet using `STARKNET_DEVNET_BIN` when set, the project-local binary from `starknet:setup` when installed, or the digest-pinned Docker image.
+With Node 22 or later on Linux x64 or WSL x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The harness starts Devnet 0.12.0 using `STARKNET_DEVNET_BIN` when set, the project-local binary from `starknet:setup` when installed, or the digest-pinned Docker image.
 
-On Linux or WSL, run `dart run melos run starknet:setup` with an existing asdf installation to install the pinned Starknet tools. Then run `dart run melos run devnet:setup` to deploy the four Cairo fixtures with `sncast` and save the baseline. Use `devnet:start` to restore it for manual examples or `devnet:test-contracts` to exercise deployment, restore, and a Counter increment through the Dart SDK. [Prerequisites and saved addresses](validation/devnet-contracts.md)
+For manual examples, `dart run melos run devnet:start` loads Counter, hello, MyToken and the L2 receiver from the same dump as the live suites. See the [contract addresses and selectors](validation/fixtures/devnet-0.12.0/contracts.json) and [setup and regeneration guide](validation/devnet-contracts.md).
 
 For the Android release integration on a connected development device, run `bash validation/devnet.sh 0.12.0 bash tool/android_devnet.sh DEVICE_SERIAL` on the Linux Docker host with ADB and Flutter installed. It builds and launches the sample test APK and checks its completion message.
 

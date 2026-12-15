@@ -7,10 +7,15 @@ mode=${1:-source}
 
 devnet_bin=${STARKNET_DEVNET_BIN:-}
 if [[ -z $devnet_bin ]]; then
-    installed=$(bash "$root/validation/starknet_toolchain.sh" path starknet-devnet)
+    installed="$root/.dart_tool/starknet-tools/asdf/installs/starknet-devnet/0.12.0/bin/starknet-devnet"
     if [[ -x $installed ]]; then devnet_bin=$installed; fi
 fi
-if [[ -z $devnet_bin ]] && ! command -v docker >/dev/null; then
+if [[ -n $devnet_bin ]]; then
+    if [[ $("$devnet_bin" --version) != 'starknet-devnet 0.12.0' ]]; then
+        printf '%s\n' 'The write fixture requires a Starknet Devnet 0.12.0 binary.' >&2
+        exit 1
+    fi
+elif ! command -v docker >/dev/null; then
     printf '%s\n' 'Run dart run melos run starknet:setup, set STARKNET_DEVNET_BIN, or install Docker to run the write fixture.' >&2
     exit 1
 fi
@@ -30,16 +35,13 @@ trap cleanup EXIT
 
 fixture="$scratch/fixture"
 mkdir -p "$fixture"
-cp "$root/validation/write-fixtures/"{package.json,package-lock.json,devnet.mjs} "$fixture/"
+cp "$root/validation/write-fixtures/"{package.json,package-lock.json,devnet.mjs,signer.mjs} "$fixture/"
 npm --prefix "$fixture" ci --prefer-offline --ignore-scripts --no-audit --no-fund
-archive=$scratch/devnet-source.tar.gz
-if [[ -n ${STARKNET_DEVNET_SOURCE:-} ]]; then
-    cp "$STARKNET_DEVNET_SOURCE" "$archive"
-else
-    curl -fLsS --max-time 45 --retry 2 https://codeload.github.com/starknet-io/starknet-devnet/tar.gz/refs/tags/v0.12.0 -o "$archive"
-fi
-echo "c5ed78c09adb0d2eba0fb9db7f3cf9795bdebd77a968b427a25aeb378208b0df  $archive" | sha256sum -c -
-tar -xOf "$archive" starknet-devnet-0.12.0/contracts/test_artifacts/cairo1/cairo_1_test.sierra >"$scratch/class.sierra"
+sierra="$root/validation/fixtures/write"
+cp "$sierra/manifest.json" "$fixture/"
+expected=$(node -p 'require(process.argv[1]).sha256' "$sierra/manifest.json")
+cp "$sierra/cairo_1_test.sierra" "$scratch/class.sierra"
+(cd "$scratch" && printf '%s  class.sierra\n' "$expected" | sha256sum --check -)
 
 if [[ $mode == source ]]; then
     (cd "$root/examples/dart_cli" && dart build cli --target=bin/main.dart --output="$scratch/cli")

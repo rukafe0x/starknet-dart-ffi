@@ -55,13 +55,15 @@ class _ReadOnlyScreenState extends State<ReadOnlyScreen> {
     } on ParallelWaitError catch (error) {
       if (mounted) setState(() => _result = error.toString());
     } on FormatException {
-      if (mounted)
+      if (mounted) {
         setState(() => _result = 'Check the endpoint or hexadecimal input.');
+      }
     } on RangeError {
-      if (mounted)
+      if (mounted) {
         setState(
           () => _result = 'A hexadecimal input is outside its allowed range.',
         );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

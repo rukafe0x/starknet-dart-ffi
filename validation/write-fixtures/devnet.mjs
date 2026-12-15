@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ec, hash, transaction } from 'starknet';
+import { hash } from 'starknet';
+import { bounds, fixtureSigner, hex } from './signer.mjs';
 
 const [endpoint, scratch, cli, ...cliArgs] = process.argv.slice(2);
 const url = new URL(endpoint);
@@ -23,97 +24,25 @@ async function rpc(method, params) {
   return envelope.result;
 }
 
-const version = '0x3';
-const hex = (value) => `0x${BigInt(value).toString(16)}`;
-const bounds = (max_amount) => ({ max_amount, max_price_per_unit: 10n ** 12n });
-const normalBounds = {
-  l1_gas: bounds(10_000n),
-  l1_data_gas: bounds(10_000n),
-  l2_gas: bounds(50_000_000n),
-};
-const wireBounds = (values) => Object.fromEntries(
-  Object.entries(values).map(([key, item]) => [key, Object.fromEntries(
-    Object.entries(item).map(([field, value]) => [field, hex(value)]),
-  )]),
-);
 assert.equal(await rpc('starknet_specVersion', []), '0.10.2');
 const chainId = await rpc('starknet_chainId', []);
 const [account, recipient] = await rpc('devnet_getPredeployedAccounts', []);
 assert.ok(account?.private_key && recipient?.address, 'Expected isolated development accounts');
 
-function common(nonce, resourceBounds = normalBounds) {
-  return {
-    hashFields: {
-      version, chainId, nonce, resourceBounds, tip: 0n, paymasterData: [],
-      accountDeploymentData: [], nonceDataAvailabilityMode: 0, feeDataAvailabilityMode: 0,
-    },
-    wire: {
-      version, nonce, resource_bounds: wireBounds(resourceBounds), tip: '0x0',
-      paymaster_data: [], nonce_data_availability_mode: 'L1', fee_data_availability_mode: 'L1',
-    },
-  };
-}
-
-const signature = (txHash) => {
-  const { r, s } = ec.starkCurve.sign(txHash, account.private_key);
-  return [hex(r), hex(s)];
-};
+const signer = fixtureSigner(chainId, account);
+const { common, signature, deploy } = signer;
 const nonce = () => rpc('starknet_getNonce', { block_id: 'latest', contract_address: account.address });
 
-function invoke(n, resourceBounds) {
-  // Devnet 0.12's built-in STRK contract and default Cairo 1 account.
-  const calldata = transaction.getExecuteCalldata([{
-    contractAddress: '0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
-    entrypoint: 'transfer',
-    calldata: [recipient.address, '0x1', '0x0'],
-  }], '1').map(hex);
-  const { wire, hashFields } = common(n, resourceBounds);
-  const txHash = hash.calculateInvokeTransactionHash({
-    ...hashFields, senderAddress: account.address, compiledCalldata: calldata,
-  });
-  return [txHash, {
-    ...wire, type: 'INVOKE', sender_address: account.address, calldata,
-    signature: signature(txHash), account_deployment_data: [],
-  }];
-}
-
-const casmHash = '0x586026f886dd7ee74f6b32b12c9678f0bc090260c881a41d192103a17c110e8';
+// Devnet 0.12's built-in STRK contract and default Cairo 1 account.
+const transfer = [{
+  contractAddress: '0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
+  entrypoint: 'transfer',
+  calldata: [recipient.address, '0x1', '0x0'],
+}];
+const invoke = (n, resourceBounds) => signer.invoke(transfer, n, resourceBounds);
 const artifact = JSON.parse(readFileSync(join(scratch, 'class.sierra'), 'utf8'));
 const classHash = hash.computeSierraContractClassHash(artifact);
-function declare(n, compiledClassHash = casmHash) {
-  const { wire, hashFields } = common(n, {
-    l1_gas: bounds(1_000_000n),
-    l1_data_gas: bounds(1_000_000n),
-    l2_gas: bounds(500_000_000n),
-  });
-  const txHash = hash.calculateDeclareTransactionHash({
-    ...hashFields, senderAddress: account.address, classHash, compiledClassHash,
-  });
-  return [txHash, {
-    ...wire, type: 'DECLARE', sender_address: account.address,
-    account_deployment_data: [], signature: signature(txHash), compiled_class_hash: compiledClassHash,
-    contract_class: {
-      contract_class_version: artifact.contract_class_version,
-      sierra_program: artifact.sierra_program,
-      entry_points_by_type: artifact.entry_points_by_type,
-      abi: JSON.stringify(artifact.abi),
-    },
-  }];
-}
-
-function deploy(deployedClassHash, salt) {
-  const constructorCalldata = [account.public_key];
-  const address = hash.calculateContractAddressFromHash(salt, deployedClassHash, constructorCalldata, '0x0');
-  const { wire, hashFields } = common('0x0');
-  const txHash = hash.calculateDeployAccountTransactionHash({
-    ...hashFields, contractAddress: address, classHash: deployedClassHash,
-    compiledConstructorCalldata: constructorCalldata, salt,
-  });
-  return [txHash, {
-    ...wire, type: 'DEPLOY_ACCOUNT', class_hash: deployedClassHash,
-    contract_address_salt: salt, constructor_calldata: constructorCalldata, signature: signature(txHash),
-  }, address];
-}
+const declare = (n, compiledClassHash) => signer.declare(artifact, n, compiledClassHash);
 
 let count = 0;
 function submit(tx) {

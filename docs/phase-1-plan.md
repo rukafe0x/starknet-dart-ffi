@@ -1,5 +1,7 @@
 # Phase 1 implementation plan
 
+The older Devnet comparison below records the initial qualification plan. [Active Devnet test instructions](../validation/README.md#provider-and-devnet)
+
 [Design review](phase-1-design.md) · [Testing strategy](testing-strategy.md) · [CI/CD](ci-cd-design.md)
 
 Estimates are focused engineer-days and exclude approvals, device provisioning and waiting for runner capacity. Large items carry integration or platform uncertainty. All tasks require design approval before work begins. Tasks 1–3 use isolated disposable fixtures. Production package work starts at task 4 after the applicable fixture gates pass.

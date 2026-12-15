@@ -6,3 +6,7 @@ environment:
   sdk: '>=3.14.2 <4.0.0'
 dependencies:
   starknet: 0.1.0
+dev_dependencies:
+  crypto: 3.0.8
+  path: 1.9.1
+  test: ^1.25.0

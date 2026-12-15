@@ -28,8 +28,9 @@ Future<void> main(List<String> args) async {
     );
     final response = await request.close();
     final text = await response.transform(utf8.decoder).join();
-    if ((jsonDecode(text) as Map)['result'] == null)
+    if ((jsonDecode(text) as Map)['result'] == null) {
       throw StateError('Devnet block creation failed');
+    }
   }
 
   Future<void> until(bool Function() condition) async {
@@ -50,8 +51,9 @@ Future<void> main(List<String> args) async {
     ).wait;
     if (version.text != '0.10.2' ||
         chain.bytes.length != 32 ||
-        height < BigInt.zero)
+        height < BigInt.zero) {
       throw StateError('Unexpected RPC result');
+    }
     final a = c.newHeads().listen(first.add, onError: errors.add);
     final b = c.newHeads().listen(second.add, onError: errors.add);
     try {
@@ -64,8 +66,9 @@ Future<void> main(List<String> args) async {
       await a.cancel().timeout(const Duration(seconds: 12));
       final stopped = first.length, previous = second.last.number;
       await until(() => second.last.number > previous);
-      if (first.length != stopped)
+      if (first.length != stopped) {
         throw StateError('Received a header after cancellation');
+      }
     } finally {
       await a.cancel();
       await b.cancel();

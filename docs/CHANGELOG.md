@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-14
+
+- Moved Melos setup, Devnet management and integration tests to Dart. Individual RPC tests can run in an IDE. Added `melos test:infrastructure` and a local, checksum-verified Sierra fixture. [Contributor guide](how-to-contribute.mdx)
+- Replaced per-suite deployments with a shared Devnet dump. Melos now installs only Devnet and Scarb. Maintainers can [regenerate the dump](../validation/devnet-contracts.md#regenerate-the-shared-dump) with Starknet.js.
+- Standardized Devnet tests on 0.12.0 and retired the older CI comparison. The signed-write harness now checks the native binary version before startup. [Devnet test instructions](../validation/README.md#provider-and-devnet)
+
+## 2026-12-11
+
+- Added Melos commands for named tests of all 25 Dart HTTP reads and three v3 write methods, with isolated Counter-based Devnet fixtures. [HTTP RPC tests](../validation/devnet-contracts.md#run-the-http-json-rpc-tests)
+
 ## 2026-12-10
 
 - Made the signed-write validation suite use the Devnet binary installed by Melos when available, so WSL users can run it without Docker. [Devnet test commands](../validation/devnet-contracts.md)

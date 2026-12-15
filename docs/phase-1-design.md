@@ -2,6 +2,8 @@
 
 Approved for staged implementation on 6 December 2026. [Qualification results](../validation/README.md)
 
+The fallback described below was part of the initial qualification. Devnet 0.12.0 is the current test baseline. [Active Devnet test instructions](../validation/README.md#provider-and-devnet)
+
 ## Executive summary
 
 Use an independent Rust engine for Starknet RPC and connection ownership, a small FRB adapter, and two Dart packages. A pure Dart CLI and Flutter Android/iOS example exercise the same public API. Phase 1 proves three typed HTTP reads and a persistent, multiplexed WebSocket delivering new headers with acknowledged cancellation and bounded resource use. Wallets, cryptography, signing, transactions, full RPC coverage, WebAssembly and automatic WebSocket recovery belong to later phases.

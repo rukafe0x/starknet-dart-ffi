@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:starknet/starknet.dart';
 
-import '../lib/prepared_transaction.dart';
+import 'package:starknet_cli_example/prepared_transaction.dart';
 
 Future<void> main(List<String> args) async {
   try {

@@ -2,13 +2,11 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")" && pwd)
-tag=${1:-0.12.0}
-case "$tag" in
-    0.12.0) digest=13601e31f94b7e4d0e29007e341d90e5d32df992ae7ae4ad8835f116b55a74db ;;
-    0.11.0) digest=b90fb7d202d34a1ad3cd551d8ada3f45290ba248cc810ad095e0c091608ea348 ;;
-    *) exit 2 ;;
-esac
-image="docker.io/starknetfoundation/starknet-devnet-rs:$tag@sha256:$digest"
+if [[ ${1:-0.12.0} != 0.12.0 ]]; then
+    printf '%s\n' 'This harness requires Starknet Devnet 0.12.0. Usage: bash validation/devnet.sh [0.12.0 [command ...]]' >&2
+    exit 2
+fi
+image=docker.io/starknetfoundation/starknet-devnet-rs:0.12.0@sha256:13601e31f94b7e4d0e29007e341d90e5d32df992ae7ae4ad8835f116b55a74db
 cargo +1.100.1 build --locked --manifest-path "$root/provider/Cargo.toml"
 container=$(docker run --detach --platform linux/amd64 --publish 127.0.0.1::5050 "$image" \
     --host 0.0.0.0 --port 5050 --seed 42 --accounts 0 --block-generation-on demand)

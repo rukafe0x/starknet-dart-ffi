@@ -7,57 +7,29 @@ import 'package:test/test.dart';
 
 void main() {
   test(
-    'storage proof nodes and historical transaction variants stay typed',
+    'getStorageProof decodes proof nodes and rejects pre-confirmed blocks',
     () async {
       final provider = await _serve((request, body) async {
-        final method = body['method'];
-        final result = switch (method) {
-          'starknet_getStorageProof' => {
-            'classes_proof': [
-              {
-                'node_hash': '0x1',
-                'node': {'left': '0x2', 'right': '0x3'},
-              },
-              {
-                'node_hash': '0x4',
-                'node': {'path': '0x5', 'length': 3, 'child': '0x6'},
-              },
-            ],
-            'contracts_proof': {'nodes': [], 'contract_leaves_data': []},
-            'contracts_storage_proofs': [],
-            'global_roots': {
-              'contracts_tree_root': '0x7',
-              'classes_tree_root': '0x8',
-              'block_hash': '0x9',
-            },
-          },
-          'starknet_getTransactionByHash' => {
-            'type': 'L1_HANDLER',
-            'version': '0x0',
-            'nonce': '0x12',
-            'transaction_hash': '0x21',
-            'contract_address': '0x11',
-            'entry_point_selector': '0x10',
-            'calldata': ['0x3'],
-          },
-          'starknet_getClass' => {
-            'program': 'AA==',
-            'entry_points_by_type': {
-              'CONSTRUCTOR': [],
-              'EXTERNAL': [],
-              'L1_HANDLER': [],
-            },
-          },
-          'starknet_getMessagesStatus' => [
+        expect(body['method'], 'starknet_getStorageProof');
+        _reply(request, body, {
+          'classes_proof': [
             {
-              'transaction_hash': '0x21',
-              'finality_status': 'ACCEPTED_ON_L2',
-              'execution_status': 'SUCCEEDED',
+              'node_hash': '0x1',
+              'node': {'left': '0x2', 'right': '0x3'},
+            },
+            {
+              'node_hash': '0x4',
+              'node': {'path': '0x5', 'length': 3, 'child': '0x6'},
             },
           ],
-          _ => throw StateError(method.toString()),
-        };
-        _reply(request, body, result);
+          'contracts_proof': {'nodes': [], 'contract_leaves_data': []},
+          'contracts_storage_proofs': [],
+          'global_roots': {
+            'contracts_tree_root': '0x7',
+            'classes_tree_root': '0x8',
+            'block_hash': '0x9',
+          },
+        });
       });
       final proof = await provider.getStorageProof(
         blockId: BlockId.latest,
@@ -70,27 +42,64 @@ void main() {
         provider.getStorageProof(blockId: BlockId.preConfirmed),
         throwsA(_failure(FailureKind.invalidParameters)),
       );
-      final tx = await provider.getTransactionByHash(
-        transactionHash: TransactionHash.fromHex('0x21'),
-      );
-      expect(tx, isA<TransactionL1Handler>());
-      expect(
-        (tx as TransactionL1Handler).value.calldata.single,
-        Felt.fromInt(3),
-      );
-      final legacy = await provider.getClass(
-        blockId: BlockId.latest,
-        classHash: ClassHash.fromHex('0x10'),
-      );
-      expect(legacy, isA<ContractClassLegacy>());
-      expect((legacy as ContractClassLegacy).value.program, [0]);
-      final messages = await provider.getMessagesStatus(
-        transactionHash: L1TransactionHash.fromHex('0x1'),
-      );
-      expect(messages.single.transactionHash, TransactionHash.fromHex('0x21'));
-      expect(messages.single.executionResult, isA<ExecutionResultSucceeded>());
     },
   );
+
+  test('getMessagesStatus decodes a successful L1 message', () async {
+    final provider = await _serve((request, body) async {
+      expect(body['method'], 'starknet_getMessagesStatus');
+      _reply(request, body, [
+        {
+          'transaction_hash': '0x21',
+          'finality_status': 'ACCEPTED_ON_L2',
+          'execution_status': 'SUCCEEDED',
+        },
+      ]);
+    });
+    final messages = await provider.getMessagesStatus(
+      transactionHash: L1TransactionHash.fromHex('0x1'),
+    );
+    expect(messages.single.transactionHash, TransactionHash.fromHex('0x21'));
+    expect(messages.single.executionResult, isA<ExecutionResultSucceeded>());
+  });
+
+  test('historical transaction and contract variants stay typed', () async {
+    final provider = await _serve((request, body) async {
+      final method = body['method'];
+      final result = switch (method) {
+        'starknet_getTransactionByHash' => {
+          'type': 'L1_HANDLER',
+          'version': '0x0',
+          'nonce': '0x12',
+          'transaction_hash': '0x21',
+          'contract_address': '0x11',
+          'entry_point_selector': '0x10',
+          'calldata': ['0x3'],
+        },
+        'starknet_getClass' => {
+          'program': 'AA==',
+          'entry_points_by_type': {
+            'CONSTRUCTOR': [],
+            'EXTERNAL': [],
+            'L1_HANDLER': [],
+          },
+        },
+        _ => throw StateError(method.toString()),
+      };
+      _reply(request, body, result);
+    });
+    final tx = await provider.getTransactionByHash(
+      transactionHash: TransactionHash.fromHex('0x21'),
+    );
+    expect(tx, isA<TransactionL1Handler>());
+    expect((tx as TransactionL1Handler).value.calldata.single, Felt.fromInt(3));
+    final legacy = await provider.getClass(
+      blockId: BlockId.latest,
+      classHash: ClassHash.fromHex('0x10'),
+    );
+    expect(legacy, isA<ContractClassLegacy>());
+    expect((legacy as ContractClassLegacy).value.program, [0]);
+  });
 
   test('Felt preserves the full field and rejects modular reduction', () {
     final largest = Felt.modulus - BigInt.one;

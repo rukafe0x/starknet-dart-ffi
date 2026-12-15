@@ -14,6 +14,8 @@ A typical call follows `StarknetClient.specVersion()` through the Dart session h
 
 ## Versions and workflow
 
+The CLI example owns [Devnet tooling](../examples/dart_cli/tool/devnet.dart) and [integration fixtures](../examples/dart_cli/test/support). Live tests start isolated nodes from Dart. See [contributor commands](how-to-contribute.mdx) and the [shared dump decision](adr/0011-devnet-dump.md).
+
 The qualified baseline is Flutter 3.50.2 with Dart 3.14.2, Rust 1.100.1 with edition 2024, FRB 2.13.0, Software Mansion client crates 0.20.1, and Devnet 0.12.0 with JSON-RPC 0.10.2. Use [toolchains.json](../tool/toolchains.json), the [Cargo workspace](../packages/starknet_native/rust/Cargo.toml), and the committed Cargo and pub lockfiles when resolving exact versions. [The workspace guide](../README.md) lists build and test commands. [Compatibility details](compatibility-matrix.md) describe platform assumptions.
 
 For releases, keep network and native resource ownership in Rust, preserve portable native asset loading, and keep the engine's normal/build dependency graph free of FRB and node dependencies. Release checks and current blockers are tracked in [tasks](TASKS.md).

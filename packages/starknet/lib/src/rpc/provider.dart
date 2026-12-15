@@ -70,8 +70,9 @@ final class RpcProvider {
   }
 
   Future<T> _read<T>(String operation, Future<T> Function() action) async {
-    if (_closing != null)
+    if (_closing != null) {
       throw StarknetException(FailureKind.closed, operation);
+    }
     return _call(operation, action);
   }
 
@@ -246,11 +247,12 @@ final class RpcProvider {
     required int index,
     bool includeProofFacts = false,
   }) => _read('getTransactionByBlockIdAndIndex', () async {
-    if (index < 0)
+    if (index < 0) {
       throw const StarknetException(
         FailureKind.invalidParameters,
         'getTransactionByBlockIdAndIndex',
       );
+    }
     return Transaction._fromWire(
       await _native.getTransactionByBlockIdAndIndex(
         id: blockId._wire(),

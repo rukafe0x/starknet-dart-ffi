@@ -1,0 +1,6 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    - packages/starknet_native/lib/src/rust/**
+    - validation/bridge/lib/src/rust/**

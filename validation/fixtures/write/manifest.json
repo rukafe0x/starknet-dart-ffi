@@ -1,0 +1,6 @@
+{
+  "source": "https://github.com/starknet-io/starknet-devnet/blob/v0.12.0/contracts/test_artifacts/cairo1/cairo_1_test.sierra",
+  "license": "MIT",
+  "sha256": "45fa7cd485869bb25ba55ddb659920dffb0e14a763c6c4587e4ead82a2fae2f7",
+  "compiledClassHash": "0x586026f886dd7ee74f6b32b12c9678f0bc090260c881a41d192103a17c110e8"
+}

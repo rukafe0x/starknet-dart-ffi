@@ -1,0 +1,45 @@
+{
+  "rpcVersion": "0.10.2",
+  "sourceCommit": "3f1720a8f7b1094993144ca2ba92e840b7f98d29",
+  "owner": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+  "contracts": {
+    "counter": {
+      "address": "0x3d2ba0359fbc5b8aacddf12fdf165c664106a441b454241e284b00a0231e013",
+      "classHash": "0x514055409b5c091598fc9059534aca4ff9a8f74b7a684cff6a88058b3cda4fe",
+      "compiledClassHash": "0x378921707b614110b18e7a46b37b6aeb6e3258e93c1c6d101e8eb1ee9fc8084",
+      "selectors": {
+        "get_current_count": "0x1690601018ad2944443516bcaf5b3878208282ca35ce56ea8b9802222c7973a",
+        "increment": "0x7a44dde9fea32737a5cf3f9683b3235138654aa2d189f6fe44af37a61dc60d"
+      }
+    },
+    "hello": {
+      "address": "0x302545752b55f370662dd6258353f418d0ba65502591e905bada4460078ca95",
+      "classHash": "0x7eb1bdfe98f2e4dd4ac338661c7dbd181645aff8f849fabe6e38c4f202b8840",
+      "compiledClassHash": "0x5d50cbf68dec1d993a1ffb24cd54202e998cde80df608aea6fc1a1f2b2fee28",
+      "selectors": {
+        "get_name": "0x31341177714d81ad9ccd0c903211bc056a60e8af988d0fd918cc43874549653",
+        "sum": "0x3dbd160736e9b9b51ea9a79a8ed86f427a62e0e377d60335d2ec895c27025bb"
+      }
+    },
+    "myToken": {
+      "address": "0x3e27f1978dd2bd9bc0253095141ab89bf489ed5cf3bd33e82a05b7cb119478f",
+      "classHash": "0x7d4ee0e4494fe12b26da8e7d2cb114185f768f2bce3e7b1b356cecc9596474b",
+      "compiledClassHash": "0x1c84410a7c24a43472acf1291578338db12c15e464defac24f9458879968515",
+      "selectors": {
+        "total_supply": "0x1557182e4359a1f0c6301278e8f5b35a776ab58d39892581e357578fb287836",
+        "balance_of": "0x35a73cd311a05d46deda634c5ee045db92f811b4e74bca4437fcb5302b7af33"
+      }
+    },
+    "l2Receiver": {
+      "address": "0x256a35fc631560c3b42e0322e1c0acea036d388ca6e9e246517a4db21ad17fb",
+      "classHash": "0x53d0709a897350826f931afc76f81b9ece8fef19ce8ccc96eaae57715e36f6f",
+      "compiledClassHash": "0x1d11864e3c5cf280ffd6c2a3257efbd37d320ebedc7cdef1e32c160064d24f1",
+      "selectors": {
+        "get_count": "0x20694f8b2b8fdf89588fd05fd4abdb2e3e7d9181a68d8c34872d0b2f8562aad"
+      }
+    }
+  },
+  "devnetVersion": "0.12.0",
+  "stateSha256": "7b857faf3f12e14fb4a18cae5c808a52443986d7820823ba25736a86e7b7fa3d",
+  "artifactsSha256": "fdd9099453a3c84d79cc268fcaabc5be85a66f8f42674b37ec25b6a613b81b9b"
+}

@@ -33,11 +33,14 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: cargo fmt --manifest-path packages/starknet_native/rust/Cargo.toml --all -- --check
       - run: cargo clippy --locked --workspace --all-targets --manifest-path packages/starknet_native/rust/Cargo.toml -- -D warnings
-      - run: dart format --output=none --set-exit-if-changed packages/starknet/lib packages/starknet/test packages/starknet_native/lib packages/starknet_native/hook examples/dart_cli/bin examples/dart_cli/lib examples/dart_cli/tool examples/flutter_app/lib examples/flutter_app/tool benchmarks tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+      - run: dart run melos run lint
       - run: cargo test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
-      - run: dart analyze packages examples/dart_cli examples/flutter_app/lib benchmarks
       - run: dart test
         working-directory: packages/starknet
+      - name: Verify the shared snapshot without Devnet
+        if: runner.os != 'Linux'
+        run: dart test test/infrastructure/snapshot_test.dart
+        working-directory: examples/dart_cli
       - if: runner.os == 'Linux'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -60,8 +63,7 @@ jobs:
           bash validation/devnet.sh 0.12.0 bash tool/standalone.sh
           bash validation/devnet.sh 0.12.0 bash tool/prebuilt_consumer.sh
           bash validation/write_devnet.sh prebuilt
-          bash validation/devnet.sh 0.11.0
-      - name: Test saved Devnet contract fixtures
+      - name: Install Devnet and Scarb
         if: runner.os == 'Linux'
         shell: bash
         run: |
@@ -72,8 +74,23 @@ jobs:
           tar -xzf "$asdf_home/$asdf_archive" -C "$asdf_home"
           export PATH="$asdf_home:$PATH"
           dart run melos run starknet:setup
-          dart run melos run contracts:build
+      - name: Rebuild Cairo fixture sources
+        if: runner.os == 'Linux'
+        run: dart run melos run contracts:build
+      - name: Verify and restore the shared Devnet dump
+        if: runner.os == 'Linux'
+        run: |
+          dart run melos run test:infrastructure
+          dart run melos run devnet:setup
           dart run melos run devnet:test-contracts
+      - name: Test HTTP RPC reads
+        if: runner.os == 'Linux'
+        run: dart run melos run test:read
+      - name: Test HTTP RPC writes
+        if: runner.os == 'Linux'
+        run: |
+          dart run melos run test:write
+          git diff --exit-code -- validation/fixtures/devnet-0.12.0
       - if: runner.os == 'Linux'
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"

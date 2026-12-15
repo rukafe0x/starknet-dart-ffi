@@ -1,0 +1,196 @@
+# How to contribute
+
+**starknet-dart-ffi** lets you talk to [Starknet](https://www.starknet.io/) from Dart and Flutter. You can read a contract, follow new blocks or submit a signed transaction from the same Dart API.
+
+We use Rust to communicate with Starknet nodes and [flutter_rust_bridge](https://cjycode.com/flutter_rust_bridge/) to expose that functionality to Dart.
+
+## Why contribute to starknet-dart-ffi?
+
+Imagine you're building a Flutter app that displays a counter. Reading its value should be as easy as calling a Dart method. What happens if the node is slow, the user closes the screen or the transaction fails?
+
+Those are good places to help. You can improve an example, reproduce a bug in a test or add support for a [Starknet JSON-RPC method](https://github.com/starkware-libs/starknet-specs).
+
+### Your first contribution
+
+Have a look at the [open issues](https://github.com/rukafe0x/starknet-dart-ffi/issues). If you've found a bug, tell us what you expected, what happened and how to reproduce it. A small Dart example is especially helpful.
+
+## How to set up your dev env
+
+The SDK tests use Dart to start and stop Devnet. For automatic tool installation, use **Linux x64 or WSL2 x64**. On native Windows or macOS, use a compatible Devnet 0.12.0 executable on PATH, set `STARKNET_DEVNET_BIN` to its absolute path, or run Docker with Linux amd64 support. We test the live suites on Linux.
+
+1. [Fork the repository](https://github.com/rukafe0x/starknet-dart-ffi/fork), then clone your fork. Replace `YOUR_USERNAME` with your GitHub username.
+
+   ```sh
+   git clone https://github.com/YOUR_USERNAME/starknet-dart-ffi.git
+   cd starknet-dart-ffi
+   git remote add upstream https://github.com/rukafe0x/starknet-dart-ffi.git
+   git switch -c my-first-contribution
+   ```
+
+2. Install the development tools.
+
+   - [Flutter](https://docs.flutter.dev/install/archive) 3.50.2, which includes Dart 3.14.2
+   - [Rustup](https://rustup.rs/) and a native C/C++ toolchain
+   - [Node.js](https://nodejs.org/en/download) 22 or later with npm
+   - [asdf](https://asdf-vm.com/guide/getting-started.html) 0.16 or later for automatic installation on Linux x64 or WSL
+   - Git and curl for the installer. The separate packaging checks also use Bash and Python 3.
+
+   ```sh
+   rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+   export RUSTUP_TOOLCHAIN=1.100.1
+   flutter --version
+   dart --version
+   rustc --version
+   ```
+
+3. Fetch the dependencies from the repository root.
+
+   ```sh
+   flutter pub get --enforce-lockfile
+   ```
+
+   The setup snippets use Bash syntax. In PowerShell set `$env:RUSTUP_TOOLCHAIN = '1.100.1'` and add `$env:LOCALAPPDATA\Pub\Cache\bin` to PATH for global Melos.
+
+   We use a Dart workspace. This one command links the SDK, the native package and both examples. You can skip `melos bootstrap`.
+
+4. Install [Melos](https://melos.invertase.dev/) once to use the short commands in this guide.
+
+   ```sh
+   dart pub global activate melos 8.10.2
+   export PATH="${PUB_CACHE:-$HOME/.pub-cache}/bin:$PATH"
+   melos --version
+   ```
+
+   In Bash, add the `export` line to `~/.bashrc` to keep it across terminals. You can also use the local dependency by replacing `melos` with `dart run melos run` in the script commands below.
+
+5. Set up your Starknet dev env.
+
+   ```sh
+   melos starknet:setup
+   ```
+
+   On Linux x64 and WSL this installs Starknet Devnet 0.12.0 and Scarb 2.6.2 under `.dart_tool/starknet-tools/`. Elsewhere it checks your Devnet or Docker installation. Scarb is only needed to rebuild the Cairo sources.
+
+## How to run the tests
+
+From the root of the repo, run the HTTP JSON-RPC suite with one command.
+
+```sh
+melos test
+```
+
+You can also run each part separately.
+
+- `melos test:unit` tests the Dart provider against mock HTTP servers.
+- `melos test:read` exercises the 25 read methods, including contract calls, events and traces.
+- `melos test:write` submits signed invoke, declare and deploy-account transactions and checks how the SDK handles rejections.
+
+The live suites each start their own Devnet, load the shared dump and stop the node when they finish. **You can run the tests without starting Devnet or deploying contracts yourself.**
+
+### Run one test in your IDE
+
+Open [read_rpc_test.dart](../examples/dart_cli/test/integration/read_rpc_test.dart) or [write_rpc_test.dart](../examples/dart_cli/test/integration/write_rpc_test.dart). Click **Run** or **Debug** beside a test. Make sure your IDE can find Node.js, npm and your Devnet backend. The first run installs the locked Starknet.js signing dependencies in `.dart_tool/devnet/js/`.
+
+You can do the same from a terminal in `examples/dart_cli`.
+
+```sh
+dart test test/integration/read_rpc_test.dart --name getBlockWithTxs
+dart test test/integration/write_rpc_test.dart --name addDeclareTransaction
+```
+
+Back at the repository root, use `melos test:infrastructure` to check the dump and Devnet lifecycle. The SDK suites and infrastructure tests need no manual fixture files, Bash scripts or Python.
+
+### Test the SDK and Rust engine
+
+Run the full Dart package tests, including the client lifecycle tests, and the Rust workspace tests.
+
+```sh
+(cd packages/starknet && dart test)
+cargo +1.100.1 test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
+cargo +1.100.1 test --locked --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml --no-default-features
+```
+
+If you're working on native packaging, run `bash validation/write_devnet.sh prebuilt`. The [CI workflow](../.github/workflows/ci.yaml) also covers standalone consumers, Docker and mobile builds.
+
+### Try the SDK yourself
+
+In one terminal, start Devnet.
+
+```sh
+melos devnet:start
+```
+
+In a second terminal, run the Dart example from the repository root.
+
+```sh
+dart run examples/dart_cli/bin/main.dart http://127.0.0.1:5050/rpc
+```
+
+You should see the RPC version, chain ID and latest block. Counter, hello, MyToken and the L2 receiver are already deployed. You'll find their addresses and entry points in [contracts.json](../validation/fixtures/devnet-0.12.0/contracts.json).
+
+Stop the node with Ctrl+C and start it again to reset the chain. To see this in action, run `melos devnet:test-contracts`. It checks that Counter starts at 1, increments to 2 and returns to 1 after a fresh restore.
+
+## How to update the Devnet dump
+
+Only regenerate the dump when you intentionally change the fixtures or upgrade Devnet. For a Cairo change, run `melos contracts:build` and follow the [artifact update instructions](../validation/fixtures/cairo-2.6.2/README.md). The generator reads the pinned Sierra and CASM files in `artifacts/`.
+
+```sh
+melos devnet:generate-dump
+melos test:infrastructure
+melos devnet:setup
+melos devnet:test-contracts
+melos test
+```
+
+The generator uses Starknet.js to declare and deploy the contracts. It checks the restored state before replacing `state.json` and `contracts.json` in `validation/fixtures/devnet-0.12.0/`. Review both files together. To verify an existing dump without changing it, run just `melos devnet:setup`.
+
+## Repo structure
+
+- [packages/starknet](../packages/starknet) contains the public Dart API and its tests.
+- [packages/starknet_native](../packages/starknet_native) loads the native library and connects Dart to Rust.
+  - [rust/src](../packages/starknet_native/rust/src) contains the bridge entry points.
+  - [sn-engine](../packages/starknet_native/rust/crates/sn-engine) handles JSON-RPC, HTTP and WebSockets independently of Dart.
+- [examples](../examples) contains the Dart CLI, the [live RPC tests](../examples/dart_cli/test/integration) and the Flutter app.
+- [validation](../validation) contains the contracts, Devnet dump and integration scripts.
+- [docs](./) contains the [architecture](architecture.md) and [provider guide](http-provider.md).
+
+### Generate the Dart and Rust bindings
+
+If you change the API exposed by the Rust bridge, edit the handwritten Rust code and regenerate the bindings.
+
+```sh
+cargo install --locked --version 2.13.0 flutter_rust_bridge_codegen
+cargo install --locked --version 1.0.129 cargo-expand
+bash tool/generate_bindings.sh
+git diff -- packages/starknet_native
+```
+
+Install the generators once. Include the generated changes in the same pull request as the bridge change.
+
+## How to open a pull request
+
+Add a test for the behavior you changed, update any affected examples or docs and run the relevant suites. Check your changes before pushing your branch.
+
+```sh
+melos format
+melos lint
+melos test
+```
+
+`melos format` reformats handwritten Dart code. `melos lint` runs `melos format:check` and `melos analyze`, the same checks GitHub Actions runs. The format check leaves files untouched. Analysis uses Dart's recommended lints and fails on informational diagnostics. These checks run without Devnet. To run them with the workspace's Melos installation, use `dart run melos run lint`.
+
+```sh
+cargo +1.100.1 fmt --manifest-path packages/starknet_native/rust/Cargo.toml --all -- --check
+git diff --check
+git status --short
+```
+
+Commit the files you intended to change and run `git push -u origin HEAD`. [Open a pull request](https://github.com/rukafe0x/starknet-dart-ffi/compare) against `main`. Explain what changed, link the issue and tell us which tests you ran. Keep private keys, endpoint credentials and raw RPC responses out of the report.
+
+## Troubleshooting
+
+- **Dart reports an older SDK.** Run `type -a dart flutter` and put Flutter's `bin` directory first on your PATH. Check `dart --version` before fetching dependencies again.
+- **Your shell can't find Melos.** Reopen the terminal after updating `~/.bashrc`, or run `dart run melos run test` from the repository root.
+- **Melos reports “Could not find global installation” during a test.** If you've changed `PUB_CACHE`, rerun `flutter pub get --enforce-lockfile` and `dart pub global activate melos 8.10.2` in the same shell.
+- **Port 5050 is busy.** Use `STARKNET_DEVNET_PORT=5051 melos devnet:start` and change the port in the example too.
+- **A dump check fails.** Check that the dump, manifest and pinned artifacts come from the same revision. See the [Devnet guide](../validation/devnet-contracts.md) and [toolchain versions](../tool/toolchains.json).

@@ -4,7 +4,7 @@ These fixtures exercise the packaging, runtime and provider decisions in the [ap
 
 - [Phase 2 and 3 read provider](phase-2-3.md)
 - [Phase 2B and 3B write submission](phase-2b-3b.md)
-- [Reusable Devnet contract snapshots and Melos commands](devnet-contracts.md)
+- [Shared Devnet dump and Melos commands](devnet-contracts.md) · [WSL validation](devnet-contracts.md#verification-on-14-december-2026)
 
 ## Dart and Rust bridge
 
@@ -29,10 +29,11 @@ From the repository root, run:
 ```sh
 cargo +1.100.1 test --locked --manifest-path validation/provider/Cargo.toml
 bash validation/devnet.sh 0.12.0
-bash validation/devnet.sh 0.11.0
 ```
 
-The container harness expects Docker and Linux amd64. It starts a fresh Devnet on a dynamically assigned loopback port, checks RPC readiness, runs the fixture and removes the container. The provider rejects external endpoints. It reuses one HTTP provider for version, chain ID and height checks, multiplexes two new-head subscriptions on one upstream WebSocket, matches emitted headers against two created blocks, and awaits both unsubscribe acknowledgements and socket shutdown. A separate loopback test drives a paused reader to the bounded Tokio queue capacity and checks the rejected message, retained sequence and close frame. The latter demonstrates the alternative transport strategy independently of upstream's internal queues.
+The container harness expects Docker and Linux amd64. It starts a fresh Devnet 0.12.0 on a dynamically assigned loopback port, verifies RPC 0.10.2 readiness, runs the fixture and removes the container. The provider rejects external endpoints. It reuses one HTTP provider for version, chain ID and height checks, multiplexes two new-head subscriptions on one upstream WebSocket, matches emitted headers against two created blocks, and awaits both unsubscribe acknowledgements and socket shutdown. A separate loopback test drives a paused reader to the bounded Tokio queue capacity and checks the rejected message, retained sequence and close frame. The latter demonstrates the alternative transport strategy independently of upstream's internal queues.
+
+On 14 December 2026, WSL x64 passed the Melos HTTP tests, four-contract restore, signed-write prebuilt, Rust provider, and standalone and prebuilt consumer checks on native Devnet 0.12.0. Both harness version guards rejected 0.11.0 before startup. A stubbed Docker CLI verified the image pin, follow-on command and cleanup for the Docker wrapper. WSL had no Docker daemon, so the live container run remains a hosted validation check.
 
 ## Mobile
 
@@ -53,7 +54,7 @@ The SHA-256 digests of the downloaded Windows x64 archives used for these runs w
 | Windows x64, pinned Dart and Rust | Dart analysis passed. Generated FRB sync, async, stream, typed error, opaque handle and cancellation checks passed under JIT and AOT. |
 | Linux x64, standalone consumer | JIT passed. The AOT bundle passed after relocation. Execution used WSL Ubuntu 22.04. The specified Ubuntu 24.04 CI lane is separate. |
 | Rust provider | Locked 0.20.1 core/provider/WS dependencies compiled on Windows and Linux. No Devnet, Blockifier or Cairo compiler appeared in the inspected Windows normal/build graph. |
-| Linux Devnet images | Both pinned linux/amd64 image filesystems passed the three RPC reads, two-subscription delivery, hash matching, unsubscribe and close. The available host used Crane and rootless udocker with the exported image filesystems. The Docker-daemon harness remains available for CI. |
+| Linux Devnet images | During initial qualification, the 0.12.0 and 0.11.0 linux/amd64 image filesystems passed the three RPC reads, two-subscription delivery, hash matching, unsubscribe and close. The host used Crane and rootless udocker with the exported image filesystems. |
 | Bounded queue | The Windows loopback test passed for 64 retained messages and one rejected message. |
 | Binding generation | Two successive runs of the pinned generator produced identical binding files. |
 | Dart pull fallback | Windows and Linux JIT and AOT passed a one-at-a-time native read through a paused Dart stream iterator. The request counter stayed fixed between calls to `moveNext` and cancellation completed within two seconds. |

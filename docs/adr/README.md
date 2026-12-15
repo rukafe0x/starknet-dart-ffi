@@ -12,3 +12,4 @@ The records cover the foundation and later milestones. Each record identifies it
 8. [Future cryptographic agility](0008-cryptographic-agility.md)
 9. [Typed HTTP bridge records and binary felts](0009-http-rpc-wire-types.md)
 10. [HTTP write submission](0010-http-write-submission.md)
+11. [Shared Devnet contract dump](0011-devnet-dump.md)
