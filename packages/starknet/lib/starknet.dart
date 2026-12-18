@@ -1,6 +1,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -12,6 +13,10 @@ part 'src/rpc/types.dart';
 part 'src/rpc/models.dart';
 part 'src/rpc/provider.dart';
 part 'src/rpc/submissions.dart';
+part 'src/crypto.dart';
+part 'src/fees.dart';
+part 'src/transactions.dart';
+part 'src/lifecycle.dart';
 
 final class ProviderOptions {
   final Uri httpUrl;
@@ -53,6 +58,7 @@ final class StarknetException implements Exception {
   final int? httpStatus;
   final String? rpcMessage;
   final TraceUnavailableStatus? traceStatus;
+  final BigInt? transactionIndex;
   final SubmissionOutcome? submissionOutcome;
   final SubmissionRpcDetails? submissionRpcDetails;
   SubmissionRejection? get submissionRejection =>
@@ -66,6 +72,7 @@ final class StarknetException implements Exception {
     this.httpStatus,
     this.rpcMessage,
     this.traceStatus,
+    this.transactionIndex,
   ]) : submissionOutcome = null,
        submissionRpcDetails = null;
 
@@ -77,7 +84,8 @@ final class StarknetException implements Exception {
     this.httpStatus,
     this.rpcMessage,
     this.submissionRpcDetails,
-  }) : traceStatus = null;
+  }) : traceStatus = null,
+       transactionIndex = null;
   @override
   String toString() =>
       'StarknetException($operation, ${kind.name}${rpcCode == null ? '' : ', $rpcCode'})';

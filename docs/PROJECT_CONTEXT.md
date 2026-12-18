@@ -1,6 +1,6 @@
 # Project context
 
-This project is a greenfield Rust-powered Starknet SDK for Dart and Flutter. Phase 1 establishes typed JSON-RPC and persistent new-block notifications across Dart and Rust. Phases 2 through 3B extend the workspace with [typed HTTP RPC reads and submission](http-provider.md). Submission takes externally prepared v3 transactions. Account abstraction, signing, and post-quantum account integration belong to later phases. The project is independent of the existing Starknet Dart SDK.
+This project is a greenfield Rust-powered Starknet SDK for Dart and Flutter. Phase 1 establishes typed JSON-RPC and persistent new-block notifications across Dart and Rust. Phases 2 through 3B extend the workspace with [typed HTTP RPC reads and submission](http-provider.md). The [transaction engine](pre-phase-5.md) prepares and signs v3 transactions and supports external signers. Generic accounts and post-quantum integration remain future work. The project is independent of the existing Starknet Dart SDK.
 
 ## Code map
 

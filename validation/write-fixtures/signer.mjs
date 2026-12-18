@@ -19,9 +19,9 @@ export const fixtureCompiledClassHash = JSON.parse(
   readFileSync(new URL('./manifest.json', import.meta.url), 'utf8'),
 ).compiledClassHash;
 
-export function fixtureSigner(chainId, account) {
+export function fixtureSigner(chainId, account, query = false) {
   function common(nonce, resourceBounds = normalBounds) {
-    const version = '0x3';
+    const version = query ? '0x100000000000000000000000000000003' : '0x3';
     return {
       hashFields: {
         version, chainId, nonce, resourceBounds, tip: 0n, paymasterData: [],

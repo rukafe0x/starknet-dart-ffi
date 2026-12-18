@@ -2423,6 +2423,8 @@ dependencies = [
  "serde",
  "serde_json",
  "starknet-rust-core",
+ "starknet-rust-crypto",
+ "starknet-rust-curve",
  "starknet-rust-providers",
  "thiserror",
  "tokio",
@@ -2431,6 +2433,7 @@ dependencies = [
  "tokio-util",
  "tracing",
  "webpki-roots 1.0.12",
+ "zeroize",
 ]
 
 [[package]]

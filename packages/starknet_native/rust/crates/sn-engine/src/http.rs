@@ -388,6 +388,14 @@ fn remote_error(error: JsonRpcError) -> Error {
     // Peer text and arbitrary data may echo headers or sensitive parameters.
     Error {
         code: Some(error.code),
+        transaction_index: if error.code == 41 {
+            error
+                .data
+                .as_ref()
+                .and_then(|d| d["transaction_index"].as_u64())
+        } else {
+            None
+        },
         rpc_message: Some(message),
         trace_status,
         ..Error::new(kind, "http")
@@ -415,14 +423,25 @@ impl JsonRpcTransport for Transport {
             return Err(Error::new(Kind::Configuration, "http"));
         }
         let invalid = || Error::new(Kind::Protocol, "http");
-        let body = serde_json::to_vec(&Request {
-            jsonrpc: "2.0",
-            id: 1,
-            method,
-            params,
-        })
-        .map_err(|_| invalid())?;
-        let bytes = self.read_body(self.response(body).await?).await?;
+        let mut body = BoundedBody::default();
+        if serde_json::to_writer(
+            &mut body,
+            &Request {
+                jsonrpc: "2.0",
+                id: 1,
+                method,
+                params,
+            },
+        )
+        .is_err()
+        {
+            return Err(if body.overflow {
+                Error::new(Kind::Overflow, "http")
+            } else {
+                invalid()
+            });
+        }
+        let bytes = self.read_body(self.response(body.bytes).await?).await?;
         let envelope: Envelope<'_> = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
         if envelope.jsonrpc != "2.0" || envelope.id != 1 {
             return Err(invalid());

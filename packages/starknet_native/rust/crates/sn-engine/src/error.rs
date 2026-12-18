@@ -27,6 +27,7 @@ pub struct Error {
     pub http_status: Option<u16>,
     pub rpc_message: Option<&'static str>,
     pub trace_status: Option<TraceUnavailableStatus>,
+    pub transaction_index: Option<u64>,
     pub submission: Option<Box<SubmissionFailure>>,
 }
 
@@ -91,6 +92,7 @@ impl Error {
             http_status: None,
             rpc_message: None,
             trace_status: None,
+            transaction_index: None,
             submission: None,
         }
     }

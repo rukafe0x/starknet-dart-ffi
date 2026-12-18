@@ -12,6 +12,9 @@ ws = ["dep:futures-util", "dep:tokio-tungstenite"]
 [dependencies]
 async-trait = "0.1"
 starknet-rust-core = "=0.20.1"
+starknet-rust-crypto = "=0.20.1"
+starknet-rust-curve = "=0.20.1"
+zeroize = "=1.9.2"
 starknet-rust-providers = "=0.20.1"
 tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "net", "macros"] }
 tokio-util = "0.7"

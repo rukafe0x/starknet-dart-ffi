@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-17 · Unreleased
+
+Added native cryptography, query fees and simulation, v3 builders, signing, tracking, recovery, independent Devnet checks and benchmarks. [Transaction engine and Phase 5A gates](pre-phase-5.md) · [Tests, size and benchmarks](../validation/pre-phase-5.md)
+
 ## 2026-12-14
 
 - Moved Melos setup, Devnet management and integration tests to Dart. Individual RPC tests can run in an IDE. Added `melos test:infrastructure` and a local, checksum-verified Sierra fixture. [Contributor guide](how-to-contribute.mdx)

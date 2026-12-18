@@ -31,7 +31,7 @@ impl ReadProvider {
 }
 
 impl DeclareV3 {
-    fn prepare(self) -> Result<DeclareParams> {
+    pub(super) fn prepare(self) -> Result<DeclareParams> {
         let op = WriteMethod::Declare.operation();
         let common = self.common;
         let class = self.contract_class;
@@ -101,9 +101,9 @@ impl DeclareV3 {
     }
 }
 
-struct DeclareParams {
-    transaction: rpc::BroadcastedDeclareTransactionV3,
-    omit_abi: bool,
+pub(super) struct DeclareParams {
+    pub(super) transaction: rpc::BroadcastedDeclareTransactionV3,
+    pub(super) omit_abi: bool,
 }
 
 struct Hex<'a, T>(&'a T);
@@ -124,12 +124,23 @@ impl Serialize for FeltArray<'_> {
 
 impl Serialize for DeclareParams {
     fn serialize<S: Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
-        let tx = &self.transaction;
-        if !self.omit_abi {
-            return rpc::requests::AddDeclareTransactionRequestRef {
-                declare_transaction: tx,
-            }
-            .serialize(serializer);
+        #[derive(Serialize)]
+        struct Params<'a> {
+            declare_transaction: DeclareBody<'a>,
+        }
+        Params {
+            declare_transaction: DeclareBody(self),
+        }
+        .serialize(serializer)
+    }
+}
+
+pub(super) struct DeclareBody<'a>(pub(super) &'a DeclareParams);
+impl Serialize for DeclareBody<'_> {
+    fn serialize<S: Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
+        let tx = &self.0.transaction;
+        if !self.0.omit_abi {
+            return tx.serialize(serializer);
         }
         #[derive(Serialize)]
         struct Class<'a> {
@@ -153,30 +164,28 @@ impl Serialize for DeclareParams {
             nonce_data_availability_mode: &'a rpc::DataAvailabilityMode,
             fee_data_availability_mode: &'a rpc::DataAvailabilityMode,
         }
-        #[derive(Serialize)]
-        struct Params<'a> {
-            declare_transaction: Transaction<'a>,
-        }
-        Params {
-            declare_transaction: Transaction {
-                r#type: "DECLARE",
-                version: "0x3",
-                sender_address: Hex(&tx.sender_address),
-                compiled_class_hash: Hex(&tx.compiled_class_hash),
-                signature: FeltArray(&tx.signature),
-                nonce: Hex(&tx.nonce),
-                contract_class: Class {
-                    sierra_program: FeltArray(&tx.contract_class.sierra_program),
-                    contract_class_version: &tx.contract_class.contract_class_version,
-                    entry_points_by_type: &tx.contract_class.entry_points_by_type,
-                },
-                resource_bounds: &tx.resource_bounds,
-                tip: Hex(&tx.tip),
-                paymaster_data: FeltArray(&tx.paymaster_data),
-                account_deployment_data: FeltArray(&tx.account_deployment_data),
-                nonce_data_availability_mode: &tx.nonce_data_availability_mode,
-                fee_data_availability_mode: &tx.fee_data_availability_mode,
+        Transaction {
+            r#type: "DECLARE",
+            version: if tx.is_query {
+                "0x100000000000000000000000000000003"
+            } else {
+                "0x3"
             },
+            sender_address: Hex(&tx.sender_address),
+            compiled_class_hash: Hex(&tx.compiled_class_hash),
+            signature: FeltArray(&tx.signature),
+            nonce: Hex(&tx.nonce),
+            contract_class: Class {
+                sierra_program: FeltArray(&tx.contract_class.sierra_program),
+                contract_class_version: &tx.contract_class.contract_class_version,
+                entry_points_by_type: &tx.contract_class.entry_points_by_type,
+            },
+            resource_bounds: &tx.resource_bounds,
+            tip: Hex(&tx.tip),
+            paymaster_data: FeltArray(&tx.paymaster_data),
+            account_deployment_data: FeltArray(&tx.account_deployment_data),
+            nonce_data_availability_mode: &tx.nonce_data_availability_mode,
+            fee_data_availability_mode: &tx.fee_data_availability_mode,
         }
         .serialize(serializer)
     }

@@ -10,7 +10,60 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'rpc_models.dart';
 
-// These functions are ignored because they are not marked as `pub`: `block`, `bytes32`, `confirmed`, `felt`, `felts`, `into_engine`, `invalid`, `key`
+// These functions are ignored because they are not marked as `pub`: `block`, `bytes32`, `confirmed`, `cpu`, `felt`, `felts`, `into_engine`, `into_engine`, `into_engine`, `into_engine`, `invalid`, `key`, `prepare`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`
+
+Future<WireFlattenedSierraClass> flattenSierra({required List<int> input}) =>
+    RustLib.instance.api.crateHttpApiFlattenSierra(input: input);
+
+Future<Uint8List> transactionDigest({
+  required WireEstimationInput transaction,
+  required List<int> chainId,
+}) => RustLib.instance.api.crateHttpApiTransactionDigest(
+  transaction: transaction,
+  chainId: chainId,
+);
+
+Future<Uint8List> digest({
+  required WireDigest kind,
+  required List<int> input,
+}) => RustLib.instance.api.crateHttpApiDigest(kind: kind, input: input);
+
+Future<Uint8List> contractAddress({
+  required List<int> salt,
+  required List<int> classHash,
+  required List<int> args,
+  required List<int> deployer,
+}) => RustLib.instance.api.crateHttpApiContractAddress(
+  salt: salt,
+  classHash: classHash,
+  args: args,
+  deployer: deployer,
+);
+
+Future<bool> verifyStark({
+  required List<int> key,
+  required List<int> hash,
+  required List<int> signature,
+}) => RustLib.instance.api.crateHttpApiVerifyStark(
+  key: key,
+  hash: hash,
+  signature: signature,
+);
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeDevelopmentSigner>>
+abstract class NativeDevelopmentSigner implements RustOpaqueInterface {
+  Future<void> close();
+
+  static Future<NativeDevelopmentSigner> create({Uint8List? secret}) => RustLib
+      .instance
+      .api
+      .crateHttpApiNativeDevelopmentSignerCreate(secret: secret);
+
+  Future<Uint8List> publicKey();
+
+  Future<Uint8List> sign({required List<int> hash});
+}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeHttpProvider>>
 abstract class NativeHttpProvider implements RustOpaqueInterface {
@@ -34,6 +87,18 @@ abstract class NativeHttpProvider implements RustOpaqueInterface {
   Future<Uint8List> chainId();
 
   Future<void> close();
+
+  Future<List<WireFee>> estimateFee({
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+  });
+
+  Future<WireFee> estimateMessageFee({
+    required List<int> from,
+    required WireFunctionCall message,
+    required WireBlockId blockId,
+  });
 
   Future<BigInt> getBlockTransactionCount({required WireBlockId id});
 
@@ -116,6 +181,14 @@ abstract class NativeHttpProvider implements RustOpaqueInterface {
   static Future<NativeHttpProvider> open({required WireHttpOptions options}) =>
       RustLib.instance.api.crateHttpApiNativeHttpProviderOpen(options: options);
 
+  Future<WireSimulation> simulateTransactions({
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+    required bool skipFeeCharge,
+    required bool returnInitialReads,
+  });
+
   Future<WireVersion> specVersion();
 
   Future<WireSyncStatusType> syncing();
@@ -126,6 +199,34 @@ abstract class NativeHttpProvider implements RustOpaqueInterface {
   });
 
   Future<WireTransactionTrace> traceTransaction({required List<int> hash});
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeNonceCoordinator>>
+abstract class NativeNonceCoordinator implements RustOpaqueInterface {
+  Future<NativeNonceLane> acquire({
+    required List<int> chain,
+    required List<int> address,
+  });
+
+  static Future<NativeNonceCoordinator> create() =>
+      RustLib.instance.api.crateHttpApiNativeNonceCoordinatorCreate();
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeNonceLane>>
+abstract class NativeNonceLane implements RustOpaqueInterface {
+  Future<void> dispatch({required List<int> nonce, required List<int> hash});
+
+  Future<void> finish({
+    required List<int> hash,
+    required bool accepted,
+    required bool reset,
+  });
+
+  Future<Uint8List?> pending();
+
+  Future<void> release();
+
+  Future<Uint8List> resolve({required List<int> observed});
 }
 
 class WireBlockId {
@@ -258,6 +359,46 @@ class WireDeployAccountV3 {
           constructorCalldata == other.constructorCalldata;
 }
 
+enum WireDigest {
+  pedersen,
+  poseidon,
+  pedersenMany,
+  poseidonMany,
+  keccak,
+  selector,
+  sierra,
+  casmPoseidon,
+  casmBlake2S,
+}
+
+class WireEstimationInput {
+  final WireInvokeV3? invoke;
+  final WireDeclareV3? declare;
+  final WireDeployAccountV3? deploy;
+  final bool query;
+
+  const WireEstimationInput({
+    this.invoke,
+    this.declare,
+    this.deploy,
+    required this.query,
+  });
+
+  @override
+  int get hashCode =>
+      invoke.hashCode ^ declare.hashCode ^ deploy.hashCode ^ query.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireEstimationInput &&
+          runtimeType == other.runtimeType &&
+          invoke == other.invoke &&
+          declare == other.declare &&
+          deploy == other.deploy &&
+          query == other.query;
+}
+
 class WireEventQuery {
   final WireBlockId? fromBlock;
   final WireBlockId? toBlock;
@@ -295,6 +436,49 @@ class WireEventQuery {
           keys == other.keys &&
           continuationToken == other.continuationToken &&
           chunkSize == other.chunkSize;
+}
+
+class WireFee {
+  final BigInt l1Gas;
+  final BigInt l2Gas;
+  final BigInt l1DataGas;
+  final Uint8List l1Price;
+  final Uint8List l2Price;
+  final Uint8List l1DataPrice;
+  final Uint8List overall;
+
+  const WireFee({
+    required this.l1Gas,
+    required this.l2Gas,
+    required this.l1DataGas,
+    required this.l1Price,
+    required this.l2Price,
+    required this.l1DataPrice,
+    required this.overall,
+  });
+
+  @override
+  int get hashCode =>
+      l1Gas.hashCode ^
+      l2Gas.hashCode ^
+      l1DataGas.hashCode ^
+      l1Price.hashCode ^
+      l2Price.hashCode ^
+      l1DataPrice.hashCode ^
+      overall.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireFee &&
+          runtimeType == other.runtimeType &&
+          l1Gas == other.l1Gas &&
+          l2Gas == other.l2Gas &&
+          l1DataGas == other.l1DataGas &&
+          l1Price == other.l1Price &&
+          l2Price == other.l2Price &&
+          l1DataPrice == other.l1DataPrice &&
+          overall == other.overall;
 }
 
 class WireFunctionCall {
@@ -492,6 +676,42 @@ class WireSierraClassForSubmission {
           contractClassVersion == other.contractClassVersion &&
           entryPointsByType == other.entryPointsByType &&
           abi == other.abi;
+}
+
+class WireSimulation {
+  final List<WireSimulationItem> transactions;
+  final WireInitialReads? initialReads;
+
+  const WireSimulation({required this.transactions, this.initialReads});
+
+  @override
+  int get hashCode => transactions.hashCode ^ initialReads.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireSimulation &&
+          runtimeType == other.runtimeType &&
+          transactions == other.transactions &&
+          initialReads == other.initialReads;
+}
+
+class WireSimulationItem {
+  final WireTransactionTrace trace;
+  final WireFee fee;
+
+  const WireSimulationItem({required this.trace, required this.fee});
+
+  @override
+  int get hashCode => trace.hashCode ^ fee.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WireSimulationItem &&
+          runtimeType == other.runtimeType &&
+          trace == other.trace &&
+          fee == other.fee;
 }
 
 class WireV3Fields {

@@ -1,6 +1,6 @@
 # Current project state
 
-Snapshot reviewed on 7 December 2026 against `main` at `d7a2a9f`. Phase 1 and the Phase 2/3 HTTP read provider are committed. Platform validation and a green hosted matrix remain open.
+Reviewed 17 December 2026 on `main` at `b4cacda` with local changes. The [pre-Phase 5 implementation](pre-phase-5.md) adds protocol cryptography, development signing, all three remaining fee and simulation methods, v3 preparation, coordinated submission and receipt tracking. The [validation record](../validation/pre-phase-5.md) covers local Linux tests and benchmarks. Phase 5A and production signing remain gated.
 
 ## Implemented
 
@@ -8,6 +8,10 @@ Snapshot reviewed on 7 December 2026 against `main` at `d7a2a9f`. Phase 1 and th
 - Local evidence records passing standalone Linux JIT and relocated AOT against Devnet 0.12.0, Windows native-backed Dart tests, and a production Android ARM64 release tested through ARM64 translation on x86_64 with a 4 KiB runtime. APK and native-library alignment evidence is available. [Validation notes](../validation/README.md)
 
 ## Hosted CI
+
+The [baseline run](https://github.com/rukafe0x/starknet-dart-ffi/actions/runs/49631337494) passed Windows. Ubuntu dependency advisories and the Apple native link failed. See [current findings](../validation/pre-phase-5.md#remaining-checks). The working tree has no hosted result.
+
+### Historical Phase 1 evidence
 
 The [first Phase 1 SDK run](https://github.com/rukafe0x/starknet-dart-ffi/actions/runs/47706655368) completed with an overall failure on the baseline commit.
 

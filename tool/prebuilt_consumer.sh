@@ -17,7 +17,7 @@ checksum=$(sha256sum "$binary" | cut -d' ' -f1)
 printf '{"linux-x64":"%s"}\n' "$checksum" > "$scratch/native/prebuilt/manifest.json"
 cd "$scratch/consumer"
 cat > pubspec.yaml <<'YAML'
-name: prebuilt_consumer
+name: starknet_cli_example
 environment:
   sdk: ">=3.14.2 <4.0.0"
 dependencies:

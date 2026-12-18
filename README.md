@@ -1,6 +1,8 @@
 # Starknet SDK for Dart and Flutter
 
-The Starknet SDK provides typed JSON-RPC over HTTP and HTTPS through Rust. The Dart CLI and Flutter app use the same `RpcProvider` API for reads and can submit externally prepared v3 invoke, declare, and deploy-account transactions. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
+[Transaction engine and Phase 5A gates](docs/pre-phase-5.md) · [Tests, size and benchmarks](validation/pre-phase-5.md)
+
+The Starknet SDK provides typed JSON-RPC over HTTP and HTTPS through Rust. The SDK can also prepare, sign and track v3 transactions with caller-supplied account encoding. The native signer is for development only. The Dart CLI and Flutter app use the same `RpcProvider` API for reads and can submit externally prepared v3 invoke, declare, and deploy-account transactions. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
 
 🧑‍💻 [How to contribute](docs/how-to-contribute.mdx)
 

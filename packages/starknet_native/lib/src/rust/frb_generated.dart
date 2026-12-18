@@ -70,7 +70,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1229719722;
+  int get rustContentHash => 2002762372;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -82,6 +82,23 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
+  Future<void> crateHttpApiNativeDevelopmentSignerClose({
+    required NativeDevelopmentSigner that,
+  });
+
+  Future<NativeDevelopmentSigner> crateHttpApiNativeDevelopmentSignerCreate({
+    Uint8List? secret,
+  });
+
+  Future<Uint8List> crateHttpApiNativeDevelopmentSignerPublicKey({
+    required NativeDevelopmentSigner that,
+  });
+
+  Future<Uint8List> crateHttpApiNativeDevelopmentSignerSign({
+    required NativeDevelopmentSigner that,
+    required List<int> hash,
+  });
+
   Future<void> crateApiNativeHeadsCancel({required NativeHeads that});
 
   Future<WireHeader?> crateApiNativeHeadsNextHeader({
@@ -126,6 +143,20 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateHttpApiNativeHttpProviderClose({
     required NativeHttpProvider that,
+  });
+
+  Future<List<WireFee>> crateHttpApiNativeHttpProviderEstimateFee({
+    required NativeHttpProvider that,
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+  });
+
+  Future<WireFee> crateHttpApiNativeHttpProviderEstimateMessageFee({
+    required NativeHttpProvider that,
+    required List<int> from,
+    required WireFunctionCall message,
+    required WireBlockId blockId,
   });
 
   Future<BigInt> crateHttpApiNativeHttpProviderGetBlockTransactionCount({
@@ -241,6 +272,15 @@ abstract class RustLibApi extends BaseApi {
     required WireHttpOptions options,
   });
 
+  Future<WireSimulation> crateHttpApiNativeHttpProviderSimulateTransactions({
+    required NativeHttpProvider that,
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+    required bool skipFeeCharge,
+    required bool returnInitialReads,
+  });
+
   Future<WireVersion> crateHttpApiNativeHttpProviderSpecVersion({
     required NativeHttpProvider that,
   });
@@ -259,6 +299,40 @@ abstract class RustLibApi extends BaseApi {
   Future<WireTransactionTrace> crateHttpApiNativeHttpProviderTraceTransaction({
     required NativeHttpProvider that,
     required List<int> hash,
+  });
+
+  Future<NativeNonceLane> crateHttpApiNativeNonceCoordinatorAcquire({
+    required NativeNonceCoordinator that,
+    required List<int> chain,
+    required List<int> address,
+  });
+
+  Future<NativeNonceCoordinator> crateHttpApiNativeNonceCoordinatorCreate();
+
+  Future<void> crateHttpApiNativeNonceLaneDispatch({
+    required NativeNonceLane that,
+    required List<int> nonce,
+    required List<int> hash,
+  });
+
+  Future<void> crateHttpApiNativeNonceLaneFinish({
+    required NativeNonceLane that,
+    required List<int> hash,
+    required bool accepted,
+    required bool reset,
+  });
+
+  Future<Uint8List?> crateHttpApiNativeNonceLanePending({
+    required NativeNonceLane that,
+  });
+
+  Future<void> crateHttpApiNativeNonceLaneRelease({
+    required NativeNonceLane that,
+  });
+
+  Future<Uint8List> crateHttpApiNativeNonceLaneResolve({
+    required NativeNonceLane that,
+    required List<int> observed,
   });
 
   Future<BigInt> crateApiNativeSessionBlockNumber({
@@ -294,6 +368,33 @@ abstract class RustLibApi extends BaseApi {
   Stream<SocketState> crateApiNativeStatesChanges({required NativeStates that});
 
   String crateApiBridgeVersion();
+
+  Future<Uint8List> crateHttpApiContractAddress({
+    required List<int> salt,
+    required List<int> classHash,
+    required List<int> args,
+    required List<int> deployer,
+  });
+
+  Future<Uint8List> crateHttpApiDigest({
+    required WireDigest kind,
+    required List<int> input,
+  });
+
+  Future<WireFlattenedSierraClass> crateHttpApiFlattenSierra({
+    required List<int> input,
+  });
+
+  Future<Uint8List> crateHttpApiTransactionDigest({
+    required WireEstimationInput transaction,
+    required List<int> chainId,
+  });
+
+  Future<bool> crateHttpApiVerifyStark({
+    required List<int> key,
+    required List<int> hash,
+    required List<int> signature,
+  });
 
   Future<WireContractClass> crateRpcModelsWireContractClassDefault();
 
@@ -421,6 +522,15 @@ abstract class RustLibApi extends BaseApi {
   crateRpcModelsWireTransactionTraceKindDefault();
 
   RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeDevelopmentSigner;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeDevelopmentSigner;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeDevelopmentSignerPtr;
+
+  RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeHeads;
 
   RustArcDecrementStrongCountFnType
@@ -436,6 +546,24 @@ abstract class RustLibApi extends BaseApi {
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_NativeHttpProviderPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeNonceCoordinator;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeNonceCoordinator;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeNonceCoordinatorPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeNonceLane;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeNonceLane;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeNonceLanePtr;
 
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeSession;
@@ -464,6 +592,150 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   });
 
   @override
+  Future<void> crateHttpApiNativeDevelopmentSignerClose({
+    required NativeDevelopmentSigner that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 1,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateHttpApiNativeDevelopmentSignerCloseConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeDevelopmentSignerCloseConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeDevelopmentSigner_close",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<NativeDevelopmentSigner> crateHttpApiNativeDevelopmentSignerCreate({
+    Uint8List? secret,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_opt_list_prim_u_8_strict(secret, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 2,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeDevelopmentSignerCreateConstMeta,
+        argValues: [secret],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeDevelopmentSignerCreateConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeDevelopmentSigner_create",
+        argNames: ["secret"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiNativeDevelopmentSignerPublicKey({
+    required NativeDevelopmentSigner that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeDevelopmentSignerPublicKeyConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeDevelopmentSignerPublicKeyConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeDevelopmentSigner_public_key",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiNativeDevelopmentSignerSign({
+    required NativeDevelopmentSigner that,
+    required List<int> hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 4,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeDevelopmentSignerSignConstMeta,
+        argValues: [that, hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeDevelopmentSignerSignConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeDevelopmentSigner_sign",
+        argNames: ["that", "hash"],
+      );
+
+  @override
   Future<void> crateApiNativeHeadsCancel({required NativeHeads that}) {
     return handler.executeNormal(
       NormalTask(
@@ -476,7 +748,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 1,
+            funcId: 5,
             port: port_,
           );
         },
@@ -509,7 +781,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 2,
+            funcId: 6,
             port: port_,
           );
         },
@@ -548,7 +820,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 7,
             port: port_,
           );
         },
@@ -589,7 +861,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 4,
+            funcId: 8,
             port: port_,
           );
         },
@@ -629,7 +901,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 5,
+            funcId: 9,
             port: port_,
           );
         },
@@ -667,7 +939,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 10,
             port: port_,
           );
         },
@@ -704,7 +976,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 11,
             port: port_,
           );
         },
@@ -744,7 +1016,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 12,
             port: port_,
           );
         },
@@ -780,7 +1052,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 13,
             port: port_,
           );
         },
@@ -816,7 +1088,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 14,
             port: port_,
           );
         },
@@ -838,6 +1110,91 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<List<WireFee>> crateHttpApiNativeHttpProviderEstimateFee({
+    required NativeHttpProvider that,
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_wire_estimation_input(transactions, serializer);
+          sse_encode_box_autoadd_wire_block_id(blockId, serializer);
+          sse_encode_bool(skipValidate, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_wire_fee,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderEstimateFeeConstMeta,
+        argValues: [that, transactions, blockId, skipValidate],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeHttpProviderEstimateFeeConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_estimate_fee",
+        argNames: ["that", "transactions", "blockId", "skipValidate"],
+      );
+
+  @override
+  Future<WireFee> crateHttpApiNativeHttpProviderEstimateMessageFee({
+    required NativeHttpProvider that,
+    required List<int> from,
+    required WireFunctionCall message,
+    required WireBlockId blockId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(from, serializer);
+          sse_encode_box_autoadd_wire_function_call(message, serializer);
+          sse_encode_box_autoadd_wire_block_id(blockId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 16,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_fee,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderEstimateMessageFeeConstMeta,
+        argValues: [that, from, message, blockId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderEstimateMessageFeeConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_estimate_message_fee",
+        argNames: ["that", "from", "message", "blockId"],
+      );
+
+  @override
   Future<BigInt> crateHttpApiNativeHttpProviderGetBlockTransactionCount({
     required NativeHttpProvider that,
     required WireBlockId id,
@@ -854,7 +1211,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 17,
             port: port_,
           );
         },
@@ -897,7 +1254,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 18,
             port: port_,
           );
         },
@@ -938,7 +1295,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 19,
             port: port_,
           );
         },
@@ -981,7 +1338,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 20,
             port: port_,
           );
         },
@@ -1021,7 +1378,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 21,
             port: port_,
           );
         },
@@ -1061,7 +1418,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 22,
             port: port_,
           );
         },
@@ -1101,7 +1458,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 23,
             port: port_,
           );
         },
@@ -1139,7 +1496,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 24,
             port: port_,
           );
         },
@@ -1178,7 +1535,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 25,
             port: port_,
           );
         },
@@ -1218,7 +1575,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 26,
             port: port_,
           );
         },
@@ -1259,7 +1616,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 27,
             port: port_,
           );
         },
@@ -1303,7 +1660,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 28,
             port: port_,
           );
         },
@@ -1347,7 +1704,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 29,
             port: port_,
           );
         },
@@ -1390,7 +1747,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 30,
             port: port_,
           );
         },
@@ -1432,7 +1789,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 31,
             port: port_,
           );
         },
@@ -1472,7 +1829,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 32,
             port: port_,
           );
         },
@@ -1514,7 +1871,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 33,
             port: port_,
           );
         },
@@ -1548,7 +1905,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 28,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1571,6 +1928,67 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<WireSimulation> crateHttpApiNativeHttpProviderSimulateTransactions({
+    required NativeHttpProvider that,
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+    required bool skipFeeCharge,
+    required bool returnInitialReads,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+            that,
+            serializer,
+          );
+          sse_encode_list_wire_estimation_input(transactions, serializer);
+          sse_encode_box_autoadd_wire_block_id(blockId, serializer);
+          sse_encode_bool(skipValidate, serializer);
+          sse_encode_bool(skipFeeCharge, serializer);
+          sse_encode_bool(returnInitialReads, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 35,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_simulation,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeHttpProviderSimulateTransactionsConstMeta,
+        argValues: [
+          that,
+          transactions,
+          blockId,
+          skipValidate,
+          skipFeeCharge,
+          returnInitialReads,
+        ],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateHttpApiNativeHttpProviderSimulateTransactionsConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeHttpProvider_simulate_transactions",
+        argNames: [
+          "that",
+          "transactions",
+          "blockId",
+          "skipValidate",
+          "skipFeeCharge",
+          "returnInitialReads",
+        ],
+      );
+
+  @override
   Future<WireVersion> crateHttpApiNativeHttpProviderSpecVersion({
     required NativeHttpProvider that,
   }) {
@@ -1585,7 +2003,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 29,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1621,7 +2039,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 30,
+            funcId: 37,
             port: port_,
           );
         },
@@ -1662,7 +2080,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 31,
+            funcId: 38,
             port: port_,
           );
         },
@@ -1702,7 +2120,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 32,
+            funcId: 39,
             port: port_,
           );
         },
@@ -1724,6 +2142,270 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<NativeNonceLane> crateHttpApiNativeNonceCoordinatorAcquire({
+    required NativeNonceCoordinator that,
+    required List<int> chain,
+    required List<int> address,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(chain, serializer);
+          sse_encode_list_prim_u_8_loose(address, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 40,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeNonceCoordinatorAcquireConstMeta,
+        argValues: [that, chain, address],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceCoordinatorAcquireConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceCoordinator_acquire",
+        argNames: ["that", "chain", "address"],
+      );
+
+  @override
+  Future<NativeNonceCoordinator> crateHttpApiNativeNonceCoordinatorCreate() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 41,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateHttpApiNativeNonceCoordinatorCreateConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceCoordinatorCreateConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceCoordinator_create",
+        argNames: [],
+      );
+
+  @override
+  Future<void> crateHttpApiNativeNonceLaneDispatch({
+    required NativeNonceLane that,
+    required List<int> nonce,
+    required List<int> hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(nonce, serializer);
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeNonceLaneDispatchConstMeta,
+        argValues: [that, nonce, hash],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceLaneDispatchConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceLane_dispatch",
+        argNames: ["that", "nonce", "hash"],
+      );
+
+  @override
+  Future<void> crateHttpApiNativeNonceLaneFinish({
+    required NativeNonceLane that,
+    required List<int> hash,
+    required bool accepted,
+    required bool reset,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          sse_encode_bool(accepted, serializer);
+          sse_encode_bool(reset, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 43,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeNonceLaneFinishConstMeta,
+        argValues: [that, hash, accepted, reset],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceLaneFinishConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceLane_finish",
+        argNames: ["that", "hash", "accepted", "reset"],
+      );
+
+  @override
+  Future<Uint8List?> crateHttpApiNativeNonceLanePending({
+    required NativeNonceLane that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 44,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateHttpApiNativeNonceLanePendingConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceLanePendingConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceLane_pending",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<void> crateHttpApiNativeNonceLaneRelease({
+    required NativeNonceLane that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 45,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateHttpApiNativeNonceLaneReleaseConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceLaneReleaseConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceLane_release",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiNativeNonceLaneResolve({
+    required NativeNonceLane that,
+    required List<int> observed,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(observed, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 46,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiNativeNonceLaneResolveConstMeta,
+        argValues: [that, observed],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiNativeNonceLaneResolveConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeNonceLane_resolve",
+        argNames: ["that", "observed"],
+      );
+
+  @override
   Future<BigInt> crateApiNativeSessionBlockNumber({
     required NativeSession that,
   }) {
@@ -1738,7 +2420,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 33,
+            funcId: 47,
             port: port_,
           );
         },
@@ -1774,7 +2456,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 34,
+            funcId: 48,
             port: port_,
           );
         },
@@ -1808,7 +2490,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 35,
+            funcId: 49,
             port: port_,
           );
         },
@@ -1839,7 +2521,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 36,
+            funcId: 50,
             port: port_,
           );
         },
@@ -1875,7 +2557,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 37,
+            funcId: 51,
             port: port_,
           );
         },
@@ -1912,7 +2594,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 38,
+            funcId: 52,
             port: port_,
           );
         },
@@ -1950,7 +2632,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 39,
+            funcId: 53,
             port: port_,
           );
         },
@@ -1986,7 +2668,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 40,
+            funcId: 54,
             port: port_,
           );
         },
@@ -2020,7 +2702,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 41,
+            funcId: 55,
             port: port_,
           );
         },
@@ -2056,7 +2738,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 42,
+              funcId: 56,
               port: port_,
             );
           },
@@ -2085,7 +2767,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 43)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 57)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -2102,6 +2784,178 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "bridge_version", argNames: []);
 
   @override
+  Future<Uint8List> crateHttpApiContractAddress({
+    required List<int> salt,
+    required List<int> classHash,
+    required List<int> args,
+    required List<int> deployer,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(salt, serializer);
+          sse_encode_list_prim_u_8_loose(classHash, serializer);
+          sse_encode_list_prim_u_8_loose(args, serializer);
+          sse_encode_list_prim_u_8_loose(deployer, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 58,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiContractAddressConstMeta,
+        argValues: [salt, classHash, args, deployer],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiContractAddressConstMeta =>
+      const TaskConstMeta(
+        debugName: "contract_address",
+        argNames: ["salt", "classHash", "args", "deployer"],
+      );
+
+  @override
+  Future<Uint8List> crateHttpApiDigest({
+    required WireDigest kind,
+    required List<int> input,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_wire_digest(kind, serializer);
+          sse_encode_list_prim_u_8_loose(input, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 59,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiDigestConstMeta,
+        argValues: [kind, input],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiDigestConstMeta =>
+      const TaskConstMeta(debugName: "digest", argNames: ["kind", "input"]);
+
+  @override
+  Future<WireFlattenedSierraClass> crateHttpApiFlattenSierra({
+    required List<int> input,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(input, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 60,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_wire_flattened_sierra_class,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiFlattenSierraConstMeta,
+        argValues: [input],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiFlattenSierraConstMeta =>
+      const TaskConstMeta(debugName: "flatten_sierra", argNames: ["input"]);
+
+  @override
+  Future<Uint8List> crateHttpApiTransactionDigest({
+    required WireEstimationInput transaction,
+    required List<int> chainId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_wire_estimation_input(transaction, serializer);
+          sse_encode_list_prim_u_8_loose(chainId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 61,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiTransactionDigestConstMeta,
+        argValues: [transaction, chainId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiTransactionDigestConstMeta =>
+      const TaskConstMeta(
+        debugName: "transaction_digest",
+        argNames: ["transaction", "chainId"],
+      );
+
+  @override
+  Future<bool> crateHttpApiVerifyStark({
+    required List<int> key,
+    required List<int> hash,
+    required List<int> signature,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(hash, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 62,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_native_error,
+        ),
+        constMeta: kCrateHttpApiVerifyStarkConstMeta,
+        argValues: [key, hash, signature],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateHttpApiVerifyStarkConstMeta => const TaskConstMeta(
+    debugName: "verify_stark",
+    argNames: ["key", "hash", "signature"],
+  );
+
+  @override
   Future<WireContractClass> crateRpcModelsWireContractClassDefault() {
     return handler.executeNormal(
       NormalTask(
@@ -2110,7 +2964,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 44,
+            funcId: 63,
             port: port_,
           );
         },
@@ -2140,7 +2994,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 45,
+            funcId: 64,
             port: port_,
           );
         },
@@ -2171,7 +3025,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 46,
+            funcId: 65,
             port: port_,
           );
         },
@@ -2203,7 +3057,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 47,
+            funcId: 66,
             port: port_,
           );
         },
@@ -2235,7 +3089,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 48,
+            funcId: 67,
             port: port_,
           );
         },
@@ -2266,7 +3120,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 49,
+            funcId: 68,
             port: port_,
           );
         },
@@ -2297,7 +3151,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 50,
+            funcId: 69,
             port: port_,
           );
         },
@@ -2330,7 +3184,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 51,
+            funcId: 70,
             port: port_,
           );
         },
@@ -2364,7 +3218,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 52,
+            funcId: 71,
             port: port_,
           );
         },
@@ -2396,7 +3250,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 53,
+            funcId: 72,
             port: port_,
           );
         },
@@ -2428,7 +3282,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 54,
+            funcId: 73,
             port: port_,
           );
         },
@@ -2459,7 +3313,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 55,
+            funcId: 74,
             port: port_,
           );
         },
@@ -2489,7 +3343,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 56,
+            funcId: 75,
             port: port_,
           );
         },
@@ -2520,7 +3374,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 57,
+            funcId: 76,
             port: port_,
           );
         },
@@ -2550,7 +3404,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 58,
+            funcId: 77,
             port: port_,
           );
         },
@@ -2581,7 +3435,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 59,
+            funcId: 78,
             port: port_,
           );
         },
@@ -2612,7 +3466,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 60,
+            funcId: 79,
             port: port_,
           );
         },
@@ -2644,7 +3498,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 61,
+            funcId: 80,
             port: port_,
           );
         },
@@ -2676,7 +3530,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 62,
+            funcId: 81,
             port: port_,
           );
         },
@@ -2707,7 +3561,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 63,
+            funcId: 82,
             port: port_,
           );
         },
@@ -2738,7 +3592,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 64,
+            funcId: 83,
             port: port_,
           );
         },
@@ -2769,7 +3623,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 65,
+            funcId: 84,
             port: port_,
           );
         },
@@ -2802,7 +3656,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 66,
+            funcId: 85,
             port: port_,
           );
         },
@@ -2836,7 +3690,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 67,
+            funcId: 86,
             port: port_,
           );
         },
@@ -2870,7 +3724,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 68,
+            funcId: 87,
             port: port_,
           );
         },
@@ -2904,7 +3758,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 69,
+            funcId: 88,
             port: port_,
           );
         },
@@ -2938,7 +3792,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 70,
+            funcId: 89,
             port: port_,
           );
         },
@@ -2971,7 +3825,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 71,
+            funcId: 90,
             port: port_,
           );
         },
@@ -3005,7 +3859,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 72,
+            funcId: 91,
             port: port_,
           );
         },
@@ -3038,7 +3892,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 73,
+            funcId: 92,
             port: port_,
           );
         },
@@ -3071,7 +3925,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 74,
+            funcId: 93,
             port: port_,
           );
         },
@@ -3098,7 +3952,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 75,
+            funcId: 94,
             port: port_,
           );
         },
@@ -3128,7 +3982,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 76,
+            funcId: 95,
             port: port_,
           );
         },
@@ -3158,7 +4012,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 77,
+            funcId: 96,
             port: port_,
           );
         },
@@ -3188,7 +4042,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 78,
+            funcId: 97,
             port: port_,
           );
         },
@@ -3218,7 +4072,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 79,
+            funcId: 98,
             port: port_,
           );
         },
@@ -3249,7 +4103,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 80,
+            funcId: 99,
             port: port_,
           );
         },
@@ -3282,7 +4136,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 81,
+            funcId: 100,
             port: port_,
           );
         },
@@ -3315,7 +4169,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 82,
+            funcId: 101,
             port: port_,
           );
         },
@@ -3346,7 +4200,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 83,
+            funcId: 102,
             port: port_,
           );
         },
@@ -3376,7 +4230,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 84,
+            funcId: 103,
             port: port_,
           );
         },
@@ -3403,7 +4257,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 85,
+            funcId: 104,
             port: port_,
           );
         },
@@ -3433,7 +4287,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 86,
+            funcId: 105,
             port: port_,
           );
         },
@@ -3464,7 +4318,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 87,
+            funcId: 106,
             port: port_,
           );
         },
@@ -3494,7 +4348,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 88,
+            funcId: 107,
             port: port_,
           );
         },
@@ -3525,7 +4379,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 89,
+            funcId: 108,
             port: port_,
           );
         },
@@ -3555,7 +4409,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 90,
+            funcId: 109,
             port: port_,
           );
         },
@@ -3586,7 +4440,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 91,
+            funcId: 110,
             port: port_,
           );
         },
@@ -3608,6 +4462,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeDevelopmentSigner => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeDevelopmentSigner => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner;
+
+  RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeHeads => wire
       .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads;
 
@@ -3622,6 +4484,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   RustArcDecrementStrongCountFnType
   get rust_arc_decrement_strong_count_NativeHttpProvider => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeNonceCoordinator => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeNonceCoordinator => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_NativeNonceLane => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_NativeNonceLane => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane;
 
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_NativeSession => wire
@@ -3646,6 +4524,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeDevelopmentSigner
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeDevelopmentSignerImpl.frbInternalDcoDecode(
+      raw as List<dynamic>,
+    );
+  }
+
+  @protected
   NativeHeads
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     dynamic raw,
@@ -3661,6 +4550,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeHttpProviderImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NativeNonceCoordinator
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceCoordinatorImpl.frbInternalDcoDecode(
+      raw as List<dynamic>,
+    );
+  }
+
+  @protected
+  NativeNonceLane
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -3682,6 +4591,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeNonceLane
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NativeDevelopmentSigner
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeDevelopmentSignerImpl.frbInternalDcoDecode(
+      raw as List<dynamic>,
+    );
+  }
+
+  @protected
   NativeHeads
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     dynamic raw,
@@ -3697,6 +4626,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeHttpProviderImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NativeNonceCoordinator
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceCoordinatorImpl.frbInternalDcoDecode(
+      raw as List<dynamic>,
+    );
+  }
+
+  @protected
+  NativeNonceLane
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -3718,6 +4667,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeDevelopmentSigner
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeDevelopmentSignerImpl.frbInternalDcoDecode(
+      raw as List<dynamic>,
+    );
+  }
+
+  @protected
   NativeHeads
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     dynamic raw,
@@ -3733,6 +4693,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeHttpProviderImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NativeNonceCoordinator
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceCoordinatorImpl.frbInternalDcoDecode(
+      raw as List<dynamic>,
+    );
+  }
+
+  @protected
+  NativeNonceLane
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -4018,6 +4998,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireEstimationInput dco_decode_box_autoadd_wire_estimation_input(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_estimation_input(raw);
+  }
+
+  @protected
   WireEventQuery dco_decode_box_autoadd_wire_event_query(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_wire_event_query(raw);
@@ -4077,6 +5065,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   WireHttpOptions dco_decode_box_autoadd_wire_http_options(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_wire_http_options(raw);
+  }
+
+  @protected
+  WireInitialReads dco_decode_box_autoadd_wire_initial_reads(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_wire_initial_reads(raw);
   }
 
   @protected
@@ -4410,9 +5404,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<WireEstimationInput> dco_decode_list_wire_estimation_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_wire_estimation_input)
+        .toList();
+  }
+
+  @protected
   List<WireEvent> dco_decode_list_wire_event(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_wire_event).toList();
+  }
+
+  @protected
+  List<WireFee> dco_decode_list_wire_fee(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_fee).toList();
   }
 
   @protected
@@ -4591,6 +5599,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<WireSimulationItem> dco_decode_list_wire_simulation_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_wire_simulation_item).toList();
+  }
+
+  @protected
   List<WireStorageEntry> dco_decode_list_wire_storage_entry(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_wire_storage_entry).toList();
@@ -4624,8 +5638,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NativeError dco_decode_native_error(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
     return NativeError(
       kind: dco_decode_fault_kind(arr[0]),
       operation: dco_decode_String(arr[1]),
@@ -4635,7 +5649,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       traceStatus: dco_decode_opt_box_autoadd_wire_trace_unavailable_status(
         arr[5],
       ),
-      submission: dco_decode_opt_box_wire_submission_failure(arr[6]),
+      transactionIndex: dco_decode_opt_box_autoadd_u_64(arr[6]),
+      submission: dco_decode_opt_box_wire_submission_failure(arr[7]),
     );
   }
 
@@ -4818,6 +5833,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireDeclareV3? dco_decode_opt_box_autoadd_wire_declare_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_declare_v_3(raw);
+  }
+
+  @protected
   WireDeployAccountTransaction?
   dco_decode_opt_box_autoadd_wire_deploy_account_transaction(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -4901,6 +5922,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         : dco_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
             raw,
           );
+  }
+
+  @protected
+  WireDeployAccountV3? dco_decode_opt_box_autoadd_wire_deploy_account_v_3(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_wire_deploy_account_v_3(raw);
   }
 
   @protected
@@ -4988,6 +6019,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   WireHeader? dco_decode_opt_box_autoadd_wire_header(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_wire_header(raw);
+  }
+
+  @protected
+  WireInitialReads? dco_decode_opt_box_autoadd_wire_initial_reads(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_initial_reads(raw);
   }
 
   @protected
@@ -5079,6 +6116,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return raw == null
         ? null
         : dco_decode_box_autoadd_wire_invoke_transaction_v_3_content(raw);
+  }
+
+  @protected
+  WireInvokeV3? dco_decode_opt_box_autoadd_wire_invoke_v_3(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_wire_invoke_v_3(raw);
   }
 
   @protected
@@ -6172,6 +7215,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireDigest dco_decode_wire_digest(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return WireDigest.values[raw as int];
+  }
+
+  @protected
   WireEdgeNode dco_decode_wire_edge_node(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -6218,6 +7267,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       constructor: dco_decode_list_wire_sierra_entry_point(arr[0]),
       external_: dco_decode_list_wire_sierra_entry_point(arr[1]),
       l1Handler: dco_decode_list_wire_sierra_entry_point(arr[2]),
+    );
+  }
+
+  @protected
+  WireEstimationInput dco_decode_wire_estimation_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return WireEstimationInput(
+      invoke: dco_decode_opt_box_autoadd_wire_invoke_v_3(arr[0]),
+      declare: dco_decode_opt_box_autoadd_wire_declare_v_3(arr[1]),
+      deploy: dco_decode_opt_box_autoadd_wire_deploy_account_v_3(arr[2]),
+      query: dco_decode_bool(arr[3]),
     );
   }
 
@@ -6325,6 +7388,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 1)
       throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
     return WireExecutionResultReverted(reason: dco_decode_String(arr[0]));
+  }
+
+  @protected
+  WireFee dco_decode_wire_fee(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return WireFee(
+      l1Gas: dco_decode_u_64(arr[0]),
+      l2Gas: dco_decode_u_64(arr[1]),
+      l1DataGas: dco_decode_u_64(arr[2]),
+      l1Price: dco_decode_list_prim_u_8_strict(arr[3]),
+      l2Price: dco_decode_list_prim_u_8_strict(arr[4]),
+      l1DataPrice: dco_decode_list_prim_u_8_strict(arr[5]),
+      overall: dco_decode_list_prim_u_8_strict(arr[6]),
+    );
   }
 
   @protected
@@ -7485,6 +8565,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireSimulation dco_decode_wire_simulation(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireSimulation(
+      transactions: dco_decode_list_wire_simulation_item(arr[0]),
+      initialReads: dco_decode_opt_box_autoadd_wire_initial_reads(arr[1]),
+    );
+  }
+
+  @protected
+  WireSimulationItem dco_decode_wire_simulation_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return WireSimulationItem(
+      trace: dco_decode_wire_transaction_trace(arr[0]),
+      fee: dco_decode_wire_fee(arr[1]),
+    );
+  }
+
+  @protected
   WireStateDiff dco_decode_wire_state_diff(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -7891,6 +8995,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeDevelopmentSigner
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeDevelopmentSignerImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
   NativeHeads
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     SseDeserializer deserializer,
@@ -7909,6 +9025,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeHttpProviderImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeNonceCoordinator
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceCoordinatorImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeNonceLane
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalSseDecode(
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
@@ -7939,6 +9079,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeNonceLane
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeDevelopmentSigner
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeDevelopmentSignerImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
   NativeHeads
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     SseDeserializer deserializer,
@@ -7957,6 +9121,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeHttpProviderImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeNonceCoordinator
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceCoordinatorImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeNonceLane
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalSseDecode(
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
@@ -7987,6 +9175,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  NativeDevelopmentSigner
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeDevelopmentSignerImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
   NativeHeads
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     SseDeserializer deserializer,
@@ -8005,6 +9205,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeHttpProviderImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeNonceCoordinator
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceCoordinatorImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  NativeNonceLane
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NativeNonceLaneImpl.frbInternalSseDecode(
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
@@ -8346,6 +9570,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireEstimationInput sse_decode_box_autoadd_wire_estimation_input(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_estimation_input(deserializer));
+  }
+
+  @protected
   WireEventQuery sse_decode_box_autoadd_wire_event_query(
     SseDeserializer deserializer,
   ) {
@@ -8415,6 +9647,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_wire_http_options(deserializer));
+  }
+
+  @protected
+  WireInitialReads sse_decode_box_autoadd_wire_initial_reads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_wire_initial_reads(deserializer));
   }
 
   @protected
@@ -8841,6 +10081,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<WireEstimationInput> sse_decode_list_wire_estimation_input(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireEstimationInput>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_estimation_input(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<WireEvent> sse_decode_list_wire_event(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -8848,6 +10102,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <WireEvent>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_wire_event(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WireFee> sse_decode_list_wire_fee(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireFee>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_fee(deserializer));
     }
     return ans_;
   }
@@ -9152,6 +10418,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<WireSimulationItem> sse_decode_list_wire_simulation_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WireSimulationItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_wire_simulation_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<WireStorageEntry> sse_decode_list_wire_storage_entry(
     SseDeserializer deserializer,
   ) {
@@ -9217,6 +10497,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_rpcMessage = sse_decode_opt_String(deserializer);
     var var_traceStatus =
         sse_decode_opt_box_autoadd_wire_trace_unavailable_status(deserializer);
+    var var_transactionIndex = sse_decode_opt_box_autoadd_u_64(deserializer);
     var var_submission = sse_decode_opt_box_wire_submission_failure(
       deserializer,
     );
@@ -9227,6 +10508,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       httpStatus: var_httpStatus,
       rpcMessage: var_rpcMessage,
       traceStatus: var_traceStatus,
+      transactionIndex: var_transactionIndex,
       submission: var_submission,
     );
   }
@@ -9535,6 +10817,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireDeclareV3? sse_decode_opt_box_autoadd_wire_declare_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_declare_v_3(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   WireDeployAccountTransaction?
   sse_decode_opt_box_autoadd_wire_deploy_account_transaction(
     SseDeserializer deserializer,
@@ -9657,6 +10952,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       return (sse_decode_box_autoadd_wire_deploy_account_transaction_v_3_content(
         deserializer,
       ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireDeployAccountV3? sse_decode_opt_box_autoadd_wire_deploy_account_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_deploy_account_v_3(deserializer));
     } else {
       return null;
     }
@@ -9800,6 +11108,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_wire_header(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInitialReads? sse_decode_opt_box_autoadd_wire_initial_reads(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_initial_reads(deserializer));
     } else {
       return null;
     }
@@ -9951,6 +11272,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       return (sse_decode_box_autoadd_wire_invoke_transaction_v_3_content(
         deserializer,
       ));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  WireInvokeV3? sse_decode_opt_box_autoadd_wire_invoke_v_3(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_wire_invoke_v_3(deserializer));
     } else {
       return null;
     }
@@ -11521,6 +12855,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireDigest sse_decode_wire_digest(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return WireDigest.values[inner];
+  }
+
+  @protected
   WireEdgeNode sse_decode_wire_edge_node(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_path = sse_decode_list_prim_u_8_strict(deserializer);
@@ -11573,6 +12914,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       constructor: var_constructor,
       external_: var_external_,
       l1Handler: var_l1Handler,
+    );
+  }
+
+  @protected
+  WireEstimationInput sse_decode_wire_estimation_input(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_invoke = sse_decode_opt_box_autoadd_wire_invoke_v_3(deserializer);
+    var var_declare = sse_decode_opt_box_autoadd_wire_declare_v_3(deserializer);
+    var var_deploy = sse_decode_opt_box_autoadd_wire_deploy_account_v_3(
+      deserializer,
+    );
+    var var_query = sse_decode_bool(deserializer);
+    return WireEstimationInput(
+      invoke: var_invoke,
+      declare: var_declare,
+      deploy: var_deploy,
+      query: var_query,
     );
   }
 
@@ -11689,6 +13049,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_reason = sse_decode_String(deserializer);
     return WireExecutionResultReverted(reason: var_reason);
+  }
+
+  @protected
+  WireFee sse_decode_wire_fee(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_l1Gas = sse_decode_u_64(deserializer);
+    var var_l2Gas = sse_decode_u_64(deserializer);
+    var var_l1DataGas = sse_decode_u_64(deserializer);
+    var var_l1Price = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l2Price = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_l1DataPrice = sse_decode_list_prim_u_8_strict(deserializer);
+    var var_overall = sse_decode_list_prim_u_8_strict(deserializer);
+    return WireFee(
+      l1Gas: var_l1Gas,
+      l2Gas: var_l2Gas,
+      l1DataGas: var_l1DataGas,
+      l1Price: var_l1Price,
+      l2Price: var_l2Price,
+      l1DataPrice: var_l1DataPrice,
+      overall: var_overall,
+    );
   }
 
   @protected
@@ -13071,6 +14452,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  WireSimulation sse_decode_wire_simulation(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_transactions = sse_decode_list_wire_simulation_item(deserializer);
+    var var_initialReads = sse_decode_opt_box_autoadd_wire_initial_reads(
+      deserializer,
+    );
+    return WireSimulation(
+      transactions: var_transactions,
+      initialReads: var_initialReads,
+    );
+  }
+
+  @protected
+  WireSimulationItem sse_decode_wire_simulation_item(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_trace = sse_decode_wire_transaction_trace(deserializer);
+    var var_fee = sse_decode_wire_fee(deserializer);
+    return WireSimulationItem(trace: var_trace, fee: var_fee);
+  }
+
+  @protected
   WireStateDiff sse_decode_wire_state_diff(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_storageDiffs = sse_decode_list_wire_contract_storage_diff_item(
@@ -13566,6 +14970,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    NativeDevelopmentSigner self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeDevelopmentSignerImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
     SseSerializer serializer,
@@ -13586,6 +15003,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as NativeHttpProviderImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    NativeNonceCoordinator self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceCoordinatorImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceLaneImpl).frbInternalSseEncode(move: true),
       serializer,
     );
   }
@@ -13618,6 +15061,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceLaneImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    NativeDevelopmentSigner self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeDevelopmentSignerImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
     SseSerializer serializer,
@@ -13638,6 +15107,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as NativeHttpProviderImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    NativeNonceCoordinator self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceCoordinatorImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceLaneImpl).frbInternalSseEncode(move: false),
       serializer,
     );
   }
@@ -13670,6 +15165,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    NativeDevelopmentSigner self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeDevelopmentSignerImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
     SseSerializer serializer,
@@ -13690,6 +15198,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as NativeHttpProviderImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    NativeNonceCoordinator self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceCoordinatorImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as NativeNonceLaneImpl).frbInternalSseEncode(move: null),
       serializer,
     );
   }
@@ -14050,6 +15584,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_wire_estimation_input(
+    WireEstimationInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_estimation_input(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_wire_event_query(
     WireEventQuery self,
     SseSerializer serializer,
@@ -14128,6 +15671,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_wire_http_options(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_wire_initial_reads(
+    WireInitialReads self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_initial_reads(self, serializer);
   }
 
   @protected
@@ -14562,6 +16114,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_wire_estimation_input(
+    List<WireEstimationInput> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_estimation_input(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_wire_event(
     List<WireEvent> self,
     SseSerializer serializer,
@@ -14570,6 +16134,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_wire_event(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_wire_fee(List<WireFee> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_fee(item, serializer);
     }
   }
 
@@ -14826,6 +16399,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_wire_simulation_item(
+    List<WireSimulationItem> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_wire_simulation_item(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_wire_storage_entry(
     List<WireStorageEntry> self,
     SseSerializer serializer,
@@ -14885,6 +16470,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       self.traceStatus,
       serializer,
     );
+    sse_encode_opt_box_autoadd_u_64(self.transactionIndex, serializer);
     sse_encode_opt_box_wire_submission_failure(self.submission, serializer);
   }
 
@@ -15168,6 +16754,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_wire_declare_v_3(
+    WireDeclareV3? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_declare_v_3(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_wire_deploy_account_transaction(
     WireDeployAccountTransaction? self,
     SseSerializer serializer,
@@ -15289,6 +16888,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         self,
         serializer,
       );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_v_3(
+    WireDeployAccountV3? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_deploy_account_v_3(self, serializer);
     }
   }
 
@@ -15419,6 +17031,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_wire_header(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_initial_reads(
+    WireInitialReads? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_initial_reads(self, serializer);
     }
   }
 
@@ -15558,6 +17183,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         self,
         serializer,
       );
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_v_3(
+    WireInvokeV3? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_wire_invoke_v_3(self, serializer);
     }
   }
 
@@ -16801,6 +18439,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_wire_digest(WireDigest self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_wire_edge_node(WireEdgeNode self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.path, serializer);
@@ -16842,6 +18486,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_wire_sierra_entry_point(self.constructor, serializer);
     sse_encode_list_wire_sierra_entry_point(self.external_, serializer);
     sse_encode_list_wire_sierra_entry_point(self.l1Handler, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_estimation_input(
+    WireEstimationInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_wire_invoke_v_3(self.invoke, serializer);
+    sse_encode_opt_box_autoadd_wire_declare_v_3(self.declare, serializer);
+    sse_encode_opt_box_autoadd_wire_deploy_account_v_3(self.deploy, serializer);
+    sse_encode_bool(self.query, serializer);
   }
 
   @protected
@@ -16942,6 +18598,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.reason, serializer);
+  }
+
+  @protected
+  void sse_encode_wire_fee(WireFee self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_64(self.l1Gas, serializer);
+    sse_encode_u_64(self.l2Gas, serializer);
+    sse_encode_u_64(self.l1DataGas, serializer);
+    sse_encode_list_prim_u_8_strict(self.l1Price, serializer);
+    sse_encode_list_prim_u_8_strict(self.l2Price, serializer);
+    sse_encode_list_prim_u_8_strict(self.l1DataPrice, serializer);
+    sse_encode_list_prim_u_8_strict(self.overall, serializer);
   }
 
   @protected
@@ -18017,6 +19685,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_wire_simulation(
+    WireSimulation self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_wire_simulation_item(self.transactions, serializer);
+    sse_encode_opt_box_autoadd_wire_initial_reads(
+      self.initialReads,
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_wire_simulation_item(
+    WireSimulationItem self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_wire_transaction_trace(self.trace, serializer);
+    sse_encode_wire_fee(self.fee, serializer);
+  }
+
+  @protected
   void sse_encode_wire_state_diff(
     WireStateDiff self,
     SseSerializer serializer,
@@ -18428,6 +20119,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 }
 
 @sealed
+class NativeDevelopmentSignerImpl extends RustOpaque
+    implements NativeDevelopmentSigner {
+  // Not to be used by end users
+  NativeDevelopmentSignerImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  NativeDevelopmentSignerImpl.frbInternalSseDecode(
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount: RustLib
+        .instance
+        .api
+        .rust_arc_increment_strong_count_NativeDevelopmentSigner,
+    rustArcDecrementStrongCount: RustLib
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeDevelopmentSigner,
+    rustArcDecrementStrongCountPtr: RustLib
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeDevelopmentSignerPtr,
+  );
+
+  Future<void> close() =>
+      RustLib.instance.api.crateHttpApiNativeDevelopmentSignerClose(that: this);
+
+  Future<Uint8List> publicKey() => RustLib.instance.api
+      .crateHttpApiNativeDevelopmentSignerPublicKey(that: this);
+
+  Future<Uint8List> sign({required List<int> hash}) => RustLib.instance.api
+      .crateHttpApiNativeDevelopmentSignerSign(that: this, hash: hash);
+}
+
+@sealed
 class NativeHeadsImpl extends RustOpaque implements NativeHeads {
   // Not to be used by end users
   NativeHeadsImpl.frbInternalDcoDecode(List<dynamic> wire)
@@ -18515,6 +20244,28 @@ class NativeHttpProviderImpl extends RustOpaque implements NativeHttpProvider {
 
   Future<void> close() =>
       RustLib.instance.api.crateHttpApiNativeHttpProviderClose(that: this);
+
+  Future<List<WireFee>> estimateFee({
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderEstimateFee(
+    that: this,
+    transactions: transactions,
+    blockId: blockId,
+    skipValidate: skipValidate,
+  );
+
+  Future<WireFee> estimateMessageFee({
+    required List<int> from,
+    required WireFunctionCall message,
+    required WireBlockId blockId,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderEstimateMessageFee(
+    that: this,
+    from: from,
+    message: message,
+    blockId: blockId,
+  );
 
   Future<BigInt> getBlockTransactionCount({required WireBlockId id}) => RustLib
       .instance
@@ -18668,6 +20419,21 @@ class NativeHttpProviderImpl extends RustOpaque implements NativeHttpProvider {
     hash: hash,
   );
 
+  Future<WireSimulation> simulateTransactions({
+    required List<WireEstimationInput> transactions,
+    required WireBlockId blockId,
+    required bool skipValidate,
+    required bool skipFeeCharge,
+    required bool returnInitialReads,
+  }) => RustLib.instance.api.crateHttpApiNativeHttpProviderSimulateTransactions(
+    that: this,
+    transactions: transactions,
+    blockId: blockId,
+    skipValidate: skipValidate,
+    skipFeeCharge: skipFeeCharge,
+    returnInitialReads: returnInitialReads,
+  );
+
   Future<WireVersion> specVersion() => RustLib.instance.api
       .crateHttpApiNativeHttpProviderSpecVersion(that: this);
 
@@ -18689,6 +20455,93 @@ class NativeHttpProviderImpl extends RustOpaque implements NativeHttpProvider {
         that: this,
         hash: hash,
       );
+}
+
+@sealed
+class NativeNonceCoordinatorImpl extends RustOpaque
+    implements NativeNonceCoordinator {
+  // Not to be used by end users
+  NativeNonceCoordinatorImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  NativeNonceCoordinatorImpl.frbInternalSseDecode(
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount: RustLib
+        .instance
+        .api
+        .rust_arc_increment_strong_count_NativeNonceCoordinator,
+    rustArcDecrementStrongCount: RustLib
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeNonceCoordinator,
+    rustArcDecrementStrongCountPtr: RustLib
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeNonceCoordinatorPtr,
+  );
+
+  Future<NativeNonceLane> acquire({
+    required List<int> chain,
+    required List<int> address,
+  }) => RustLib.instance.api.crateHttpApiNativeNonceCoordinatorAcquire(
+    that: this,
+    chain: chain,
+    address: address,
+  );
+}
+
+@sealed
+class NativeNonceLaneImpl extends RustOpaque implements NativeNonceLane {
+  // Not to be used by end users
+  NativeNonceLaneImpl.frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  NativeNonceLaneImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_NativeNonceLane,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_NativeNonceLane,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_NativeNonceLanePtr,
+  );
+
+  Future<void> dispatch({required List<int> nonce, required List<int> hash}) =>
+      RustLib.instance.api.crateHttpApiNativeNonceLaneDispatch(
+        that: this,
+        nonce: nonce,
+        hash: hash,
+      );
+
+  Future<void> finish({
+    required List<int> hash,
+    required bool accepted,
+    required bool reset,
+  }) => RustLib.instance.api.crateHttpApiNativeNonceLaneFinish(
+    that: this,
+    hash: hash,
+    accepted: accepted,
+    reset: reset,
+  );
+
+  Future<Uint8List?> pending() =>
+      RustLib.instance.api.crateHttpApiNativeNonceLanePending(that: this);
+
+  Future<void> release() =>
+      RustLib.instance.api.crateHttpApiNativeNonceLaneRelease(that: this);
+
+  Future<Uint8List> resolve({required List<int> observed}) => RustLib
+      .instance
+      .api
+      .crateHttpApiNativeNonceLaneResolve(that: this, observed: observed);
 }
 
 @sealed

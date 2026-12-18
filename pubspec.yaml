@@ -41,12 +41,87 @@ melos:
       steps:
         - format:check
         - analyze
+    test:types:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/crypto_test.dart -t types
+    test:crypto:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/crypto_test.dart
+    test:crypto-vectors:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/crypto_test.dart -t vectors
+    test:signer:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/crypto_test.dart -t signer
+    test:signer-lifecycle:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/crypto_test.dart -t signer
+    test:fees:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name estimate
+    test:simulation:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name "simulateTransactions"
+    test:class-hash:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name "Sierra"
+    test:transaction-hash:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name broadcast
+    test:transaction-serialization:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name broadcast
+    test:interop:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name independent
+    test:nonce:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name automatic
+    test:transaction-lifecycle:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart --name lifecycle
+    test:transaction-tracking:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/lifecycle_test.dart --name tracking
+    test:transaction-reconciliation:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/lifecycle_test.dart --name reconcile
+    test:fee-policy:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/lifecycle_test.dart --name policy
+    test:engine:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/engine_test.dart
+    test:lifecycle:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/lifecycle_test.dart
+    test:sdk:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded
+    test:rust:
+      run: cargo +1.100.1 test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
+    test:prebuilt:
+      run: bash validation/write_devnet.sh prebuilt
+    test:sepolia:
+      run: dart run examples/dart_cli/tool/sepolia.dart
+    test:transactions:
+      steps:
+        - test:lifecycle
+        - test:engine
+    test:all:
+      description: Run each SDK, engine and integration suite once.
+      steps:
+        - lint
+        - test:rust
+        - test:sdk
+        - test:read
+        - test:write
+        - test:engine
+        - test:infrastructure
+        - devnet:test-contracts
+    benchmark:crypto:
+      run: dart run benchmarks/crypto.dart
+    benchmark:transactions:
+      run: dart run benchmarks/crypto.dart transactions
+    benchmark:signer:
+      run: dart run benchmarks/crypto.dart signer
+    benchmark:rust:
+      run: cargo +1.100.1 run --release --locked --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml --example crypto_bench
+    benchmark:reference:
+      run: dart run examples/dart_cli/tool/reference_benchmark.dart
+    benchmark:all:
+      steps:
+        - benchmark:rust
+        - benchmark:crypto
+        - benchmark:reference
     test:
-      description: Run the HTTP RPC mock, live read, and live write suites.
+      description: Run the HTTP mocks, reads, writes, fee estimates and simulation.
       steps:
         - test:unit
         - test:read
         - test:write
+        - test:fees
     test:unit:
       description: Run the Dart HTTP RPC tests with mock peers.
       run: dart run melos exec --scope=starknet -- dart test test/read_provider_test.dart test/write_provider_test.dart

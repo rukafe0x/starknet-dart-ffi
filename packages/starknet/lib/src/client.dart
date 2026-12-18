@@ -34,6 +34,7 @@ Future<T> _call<T>(
           TraceUnavailableStatus.rejected,
         null => null,
       },
+      e.transactionIndex,
     );
   } on StarknetException {
     rethrow;

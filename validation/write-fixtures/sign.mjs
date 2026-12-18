@@ -11,21 +11,27 @@ function sign({ chainId, sender, counter, nonce, artifact, declarer, declareNonc
   const [invokeHash, invoke] = signer.invoke([
     { contractAddress: counter, entrypoint: 'increment', calldata: [] },
   ], nonce);
+  const query = fixtureSigner(chainId, sender, true);
+  const [queryInvoke] = query.invoke([
+    { contractAddress: counter, entrypoint: 'increment', calldata: [] },
+  ], nonce);
   const result = {
     storageKey: hash.getSelectorFromName('_count'),
-    invoke: { hash: hex(invokeHash), valid: invoke, invalid: { ...invoke, signature: ['0x0', '0x0'] } },
+    invoke: { queryHash: hex(queryInvoke), hash: hex(invokeHash), valid: invoke, invalid: { ...invoke, signature: ['0x0', '0x0'] } },
   };
   if (!artifact) return result;
   const other = fixtureSigner(chainId, declarer);
   const [declareHash, declare] = other.declare(artifact, declareNonce);
   const [, invalidDeclare] = other.declare(artifact, declareNonce, '0x1');
   const classHash = hex(hash.computeSierraContractClassHash(artifact));
+  const [queryDeclare] = fixtureSigner(chainId, declarer, true).declare(artifact, declareNonce);
+  const [queryDeploy] = query.deploy(accountClass, '0x123');
   const [deployHash, deploy, address] = signer.deploy(accountClass, '0x123');
   const [, invalidDeploy] = signer.deploy(accountClass, '0x124');
   return {
     ...result,
-    declare: { hash: hex(declareHash), valid: declare, invalid: invalidDeclare, classHash },
-    deploy: { hash: hex(deployHash), valid: deploy, invalid: invalidDeploy, address: hex(address), accountClass },
+    declare: { queryHash: hex(queryDeclare), hash: hex(declareHash), valid: declare, invalid: invalidDeclare, classHash },
+    deploy: { queryHash: hex(queryDeploy), hash: hex(deployHash), valid: deploy, invalid: invalidDeploy, address: hex(address), accountClass },
   };
 }
 

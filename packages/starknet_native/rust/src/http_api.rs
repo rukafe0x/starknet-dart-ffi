@@ -137,6 +137,9 @@ impl WireV3Fields {
         })
     }
 }
+pub async fn flatten_sierra(input: Vec<u8>) -> Result<WireFlattenedSierraClass, NativeError> {
+    cpu(move || Ok(engine::crypto::flatten_sierra(&input)?.into())).await
+}
 
 fn invalid(operation: &'static str) -> NativeError {
     engine::Error::new(engine::Kind::InvalidParameters, operation).into()
@@ -229,17 +232,7 @@ impl NativeHttpProvider {
         &self,
         tx: WireInvokeV3,
     ) -> Result<WireInvokeResult, NativeError> {
-        let result = self
-            .inner
-            .add_invoke_transaction(engine::InvokeV3 {
-                common: tx.common.into_engine("addInvokeTransaction")?,
-                sender_address: tx.sender_address,
-                calldata: tx.calldata,
-                account_deployment_data: tx.account_deployment_data,
-                proof_facts: tx.proof_facts,
-                proof: tx.proof,
-            })
-            .await?;
+        let result = self.inner.add_invoke_transaction(tx.into_engine()?).await?;
         Ok(WireInvokeResult {
             transaction_hash: result.transaction_hash.to_bytes_be().to_vec(),
         })
@@ -257,29 +250,9 @@ impl NativeHttpProvider {
         &self,
         tx: WireDeclareV3,
     ) -> Result<WireDeclareResult, NativeError> {
-        let class = tx.contract_class;
-        let entries = |items: Vec<WireSierraEntryPoint>| {
-            items
-                .into_iter()
-                .map(|item| (item.selector, item.function_idx))
-                .collect()
-        };
         let result = self
             .inner
-            .add_declare_transaction(engine::DeclareV3 {
-                common: tx.common.into_engine("addDeclareTransaction")?,
-                sender_address: tx.sender_address,
-                compiled_class_hash: tx.compiled_class_hash,
-                account_deployment_data: tx.account_deployment_data,
-                contract_class: engine::SierraClass {
-                    sierra_program: class.sierra_program,
-                    contract_class_version: class.contract_class_version,
-                    constructor: entries(class.entry_points_by_type.constructor),
-                    external: entries(class.entry_points_by_type.external),
-                    l1_handler: entries(class.entry_points_by_type.l1_handler),
-                    abi: class.abi,
-                },
-            })
+            .add_declare_transaction(tx.into_engine()?)
             .await?;
         Ok(WireDeclareResult {
             transaction_hash: result.transaction_hash.to_bytes_be().to_vec(),
@@ -292,12 +265,7 @@ impl NativeHttpProvider {
     ) -> Result<WireDeployAccountResult, NativeError> {
         let result = self
             .inner
-            .add_deploy_account_transaction(engine::DeployAccountV3 {
-                common: tx.common.into_engine("addDeployAccountTransaction")?,
-                class_hash: tx.class_hash,
-                contract_address_salt: tx.contract_address_salt,
-                constructor_calldata: tx.constructor_calldata,
-            })
+            .add_deploy_account_transaction(tx.into_engine()?)
             .await?;
         Ok(WireDeployAccountResult {
             transaction_hash: result.transaction_hash.to_bytes_be().to_vec(),
@@ -611,5 +579,399 @@ impl NativeHttpProvider {
             .trace_block_transactions(confirmed(id, OP)?, initial_reads.then_some(FLAGS))
             .await?
             .into())
+    }
+}
+impl WireInvokeV3 {
+    fn into_engine(self) -> Result<engine::InvokeV3, NativeError> {
+        let tx = self;
+        Ok(engine::InvokeV3 {
+            common: tx.common.into_engine("addInvokeTransaction")?,
+            sender_address: tx.sender_address,
+            calldata: tx.calldata,
+            account_deployment_data: tx.account_deployment_data,
+            proof_facts: tx.proof_facts,
+            proof: tx.proof,
+        })
+    }
+}
+#[frb(opaque)]
+pub struct NativeNonceCoordinator {
+    inner: engine::nonce::Coordinator,
+}
+#[frb(opaque)]
+pub struct NativeNonceLane {
+    guard: Option<tokio::sync::OwnedMutexGuard<engine::nonce::Lane>>,
+}
+impl NativeNonceCoordinator {
+    pub async fn create() -> NativeNonceCoordinator {
+        Self {
+            inner: Default::default(),
+        }
+    }
+    pub async fn acquire(
+        &self,
+        chain: Vec<u8>,
+        address: Vec<u8>,
+    ) -> Result<NativeNonceLane, NativeError> {
+        Ok(NativeNonceLane {
+            guard: Some(
+                self.inner
+                    .acquire(felt(chain, "chainId")?, felt(address, "address")?)
+                    .await?,
+            ),
+        })
+    }
+}
+impl NativeNonceLane {
+    pub async fn resolve(&self, observed: Vec<u8>) -> Result<Vec<u8>, NativeError> {
+        Ok(self
+            .guard
+            .as_ref()
+            .ok_or_else(|| invalid("nonce"))?
+            .resolve(felt(observed, "nonce")?)
+            .to_bytes_be()
+            .to_vec())
+    }
+    pub async fn pending(&self) -> Option<Vec<u8>> {
+        self.guard
+            .as_ref()?
+            .pending()
+            .map(|f| f.to_bytes_be().to_vec())
+    }
+    pub async fn dispatch(&mut self, nonce: Vec<u8>, hash: Vec<u8>) -> Result<(), NativeError> {
+        Ok(self
+            .guard
+            .as_mut()
+            .ok_or_else(|| invalid("nonce"))?
+            .dispatch(felt(nonce, "nonce")?, felt(hash, "hash")?)?)
+    }
+    pub async fn finish(
+        &mut self,
+        hash: Vec<u8>,
+        accepted: bool,
+        reset: bool,
+    ) -> Result<(), NativeError> {
+        Ok(self
+            .guard
+            .as_mut()
+            .ok_or_else(|| invalid("nonce"))?
+            .finish(felt(hash, "hash")?, accepted, reset)?)
+    }
+    pub async fn release(&mut self) {
+        self.guard.take();
+    }
+}
+pub struct WireEstimationInput {
+    pub invoke: Option<WireInvokeV3>,
+    pub declare: Option<WireDeclareV3>,
+    pub deploy: Option<WireDeployAccountV3>,
+    pub query: bool,
+}
+impl WireEstimationInput {
+    fn prepare(self) -> Result<engine::preparation::Prepared, NativeError> {
+        use engine::preparation::Input;
+        Ok(match (self.invoke, self.declare, self.deploy) {
+            (Some(tx), None, None) => Input::Invoke(tx.into_engine()?),
+            (None, Some(tx), None) => Input::Declare(tx.into_engine()?),
+            (None, None, Some(tx)) => Input::Deploy(tx.into_engine()?),
+            _ => return Err(invalid("transaction")),
+        }
+        .prepare(self.query)?)
+    }
+}
+
+pub struct WireFee {
+    pub l1_gas: u64,
+    pub l2_gas: u64,
+    pub l1_data_gas: u64,
+    pub l1_price: Vec<u8>,
+    pub l2_price: Vec<u8>,
+    pub l1_data_price: Vec<u8>,
+    pub overall: Vec<u8>,
+}
+impl From<rpc::FeeEstimate> for WireFee {
+    fn from(v: rpc::FeeEstimate) -> Self {
+        Self {
+            l1_gas: v.l1_gas_consumed,
+            l2_gas: v.l2_gas_consumed,
+            l1_data_gas: v.l1_data_gas_consumed,
+            l1_price: v.l1_gas_price.to_be_bytes().to_vec(),
+            l2_price: v.l2_gas_price.to_be_bytes().to_vec(),
+            l1_data_price: v.l1_data_gas_price.to_be_bytes().to_vec(),
+            overall: v.overall_fee.to_be_bytes().to_vec(),
+        }
+    }
+}
+impl From<rpc::MessageFeeEstimate> for WireFee {
+    fn from(v: rpc::MessageFeeEstimate) -> Self {
+        Self {
+            l1_gas: v.l1_gas_consumed,
+            l2_gas: v.l2_gas_consumed,
+            l1_data_gas: v.l1_data_gas_consumed,
+            l1_price: v.l1_gas_price.to_be_bytes().to_vec(),
+            l2_price: v.l2_gas_price.to_be_bytes().to_vec(),
+            l1_data_price: v.l1_data_gas_price.to_be_bytes().to_vec(),
+            overall: v.overall_fee.to_be_bytes().to_vec(),
+        }
+    }
+}
+pub struct WireSimulationItem {
+    pub trace: WireTransactionTrace,
+    pub fee: WireFee,
+}
+pub struct WireSimulation {
+    pub transactions: Vec<WireSimulationItem>,
+    pub initial_reads: Option<WireInitialReads>,
+}
+
+impl NativeHttpProvider {
+    pub async fn estimate_fee(
+        &self,
+        transactions: Vec<WireEstimationInput>,
+        block_id: WireBlockId,
+        skip_validate: bool,
+    ) -> Result<Vec<WireFee>, NativeError> {
+        let flags = if skip_validate {
+            vec![rpc::SimulationFlagForEstimateFee::SkipValidate]
+        } else {
+            vec![]
+        };
+        let request = transactions
+            .into_iter()
+            .map(WireEstimationInput::prepare)
+            .collect::<Result<_, _>>()?;
+        Ok(self
+            .inner
+            .estimate_fee(request, block(block_id, "estimateFee")?, flags)
+            .await?
+            .into_iter()
+            .map(Into::into)
+            .collect())
+    }
+    pub async fn estimate_message_fee(
+        &self,
+        from: Vec<u8>,
+        message: WireFunctionCall,
+        block_id: WireBlockId,
+    ) -> Result<WireFee, NativeError> {
+        let op = "estimateMessageFee";
+        let message = rpc::MsgFromL1 {
+            from_address: rpc::EthAddress::try_from(from.as_slice()).map_err(|_| invalid(op))?,
+            to_address: felt(message.address, op)?,
+            entry_point_selector: felt(message.selector, op)?,
+            payload: felts(message.calldata, op)?,
+        };
+        Ok(self
+            .inner
+            .estimate_message_fee(message, block(block_id, op)?)
+            .await?
+            .into())
+    }
+    pub async fn simulate_transactions(
+        &self,
+        transactions: Vec<WireEstimationInput>,
+        block_id: WireBlockId,
+        skip_validate: bool,
+        skip_fee_charge: bool,
+        return_initial_reads: bool,
+    ) -> Result<WireSimulation, NativeError> {
+        use rpc::{SimulateTransactionsResult as Response, SimulationFlag as Flag};
+        let mut flags = vec![];
+        if skip_validate {
+            flags.push(Flag::SkipValidate)
+        }
+        if skip_fee_charge {
+            flags.push(Flag::SkipFeeCharge)
+        }
+        if return_initial_reads {
+            flags.push(Flag::ReturnInitialReads)
+        }
+        let request = transactions
+            .into_iter()
+            .map(WireEstimationInput::prepare)
+            .collect::<Result<_, _>>()?;
+        let (items, initial_reads) = match self
+            .inner
+            .simulate(request, block(block_id, "simulateTransactions")?, flags)
+            .await?
+        {
+            Response::Transactions(items) => (items, None),
+            Response::TransactionsWithInitialReads {
+                simulated_transactions,
+                initial_reads,
+            } => (simulated_transactions, Some(initial_reads.into())),
+        };
+        Ok(WireSimulation {
+            transactions: items
+                .into_iter()
+                .map(|item| WireSimulationItem {
+                    trace: item.transaction_trace.into(),
+                    fee: item.fee_estimation.into(),
+                })
+                .collect(),
+            initial_reads,
+        })
+    }
+}
+
+async fn cpu<T: Send + 'static>(
+    task: impl FnOnce() -> Result<T, NativeError> + Send + 'static,
+) -> Result<T, NativeError> {
+    static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(4);
+    let permit = SLOTS
+        .try_acquire()
+        .map_err(|_| engine::Error::new(engine::Kind::Overflow, "cpu"))?;
+    tokio::task::spawn_blocking(move || {
+        let _guard = permit;
+        task()
+    })
+    .await
+    .map_err(|_| invalid("cpu"))?
+}
+
+pub async fn transaction_digest(
+    transaction: WireEstimationInput,
+    chain_id: Vec<u8>,
+) -> Result<Vec<u8>, NativeError> {
+    cpu(move || {
+        Ok(transaction
+            .prepare()?
+            .hash(felt(chain_id, "transactionHash")?)?
+            .to_bytes_be()
+            .to_vec())
+    })
+    .await
+}
+pub enum WireDigest {
+    Pedersen,
+    Poseidon,
+    PedersenMany,
+    PoseidonMany,
+    Keccak,
+    Selector,
+    Sierra,
+    CasmPoseidon,
+    CasmBlake2s,
+}
+pub async fn digest(kind: WireDigest, input: Vec<u8>) -> Result<Vec<u8>, NativeError> {
+    use engine::crypto::Digest;
+    let kind = match kind {
+        WireDigest::Pedersen => Digest::Pedersen,
+        WireDigest::Poseidon => Digest::Poseidon,
+        WireDigest::PedersenMany => Digest::PedersenMany,
+        WireDigest::PoseidonMany => Digest::PoseidonMany,
+        WireDigest::Keccak => Digest::Keccak,
+        WireDigest::Selector => Digest::Selector,
+        WireDigest::Sierra => Digest::Sierra,
+        WireDigest::CasmPoseidon => Digest::CasmPoseidon,
+        WireDigest::CasmBlake2s => Digest::CasmBlake2s,
+    };
+    cpu(move || Ok(engine::crypto::digest(kind, &input)?)).await
+}
+pub async fn contract_address(
+    salt: Vec<u8>,
+    class_hash: Vec<u8>,
+    args: Vec<u8>,
+    deployer: Vec<u8>,
+) -> Result<Vec<u8>, NativeError> {
+    cpu(move || {
+        Ok(
+            engine::crypto::address(&salt, &class_hash, &args, &deployer)?
+                .to_bytes_be()
+                .to_vec(),
+        )
+    })
+    .await
+}
+pub async fn verify_stark(
+    key: Vec<u8>,
+    hash: Vec<u8>,
+    signature: Vec<u8>,
+) -> Result<bool, NativeError> {
+    cpu(move || Ok(engine::crypto::verify(&key, &hash, &signature)?)).await
+}
+
+#[frb(opaque)]
+pub struct NativeDevelopmentSigner {
+    key: std::sync::Arc<std::sync::Mutex<Option<engine::crypto::DevelopmentKey>>>,
+}
+impl NativeDevelopmentSigner {
+    pub async fn create(secret: Option<Vec<u8>>) -> Result<NativeDevelopmentSigner, NativeError> {
+        use engine::crypto::DevelopmentKey;
+        let key = match secret {
+            Some(bytes) => DevelopmentKey::import(bytes)?,
+            None => DevelopmentKey::generate()?,
+        };
+        Ok(Self {
+            key: std::sync::Arc::new(std::sync::Mutex::new(Some(key))),
+        })
+    }
+    pub async fn public_key(&self) -> Result<Vec<u8>, NativeError> {
+        let key = self.key.clone();
+        cpu(move || {
+            let guard = key.lock().map_err(|_| invalid("key"))?;
+            Ok(guard
+                .as_ref()
+                .ok_or_else(|| engine::Error::new(engine::Kind::Closed, "publicKey"))?
+                .public_key()
+                .to_bytes_be()
+                .to_vec())
+        })
+        .await
+    }
+    pub async fn sign(&self, hash: Vec<u8>) -> Result<Vec<u8>, NativeError> {
+        let key = self.key.clone();
+        cpu(move || {
+            let guard = key.lock().map_err(|_| invalid("sign"))?;
+            Ok(guard
+                .as_ref()
+                .ok_or_else(|| engine::Error::new(engine::Kind::Closed, "sign"))?
+                .sign(&hash)?)
+        })
+        .await
+    }
+    pub async fn close(&self) {
+        let key = self.key.clone();
+        let _ = tokio::task::spawn_blocking(move || {
+            key.lock().unwrap_or_else(|e| e.into_inner()).take();
+        })
+        .await;
+    }
+}
+impl WireDeclareV3 {
+    fn into_engine(self) -> Result<engine::DeclareV3, NativeError> {
+        let tx = self;
+        let class = tx.contract_class;
+        let entries = |items: Vec<WireSierraEntryPoint>| {
+            items
+                .into_iter()
+                .map(|item| (item.selector, item.function_idx))
+                .collect()
+        };
+        Ok(engine::DeclareV3 {
+            common: tx.common.into_engine("addDeclareTransaction")?,
+            sender_address: tx.sender_address,
+            compiled_class_hash: tx.compiled_class_hash,
+            account_deployment_data: tx.account_deployment_data,
+            contract_class: engine::SierraClass {
+                sierra_program: class.sierra_program,
+                contract_class_version: class.contract_class_version,
+                constructor: entries(class.entry_points_by_type.constructor),
+                external: entries(class.entry_points_by_type.external),
+                l1_handler: entries(class.entry_points_by_type.l1_handler),
+                abi: class.abi,
+            },
+        })
+    }
+}
+impl WireDeployAccountV3 {
+    fn into_engine(self) -> Result<engine::DeployAccountV3, NativeError> {
+        let tx = self;
+        Ok(engine::DeployAccountV3 {
+            common: tx.common.into_engine("addDeployAccountTransaction")?,
+            class_hash: tx.class_hash,
+            contract_address_salt: tx.contract_address_salt,
+            constructor_calldata: tx.constructor_calldata,
+        })
     }
 }

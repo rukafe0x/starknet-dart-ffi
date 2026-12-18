@@ -78,6 +78,7 @@ class NativeError implements FrbException {
   final int? httpStatus;
   final String? rpcMessage;
   final WireTraceUnavailableStatus? traceStatus;
+  final BigInt? transactionIndex;
   final WireSubmissionFailure? submission;
 
   const NativeError({
@@ -87,6 +88,7 @@ class NativeError implements FrbException {
     this.httpStatus,
     this.rpcMessage,
     this.traceStatus,
+    this.transactionIndex,
     this.submission,
   });
 
@@ -98,6 +100,7 @@ class NativeError implements FrbException {
       httpStatus.hashCode ^
       rpcMessage.hashCode ^
       traceStatus.hashCode ^
+      transactionIndex.hashCode ^
       submission.hashCode;
 
   @override
@@ -111,6 +114,7 @@ class NativeError implements FrbException {
           httpStatus == other.httpStatus &&
           rpcMessage == other.rpcMessage &&
           traceStatus == other.traceStatus &&
+          transactionIndex == other.transactionIndex &&
           submission == other.submission;
 }
 

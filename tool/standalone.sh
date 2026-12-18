@@ -11,7 +11,7 @@ for pkg in starknet starknet_native; do
 done
 cd "$temp/consumer"
 cat >pubspec.yaml <<'YAML'
-name: sdk_consumer
+name: starknet_cli_example
 environment:
   sdk: ">=3.14.2 <4.0.0"
 dependencies:

@@ -84,6 +84,7 @@ You can also run each part separately.
 - `melos test:unit` tests the Dart provider against mock HTTP servers.
 - `melos test:read` exercises the 25 read methods, including contract calls, events and traces.
 - `melos test:write` submits signed invoke, declare and deploy-account transactions and checks how the SDK handles rejections.
+- `melos test:fees` runs fee estimation, L1 message fee and transaction simulation checks.
 
 The live suites each start their own Devnet, load the shared dump and stop the node when they finish. **You can run the tests without starting Devnet or deploying contracts yourself.**
 
@@ -186,6 +187,21 @@ git status --short
 ```
 
 Commit the files you intended to change and run `git push -u origin HEAD`. [Open a pull request](https://github.com/rukafe0x/starknet-dart-ffi/compare) against `main`. Explain what changed, link the issue and tell us which tests you ran. Keep private keys, endpoint credentials and raw RPC responses out of the report.
+
+## Test the transaction engine
+
+After setup, run these commands from the workspace root. Each live suite starts its own Devnet.
+
+```sh
+melos test:all
+melos benchmark:all
+```
+
+The first command runs lint, Rust, the native-backed Dart SDK, the read and write suites, the SDK transaction engine, infrastructure and contract checks. The second measures release Rust, Dart FFI and the JavaScript reference. Allow several minutes for large Pedersen batches.
+
+For a narrower check, use `melos test:crypto`, `melos test:fees`, `melos test:transactions` or `melos test:interop`. The regular `melos test` includes fee estimation and simulation. The [engine guide](pre-phase-5.md) explains nonce recovery and manual signing.
+
+Use `melos test:prebuilt` separately on Linux for consumer packaging. The optional `melos test:sepolia` reads an HTTPS URL from `STARKNET_SEPOLIA_RPC`. Keep it out of shell history and logs. It checks only network and block reads.
 
 ## Troubleshooting
 

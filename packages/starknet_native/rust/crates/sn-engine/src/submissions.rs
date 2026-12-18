@@ -12,6 +12,7 @@ use std::{
 use tokio::time::Instant;
 
 mod declare;
+pub mod preparation;
 pub use declare::{DeclareV3, SierraClass};
 
 pub(crate) const MAX_WRITE_BYTES: usize = 16 * 1024 * 1024;
@@ -274,7 +275,7 @@ fn check_size(op: &'static str, lengths: impl IntoIterator<Item = usize>) -> Res
     Ok(())
 }
 
-fn felt(bytes: &[u8], op: &'static str) -> Result<rpc::Felt> {
+pub(crate) fn felt(bytes: &[u8], op: &'static str) -> Result<rpc::Felt> {
     let invalid = || Error::new(Kind::InvalidParameters, op);
     let bytes: &[u8; 32] = bytes.try_into().map_err(|_| invalid())?;
     let value = rpc::Felt::from_bytes_be(bytes);
@@ -284,7 +285,7 @@ fn felt(bytes: &[u8], op: &'static str) -> Result<rpc::Felt> {
     Ok(value)
 }
 
-fn felts(bytes: &[u8], op: &'static str) -> Result<Vec<rpc::Felt>> {
+pub(crate) fn felts(bytes: &[u8], op: &'static str) -> Result<Vec<rpc::Felt>> {
     let (chunks, remaining) = bytes.as_chunks::<32>();
     if !remaining.is_empty() {
         return Err(Error::new(Kind::InvalidParameters, op));

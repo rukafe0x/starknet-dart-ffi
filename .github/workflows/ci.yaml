@@ -90,6 +90,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           dart run melos run test:write
+          dart run melos run test:engine
           git diff --exit-code -- validation/fixtures/devnet-0.12.0
       - if: runner.os == 'Linux'
         run: |

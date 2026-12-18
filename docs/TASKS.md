@@ -2,14 +2,24 @@
 
 Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [approved Phase 2B and 3B plan](phase-2b-3b-plan.md) for write submission. This shortlist tracks work by priority. The [latest handoff](HANDOFF.md) identifies the resume point.
 
+## Pre-Phase 5 priorities
+
+1. Review the [baseline dependency findings](../validation/pre-phase-5.md#remaining-checks). Obtain upgrade approval before changing pinned versions. Require a clean audit or documented disposition.
+2. Compare the Linux size delta on the same toolchain, qualify the candidate on hosted targets and repeat no-Rust consumption. Continue the platform checks below.
+3. Review native signer security and account encoding boundaries. Extend official crypto vectors, proof-field and negative transaction cases. Require independent review before production key use.
+4. Obtain positive live proof and L1 status evidence and run authorized Sepolia conformance. Record network-specific gaps. Individual HTTP cancellation remains separate.
+5. Review [Phase 5A entry criteria](pre-phase-5.md) before implementing generic accounts.
+
 ## Open in priority order
 
 1. **P1 · Verify normalized FRB regeneration in hosted CI.** The workflow now applies the pinned Rust formatter after FRB codegen. A Windows repeat matched all six file hashes. Done when the hosted regeneration check passes for the current candidate.
-2. **P1 · Diagnose iOS device linking and qualify Apple builds.** Capture full linker diagnostics from `flutter build ios --release --no-codesign -v` with Xcode 26.5, then reproduce any fix with `flutter build ios --simulator`. Done when both builds and the workflow's ARM64 slice checks succeed, with the relevant logs linked from validation notes.
+2. **P1 · Diagnose iOS device linking and qualify Apple builds.** Investigate the baseline aws-lc-sys `___chkstk_darwin` failure from `flutter build ios --release --no-codesign -v` with Xcode 26.5, then reproduce any fix with `flutter build ios --simulator`. Done when both builds and the workflow's ARM64 slice checks succeed, with the relevant logs linked from validation notes.
 3. **P1 · Verify native ARM64 Android release and 16 KiB runtime.** Use the [Android Devnet harness](../tool/android_devnet.sh) with a suitable target and record the ABI, page size, install, and application result. Done when the Android SDK integration passes on native ARM64 and a 16 KiB runtime is verified.
 4. **P1 · Close Phase 1 hosted CI.** After the fixes, verify all matrix jobs and the Devnet 0.12.0 checks. Done when a green run for the candidate commit is linked in the validation notes and remaining release gates are accounted for.
 
 ## Completed
+
+- Implemented [pre-Phase 5 SDK functionality](pre-phase-5.md) locally. [Linux checks and limitations](../validation/pre-phase-5.md).
 
 - Added Dart formatting and strict analysis to Melos and CI. [Contributor workflow](how-to-contribute.mdx#how-to-open-a-pull-request)
 

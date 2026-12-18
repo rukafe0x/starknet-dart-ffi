@@ -34,6 +34,7 @@ pub struct NativeError {
     pub http_status: Option<u16>,
     pub rpc_message: Option<String>,
     pub trace_status: Option<WireTraceUnavailableStatus>,
+    pub transaction_index: Option<u64>,
     pub submission: Option<Box<WireSubmissionFailure>>,
 }
 
@@ -111,6 +112,7 @@ impl From<engine::Error> for NativeError {
             code: e.code.map(|code| code.to_string()),
             http_status: e.http_status,
             rpc_message: e.rpc_message.map(str::to_owned),
+            transaction_index: e.transaction_index,
             trace_status: e.trace_status.map(|status| match status {
                 engine::TraceUnavailableStatus::Received => WireTraceUnavailableStatus::Received,
                 engine::TraceUnavailableStatus::Rejected => WireTraceUnavailableStatus::Rejected,

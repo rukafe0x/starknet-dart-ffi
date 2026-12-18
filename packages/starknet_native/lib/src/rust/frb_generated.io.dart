@@ -25,12 +25,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeDevelopmentSignerPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSignerPtr;
+
+  CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_NativeHeadsPtr => wire
       ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeadsPtr;
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_NativeHttpProviderPtr => wire
       ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeNonceCoordinatorPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinatorPtr;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeNonceLanePtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLanePtr;
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_NativeSessionPtr => wire
@@ -44,6 +56,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AnyhowException dco_decode_AnyhowException(dynamic raw);
 
   @protected
+  NativeDevelopmentSigner
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    dynamic raw,
+  );
+
+  @protected
   NativeHeads
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     dynamic raw,
@@ -52,6 +70,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHttpProvider
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  );
+
+  @protected
+  NativeNonceCoordinator
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    dynamic raw,
+  );
+
+  @protected
+  NativeNonceLane
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
     dynamic raw,
   );
 
@@ -68,6 +98,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  NativeNonceLane
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    dynamic raw,
+  );
+
+  @protected
+  NativeDevelopmentSigner
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    dynamic raw,
+  );
+
+  @protected
   NativeHeads
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     dynamic raw,
@@ -76,6 +118,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHttpProvider
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  );
+
+  @protected
+  NativeNonceCoordinator
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    dynamic raw,
+  );
+
+  @protected
+  NativeNonceLane
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
     dynamic raw,
   );
 
@@ -92,6 +146,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  NativeDevelopmentSigner
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    dynamic raw,
+  );
+
+  @protected
   NativeHeads
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     dynamic raw,
@@ -100,6 +160,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHttpProvider
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    dynamic raw,
+  );
+
+  @protected
+  NativeNonceCoordinator
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    dynamic raw,
+  );
+
+  @protected
+  NativeNonceLane
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
     dynamic raw,
   );
 
@@ -269,6 +341,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireEdgeNode dco_decode_box_autoadd_wire_edge_node(dynamic raw);
 
   @protected
+  WireEstimationInput dco_decode_box_autoadd_wire_estimation_input(dynamic raw);
+
+  @protected
   WireEventQuery dco_decode_box_autoadd_wire_event_query(dynamic raw);
 
   @protected
@@ -300,6 +375,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WireHttpOptions dco_decode_box_autoadd_wire_http_options(dynamic raw);
+
+  @protected
+  WireInitialReads dco_decode_box_autoadd_wire_initial_reads(dynamic raw);
 
   @protected
   WireInvokeTransaction dco_decode_box_autoadd_wire_invoke_transaction(
@@ -483,7 +561,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<WireEmittedEvent> dco_decode_list_wire_emitted_event(dynamic raw);
 
   @protected
+  List<WireEstimationInput> dco_decode_list_wire_estimation_input(dynamic raw);
+
+  @protected
   List<WireEvent> dco_decode_list_wire_event(dynamic raw);
+
+  @protected
+  List<WireFee> dco_decode_list_wire_fee(dynamic raw);
 
   @protected
   List<WireFunctionInvocation> dco_decode_list_wire_function_invocation(
@@ -566,6 +650,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<WireSierraEntryPoint> dco_decode_list_wire_sierra_entry_point(
     dynamic raw,
   );
+
+  @protected
+  List<WireSimulationItem> dco_decode_list_wire_simulation_item(dynamic raw);
 
   @protected
   List<WireStorageEntry> dco_decode_list_wire_storage_entry(dynamic raw);
@@ -666,6 +753,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_opt_box_autoadd_wire_declare_transaction_v_3_content(dynamic raw);
 
   @protected
+  WireDeclareV3? dco_decode_opt_box_autoadd_wire_declare_v_3(dynamic raw);
+
+  @protected
   WireDeployAccountTransaction?
   dco_decode_opt_box_autoadd_wire_deploy_account_transaction(dynamic raw);
 
@@ -702,6 +792,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireDeployAccountTransactionV3Content?
   dco_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    dynamic raw,
+  );
+
+  @protected
+  WireDeployAccountV3? dco_decode_opt_box_autoadd_wire_deploy_account_v_3(
     dynamic raw,
   );
 
@@ -747,6 +842,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireHeader? dco_decode_opt_box_autoadd_wire_header(dynamic raw);
 
   @protected
+  WireInitialReads? dco_decode_opt_box_autoadd_wire_initial_reads(dynamic raw);
+
+  @protected
   WireInvokeTransaction? dco_decode_opt_box_autoadd_wire_invoke_transaction(
     dynamic raw,
   );
@@ -786,6 +884,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireInvokeTransactionV3Content?
   dco_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(dynamic raw);
+
+  @protected
+  WireInvokeV3? dco_decode_opt_box_autoadd_wire_invoke_v_3(dynamic raw);
 
   @protected
   WireL1HandlerTransaction?
@@ -1125,6 +1226,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireDeployedContractItem dco_decode_wire_deployed_contract_item(dynamic raw);
 
   @protected
+  WireDigest dco_decode_wire_digest(dynamic raw);
+
+  @protected
   WireEdgeNode dco_decode_wire_edge_node(dynamic raw);
 
   @protected
@@ -1135,6 +1239,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WireEntryPointsByType dco_decode_wire_entry_points_by_type(dynamic raw);
+
+  @protected
+  WireEstimationInput dco_decode_wire_estimation_input(dynamic raw);
 
   @protected
   WireEvent dco_decode_wire_event(dynamic raw);
@@ -1166,6 +1273,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireExecutionResultReverted dco_decode_wire_execution_result_reverted(
     dynamic raw,
   );
+
+  @protected
+  WireFee dco_decode_wire_fee(dynamic raw);
 
   @protected
   WireFeePayment dco_decode_wire_fee_payment(dynamic raw);
@@ -1490,6 +1600,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireSierraEntryPoint dco_decode_wire_sierra_entry_point(dynamic raw);
 
   @protected
+  WireSimulation dco_decode_wire_simulation(dynamic raw);
+
+  @protected
+  WireSimulationItem dco_decode_wire_simulation_item(dynamic raw);
+
+  @protected
   WireStateDiff dco_decode_wire_state_diff(dynamic raw);
 
   @protected
@@ -1603,6 +1719,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
 
   @protected
+  NativeDevelopmentSigner
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   NativeHeads
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     SseDeserializer deserializer,
@@ -1611,6 +1733,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHttpProvider
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeNonceCoordinator
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeNonceLane
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
     SseDeserializer deserializer,
   );
 
@@ -1627,6 +1761,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  NativeNonceLane
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeDevelopmentSigner
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   NativeHeads
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     SseDeserializer deserializer,
@@ -1635,6 +1781,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHttpProvider
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeNonceCoordinator
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeNonceLane
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
     SseDeserializer deserializer,
   );
 
@@ -1651,6 +1809,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  NativeDevelopmentSigner
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   NativeHeads
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     SseDeserializer deserializer,
@@ -1659,6 +1823,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   NativeHttpProvider
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeNonceCoordinator
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NativeNonceLane
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
     SseDeserializer deserializer,
   );
 
@@ -1870,6 +2046,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireEstimationInput sse_decode_box_autoadd_wire_estimation_input(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireEventQuery sse_decode_box_autoadd_wire_event_query(
     SseDeserializer deserializer,
   );
@@ -1911,6 +2092,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WireHttpOptions sse_decode_box_autoadd_wire_http_options(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInitialReads sse_decode_box_autoadd_wire_initial_reads(
     SseDeserializer deserializer,
   );
 
@@ -2148,7 +2334,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<WireEstimationInput> sse_decode_list_wire_estimation_input(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<WireEvent> sse_decode_list_wire_event(SseDeserializer deserializer);
+
+  @protected
+  List<WireFee> sse_decode_list_wire_fee(SseDeserializer deserializer);
 
   @protected
   List<WireFunctionInvocation> sse_decode_list_wire_function_invocation(
@@ -2255,6 +2449,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<WireSierraEntryPoint> sse_decode_list_wire_sierra_entry_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<WireSimulationItem> sse_decode_list_wire_simulation_item(
     SseDeserializer deserializer,
   );
 
@@ -2393,6 +2592,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireDeclareV3? sse_decode_opt_box_autoadd_wire_declare_v_3(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireDeployAccountTransaction?
   sse_decode_opt_box_autoadd_wire_deploy_account_transaction(
     SseDeserializer deserializer,
@@ -2437,6 +2641,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireDeployAccountTransactionV3Content?
   sse_decode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireDeployAccountV3? sse_decode_opt_box_autoadd_wire_deploy_account_v_3(
     SseDeserializer deserializer,
   );
 
@@ -2496,6 +2705,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireInitialReads? sse_decode_opt_box_autoadd_wire_initial_reads(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireInvokeTransaction? sse_decode_opt_box_autoadd_wire_invoke_transaction(
     SseDeserializer deserializer,
   );
@@ -2551,6 +2765,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   WireInvokeTransactionV3Content?
   sse_decode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireInvokeV3? sse_decode_opt_box_autoadd_wire_invoke_v_3(
     SseDeserializer deserializer,
   );
 
@@ -2994,6 +3213,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireDigest sse_decode_wire_digest(SseDeserializer deserializer);
+
+  @protected
   WireEdgeNode sse_decode_wire_edge_node(SseDeserializer deserializer);
 
   @protected
@@ -3006,6 +3228,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WireEntryPointsByType sse_decode_wire_entry_points_by_type(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  WireEstimationInput sse_decode_wire_estimation_input(
     SseDeserializer deserializer,
   );
 
@@ -3047,6 +3274,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WireExecutionResultReverted sse_decode_wire_execution_result_reverted(
     SseDeserializer deserializer,
   );
+
+  @protected
+  WireFee sse_decode_wire_fee(SseDeserializer deserializer);
 
   @protected
   WireFeePayment sse_decode_wire_fee_payment(SseDeserializer deserializer);
@@ -3445,6 +3675,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  WireSimulation sse_decode_wire_simulation(SseDeserializer deserializer);
+
+  @protected
+  WireSimulationItem sse_decode_wire_simulation_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   WireStateDiff sse_decode_wire_state_diff(SseDeserializer deserializer);
 
   @protected
@@ -3588,6 +3826,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    NativeDevelopmentSigner self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
     SseSerializer serializer,
@@ -3597,6 +3842,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     NativeHttpProvider self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    NativeNonceCoordinator self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
     SseSerializer serializer,
   );
 
@@ -3616,6 +3875,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    NativeDevelopmentSigner self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
     SseSerializer serializer,
@@ -3625,6 +3898,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     NativeHttpProvider self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    NativeNonceCoordinator self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
     SseSerializer serializer,
   );
 
@@ -3644,6 +3931,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    NativeDevelopmentSigner self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     NativeHeads self,
     SseSerializer serializer,
@@ -3653,6 +3947,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider(
     NativeHttpProvider self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    NativeNonceCoordinator self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    NativeNonceLane self,
     SseSerializer serializer,
   );
 
@@ -3881,6 +4189,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_wire_estimation_input(
+    WireEstimationInput self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_wire_event_query(
     WireEventQuery self,
     SseSerializer serializer,
@@ -3931,6 +4245,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_wire_http_options(
     WireHttpOptions self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_wire_initial_reads(
+    WireInitialReads self,
     SseSerializer serializer,
   );
 
@@ -4197,10 +4517,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_wire_estimation_input(
+    List<WireEstimationInput> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_wire_event(
     List<WireEvent> self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_list_wire_fee(List<WireFee> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_wire_function_invocation(
@@ -4325,6 +4654,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_wire_sierra_entry_point(
     List<WireSierraEntryPoint> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_wire_simulation_item(
+    List<WireSimulationItem> self,
     SseSerializer serializer,
   );
 
@@ -4473,6 +4808,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_wire_declare_v_3(
+    WireDeclareV3? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_wire_deploy_account_transaction(
     WireDeployAccountTransaction? self,
     SseSerializer serializer,
@@ -4517,6 +4858,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_wire_deploy_account_transaction_v_3_content(
     WireDeployAccountTransactionV3Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_deploy_account_v_3(
+    WireDeployAccountV3? self,
     SseSerializer serializer,
   );
 
@@ -4581,6 +4928,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_wire_initial_reads(
+    WireInitialReads? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_wire_invoke_transaction(
     WireInvokeTransaction? self,
     SseSerializer serializer,
@@ -4637,6 +4990,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_wire_invoke_transaction_v_3_content(
     WireInvokeTransactionV3Content? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_wire_invoke_v_3(
+    WireInvokeV3? self,
     SseSerializer serializer,
   );
 
@@ -5146,6 +5505,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_wire_digest(WireDigest self, SseSerializer serializer);
+
+  @protected
   void sse_encode_wire_edge_node(WireEdgeNode self, SseSerializer serializer);
 
   @protected
@@ -5163,6 +5525,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_wire_entry_points_by_type(
     WireEntryPointsByType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_estimation_input(
+    WireEstimationInput self,
     SseSerializer serializer,
   );
 
@@ -5216,6 +5584,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     WireExecutionResultReverted self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_wire_fee(WireFee self, SseSerializer serializer);
 
   @protected
   void sse_encode_wire_fee_payment(
@@ -5716,6 +6087,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_wire_simulation(
+    WireSimulation self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_wire_simulation_item(
+    WireSimulationItem self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_wire_state_diff(WireStateDiff self, SseSerializer serializer);
 
   @protected
@@ -5903,6 +6286,40 @@ class RustLibWire implements BaseWire {
     : _lookup = dynamicLibrary.lookup;
 
   void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSignerPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSignerPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSignerPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSigner =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeDevelopmentSignerPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHeads(
     ffi.Pointer<ffi.Void> ptr,
   ) {
@@ -5968,6 +6385,74 @@ class RustLibWire implements BaseWire {
       );
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProvider =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeHttpProviderPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinatorPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinatorPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinatorPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinator =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceCoordinatorPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLanePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane',
+      );
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLanePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLanePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+        'frbgen_starknet_native_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane',
+      );
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLane =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeNonceLanePtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

@@ -16,6 +16,20 @@ Future<void> main(List<String> args) async {
     '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
   );
   final account = ContractAddress.fromHex('0x123');
+  final signer = await StarkSigner.generate();
+  try {
+    final digest = await poseidon(Felt.fromInt(1), Felt.fromInt(2));
+    require(
+      await verifyStarkSignature(
+        await signer.publicKey(),
+        digest,
+        await signer.signDigest(digest),
+      ),
+      'Native signing smoke test failed',
+    );
+  } finally {
+    await signer.dispose();
+  }
   final admin = HttpClient()..connectionTimeout = const Duration(seconds: 3);
   final provider = await RpcProvider.open(
     RpcProviderOptions(url: url, allowLocalHttp: true, verifyRpcVersion: true),

@@ -1,38 +1,18 @@
-# Latest development handoff
+# Latest handoff
 
-- **Checkpoint** 14 December 2026, 21:59 America/Santiago (UTC−03:00), Codex
-- **Objective** Add FocusTree-style Dart formatting and lint to Melos and CI.
-- **Checkout** `main` at `6930495`, tracking `origin/main`. All changes remain local and unstaged. Preserve the prior HTTP suites, Devnet 0.12.0 consolidation, full dump and contributor guide. Inspect `git status --short --untracked-files=all` for the combined inventory.
+17 December 2026, 23:09 America/Santiago · Codex · `main` at `b4cacda`. The pre-Phase 5 implementation is local and uncommitted. No dependency versions changed. No push, publication or Phase 5A implementation.
 
-## Dart lint
+## Objective and completed work
 
-- Added `format`, `format:check`, `analyze` and `lint` to the root pubspec. CI uses `dart run melos run lint`. The root analyzer uses `lints/recommended.yaml` and skips generated FRB sources. The pub lock adds `lints` 6.1.0. The root declares the workspace `starknet` package as a development dependency for local tools and benchmarks.
-- Fixed the initial lint findings in the provider, CLI entry point, Devnet helpers, Flutter example, benchmark and smoke tool. Updated the contributor guide, current state and tasks.
-- Dart 3.14.2 passed locked resolution and `melos lint` on Windows x64 and WSL x64. The format check covered 40 files and the analyzer reported zero diagnostics. An unformatted scratch file failed `format:check` and retained its original bytes. WSL passed 41 HTTP tests and the infrastructure suite. CI YAML parsed. Hosted execution remains unverified. To repeat, run `flutter pub get --enforce-lockfile`, `dart run melos run lint` and `dart run melos run test`.
+Implement protocol cryptography, the remaining three HTTP fee and simulation methods, and the v3 transaction lifecycle. See the [guide](pre-phase-5.md), [decisions](DECISIONS.md) and [validation report](../validation/pre-phase-5.md). The two original packages share the same native engine. Account calldata and signature formatting are caller-owned.
 
-## Previous Devnet orchestration work
+Changed areas include `packages/starknet/lib` and tests, `sn-engine` crypto, nonce, submission preparation and HTTP adapters, native bridge and regenerated files, Cargo direct dependencies and lock graph, CLI integration and reference tools, benchmarks, validation fixtures, packaging scripts, Melos, CI and shared docs. Use `git status --short` to include new files.
 
-- Root `pubspec.yaml`, the CLI example's pubspec, test configuration, `tool/devnet.dart`, `tool/devnet/`, contract smoke driver and `test/` now support direct Dart tests and Melos. Each live suite owns an isolated node and restores the shared fixture. No manual deployment or shell setup is needed for an individual test once prerequisites are installed.
-- Replaced the Bash toolchain and contract runners and Python snapshot helper. Updated `validation/fixtures/contract_fixture.mjs`, `validation/write-fixtures/`, `validation/write_devnet.sh` and fixture attributes. Include both files in `validation/fixtures/devnet-0.12.0/` and the licensed auxiliary class and manifest in `validation/fixtures/write/` in any future authorized commit. Node.js 22+ and npm support independent signing and generation. Production locks are unchanged.
-- Updated CI, the README, [contributor guide](how-to-contribute.mdx), state, tasks, project map, changelog, [ADR 0011](adr/0011-devnet-dump.md) and [validation notes](../validation/devnet-contracts.md#verification-on-14-december-2026).
+## Evidence and resume steps
 
-## Devnet verification
+On WSL Linux x64, `dart run melos run test:all` passed 16 Rust and 69 Dart tests. `dart run melos run test` passed 43 overlapping HTTP cases after replacing shell-sensitive name filters. Pinned binding regeneration matched, Clippy passed and the HTTP-only engine passed 12 tests. Linux JIT and relocated AOT consumer checks passed without Rust on the consumer PATH. After final cancellation and key cleanup, lint, 26 SDK and 5 Devnet engine tests passed again.
 
-Isolated WSL x64 copies passed locked offline resolution, Dart formatting and analysis, asdf installation and reuse, Cairo build, dump validation, 13 mock tests, 25 reads, three writes, nine infrastructure checks, Counter reset and the independent prebuilt JIT and relocated AOT regression. Individual named reads and writes and concurrent suites passed. SIGINT and forced parent termination released the port. Both fixture checksums stayed unchanged. Scratch regeneration matched the original contract metadata. Windows x64 passed analysis and five portable snapshot tests.
-
-## Resume and open checks
-
-1. On Linux or WSL x64 with the [prerequisites](../validation/devnet-contracts.md#set-up-and-run), run the following from the workspace root. Regenerate only for intentional fixture changes.
-
-   ```bash
-   flutter pub get --enforce-lockfile
-   dart run melos run starknet:setup
-   dart run melos run contracts:build
-   dart run melos run devnet:setup
-   dart run melos run test:infrastructure
-   dart run melos run devnet:test-contracts
-   dart run melos run test
-   bash validation/write_devnet.sh prebuilt
-   ```
-
-2. Live Docker fallback remains unverified because WSL lacked Docker. On a Docker host without a native Devnet installation, run `dart run melos run devnet:start`, stop it and check port cleanup. Native Windows and macOS live nodes and interactive IDE debugging remain unverified. Check the hosted workflow after an authorized push. Existing platform release gates remain in [tasks](TASKS.md).
+1. Inspect the working tree and [priorities](TASKS.md). From the root run `flutter pub get --enforce-lockfile`, `dart run melos run starknet:setup`, `dart run melos run contracts:build` and `dart run melos run test:all`. Use the [contributor prerequisites](how-to-contribute.mdx).
+2. Compare the 15.6% unstripped Linux size increase under identical toolchains. Reproduce with `dart run melos run test:prebuilt` and `dart run melos run benchmark:all`. The recorded baseline is historical.
+3. Baseline CI shows serde_json advisories and Apple linkage failure. Seek upgrade approval before changing pins. Qualify the candidate on hosted targets, native Android including 16 KiB and Apple. No candidate hosted run yet.
+4. Keep signing development-only pending independent review. Expand vectors and live proof and L1 status evidence. Sepolia smoke was not run and cannot establish full conformance. Review [entry criteria](pre-phase-5.md) before starting account abstraction.

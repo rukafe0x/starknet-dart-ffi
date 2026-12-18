@@ -2,7 +2,17 @@
 
 The target is RPC 0.10.2 for every row. This audit compares the tagged OpenRPC method definitions with the published `starknet-rust-providers` and `starknet-rust-core` 0.20.1 sources and the Phase 1 implementation. Devnet 0.12.0 is the primary integration target. Each row distinguishes Devnet evidence from upstream API availability. [Core spec](https://github.com/starkware-libs/starknet-specs/blob/v0.10.2/api/starknet_api_openrpc.json) · [Trace spec](https://github.com/starkware-libs/starknet-specs/blob/v0.10.2/api/starknet_trace_api_openrpc.json) · [Upstream source](https://github.com/software-mansion/starknet-rust/tree/60f1959c98ad08f5da54b16d3faea59699408007)
 
-Melos reports each of the 25 read methods and three write methods as a named Dart test. Run `dart run melos run test` for the mock and live HTTP suites, or run `test:read` and `test:write` separately. The read suite uses fixture data anchored to Counter and mint blocks. Storage proof and L1 message-status have live error cases and positive mock cases. [Setup and commands](../validation/devnet-contracts.md#run-the-http-json-rpc-tests)
+Melos reports each of the 25 read methods, three write methods and three estimation and simulation methods as a named Dart test. Run `dart run melos run test` for the mock and live HTTP suites, or run `test:read` and `test:write` separately. The read suite uses fixture data anchored to Counter and mint blocks. Storage proof and L1 message-status have live error cases and positive mock cases. [Setup and commands](../validation/devnet-contracts.md#run-the-http-json-rpc-tests)
+
+## Fees and simulation
+
+| RPC 0.10.2 method | Public API | Evidence on Devnet 0.12.0 |
+| --- | --- | --- |
+| `starknet_estimateFee` | `FeeProvider.estimateFee` | Signed v3 query, positive FRI estimate |
+| `starknet_estimateMessageFee` | `FeeProvider.estimateMessageFee` | L1 handler, WEI |
+| `starknet_simulateTransactions` | `FeeProvider.simulateTransactions` | Signed query and signed preflight. Initial reads also covered by mock. |
+
+The 0.20.1 provider supplies message estimation. The engine uses typed prepared requests for the other two methods to preserve write fields. Query versions stay inside estimation and simulation. See [engine tests](../validation/pre-phase-5.md).
 
 ## Read methods
 

@@ -79,3 +79,7 @@ Rust uses upstream request and response codecs. The FFI bridge maps each respons
 - The source hook builds the Rust workspace with the locked manifest. A staged package can include `prebuilt/manifest.json` with per-target SHA-256 digests. The hook selects a bundled dynamic library for the target, checks its digest before bundling, and retains the same FRB asset ID. The Dart binding initialization checks the native codegen hash. [Packaging ADR](adr/0005-native-packaging.md)
 - Run `bash validation/devnet.sh 0.12.0 bash tool/standalone.sh` for the source-based standalone SDK, both JIT and relocated AOT, and the benchmarks. Run `bash validation/devnet.sh 0.12.0 bash tool/prebuilt_consumer.sh` for an isolated Linux x64 package containing a checked binary and no Rust sources. That consumer runs with Rust and Cargo removed from its `PATH`.
 - Devnet's local faucet and block creation are confined to the test fixture. A Devnet RPC error for a proof or synthetic L1 transaction hash is separate from a successful typed decode on a controlled fixture. [Validation notes](../validation/README.md)
+
+## Estimation and signing
+
+The public `FeeProvider` extension supports `estimateFee`, `estimateMessageFee` and `simulateTransactions`. Supply `EstimatableTransactionV3` values to evaluate query versions. Submission accepts only the concrete broadcast types. [Transaction engine examples and recovery](pre-phase-5.md)

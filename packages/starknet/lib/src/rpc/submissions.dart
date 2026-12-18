@@ -77,8 +77,10 @@ final class V3TransactionFields {
 }
 
 /// An externally prepared, signed v3 invoke transaction.
-final class BroadcastedInvokeTransactionV3 {
+final class BroadcastedInvokeTransactionV3 implements BroadcastTransactionV3 {
+  @override
   TransactionVersion get version => _submissionV3;
+  @override
   final V3TransactionFields common;
   final ContractAddress senderAddress;
   final Calldata calldata;
@@ -119,8 +121,11 @@ final class BroadcastedInvokeTransactionV3 {
 }
 
 /// An externally prepared, signed v3 account deployment.
-final class BroadcastedDeployAccountTransactionV3 {
+final class BroadcastedDeployAccountTransactionV3
+    implements BroadcastTransactionV3 {
+  @override
   TransactionVersion get version => _submissionV3;
+  @override
   final V3TransactionFields common;
   final ClassHash classHash;
   final Felt contractAddressSalt;
@@ -160,6 +165,18 @@ final class SierraClassForSubmission {
     this.abi,
   }) : sierraProgram = List.unmodifiable(sierraProgram);
 
+  /// Flattens a compiler artifact using the canonical Cairo ABI encoding.
+  static Future<SierraClassForSubmission> fromArtifact(String artifact) async {
+    await StarknetSdk.initialize();
+    final wire = await _call(
+      'flattenSierra',
+      () => native.flattenSierra(input: utf8.encode(artifact)),
+    );
+    return SierraClassForSubmission.fromRead(
+      FlattenedSierraClass._fromWire(wire),
+    );
+  }
+
   SierraClassForSubmission.fromRead(FlattenedSierraClass value)
     : sierraProgram = value.sierraProgram,
       contractClassVersion = value.contractClassVersion,
@@ -198,8 +215,10 @@ final class SierraClassForSubmission {
 }
 
 /// An externally prepared, signed v3 Sierra class declaration.
-final class BroadcastedDeclareTransactionV3 {
+final class BroadcastedDeclareTransactionV3 implements BroadcastTransactionV3 {
+  @override
   TransactionVersion get version => _submissionV3;
+  @override
   final V3TransactionFields common;
   final ContractAddress senderAddress;
   final ClassHash compiledClassHash;

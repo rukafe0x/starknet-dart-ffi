@@ -11,3 +11,12 @@ Use the [architecture decision records](adr/README.md) for rationale, alternativ
 - [Shared Devnet dump](adr/0011-devnet-dump.md) explains archive requirements, isolation and fixture regeneration.
 
 For an experiment, record what was tried, the observed result, and the reason the project kept or rejected that approach. Keep routine test output with validation evidence.
+
+## Pre-Phase 5 decisions
+
+12. [Protocol types and Rust cryptography](adr/0012-protocol-crypto.md)
+13. [Query versions and fee simulation](adr/0013-fee-query.md)
+14. [Canonical transaction preparation](adr/0014-canonical-preparation.md)
+15. [Development signer and signature encoding](adr/0015-development-signer.md)
+16. [Nonce coordination and recovery](adr/0016-nonce-recovery.md)
+17. [Independent SDK qualification](adr/0017-qualification.md)
