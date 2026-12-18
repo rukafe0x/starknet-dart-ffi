@@ -33,13 +33,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-fixture="$scratch/fixture"
-mkdir -p "$fixture"
-cp "$root/validation/write-fixtures/"{package.json,package-lock.json,devnet.mjs,signer.mjs} "$fixture/"
-npm --prefix "$fixture" ci --prefer-offline --ignore-scripts --no-audit --no-fund
 sierra="$root/validation/fixtures/write"
-cp "$sierra/manifest.json" "$fixture/"
-expected=$(node -p 'require(process.argv[1]).sha256' "$sierra/manifest.json")
+expected=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha256"])' "$sierra/manifest.json")
 cp "$sierra/cairo_1_test.sierra" "$scratch/class.sierra"
 (cd "$scratch" && printf '%s  class.sierra\n' "$expected" | sha256sum --check -)
 
@@ -70,7 +65,7 @@ until reply=$(curl --silent --fail --max-time 2 -H 'Content-Type: application/js
 done
 python3 -c 'import json,sys; sys.exit(json.load(sys.stdin).get("result") != "0.10.2")' <<<"$reply"
 if [[ $mode == source ]]; then
-    node "$fixture/devnet.mjs" "$url" "$scratch" "$scratch/cli/bundle/bin/main"
+    dart "$root/validation/write_consumer.dart" "$url" "$scratch" "$scratch/cli/bundle/bin/main" "$sierra"
 else
     SN_WRITE_FIXTURE_SCRATCH="$scratch" bash "$root/tool/prebuilt_consumer.sh" "$url"
 fi

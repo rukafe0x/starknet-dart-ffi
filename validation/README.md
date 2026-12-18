@@ -1,6 +1,6 @@
 # SDK qualification
 
-[Transaction engine and Phase 5A gates](../docs/pre-phase-5.md) · [Tests, size and benchmarks](pre-phase-5.md)
+[Transaction engine and Phase 5A gates](../docs/pre-phase-5.md) · [SDK validation](pre-phase-5.md)
 
 These fixtures exercise the packaging, runtime and provider decisions in the [approved plan](../docs/phase-1-plan.md). They can be built independently from this directory.
 

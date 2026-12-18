@@ -23,8 +23,6 @@ dependency_overrides:
 YAML
 cp "$root/tool/devnet_smoke.dart" bin/smoke.dart
 cp "$root/tool/http_devnet_smoke.dart" bin/http_smoke.dart
-cp "$root/benchmarks/phase1.dart" bin/benchmark.dart
-cp "$root/benchmarks/http_rpc.dart" bin/http_benchmark.dart
 cp "$root/examples/dart_cli/bin/main.dart" bin/example.dart
 mkdir -p lib
 cp "$root/examples/dart_cli/lib/prepared_transaction.dart" lib/prepared_transaction.dart
@@ -39,10 +37,6 @@ cd "$temp"
 "$temp/relocated/bin/smoke" "$1"
 "$temp/relocated-http/bin/http_smoke" "$1"
 cd "$temp/consumer"
-dart build cli --target=bin/benchmark.dart --output="$temp/bench"
-"$temp/bench/bundle/bin/benchmark" "$1"
-dart build cli --target=bin/http_benchmark.dart --output="$temp/http-bench"
-"$temp/http-bench/bundle/bin/http_benchmark" "$1"
 timeout 2m dart run bin/example.dart "$1"
 (
     url=$1

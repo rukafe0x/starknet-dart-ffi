@@ -20,3 +20,7 @@ For an experiment, record what was tried, the observed result, and the reason th
 15. [Development signer and signature encoding](adr/0015-development-signer.md)
 16. [Nonce coordination and recovery](adr/0016-nonce-recovery.md)
 17. [Independent SDK qualification](adr/0017-qualification.md)
+- [Signed provider fixtures](adr/0018-signed-fixtures.md)
+- [SDK-driven fixture deployment](adr/0019-sdk-deployment.md)
+- [Independent transaction reference fixtures](adr/0020-reference-tools.md)
+- [Functional testing and packaging qualification](adr/0021-functional-testing.md)

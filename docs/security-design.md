@@ -16,7 +16,7 @@
 | Mobile suspension drops events or leaves stale handles | High / high | Keep lifecycle callbacks optional for correctness. Explicit disconnect and refresh on resume. Surface disconnection and treat prior subscription IDs as generation-scoped. Validate Android release lifecycle on ARM64. |
 | Rust/FFI overhead or large distribution | Medium / medium | Establish per-platform release baselines and measure boundary costs, queue high-water marks, copies and native file size. Start with focused upstream crates. |
 | Upstream 0.x breaking changes | High / medium | Encapsulate providers and types behind engine adapters and validate the supported RPC surface with checked-in data fixtures. Deliberate dependency upgrade PRs update locks and rerun consumer tests. |
-| Future account formats or PQ algorithms exceed assumptions | High / medium | Separate scheme, public key, signature and account codec. Require measured signing/verification performance, deterministic encoding tests, compatibility tests and independent crypto review when implemented. |
+| Future account formats or PQ algorithms exceed assumptions | High / medium | Separate scheme, public key, signature and account codec. Require deterministic encoding tests, compatibility tests and independent crypto review when implemented. |
 
 ## Trust boundaries and Phase 1 controls
 

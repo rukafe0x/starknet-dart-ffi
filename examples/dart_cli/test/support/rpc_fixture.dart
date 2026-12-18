@@ -3,7 +3,7 @@ import 'package:starknet/starknet.dart';
 import '../../tool/devnet/devnet_config.dart';
 import '../../tool/devnet/devnet_manager.dart';
 import '../../tool/devnet/devnet_rpc.dart';
-import '../../tool/devnet/fixture_signer.dart';
+import '../../tool/devnet/signed_vectors.dart';
 
 export '../../tool/devnet/devnet_config.dart' show Json;
 
@@ -13,17 +13,11 @@ final class RpcFixture {
   RpcFixture._(this.data, this._node);
 
   static Future<RpcFixture> start(
-    Future<Json> Function(DevnetRpc, Json) prepare, {
-    bool writes = false,
-  }) async {
-    final signer = await FixtureSigner.prepare();
+    Future<Json> Function(DevnetRpc, Json) prepare,
+  ) async {
     final node = await DevnetManager.start();
     try {
-      final signed = await signer.sign(
-        node.rpc,
-        node.contracts,
-        writes: writes,
-      );
+      final signed = await loadSignedVectors(node);
       return RpcFixture._(await prepare(node.rpc, signed), node);
     } catch (_) {
       await node.close();

@@ -41,7 +41,7 @@ Create one `TransactionEngine(provider: provider)` for cooperating calls and dis
 
 | Stage | Dependency and implementation | Acceptance and risk |
 | --- | --- | --- |
-| 2 · medium | Validated limbs, packed hash operations and native primitives in `crypto.rs` and `src/crypto.dart` | `test:crypto`, regression vectors, independent checks and comparative measurements. Audit remains open. |
+| 2 · medium | Validated limbs, packed hash operations and native primitives in `crypto.rs` and `src/crypto.dart` | `test:crypto`, regression vectors, independent checks and functional batch checks. Audit remains open. |
 | 3 · medium | Reuse the request adapter, typed bridge and `src/fees.dart` | `test:fees` and `test:lifecycle` cover the three RPC additions and error paths. Broader network parity remains open. |
 | 4A · high | Immutable builders in `src/transactions.dart` and canonical Rust `submissions/preparation.rs` depend on 2 and 3 | `test:interop` must match broadcast payloads, query and final hashes and class fixtures. Verify new protocol fields on every upgrade. |
 | 4B · high | Opaque signer and external signer interface depend on 2, independently of 4A | `test:signer` and `test:transactions` cover key lifecycle and signing. Device authorization and storage stay outside scope. |

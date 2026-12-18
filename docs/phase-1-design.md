@@ -26,7 +26,7 @@ Keep Flutter 3.50.2 with Dart 3.14.2, Rust 1.100.1 with edition 2024, FRB 2.13.0
 - [Architecture decision records](adr/README.md)
 - [Repository layout and package distribution](repository-structure.md)
 - [Ordered implementation plan and approval gates](phase-1-plan.md)
-- [Testing and benchmark strategy](testing-strategy.md)
+- [Testing strategy](testing-strategy.md)
 - [CI/CD design](ci-cd-design.md)
 - [Risks, trust boundaries and security design](security-design.md)
 

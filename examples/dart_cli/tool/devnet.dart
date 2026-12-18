@@ -4,18 +4,23 @@ import 'dart:io';
 import 'devnet/devnet_config.dart';
 import 'devnet/devnet_manager.dart';
 import 'devnet/toolchain_manager.dart';
-import 'devnet/fixture_signer.dart';
+import 'devnet/contract_deployer.dart';
 import 'devnet/snapshot_manager.dart';
 import 'devnet_contract_smoke.dart';
 
 Future<void> main(List<String> args) async {
-  switch (args.single) {
+  if (args.length != 1 && !(args.length == 2 && args.first == 'generate')) {
+    throw ArgumentError(
+      'Expected a Devnet command and an optional generate destination',
+    );
+  }
+  switch (args.first) {
     case 'install':
       await installTools();
     case 'build':
       await buildContracts();
     case 'generate':
-      await generate();
+      await generate(args.length == 2 ? args[1] : snapshot);
     case 'check':
       final node = await DevnetManager.start();
       try {
@@ -63,14 +68,13 @@ Future<void> main(List<String> args) async {
   }
 }
 
-Future<void> generate() async {
-  final signer = await FixtureSigner.prepare();
+Future<void> generate(String destination) async {
   final scratch = await Directory.systemTemp.createTemp('devnet-dump-');
   try {
     final candidate = Snapshot(scratch.path);
     final seed = await DevnetManager.start(fresh: true);
     try {
-      await signer.deploy(seed.rpc, candidate);
+      await deployContracts(seed.rpc, candidate);
       await candidate.capture(seed.rpc);
     } finally {
       await seed.close();
@@ -81,8 +85,9 @@ Future<void> generate() async {
     } finally {
       await restored.close();
     }
-    candidate.publishTo(Snapshot(snapshot));
-    stdout.writeln('Updated Devnet fixture in $snapshot');
+    await Directory(destination).create(recursive: true);
+    candidate.publishTo(Snapshot(destination));
+    stdout.writeln('Updated Devnet fixture in $destination');
   } finally {
     await scratch.delete(recursive: true);
   }

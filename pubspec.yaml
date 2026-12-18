@@ -7,9 +7,11 @@ workspace:
   - packages/starknet_native
   - examples/dart_cli
   - examples/flutter_app
+  - tool/devnet_setup
 dev_dependencies:
   lints: ^6.0.0
   melos: 8.10.2
+  starknet_devnet_setup: any
   starknet: 0.1.0
 
 melos:
@@ -20,8 +22,8 @@ melos:
         dart format packages/starknet packages/starknet_native/hook
         packages/starknet_native/lib/starknet_native.dart
         examples/dart_cli/bin examples/dart_cli/lib examples/dart_cli/test examples/dart_cli/tool
-        examples/flutter_app/lib examples/flutter_app/tool benchmarks
-        tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+        examples/flutter_app/lib examples/flutter_app/tool
+        validation/write_consumer.dart tool/devnet_setup tool/devnet_smoke.dart tool/http_devnet_smoke.dart
     format:check:
       description: Check Dart formatting without editing files.
       run: >-
@@ -29,13 +31,13 @@ melos:
         packages/starknet packages/starknet_native/hook
         packages/starknet_native/lib/starknet_native.dart
         examples/dart_cli/bin examples/dart_cli/lib examples/dart_cli/test examples/dart_cli/tool
-        examples/flutter_app/lib examples/flutter_app/tool benchmarks
-        tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+        examples/flutter_app/lib examples/flutter_app/tool
+        validation/write_consumer.dart tool/devnet_setup tool/devnet_smoke.dart tool/http_devnet_smoke.dart
     analyze:
       description: Analyze workspace Dart code and fail on informational diagnostics.
       run: >-
         dart analyze --fatal-infos packages examples/dart_cli examples/flutter_app/lib
-        examples/flutter_app/tool benchmarks tool/devnet_smoke.dart tool/http_devnet_smoke.dart
+        examples/flutter_app/tool validation/write_consumer.dart tool/devnet_setup tool/devnet_smoke.dart tool/http_devnet_smoke.dart
     lint:
       description: Check Dart formatting and run static analysis.
       steps:
@@ -101,21 +103,6 @@ melos:
         - test:engine
         - test:infrastructure
         - devnet:test-contracts
-    benchmark:crypto:
-      run: dart run benchmarks/crypto.dart
-    benchmark:transactions:
-      run: dart run benchmarks/crypto.dart transactions
-    benchmark:signer:
-      run: dart run benchmarks/crypto.dart signer
-    benchmark:rust:
-      run: cargo +1.100.1 run --release --locked --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml --example crypto_bench
-    benchmark:reference:
-      run: dart run examples/dart_cli/tool/reference_benchmark.dart
-    benchmark:all:
-      steps:
-        - benchmark:rust
-        - benchmark:crypto
-        - benchmark:reference
     test:
       description: Run the HTTP mocks, reads, writes, fee estimates and simulation.
       steps:
@@ -134,10 +121,7 @@ melos:
       run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/write_rpc_test.dart
     starknet:setup:
       description: Install the pinned Starknet tools in the project with asdf.
-      run: >-
-        echo The first setup may take several minutes while Dart builds the Rust SDK.
-        Progress output may pause during compilation.
-        && dart run examples/dart_cli/tool/devnet.dart install
+      run: dart run starknet_devnet_setup:setup
     contracts:build:
       description: Rebuild the Cairo 2.6.2 fixture sources with the pinned Scarb.
       run: dart run examples/dart_cli/tool/devnet.dart build

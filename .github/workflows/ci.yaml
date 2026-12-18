@@ -25,6 +25,16 @@ jobs:
             ~/.pub-cache/hosted
             ~/AppData/Local/Pub/Cache/hosted
           key: sources-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pubspec.lock', 'packages/starknet_native/rust/Cargo.lock', 'tool/toolchains.json') }}
+      - name: Check for JavaScript sources and package manifests
+        if: runner.os == 'Linux'
+        run: |
+          files=$(git ls-files -- '*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' \
+            ':(glob)**/package.json' ':(glob)**/package-lock.json' ':(glob)**/npm-shrinkwrap.json' \
+            ':(glob)**/yarn.lock' ':(glob)**/pnpm-lock.yaml')
+          if [[ -n "$files" ]]; then
+            printf 'Unexpected JavaScript sources or package manifests:\n%s\n' "$files"
+            exit 1
+          fi
       - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
       - if: runner.os == 'macOS'
         run: echo 'DEVELOPER_DIR=/Applications/Xcode_26.5.app/Contents/Developer' >> "$GITHUB_ENV"
@@ -42,10 +52,6 @@ jobs:
         run: dart test test/infrastructure/snapshot_test.dart
         working-directory: examples/dart_cli
       - if: runner.os == 'Linux'
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: '22'
-      - if: runner.os == 'Linux'
         shell: bash
         run: |
           cargo tree --locked --edges normal,build --manifest-path packages/starknet_native/rust/crates/sn-engine/Cargo.toml > "$RUNNER_TEMP/engine-deps.txt"
@@ -62,6 +68,7 @@ jobs:
           export PATH="$RUNNER_TEMP/dart-sdk/bin:$PATH"
           bash validation/devnet.sh 0.12.0 bash tool/standalone.sh
           bash validation/devnet.sh 0.12.0 bash tool/prebuilt_consumer.sh
+          bash validation/write_devnet.sh source
           bash validation/write_devnet.sh prebuilt
       - name: Install Devnet and Scarb
         if: runner.os == 'Linux'
@@ -91,7 +98,18 @@ jobs:
         run: |
           dart run melos run test:write
           dart run melos run test:engine
-          git diff --exit-code -- validation/fixtures/devnet-0.12.0
+          git diff --exit-code -- validation/fixtures
+      - name: Verify SDK deployment on a fresh Devnet
+        if: runner.os == 'Linux'
+        run: |
+          dart run examples/dart_cli/tool/devnet.dart generate "$RUNNER_TEMP/sdk-contract-dump"
+          python3 - "$RUNNER_TEMP/sdk-contract-dump/contracts.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as candidate, open("validation/fixtures/devnet-0.12.0/contracts.json") as pinned:
+              actual, expected = json.load(candidate), json.load(pinned)
+          for field in ("owner", "contracts", "devnetVersion", "artifactsSha256", "rpcVersion"):
+              assert actual[field] == expected[field], field
+          PY
       - if: runner.os == 'Linux'
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"

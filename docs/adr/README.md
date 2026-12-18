@@ -19,3 +19,7 @@ The records cover the foundation and later milestones. Each record identifies it
 15. [Development signer and signature encoding](0015-development-signer.md)
 16. [Nonce coordination and recovery](0016-nonce-recovery.md)
 17. [Independent SDK qualification](0017-qualification.md)
+18. [Signed provider fixtures](0018-signed-fixtures.md)
+19. [SDK-driven fixture deployment](0019-sdk-deployment.md)
+20. [Independent transaction reference fixtures](0020-reference-tools.md)
+21. [Functional testing and packaging qualification](0021-functional-testing.md)

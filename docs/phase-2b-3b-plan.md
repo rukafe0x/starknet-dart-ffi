@@ -82,7 +82,7 @@ The file paths below were estimated before implementation. Use the [validation r
 ### 8. Integrate examples, regression, CI and distribution
 
 - **Objective and dependencies.** Prove the supported behavior across public consumers and target platforms. Depends on the three method paths. Fixture and harness work can start earlier.
-- **Files and approach.** Update `validation/`, `tool/`, `examples/dart_cli/bin/main.dart`, `examples/flutter_app/lib/main.dart`, `benchmarks/`, `sn-engine/examples/` and `.github/workflows/ci.yaml` as described in the [validation plan](write-rpc-validation-plan.md). Rebuild checked-in bindings via the existing pinned script, verify packaged artifact hashes and test no-Rust consumption.
+- **Files and approach.** Update `validation/`, `tool/`, `examples/dart_cli/bin/main.dart`, `examples/flutter_app/lib/main.dart`, and `.github/workflows/ci.yaml` as described in the [validation plan](write-rpc-validation-plan.md). Rebuild checked-in bindings via the existing pinned script, verify packaged artifact hashes and test no-Rust consumption.
 - **Acceptance and validation.** Pass all relevant Rust, Dart, FRB, mock and live checks, both examples, and existing read/WS regressions. Repeat baseline and candidate measurement under the same settings and record target-level artifact evidence. Carry inherited unqualified targets as release gates.
 - **Complexity and parallelism.** High. Platform jobs, bench runs, packaged consumer tests and examples can proceed independently using matching artifacts. Development test tooling must stay out of the shipped graph.
 
@@ -140,7 +140,7 @@ Numbers match the milestone brief. Evidence and any open items are in the [valid
 | 26 | Native distribution still functions | Matching prebuilt staged asset tests and checksum or ABI mismatch fixtures. Record platform builds. |
 | 27 | Consumer uses no Rust tools | Staged isolated JIT and relocated AOT with no Rust sources or build tools and a prepared local submission. |
 | 28 | Relevant CI passes | Link candidate's required matrix runs and record target-specific failures, gates and follow-ups. |
-| 29 | Performance is measured | Publish baseline/candidate timing and memory evidence from qualified runs in the validation record. |
+| 29 | Historical performance measurements | See the historical validation record and [ADR 0021](adr/0021-functional-testing.md). |
 | 30 | Native binary sizes are measured | Publish same-target library size deltas and Android APK size separately. |
 | 31 | No new WebSocket features | Review API and dependency diff and run existing WS smoke plus HTTP-only engine tests. |
 | 32 | No SDK signing | Inspect exports, dependency graph and examples. Any signing fixture generator stays validation-only. |

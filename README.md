@@ -1,6 +1,6 @@
 # Starknet SDK for Dart and Flutter
 
-[Transaction engine and Phase 5A gates](docs/pre-phase-5.md) · [Tests, size and benchmarks](validation/pre-phase-5.md)
+[Transaction engine and Phase 5A gates](docs/pre-phase-5.md) · [SDK validation](validation/pre-phase-5.md)
 
 The Starknet SDK provides typed JSON-RPC over HTTP and HTTPS through Rust. The SDK can also prepare, sign and track v3 transactions with caller-supplied account encoding. The native signer is for development only. The Dart CLI and Flutter app use the same `RpcProvider` API for reads and can submit externally prepared v3 invoke, declare, and deploy-account transactions. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
 
@@ -69,7 +69,7 @@ dart run bin/main.dart --inspect TRANSACTION_HASH http://127.0.0.1:5050/rpc
 
 To try the Flutter invoke flow, run from `examples/flutter_app` with `flutter run --dart-define=STARKNET_LOCAL_WRITES=true`. Connect to local Devnet, paste an externally prepared invoke object, and explicitly submit it. Both examples distinguish an unknown outcome from a rejection. [Write API and outcomes](docs/http-provider.md#prepared-transaction-submission)
 
-With Node 22 or later on Linux x64 or WSL x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The harness starts Devnet 0.12.0 using `STARKNET_DEVNET_BIN` when set, the project-local binary from `starknet:setup` when installed, or the digest-pinned Docker image.
+On Linux x64 or WSL x64, run `bash validation/write_devnet.sh prebuilt` to test independently signed v3 fixtures through a relocated prebuilt Dart consumer. The harness starts Devnet 0.12.0 using `STARKNET_DEVNET_BIN` when set, the project-local binary from `starknet:setup` when installed, or the digest-pinned Docker image.
 
 For manual examples, `dart run melos run devnet:start` loads Counter, hello, MyToken and the L2 receiver from the same dump as the live suites. See the [contract addresses and selectors](validation/fixtures/devnet-0.12.0/contracts.json) and [setup and regeneration guide](validation/devnet-contracts.md).
 
@@ -80,7 +80,7 @@ For the Android release integration on a connected development device, run `bash
 - `packages/starknet` contains the public Dart API and exceptions.
 - `packages/starknet_native` owns native asset loading, generated FRB bindings and the Rust workspace. Its root Rust crate implements the bridge. The independent `crates/sn-engine` package contains the HTTP and WS transports.
 - `validation` contains the original compatibility fixtures and their measured results.
-- `tool`, `benchmarks`, and `.github/workflows` contain SDK integration checks, timing and CI.
+- `tool` and `.github/workflows` contain SDK integration checks and CI.
 
 Regenerate bindings with `bash tool/generate_bindings.sh`, FRB 2.13.0 and cargo-expand 1.0.129. The script formats generated Rust with the pinned workspace formatter to make the result comparable with CI.
 

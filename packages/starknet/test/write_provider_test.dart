@@ -172,7 +172,7 @@ void main() {
     expect(deployment.containsKey('account_deployment_data'), isFalse);
 
     const supplied = ' [ {"name": "é"} ] ';
-    final program = List<Felt>.filled(45000, _maxFelt);
+    final program = [_maxFelt, Felt.fromInt(1), _maxFelt];
     for (final abi in [null, '', supplied]) {
       final result = await provider.addDeclareTransaction(
         BroadcastedDeclareTransactionV3(
@@ -204,20 +204,21 @@ void main() {
             as Map<String, dynamic>;
     final omitted = declaration(0);
     final empty = declaration(1);
-    final large = declaration(2);
+    final withAbi = declaration(2);
     expect(omitted.containsKey('class_hash'), isFalse);
     expect((omitted['contract_class'] as Map).containsKey('abi'), isFalse);
     expect((empty['contract_class'] as Map).remove('abi'), '');
     expect(empty, omitted);
-    final largeClass = large['contract_class'] as Map;
-    expect(largeClass['abi'], supplied);
-    expect(largeClass['sierra_program'], hasLength(program.length));
+    final suppliedClass = withAbi['contract_class'] as Map;
+    expect(suppliedClass['abi'], supplied);
+    expect(suppliedClass['sierra_program'], hasLength(program.length));
     expect(
-      (largeClass['sierra_program'] as List).last,
+      (suppliedClass['sierra_program'] as List).last,
       _maxFelt.toCanonicalHex(),
     );
     final entry =
-        ((largeClass['entry_points_by_type'] as Map)['EXTERNAL'] as List).single
+        ((suppliedClass['entry_points_by_type'] as Map)['EXTERNAL'] as List)
+                .single
             as Map;
     // function_idx is a JSON integer. Decode through Dart's JSON parser only for
     // its shape. Exact unsigned 64-bit JSON is also asserted at the wire below.

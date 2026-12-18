@@ -1,0 +1,299 @@
+{
+  "reference": "Starknet.js 10.8.0",
+  "chainId": "0x534e5f5345504f4c4941",
+  "accountClass": "0x5b4b537eaa2399e3aa99c4e2e0208ebd6c71bc1467938cd52c798c601e43564",
+  "invoke": {
+    "hash": "0x591780c175ee9c8693d4899ec5af8730aa6152639468e13fea09dae32e38705",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x0",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x2faf080",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "INVOKE",
+      "sender_address": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+      "calldata": [
+        "0x1",
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e",
+        "0x3",
+        "0x2939f2dc3f80cc7d620e8a86f2e69c1e187b7ff44b74056647368b5c49dc370",
+        "0x1",
+        "0x0"
+      ],
+      "signature": [
+        "0x78e5ca08f87a1583dde93b14df08c187cd6c0b95ee65b52b21fe754485f56d4",
+        "0x1770e9fa745e8293207ab6608a6e9877ba1577ea37a07075620dcf43a2d9e03"
+      ],
+      "account_deployment_data": []
+    }
+  },
+  "lowFee": {
+    "hash": "0x48976261134df4eb5ea310419f8f869f9ea82b62038bd3f26c3f8a73923356d",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x0",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0x0",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0x0",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x1",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "INVOKE",
+      "sender_address": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+      "calldata": [
+        "0x1",
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e",
+        "0x3",
+        "0x2939f2dc3f80cc7d620e8a86f2e69c1e187b7ff44b74056647368b5c49dc370",
+        "0x1",
+        "0x0"
+      ],
+      "signature": [
+        "0x645ad57aa228dcca9f80d758f4edff61a9ab8bab89ce40bae5040a3c29f375e",
+        "0x6ca32a6fb08ec9b4b41a83f48387d8fcd2f2ee3f8feb4f774baad0ee4e5f84e"
+      ],
+      "account_deployment_data": []
+    }
+  },
+  "stale": {
+    "hash": "0x3c64818c2fc4a9b316cd8be3cea5d30bd104e772b5b6b3686bdb3e3fe82d35c",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x0",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x2faf080",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "INVOKE",
+      "sender_address": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+      "calldata": [
+        "0x1",
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e",
+        "0x3",
+        "0x2939f2dc3f80cc7d620e8a86f2e69c1e187b7ff44b74056647368b5c49dc370",
+        "0x2",
+        "0x0"
+      ],
+      "signature": [
+        "0x64a1a8e0e034f77641f0d06a043d4b3bb390ad53c4f6ddea9850857e239aea0",
+        "0x79f171f4e4c807af9a2ddb362fbb227dba4443829c064c1edef30f99decf464"
+      ],
+      "account_deployment_data": []
+    }
+  },
+  "wrongClass": {
+    "hash": "0x510b28923801c3248800ce0e735831154fa1db70bf6834685a8b5c491ffa28c",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x1",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0xf4240",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0xf4240",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x1dcd6500",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "DECLARE",
+      "sender_address": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+      "account_deployment_data": [],
+      "signature": [
+        "0x12bcedb9facd09208679238fbc7259ed158d99338a60e258e521ac409385eea",
+        "0xbab82e5703c6bcf7f2d738efbeb277d045f088ec07e30398521be70a44e716"
+      ],
+      "compiled_class_hash": "0x1"
+    }
+  },
+  "declare": {
+    "hash": "0x234c6aef221481acafd04aa092584c97e05f1aedf2365ebee007d575ff9a0e1",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x1",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0xf4240",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0xf4240",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x1dcd6500",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "DECLARE",
+      "sender_address": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+      "account_deployment_data": [],
+      "signature": [
+        "0x7086bfab0505917e32b16ff6a0caba55e6024e501ead452c0cfb4abc6c1e125",
+        "0x4c7f0c69ed56e5c5adf696ae4d6e6aaba8211263305d36c8228341e6ca5c532"
+      ],
+      "compiled_class_hash": "0x586026f886dd7ee74f6b32b12c9678f0bc090260c881a41d192103a17c110e8"
+    }
+  },
+  "alreadyDeclared": {
+    "hash": "0x61538e68a5202ebbb748190768b1a54a0b3b8801425ba53450effaaa0b36f41",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x2",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0xf4240",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0xf4240",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x1dcd6500",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "DECLARE",
+      "sender_address": "0x34ba56f92265f0868c57d3fe72ecab144fc96f97954bbbc4252cef8e8a979ba",
+      "account_deployment_data": [],
+      "signature": [
+        "0x377a4bd532b4cdbe62935a4cd00e0a0bc4baed1fccdf2c97c9e3d783686fde4",
+        "0x1dacadb4d0b37889c23f19f65289e33d2f251e4fe9043b5216c15288e62deb4"
+      ],
+      "compiled_class_hash": "0x586026f886dd7ee74f6b32b12c9678f0bc090260c881a41d192103a17c110e8"
+    }
+  },
+  "unfunded": {
+    "hash": "0x6afb77dce3ab965e73b5ca94a9f5bba6651da1c01228407df146473c84f096f",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x0",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x2faf080",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "DEPLOY_ACCOUNT",
+      "class_hash": "0x5b4b537eaa2399e3aa99c4e2e0208ebd6c71bc1467938cd52c798c601e43564",
+      "contract_address_salt": "0x124",
+      "constructor_calldata": [
+        "0x5a5e37c60e77a0318643b111f88413a76af6233c891a0cfb2804106372006d4"
+      ],
+      "signature": [
+        "0x488f99ee4ef97ed5ee2224e6584834cde7c78232a0d72cd8ed17758cd9b2e28",
+        "0x5fb4bdb053629ff765d094875e1856bc4e644f24d1166e64bb0d1ef5a07fddd"
+      ]
+    },
+    "address": "0x5828d06670b014f0d15df4170e8e426f3f0cac9e92d1ff4c8e4a76d83d5b686"
+  },
+  "deploy": {
+    "hash": "0x619db6ff23b94ed6bdf22b12adb31ce1e0aa5a3c70ef474aa82ad93f438912a",
+    "valid": {
+      "version": "0x3",
+      "nonce": "0x0",
+      "resource_bounds": {
+        "l1_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l1_data_gas": {
+          "max_amount": "0x2710",
+          "max_price_per_unit": "0xe8d4a51000"
+        },
+        "l2_gas": {
+          "max_amount": "0x2faf080",
+          "max_price_per_unit": "0xe8d4a51000"
+        }
+      },
+      "tip": "0x0",
+      "paymaster_data": [],
+      "nonce_data_availability_mode": "L1",
+      "fee_data_availability_mode": "L1",
+      "type": "DEPLOY_ACCOUNT",
+      "class_hash": "0x5b4b537eaa2399e3aa99c4e2e0208ebd6c71bc1467938cd52c798c601e43564",
+      "contract_address_salt": "0x123",
+      "constructor_calldata": [
+        "0x5a5e37c60e77a0318643b111f88413a76af6233c891a0cfb2804106372006d4"
+      ],
+      "signature": [
+        "0x93995776076e6bde24bbd1e1608e04bf7dad7b7065478b932104731db7b27c",
+        "0x2f251c206d38c73b3484126625ca9fb7eb394760ade516e46129abf62ea41e9"
+      ]
+    },
+    "address": "0x3f517ff7e4de82bedf4b38a453550ea53c39f00f157fbe92b027bac840e69b0"
+  }
+}

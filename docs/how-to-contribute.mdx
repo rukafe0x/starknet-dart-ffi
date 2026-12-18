@@ -31,7 +31,6 @@ The SDK tests use Dart to start and stop Devnet. For automatic tool installation
 
    - [Flutter](https://docs.flutter.dev/install/archive) 3.50.2, which includes Dart 3.14.2
    - [Rustup](https://rustup.rs/) and a native C/C++ toolchain
-   - [Node.js](https://nodejs.org/en/download) 22 or later with npm
    - [asdf](https://asdf-vm.com/guide/getting-started.html) 0.16 or later for automatic installation on Linux x64 or WSL
    - Git and curl for the installer. The separate packaging checks also use Bash and Python 3.
 
@@ -69,7 +68,7 @@ The SDK tests use Dart to start and stop Devnet. For automatic tool installation
    melos starknet:setup
    ```
 
-   On Linux x64 and WSL this installs Starknet Devnet 0.12.0 and Scarb 2.6.2 under `.dart_tool/starknet-tools/`. Elsewhere it checks your Devnet or Docker installation. Scarb is only needed to rebuild the Cairo sources.
+   Setup uses a standalone Dart tooling package. Rust compilation happens during SDK builds and tests. On Linux x64 and WSL this installs Starknet Devnet 0.12.0 and Scarb 2.6.2 under `.dart_tool/starknet-tools/`. Elsewhere it checks your Devnet or Docker installation. Scarb is only needed to rebuild the Cairo sources.
 
 ## How to run the tests
 
@@ -90,7 +89,7 @@ The live suites each start their own Devnet, load the shared dump and stop the n
 
 ### Run one test in your IDE
 
-Open [read_rpc_test.dart](../examples/dart_cli/test/integration/read_rpc_test.dart) or [write_rpc_test.dart](../examples/dart_cli/test/integration/write_rpc_test.dart). Click **Run** or **Debug** beside a test. Make sure your IDE can find Node.js, npm and your Devnet backend. The first run installs the locked Starknet.js signing dependencies in `.dart_tool/devnet/js/`.
+Open [read_rpc_test.dart](../examples/dart_cli/test/integration/read_rpc_test.dart) or [write_rpc_test.dart](../examples/dart_cli/test/integration/write_rpc_test.dart). Click **Run** or **Debug** beside a test. Make sure your IDE can find your Devnet backend. The tests load fixed signed transactions from the repository.
 
 You can do the same from a terminal in `examples/dart_cli`.
 
@@ -133,7 +132,7 @@ Stop the node with Ctrl+C and start it again to reset the chain. To see this in 
 
 ## How to update the Devnet dump
 
-Only regenerate the dump when you intentionally change the fixtures or upgrade Devnet. For a Cairo change, run `melos contracts:build` and follow the [artifact update instructions](../validation/fixtures/cairo-2.6.2/README.md). The generator reads the pinned Sierra and CASM files in `artifacts/`.
+Only regenerate the dump when you intentionally change the fixtures or upgrade Devnet. For a Cairo change, run `melos contracts:build` and follow the [artifact update instructions](../validation/fixtures/cairo-2.6.2/README.md). The generator reads the pinned Sierra and CASM files in `artifacts/`. Before running the tests on a replacement dump, follow the [reference vector maintenance procedure](#maintain-transaction-reference-vectors).
 
 ```sh
 melos devnet:generate-dump
@@ -143,7 +142,7 @@ melos devnet:test-contracts
 melos test
 ```
 
-The generator uses Starknet.js to declare and deploy the contracts. It checks the restored state before replacing `state.json` and `contracts.json` in `validation/fixtures/devnet-0.12.0/`. Review both files together. To verify an existing dump without changing it, run just `melos devnet:setup`.
+The generator uses the Dart/Rust SDK to declare and deploy the contracts. It checks the restored state before replacing `state.json` and `contracts.json` in `validation/fixtures/devnet-0.12.0/`. Review both files together. To verify an existing dump without changing it, run just `melos devnet:setup`.
 
 ## Repo structure
 
@@ -190,14 +189,13 @@ Commit the files you intended to change and run `git push -u origin HEAD`. [Open
 
 ## Test the transaction engine
 
-After setup, run these commands from the workspace root. Each live suite starts its own Devnet.
+After setup, run this command from the workspace root. Each live suite starts its own Devnet.
 
 ```sh
 melos test:all
-melos benchmark:all
 ```
 
-The first command runs lint, Rust, the native-backed Dart SDK, the read and write suites, the SDK transaction engine, infrastructure and contract checks. The second measures release Rust, Dart FFI and the JavaScript reference. Allow several minutes for large Pedersen batches.
+This runs lint, Rust, the native-backed Dart SDK, the read and write suites, the SDK transaction engine, infrastructure and contract checks.
 
 For a narrower check, use `melos test:crypto`, `melos test:fees`, `melos test:transactions` or `melos test:interop`. The regular `melos test` includes fee estimation and simulation. The [engine guide](pre-phase-5.md) explains nonce recovery and manual signing.
 
@@ -210,3 +208,11 @@ Use `melos test:prebuilt` separately on Linux for consumer packaging. The option
 - **Melos reports “Could not find global installation” during a test.** If you've changed `PUB_CACHE`, rerun `flutter pub get --enforce-lockfile` and `dart pub global activate melos 8.10.2` in the same shell.
 - **Port 5050 is busy.** Use `STARKNET_DEVNET_PORT=5051 melos devnet:start` and change the port in the example too.
 - **A dump check fails.** Check that the dump, manifest and pinned artifacts come from the same revision. See the [Devnet guide](../validation/devnet-contracts.md) and [toolchain versions](../tool/toolchains.json).
+
+### Maintain transaction reference vectors
+
+Run `melos test:engine` to check six hashes, three deterministic Stark signatures, signed RPC payloads and Devnet receipts. Each case starts with a fresh copy of the pinned dump. The invoke sender starts at nonce 8 and the declare sender at 0. A prior write from either sender changes the digest and signature.
+
+The checked-in vectors were generated with Starknet.js 10.8.0. For intentional updates, verify replacement values with an independent implementation outside this repository. Record its version and inputs and update the JSON fixtures manually. Review changes to the signed fields, then run `melos test:interop` and `melos test:prebuilt`.
+
+The integration vectors bind the shared dump checksum. After replacing the dump, verify chain ID, addresses, starting nonces and transaction inputs against the reference before updating the checksum or signed values. The packaging vectors use a separate fresh demand-mined chain and only need updates when their own inputs change.

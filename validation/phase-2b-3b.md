@@ -6,7 +6,7 @@ Local implementation and validation on 7 December 2026, based on `d7a2a9f`. Resu
 
 - The Dart `RpcProvider` exposes v3 invoke, Sierra declaration and deploy-account submission. The same native handle, pooled client, TLS and lifecycle serve reads and writes. Rust validates packed felts and encodes each request with upstream types. A borrowed typed adapter preserves omitted Sierra ABI. The API preserves variable-length signatures, u64 and u128 bounds, and the exact typed hash, class or address returned by the node.
 - Write failures distinguish `notSent`, `rejected` and `unknown`. The transport performs one application-level send regardless of read configuration. Bounded structured diagnostics preserve known and unknown codes, explicit null, and exact JSON numbers. Prior read retry behavior stays in the read path.
-- The CLI accepts a local prepared JSON file. The Flutter invoke action is behind `STARKNET_LOCAL_WRITES` and a local endpoint. The separate Devnet fixture workspace uses Starknet.js 10.8.0, pinned in its own npm lockfile. Production Cargo and pub lockfiles are unchanged. [Usage and limits](../docs/http-provider.md)
+- The CLI accepts a local prepared JSON file. The Flutter invoke action is behind `STARKNET_LOCAL_WRITES` and a local endpoint. The original Devnet qualification used Starknet.js 10.8.0 to produce independent vectors. Production Cargo and pub lockfiles are unchanged. [Usage and limits](../docs/http-provider.md)
 
 ## Local evidence
 
@@ -33,7 +33,7 @@ Single run on WSL Linux x64 with Dart 3.14.2 and prebuilt Rust 1.100.1, using a 
 | Deploy, 12,000 constructor felts | 816,764 | 15.06 ms | 36.10 ms |
 | Declare, 45,000 Sierra felts | 3,060,842 | 44.18 ms | 47.77 ms |
 
-Peak consumer RSS was 179,662,848 bytes. Across five declare batches at concurrency 1, 4 and 16, the SDK admitted 5, 10 and 10 submissions, and rejected 0, 10 and 70 at admission. The batches took 220 ms, 442 ms and 625 ms respectively. Measurements capture contention and the two-write cap. Separate component timings and live-node timing remain unmeasured. [Benchmark](../benchmarks/write_rpc.dart)
+Peak consumer RSS was 179,662,848 bytes. Across five declare batches at concurrency 1, 4 and 16, the SDK admitted 5, 10 and 10 submissions, and rejected 0, 10 and 70 at admission. The batches took 220 ms, 442 ms and 625 ms respectively. Measurements capture contention and the two-write cap. Separate component timings and live-node timing remain unmeasured. The benchmark source was retired as recorded in [ADR 0021](../docs/adr/0021-functional-testing.md).
 
 | Release artifact | Phase 2/3 baseline | Phase 2B/3B candidate | Delta |
 | --- | ---: | ---: | ---: |

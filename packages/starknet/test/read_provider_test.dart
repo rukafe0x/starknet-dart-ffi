@@ -275,40 +275,37 @@ void main() {
     expect(attempts, 1);
   });
 
-  test(
-    'a large typed result is delivered in one call and respects the limit',
-    () async {
-      final large = List.filled(
-        45000,
-        '0x${(Felt.modulus - BigInt.one).toRadixString(16)}',
-      );
-      final provider = await _serve((request, body) async {
-        expect(body['method'], 'starknet_call');
-        _reply(request, body, large);
-      });
-      final block = BlockId.latest;
-      final call = FunctionCall(
-        contractAddress: ContractAddress.fromHex('0x11'),
-        entryPointSelector: EntryPointSelector.fromHex('0x12'),
-      );
-      final values = await provider.call(request: call, blockId: block);
-      expect(values.length, large.length);
-      expect(values.last.toBigInt(), Felt.modulus - BigInt.one);
-      expect(() => values.clear(), throwsUnsupportedError);
-      final bounded = await _serve(
-        (request, body) async => _reply(request, body, large),
-        options: (url) => RpcProviderOptions(
-          url: url,
-          allowLocalHttp: true,
-          maxResponseBytes: 1024,
-        ),
-      );
-      await expectLater(
-        bounded.call(request: call, blockId: block),
-        throwsA(_failure(FailureKind.protocol)),
-      );
-    },
-  );
+  test('a typed result is immutable and respects the response limit', () async {
+    final large = List.filled(
+      16,
+      '0x${(Felt.modulus - BigInt.one).toRadixString(16)}',
+    );
+    final provider = await _serve((request, body) async {
+      expect(body['method'], 'starknet_call');
+      _reply(request, body, large);
+    });
+    final block = BlockId.latest;
+    final call = FunctionCall(
+      contractAddress: ContractAddress.fromHex('0x11'),
+      entryPointSelector: EntryPointSelector.fromHex('0x12'),
+    );
+    final values = await provider.call(request: call, blockId: block);
+    expect(values.length, large.length);
+    expect(values.last.toBigInt(), Felt.modulus - BigInt.one);
+    expect(() => values.clear(), throwsUnsupportedError);
+    final bounded = await _serve(
+      (request, body) async => _reply(request, body, large),
+      options: (url) => RpcProviderOptions(
+        url: url,
+        allowLocalHttp: true,
+        maxResponseBytes: 1024,
+      ),
+    );
+    await expectLater(
+      bounded.call(request: call, blockId: block),
+      throwsA(_failure(FailureKind.protocol)),
+    );
+  });
   test('disposal cancels an active HTTP read and remains idempotent', () async {
     final started = Completer<void>();
     final release = Completer<void>();

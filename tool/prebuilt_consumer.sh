@@ -29,9 +29,6 @@ dependency_overrides:
 YAML
 cp "$root/tool/http_devnet_smoke.dart" bin/smoke.dart
 dart_bin=$(dirname "$(command -v dart)")
-if [[ -n "${SN_WRITE_FIXTURE_SCRATCH:-}" ]]; then
-    node_bin=$(command -v node)
-fi
 export PATH="$dart_bin:/usr/bin:/bin"
 for tool in rustc cargo rustup flutter_rust_bridge_codegen; do
     if command -v "$tool" >/dev/null; then
@@ -60,12 +57,10 @@ if [[ -n ${SN_WRITE_FIXTURE_SCRATCH:-} ]]; then
     cp "$root/examples/dart_cli/bin/main.dart" bin/submit.dart
     dart build cli --target=bin/submit.dart --output="$scratch/submit"
     mv "$scratch/submit/bundle" "$scratch/relocated-submit"
+    cp "$root/validation/write_consumer.dart" "$scratch/write_consumer.dart"
     (
         cd "$scratch"
-        "$node_bin" "$SN_WRITE_FIXTURE_SCRATCH/fixture/devnet.mjs" "$1" \
-            "$SN_WRITE_FIXTURE_SCRATCH" "$scratch/relocated-submit/bin/submit"
+        dart "$scratch/write_consumer.dart" "$1" "$SN_WRITE_FIXTURE_SCRATCH" \
+            "$scratch/relocated-submit/bin/submit" "$root/validation/fixtures/write"
     )
-    cp "$root/benchmarks/http_rpc.dart" "$root/benchmarks/write_rpc.dart" bin/
-    dart build cli --target=bin/write_rpc.dart --output="$scratch/write-benchmark"
-    "$scratch/write-benchmark/bundle/bin/write_rpc"
 fi

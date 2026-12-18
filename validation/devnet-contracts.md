@@ -4,7 +4,7 @@ The Melos commands start a local Devnet with Counter, hello, MyToken, and an L2 
 
 ## Set up and run
 
-Run these commands from the workspace root with the [Flutter and Rust toolchains](../README.md), Git, Node.js 22 or newer and npm. On Linux x64 or WSL x64, install asdf 0.16 or newer and curl for tool installation. The Dart runners manage the live tests, including direct IDE runs.
+Run these commands from the workspace root with the [Flutter and Rust toolchains](../README.md) and Git. On Linux x64 or WSL x64, install asdf 0.16 or newer and curl for tool installation. The Dart runners manage the live tests, including direct IDE runs.
 
 ```bash
 flutter pub get --enforce-lockfile
@@ -57,7 +57,7 @@ dart test test/integration/write_rpc_test.dart --name addDeclareTransaction
 dart test test/integration
 ```
 
-Dart starts a new Devnet for each suite and prepares its history or funding over local RPC. Starknet.js signs with temporary local accounts through a child process. npm installs the locked dependencies on first use in `.dart_tool/devnet/js/`. Keys and signed test inputs stay out of the cache. The [auxiliary Sierra class](fixtures/write/manifest.json) stays outside the dump and is checksum-verified locally. Both the live write tests and the independent prebuilt harness use this class. No Devnet source download or `STARKNET_DEVNET_SOURCE` override is needed.
+Dart starts a new Devnet for each suite and prepares its history or funding over local RPC. The suites load independently signed transactions and check the sender nonces against the restored chain. The [auxiliary Sierra class](fixtures/write/manifest.json) stays outside the dump and is checksum-verified locally. Both the live write tests and the independent prebuilt harness use this class. No Devnet source download or `STARKNET_DEVNET_SOURCE` override is needed.
 
 Run `dart run melos run test:infrastructure` from the root to check snapshot integrity, isolated nodes, cleanup and startup failures. Linux CI runs these checks and both live suites. [Method-by-method coverage](../docs/http-rpc-compatibility.md)
 
@@ -74,7 +74,7 @@ dart run melos run devnet:test-contracts
 dart run melos run test
 ```
 
-The generator starts a temporary Devnet with seed 42, two accounts, transaction mining and full history. Starknet.js signs the declarations and deployments with fixed salts 1–4. It verifies receipts, class hashes and addresses. Capture checks for serialized account keys and preserves large JSON integers. A fresh restore must pass the Dart smoke test before the generator replaces both repository files. Review and version the pair together. Timestamps and block hashes may change on regeneration.
+The generator starts a temporary Devnet with seed 42, two accounts, transaction mining and full history. The SDK signs the declarations and UDC invocations with fixed salts 1–4. It verifies receipts, class hashes and addresses. Capture checks for serialized account keys and preserves large JSON integers. A fresh restore must pass the Dart smoke test before the generator replaces both repository files. Review and version the pair together. Timestamps and block hashes may change on regeneration.
 
 Linux CI installs the tools, rebuilds Cairo, checks the dump and runs the contract, read and write suites. It verifies the shared files remain unchanged. The independent provider and packaging harnesses use demand mining on fresh nodes.
 

@@ -2,6 +2,10 @@
 
 Reviewed 18 December 2026 on `main` at `78690d5`. The [pre-Phase 5 implementation](pre-phase-5.md) adds protocol cryptography, development signing, all three remaining fee and simulation methods, v3 preparation, coordinated submission and receipt tracking. The [validation record](../validation/pre-phase-5.md) covers local Linux tests and benchmarks. Phase 5A and production signing remain gated.
 
+Engine interoperability now uses fixed Starknet.js vectors, including signatures and starting nonces, on isolated Devnet restores. See the [fixture procedure](how-to-contribute.mdx#maintain-transaction-reference-vectors).
+
+Functional testing and packaging checks follow [ADR 0021](adr/0021-functional-testing.md). Prior performance measurements remain in the validation records.
+
 ## Implemented
 
 - The Rust engine, generated native bridge, public Dart API, CLI, and Flutter app are in the workspace. The SDK supports typed RPC version, chain ID, block number, new headers, connection states, cancellation, and explicit shutdown.
@@ -37,9 +41,9 @@ The Android ARM64 release example with the local invoke flow built and passed ZI
 
 ## Reusable Devnet contract state
 
-The Melos commands and individual IDE tests use Dart for tool installation, node lifecycle, dump validation and fixture preparation. Node.js signs test transactions with Starknet.js. The auxiliary declaration class is stored locally. The independent packaging, bridge and mobile validation scripts still use Bash. [Devnet validation](../validation/devnet-contracts.md#verification-on-14-december-2026)
+The Melos commands and individual IDE tests use Dart for tool installation, node lifecycle, dump validation and fixture preparation. The suites load independent signed vectors. The repository carries the reference fixtures as data and uses external independent verification for intentional updates. The auxiliary declaration class is stored locally. The independent packaging, bridge and mobile validation scripts still use Bash. [Devnet validation](../validation/devnet-contracts.md#verification-on-14-december-2026)
 
-Melos installs Devnet 0.12.0 and Scarb 2.6.2 with project-local asdf. Manual startup and the contract, read and write suites restore separate instances from one repository dump with full history. The optional `devnet:setup` validates it. Only `devnet:generate-dump` redeploys the four fixtures using Starknet.js. WSL x64 verification passed and hosted verification is pending. [Setup and coverage](../validation/devnet-contracts.md)
+Melos installs Devnet 0.12.0 and Scarb 2.6.2 with project-local asdf. Manual startup and the contract, read and write suites restore separate instances from one repository dump with full history. The optional `devnet:setup` validates it. Only `devnet:generate-dump` redeploys the four fixtures using the SDK. WSL x64 verification passed and hosted verification is pending. [Setup and coverage](../validation/devnet-contracts.md)
 
 Melos `test` runs the Dart HTTP mock tests and named live cases for all 25 reads and three writes. Linux CI runs the read and write suites in separate steps. Counter uses historical block state to verify reads and a signed increment to verify writes. Positive storage-proof and L1 message-status responses use mock peers. [HTTP RPC tests](../validation/devnet-contracts.md#run-the-http-json-rpc-tests)
 

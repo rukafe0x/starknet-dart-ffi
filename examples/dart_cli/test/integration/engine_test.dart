@@ -3,41 +3,18 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
+
+import '../../tool/devnet/fixture_account.dart';
 
 import 'package:starknet/starknet.dart';
 import 'package:test/test.dart';
 
 import '../../tool/devnet/devnet_config.dart';
 import '../../tool/devnet/devnet_manager.dart';
-import '../../tool/devnet/fixture_signer.dart';
 import '../../tool/devnet/snapshot_manager.dart';
+import '../../tool/devnet/signed_vectors.dart';
 
 BigInt number(String hex) => BigInt.parse(hex);
-
-Future<StarkSigner> localSigner(Json account) {
-  final hex = number(account['private_key']).toRadixString(16).padLeft(64, '0');
-  return StarkSigner.importKey(
-    Uint8List.fromList([
-      for (int i = 0; i < 64; i += 2)
-        int.parse(hex.substring(i, i + 2), radix: 16),
-    ]),
-  );
-}
-
-// Devnet account convention only. Production signers return opaque bytes.
-TransactionSignature encode(SigningRequest request, Signature signature) {
-  expect(signature.scheme, SignatureScheme.stark);
-  return TransactionSignature([
-    for (final start in [0, 32])
-      Felt.fromBigInt(
-        signature.bytes
-            .skip(start)
-            .take(32)
-            .fold(BigInt.zero, (n, b) => (n << 8) | BigInt.from(b)),
-      ),
-  ]);
-}
 
 ResourceBoundsMapping limits(bool declare) {
   ResourceBounds limit(int amount) => ResourceBounds(
@@ -126,7 +103,7 @@ void main() {
   late ChainId chain;
   late Json counter;
   late List<Json> accounts;
-  setUpAll(() async {
+  setUp(() async {
     node = await DevnetManager.start();
     addTearDown(node.close);
     accounts = await node.rpc.accounts();
@@ -228,10 +205,42 @@ void main() {
     },
   );
   test('lifecycle SDK v3 invoke, declare, deploy and independent broadcast/query hashes', () async {
-    final reference = await (await FixtureSigner.prepare()).sign(
-      node.rpc,
-      node.contracts,
-      writes: true,
+    final reference = await loadSignedVectors(node);
+    expect(node.contracts['stateSha256'], reference['stateSha256']);
+    expect(chain, ChainId.fromHex(reference['chainId']));
+
+    // Contributors and agents: these signatures bind the sender nonce. Restore
+    // the pinned dump for this test and keep earlier writes off these accounts.
+    // Verify intentional fixture updates with an independent implementation.
+    for (final (name, account) in [
+      ('invoke', accounts.first),
+      ('declare', accounts.last),
+    ]) {
+      final payload = reference[name]['valid'] as Json;
+      final sender = ContractAddress.fromHex(account['address']);
+      expect(
+        sender,
+        ContractAddress.fromHex(payload['sender_address']),
+        reason: '$name sender',
+      );
+      expect(
+        await provider.getNonce(
+          blockId: BlockId.latest,
+          contractAddress: sender,
+        ),
+        Nonce.fromBigInt(number(payload['nonce'])),
+        reason: '$name starting nonce in pinned dump',
+      );
+    }
+    expect(
+      number(reference['deploy']['valid']['nonce']),
+      BigInt.zero,
+      reason: 'deploy nonce',
+    );
+    final sierra = File(verifiedSierra()).readAsStringSync();
+    expect(
+      await sierraClassHash(sierra),
+      ClassHash.fromHex(reference['declare']['classHash']),
     );
     final accountClass = await provider.getClassHashAt(
       blockId: BlockId.latest,
@@ -252,9 +261,7 @@ void main() {
     await node.rpc.mint(address.toCanonicalHex(), BigInt.from(10).pow(20));
     final declare = DeclareV3Builder(
       senderAddress: ContractAddress.fromHex(accounts.last['address']),
-      contractClass: await SierraClassForSubmission.fromArtifact(
-        File(verifiedSierra()).readAsStringSync(),
-      ),
+      contractClass: await SierraClassForSubmission.fromArtifact(sierra),
       compiledClassHash: ClassHash.fromHex(
         readJson('$fixtures/write/manifest.json')['compiledClassHash'],
       ),
@@ -287,6 +294,13 @@ void main() {
         prepared,
         signer: key,
         signatureEncoder: encode,
+      );
+      expect(
+        signed.transaction.common.signature.values.map(
+          (felt) => felt.toBigInt(),
+        ),
+        (expected['valid']['signature'] as List).map((v) => number(v)),
+        reason: '$name deterministic signature',
       );
       await comparePayload(signed, expected);
       final submitted = await engine.submit(signed);

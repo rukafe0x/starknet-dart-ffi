@@ -36,7 +36,6 @@ Phase 1 layout. Keep the Dart workspace at the repository root and the Cargo wor
 │   ├── dart_cli/
 │   └── flutter_app/
 ├── validation/                    # isolated fixtures and digest-pinned Devnet harness
-├── benchmarks/
 └── docs/
     ├── phase-1-design.md
     ├── architecture.md

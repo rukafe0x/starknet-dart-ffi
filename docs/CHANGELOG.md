@@ -1,13 +1,21 @@
 # Project changelog
 
+## 2026-12-18
+
+- Retired executable benchmarks and synthetic stress workloads. The standalone and prebuilt checks continue to exercise functional SDK behavior.
+
+- Moved contract deployment to the SDK, added fixed positive and negative RPC and packaging fixtures, and removed the in-repository Starknet.js generator and npm dependencies.
+
+Engine tests now verify fixed independent hashes, signatures and wire payloads against isolated Devnet restores. Verify intentional fixture updates independently before editing the stored values.
+
 ## 2026-12-17 · Unreleased
 
-Added native cryptography, query fees and simulation, v3 builders, signing, tracking, recovery, independent Devnet checks and benchmarks. [Transaction engine and Phase 5A gates](pre-phase-5.md) · [Tests, size and benchmarks](../validation/pre-phase-5.md)
+Added native cryptography, query fees and simulation, v3 builders, signing, tracking, recovery, independent Devnet checks and benchmarks. [Transaction engine and Phase 5A gates](pre-phase-5.md) · [Historical validation](../validation/pre-phase-5.md)
 
 ## 2026-12-14
 
 - Moved Melos setup, Devnet management and integration tests to Dart. Individual RPC tests can run in an IDE. Added `melos test:infrastructure` and a local, checksum-verified Sierra fixture. [Contributor guide](how-to-contribute.mdx)
-- Replaced per-suite deployments with a shared Devnet dump. Melos now installs only Devnet and Scarb. Maintainers can [regenerate the dump](../validation/devnet-contracts.md#regenerate-the-shared-dump) with Starknet.js.
+- Replaced per-suite deployments with a shared Devnet dump. Melos now installs only Devnet and Scarb. The initial dump used Starknet.js. The [current regeneration procedure](../validation/devnet-contracts.md#regenerate-the-shared-dump) uses the SDK.
 - Standardized Devnet tests on 0.12.0 and retired the older CI comparison. The signed-write harness now checks the native binary version before startup. [Devnet test instructions](../validation/README.md#provider-and-devnet)
 
 ## 2026-12-11

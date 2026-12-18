@@ -15,7 +15,7 @@ void main() {
   late RpcProvider provider;
 
   setUpAll(() async {
-    fixture = await RpcFixture.start(prepareWrites, writes: true);
+    fixture = await RpcFixture.start(prepareWrites);
     addTearDown(fixture.dispose);
     provider = await fixture.open();
     addTearDown(provider.dispose);
