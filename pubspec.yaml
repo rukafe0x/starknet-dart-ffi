@@ -80,7 +80,8 @@ melos:
     test:sdk:
       run: dart run melos exec --scope=starknet -- dart test --reporter expanded
     test:rust:
-      run: cargo +1.100.1 test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml
+      # Cargo sends progress to stderr, which nested Melos scripts label as errors.
+      run: cargo +1.100.1 test --locked --workspace --manifest-path packages/starknet_native/rust/Cargo.toml 2>&1
     test:prebuilt:
       run: bash validation/write_devnet.sh prebuilt
     test:sepolia:
@@ -133,7 +134,10 @@ melos:
       run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/write_rpc_test.dart
     starknet:setup:
       description: Install the pinned Starknet tools in the project with asdf.
-      run: dart run examples/dart_cli/tool/devnet.dart install
+      run: >-
+        echo The first setup may take several minutes while Dart builds the Rust SDK.
+        Progress output may pause during compilation.
+        && dart run examples/dart_cli/tool/devnet.dart install
     contracts:build:
       description: Rebuild the Cairo 2.6.2 fixture sources with the pinned Scarb.
       run: dart run examples/dart_cli/tool/devnet.dart build

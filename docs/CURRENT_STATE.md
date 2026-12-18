@@ -1,6 +1,6 @@
 # Current project state
 
-Reviewed 17 December 2026 on `main` at `b4cacda` with local changes. The [pre-Phase 5 implementation](pre-phase-5.md) adds protocol cryptography, development signing, all three remaining fee and simulation methods, v3 preparation, coordinated submission and receipt tracking. The [validation record](../validation/pre-phase-5.md) covers local Linux tests and benchmarks. Phase 5A and production signing remain gated.
+Reviewed 18 December 2026 on `main` at `78690d5`. The [pre-Phase 5 implementation](pre-phase-5.md) adds protocol cryptography, development signing, all three remaining fee and simulation methods, v3 preparation, coordinated submission and receipt tracking. The [validation record](../validation/pre-phase-5.md) covers local Linux tests and benchmarks. Phase 5A and production signing remain gated.
 
 ## Implemented
 

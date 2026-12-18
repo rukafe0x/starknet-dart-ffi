@@ -1,14 +1,12 @@
 # Latest handoff
 
-17 December 2026, 23:09 America/Santiago · Codex · `main` at `b4cacda`. The pre-Phase 5 implementation is local and uncommitted. No dependency versions changed. No push, publication or Phase 5A implementation.
+18 December 2026, 09:26 America/Santiago · Codex · `main` at `78690d5`. Pre-Phase 5 work is committed. Local changes in `pubspec.yaml` announce the possible Rust build delay before Melos starts the Dart installer. Updated this checkpoint and `docs/CURRENT_STATE.md`.
 
-## Objective and completed work
+Verified `dart run melos run starknet:setup` in the isolated WSL checkout. The message appeared immediately after RUNNING, before Cargo compiled the SDK. Setup completed with Scarb 2.6.2 and Devnet 0.12.0. No outstanding setup issue. To repeat, run the same command from the repository root after dependency resolution.
 
-Implement protocol cryptography, the remaining three HTTP fee and simulation methods, and the v3 transaction lifecycle. See the [guide](pre-phase-5.md), [decisions](DECISIONS.md) and [validation report](../validation/pre-phase-5.md). The two original packages share the same native engine. Account calldata and signature formatting are caller-owned.
+The local `test:rust` script in `pubspec.yaml` merges Cargo stderr into stdout so nested Melos runs display ordinary compilation progress accurately. In an isolated WSL checkout a temporary parent script invoking `test:rust` passed all 16 tests without false ERROR labels. An intentionally missing RUSTC path preserved Cargo diagnostics and failed both Melos levels. Repeat with `dart run melos run test:all` for the complete suite.
 
-Changed areas include `packages/starknet/lib` and tests, `sn-engine` crypto, nonce, submission preparation and HTTP adapters, native bridge and regenerated files, Cargo direct dependencies and lock graph, CLI integration and reference tools, benchmarks, validation fixtures, packaging scripts, Melos, CI and shared docs. Use `git status --short` to include new files.
-
-## Evidence and resume steps
+## Previous SDK evidence and resume steps
 
 On WSL Linux x64, `dart run melos run test:all` passed 16 Rust and 69 Dart tests. `dart run melos run test` passed 43 overlapping HTTP cases after replacing shell-sensitive name filters. Pinned binding regeneration matched, Clippy passed and the HTTP-only engine passed 12 tests. Linux JIT and relocated AOT consumer checks passed without Rust on the consumer PATH. After final cancellation and key cleanup, lint, 26 SDK and 5 Devnet engine tests passed again.
 
