@@ -10,6 +10,24 @@ pub struct Call {
 
 const OP: &str = "openzeppelin";
 
+/// OpenZeppelin Cairo 1.0.0 AccountComponent::assert_valid_new_owner.
+pub fn ownership_digest(address: &[u8], current: &[u8]) -> Result<Vec<u8>> {
+    let hash = starknet_rust_crypto::poseidon_hash_many(&[
+        Felt::from_bytes_be_slice(b"StarkNet Message"),
+        Felt::from_bytes_be_slice(b"accept_ownership"),
+        felt(address, OP)?,
+        felt(current, OP)?,
+    ]);
+    Ok(hash.to_bytes_be().to_vec())
+}
+
+/// Arguments of set_public_key(new_public_key, signature: Span<felt252>).
+pub fn rotation(key: &[u8], acceptance: &[u8]) -> Result<Vec<Vec<u8>>> {
+    let mut words = vec![constructor(key)?, Felt::TWO.to_bytes_be().to_vec()];
+    words.extend(signature(acceptance)?);
+    Ok(words)
+}
+
 pub fn constructor(key: &[u8]) -> Result<Vec<u8>> {
     let value = felt(key, OP)?;
     if value == Felt::ZERO {

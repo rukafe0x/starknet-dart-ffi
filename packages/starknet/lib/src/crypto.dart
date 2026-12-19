@@ -174,7 +174,7 @@ Future<bool> verifyStarkSignature(
 }
 
 /// Development keys only. Upstream has no constant-time or audit guarantee.
-final class StarkSigner implements Signer {
+final class StarkSigner implements OwnershipAcceptanceSigner {
   final native.NativeDevelopmentSigner _handle;
   Future<void>? _closing;
   StarkSigner._(this._handle);
@@ -228,6 +228,20 @@ final class StarkSigner implements Signer {
 
   @override
   Future<Signature> sign(SigningRequest request) => signDigest(request.digest);
+  @override
+  Future<Signature> signOwnershipAcceptance(
+    OwnershipAcceptanceRequest request,
+  ) async {
+    final key = await publicKey();
+    if (!Felt._equalBytes(key.bytes, request.newPublicKey.bytes)) {
+      throw const StarknetException(
+        FailureKind.configuration,
+        'acceptanceSigner',
+      );
+    }
+    return signDigest(request.digest);
+  }
+
   Future<Signature> signDigest(Felt digest) async {
     _check();
     return Signature(

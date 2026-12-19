@@ -9,6 +9,22 @@ import 'http_api.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+Future<Uint8List> ozOwnershipDigest({
+  required List<int> address,
+  required List<int> current,
+}) => RustLib.instance.api.crateAccountApiOzOwnershipDigest(
+  address: address,
+  current: current,
+);
+
+Future<List<Uint8List>> ozRotation({
+  required List<int> key,
+  required List<int> acceptance,
+}) => RustLib.instance.api.crateAccountApiOzRotation(
+  key: key,
+  acceptance: acceptance,
+);
+
 Future<Uint8List> ozConstructor({required List<int> key}) =>
     RustLib.instance.api.crateAccountApiOzConstructor(key: key);
 

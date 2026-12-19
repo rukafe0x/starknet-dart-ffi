@@ -26,6 +26,8 @@ export 'starknet.dart'
         PublicKey,
         StarkSigner,
         Signer,
+        OwnershipAcceptanceSigner,
+        OwnershipAcceptanceRequest,
         SigningRequest,
         SigningPurpose,
         SignerCapabilities,

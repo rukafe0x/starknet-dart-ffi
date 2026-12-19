@@ -19,6 +19,8 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 
 ## Completed
 
+- Phase 5C adds traditional account lifecycle management and recoverable key rotation. [Rotation workflow](how-to-contribute.mdx#rotate-the-openzeppelin-100-key)
+
 - Added the account facade, OpenZeppelin 1.0.0 profile and focused account suites. [Account workflow](how-to-contribute.mdx#test-accounts)
 
 - Retired the in-repository reference generator and npm dependencies. Keep independent vector provenance with the fixtures. [Maintenance guide](how-to-contribute.mdx#maintain-transaction-reference-vectors)

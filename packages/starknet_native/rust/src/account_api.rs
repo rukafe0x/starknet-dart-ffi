@@ -2,6 +2,17 @@ use crate::{api::NativeError, http_api::WireFunctionCall};
 use flutter_rust_bridge::frb;
 use sn_engine::accounts;
 
+pub async fn oz_ownership_digest(
+    address: Vec<u8>,
+    current: Vec<u8>,
+) -> Result<Vec<u8>, NativeError> {
+    Ok(accounts::ownership_digest(&address, &current)?)
+}
+
+pub async fn oz_rotation(key: Vec<u8>, acceptance: Vec<u8>) -> Result<Vec<Vec<u8>>, NativeError> {
+    Ok(accounts::rotation(&key, &acceptance)?)
+}
+
 pub async fn oz_constructor(key: Vec<u8>) -> Result<Vec<u8>, NativeError> {
     Ok(accounts::constructor(&key)?)
 }

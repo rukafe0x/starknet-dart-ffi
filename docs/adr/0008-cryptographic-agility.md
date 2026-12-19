@@ -1,8 +1,10 @@
 # ADR 0008 · Account profiles and cryptographic agility
 
-**Status** Accepted for Phase 5A and 5B development on 18 December 2026.
+**Status** Accepted for Phases 5A and 5B on 18 December 2026, extended for Phase 5C on 19 December 2026.
 
-An immutable account borrows its signer and transaction engine. Share the engine for chain and sender nonce coordination. The profile verifies the connected signer and supplies operation capabilities, query signing requirements and encoders. OpenZeppelin 1.0.0 delegates Cairo serialization to Rust. Its key and two-felt signature rules apply only to this profile. Caller-funded deployment produces a transaction handle. Reconnect after a successful receipt to verify the deployed class and key.
+An account borrows its signer and transaction engine. Disposing it drains admitted work and leaves the caller's resources available. The profile verifies the connected signer and supplies operation capabilities, query signing requirements and encoders. OpenZeppelin 1.0.0 delegates Cairo serialization to Rust. Its key and two-felt signature rules apply only to this profile. Reconnect after a successful deployment receipt to verify the deployed class and key.
+
+The incoming owner signs a separate acceptance message through an optional capability. The outgoing owner signs the v3 self-call. The OpenZeppelin 1.0.0 acceptance digest binds the account address and current key. Chain and class provide display context for the incoming signer. The outer transaction binds the chain. Keep both signers recoverable until receipt and key verification complete. [OpenZeppelin implementation](https://github.com/OpenZeppelin/cairo-contracts/blob/v1.0.0/packages/account/src/account.cairo)
 
 Separate account, account profile, signer, signature scheme, key store, public key, cryptographic signature and class-specific signature encoding. A signer can be interactive or composite. Scheme-tagged byte values support varied sizes and account-side encoders assemble Starknet calldata. Verifiability is a capability. The account profile binds scheme, chain, class and encoding. Future migration requires profile-specific compatibility and post-migration verification rather than a generic class replacement assumption.
 

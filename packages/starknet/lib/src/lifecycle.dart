@@ -209,6 +209,9 @@ final class TransactionEngine {
   final RpcProvider provider;
   TransactionEngine({required this.provider});
   late final _coordinator = native.NativeNonceCoordinator.create();
+  // Only signer freshness is local. The native lane owns pending writes.
+  final _signerEpochs = <(ChainId, ContractAddress), int>{};
+  final _preparingRotation = <(ChainId, ContractAddress)>{};
   int _active = 0;
   bool _closed = false;
   Future<void> dispose() async {
@@ -394,75 +397,113 @@ final class TransactionEngine {
       throw const StarknetException(FailureKind.configuration, 'chainId');
     }
     return _withLane(chain, await draft.address, (lane) async {
-      cancellation?._check();
-      final pending = await lane.pending();
-      if (pending != null) {
-        throw UncertainSubmission(TransactionHash._fromWire(pending));
-      }
-      final nonce =
-          options.nonce ??
-          Nonce._fromWire(
-            await lane.resolve(
-              observed: (await _nonce(draft, options.blockId)).bytes,
-            ),
-          );
-      final prepared = await _prepare(
+      await _checkLane(lane);
+      return _executeInLane(
+        lane,
         draft,
-        options,
         chain,
-        nonce,
         signer,
         signatureEncoder,
+        options,
         cancellation,
       );
-      cancellation?._check();
-      Future<SignedTransaction> signFinal() =>
-          sign(prepared, signer: signer, signatureEncoder: signatureEncoder);
-      final signed = await (cancellation?._race(signFinal) ?? signFinal());
-      cancellation?._check();
-      if (options.simulate) {
-        final simulation = await provider.simulateTransactions(
-          transactions: [
-            EstimatableTransactionV3(signed.transaction, query: false),
-          ],
-          blockId: options.blockId,
-        );
-        final trace = simulation.transactions.single.trace;
-        if (trace is TransactionTraceInvoke &&
-            trace.value.executeInvocation is ExecuteInvocationReverted) {
-          throw const StarknetException(FailureKind.rpc, 'simulationReverted');
-        }
-      }
-      cancellation?._check();
-      if (_closed) throw const StarknetException(FailureKind.closed, 'engine');
-      final hash = signed.transactionHash.bytes;
-      await lane.dispatch(nonce: nonce.bytes, hash: hash);
-      try {
-        cancellation?._check();
-        final result = await _send(signed);
-        await lane.finish(hash: hash, accepted: true, reset: false);
-        return result;
-      } on UncertainSubmission catch (e) {
-        SubmittedTransaction? found;
-        try {
-          found = await reconcile(e.transactionHash);
-        } on StarknetException {
-          throw e;
-        }
-        if (found == null) rethrow;
-        await lane.finish(hash: hash, accepted: true, reset: false);
-        return found;
-      } on StarknetException catch (e) {
-        await lane.finish(
-          hash: hash,
-          accepted: false,
-          reset: e.submissionRejection == SubmissionRejection.invalidNonce,
-        );
-        rethrow;
-      } on TransactionCancelled {
-        await lane.finish(hash: hash, accepted: false, reset: false);
-        rethrow;
-      }
     });
+  }
+
+  Future<void> _checkLane(native.NativeNonceLane lane) async {
+    final rotation = await lane.rotation();
+    if (rotation != null) {
+      throw KeyRotationPending(TransactionHash._fromWire(rotation.first));
+    }
+    final pending = await lane.pending();
+    if (pending != null) {
+      throw UncertainSubmission(TransactionHash._fromWire(pending));
+    }
+  }
+
+  Future<SubmittedTransaction> _executeInLane(
+    native.NativeNonceLane lane,
+    TransactionDraft draft,
+    ChainId chain,
+    Signer signer,
+    SignatureEncoder signatureEncoder,
+    TransactionOptions options,
+    TransactionCancellation? cancellation, {
+    OwnershipAcceptanceRequest? rotation,
+  }) async {
+    cancellation?._check();
+    final nonce =
+        options.nonce ??
+        Nonce._fromWire(
+          await lane.resolve(
+            observed: (await _nonce(draft, options.blockId)).bytes,
+          ),
+        );
+    final prepared = await _prepare(
+      draft,
+      options,
+      chain,
+      nonce,
+      signer,
+      signatureEncoder,
+      cancellation,
+    );
+    cancellation?._check();
+    Future<SignedTransaction> signFinal() =>
+        sign(prepared, signer: signer, signatureEncoder: signatureEncoder);
+    final signed = await (cancellation?._race(signFinal) ?? signFinal());
+    cancellation?._check();
+    if (options.simulate) {
+      final simulation = await provider.simulateTransactions(
+        transactions: [
+          EstimatableTransactionV3(signed.transaction, query: false),
+        ],
+        blockId: options.blockId,
+      );
+      final trace = simulation.transactions.single.trace;
+      if (trace is TransactionTraceInvoke &&
+          trace.value.executeInvocation is ExecuteInvocationReverted) {
+        throw const StarknetException(FailureKind.rpc, 'simulationReverted');
+      }
+    }
+    cancellation?._check();
+    if (_closed) throw const StarknetException(FailureKind.closed, 'engine');
+    final hash = signed.transactionHash.bytes;
+    if (rotation == null) {
+      await lane.dispatch(nonce: nonce.bytes, hash: hash);
+    } else {
+      await lane.dispatchRotation(
+        nonce: nonce.bytes,
+        hash: hash,
+        previous: rotation.currentPublicKey.bytes,
+        next: rotation.newPublicKey.bytes,
+      );
+    }
+    try {
+      cancellation?._check();
+      final result = await _send(signed);
+      await lane.finish(hash: hash, accepted: true, reset: false);
+      return result;
+    } on UncertainSubmission catch (e) {
+      SubmittedTransaction? found;
+      try {
+        found = await reconcile(e.transactionHash);
+      } on StarknetException {
+        throw e;
+      }
+      if (found == null) rethrow;
+      await lane.finish(hash: hash, accepted: true, reset: false);
+      return found;
+    } on StarknetException catch (e) {
+      await lane.finish(
+        hash: hash,
+        accepted: false,
+        reset: e.submissionRejection == SubmissionRejection.invalidNonce,
+      );
+      rethrow;
+    } on TransactionCancelled {
+      await lane.finish(hash: hash, accepted: false, reset: false);
+      rethrow;
+    }
   }
 }

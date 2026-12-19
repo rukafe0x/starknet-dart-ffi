@@ -20,6 +20,7 @@ part 'src/lifecycle.dart';
 part 'src/account_profile.dart';
 part 'src/account.dart';
 part 'src/openzeppelin_account.dart';
+part 'src/key_rotation.dart';
 
 final class ProviderOptions {
   final Uri httpUrl;

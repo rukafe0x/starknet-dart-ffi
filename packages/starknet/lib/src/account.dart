@@ -7,18 +7,80 @@ final class Account {
   final ContractAddress address;
   final ChainId chainId;
   final AccountProfile profile;
-  final Signer signer;
+  Signer _signer;
+  Signer get signer => _signer;
+  (ChainId, ContractAddress) get _id => (chainId, address);
+  int _epoch;
+  int _active = 0;
+  Completer<void>? _closing;
+  bool get isDisposed => _closing != null;
   final DeployAccountV3Builder? _deployment;
   RpcProvider get provider => engine.provider;
 
-  const Account._(
+  Account._(
     this.engine,
     this.address,
     this.chainId,
     this.profile,
-    this.signer,
+    this._signer,
     this._deployment,
-  );
+  ) : _epoch = engine._signerEpochs[(chainId, address)] ?? 0;
+
+  void _checkOpen() {
+    if (isDisposed) {
+      throw const StarknetException(FailureKind.closed, 'account');
+    }
+  }
+
+  Future<T> _run<T>(Future<T> Function() work) async {
+    _checkOpen();
+    _active++;
+    try {
+      return await work();
+    } finally {
+      if (--_active == 0) _closing?.complete();
+    }
+  }
+
+  /// Stop accepting work and drain admitted calls. All dependencies are borrowed.
+  Future<void> dispose() {
+    final closing = _closing;
+    if (closing != null) return closing.future;
+    final done = _closing = Completer<void>();
+    if (_active == 0) done.complete();
+    return done.future;
+  }
+
+  Future<bool> isDeployed({BlockId blockId = BlockId.latest}) => _run(() async {
+    try {
+      await provider.getClassHashAt(blockId: blockId, contractAddress: address);
+      return true;
+    } on StarknetException catch (error) {
+      if (error.kind == FailureKind.rpc && error.rpcCode == 20) return false;
+      rethrow;
+    }
+  });
+
+  Future<void> _verifyClass() async {
+    await _verifyChain(engine, chainId);
+    if (await provider.getClassHashAt(
+          blockId: BlockId.latest,
+          contractAddress: address,
+        ) !=
+        profile.classHash) {
+      throw const StarknetException(FailureKind.configuration, 'accountClass');
+    }
+  }
+
+  Future<void> verifySigner() => _run(() async {
+    if (_deployment != null) {
+      throw StateError('Connect to the deployed account first');
+    }
+    final epoch = engine._signerEpochs[_id] ?? 0;
+    await _verifyClass();
+    await profile.verifySigner(this);
+    _epoch = epoch;
+  });
 
   static Future<void> _verifyChain(
     TransactionEngine engine,
@@ -36,16 +98,8 @@ final class Account {
     required Signer signer,
     required ChainId chainId,
   }) async {
-    await _verifyChain(engine, chainId);
-    final hash = await engine.provider.getClassHashAt(
-      blockId: BlockId.latest,
-      contractAddress: address,
-    );
-    if (hash != profile.classHash) {
-      throw const StarknetException(FailureKind.configuration, 'accountClass');
-    }
     final account = Account._(engine, address, chainId, profile, signer, null);
-    await profile.verifySigner(account);
+    await account.verifySigner();
     return account;
   }
 
@@ -82,6 +136,10 @@ final class Account {
     AccountOperation operation,
     TransactionOptions options,
   ) {
+    _checkOpen();
+    if (engine._preparingRotation.contains(_id)) {
+      throw const KeyRotationPending(null);
+    }
     if (!profile.supportedOperations.contains(operation)) {
       throw UnsupportedError(operation.name);
     }
@@ -139,60 +197,78 @@ final class Account {
     );
   }
 
+  Future<T> _withAccountLane<T>(
+    Future<T> Function(native.NativeNonceLane) work,
+  ) => engine._withLane(chainId, address, (lane) async {
+    await engine._checkLane(lane);
+    if (_epoch != (engine._signerEpochs[_id] ?? 0)) {
+      throw const StarknetException(FailureKind.configuration, 'staleSigner');
+    }
+    return work(lane);
+  });
+
   Future<FinalizedTransaction> _prepare(
     TransactionDraft draft,
     TransactionOptions options,
-  ) => engine.prepare(
-    draft,
-    options: options,
-    signer: signer,
-    signatureEncoder: profile.encodeSignature,
+  ) => _withAccountLane(
+    (_) => engine.prepare(
+      draft,
+      options: options,
+      signer: signer,
+      signatureEncoder: profile.encodeSignature,
+    ),
   );
 
   Future<SubmittedTransaction> _execute(
     TransactionDraft draft,
     TransactionOptions options,
     TransactionCancellation? cancellation,
-  ) => engine.execute(
-    draft,
-    options: options,
-    signer: signer,
-    signatureEncoder: profile.encodeSignature,
-    cancellation: cancellation,
-  );
+  ) => _withAccountLane((lane) async {
+    cancellation?._check();
+    await _verifyChain(engine, chainId);
+    return engine._executeInLane(
+      lane,
+      draft,
+      chainId,
+      signer,
+      profile.encodeSignature,
+      options,
+      cancellation,
+    );
+  });
 
   Future<FinalizedTransaction> prepareInvoke(
     List<FunctionCall> calls, {
     TransactionOptions options = const TransactionOptions(),
     V3Options? v3Options,
-  }) async {
+  }) => _run(() async {
     final resolved = _options(AccountOperation.invoke, options);
     return _prepare(await _invoke(calls, v3Options), resolved);
-  }
+  });
 
   Future<SubmittedTransaction> execute(
     List<FunctionCall> calls, {
     TransactionOptions options = const TransactionOptions(),
     V3Options? v3Options,
     TransactionCancellation? cancellation,
-  }) async {
+  }) => _run(() async {
     cancellation?._check();
     final resolved = _options(AccountOperation.invoke, options);
     return _execute(await _invoke(calls, v3Options), resolved, cancellation);
-  }
+  });
 
   Future<FinalizedTransaction> prepareDeclare({
     required SierraClassForSubmission contractClass,
     required ClassHash compiledClassHash,
     TransactionOptions options = const TransactionOptions(),
     V3Options? v3Options,
-  }) async {
+  }) => _run(() async {
     final resolved = _options(AccountOperation.declare, options);
     return _prepare(
       _declare(contractClass, compiledClassHash, v3Options),
       resolved,
     );
-  }
+  });
 
   Future<SubmittedTransaction> declare({
     required SierraClassForSubmission contractClass,
@@ -200,29 +276,29 @@ final class Account {
     TransactionOptions options = const TransactionOptions(),
     V3Options? v3Options,
     TransactionCancellation? cancellation,
-  }) async {
+  }) => _run(() async {
     final resolved = _options(AccountOperation.declare, options);
     return _execute(
       _declare(contractClass, compiledClassHash, v3Options),
       resolved,
       cancellation,
     );
-  }
+  });
 
   Future<FinalizedTransaction> prepareDeployment({
     TransactionOptions options = const TransactionOptions(),
     V3Options? v3Options,
-  }) async {
+  }) => _run(() async {
     final resolved = _options(AccountOperation.deployAccount, options);
     return _prepare(_deploy(v3Options), resolved);
-  }
+  });
 
   Future<SubmittedTransaction> deploy({
     TransactionOptions options = const TransactionOptions(),
     V3Options? v3Options,
     TransactionCancellation? cancellation,
-  }) async {
+  }) => _run(() async {
     final resolved = _options(AccountOperation.deployAccount, options);
     return _execute(_deploy(v3Options), resolved, cancellation);
-  }
+  });
 }

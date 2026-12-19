@@ -623,6 +623,39 @@ impl NativeNonceCoordinator {
     }
 }
 impl NativeNonceLane {
+    pub async fn rotation(&self) -> Option<Vec<Vec<u8>>> {
+        self.guard.as_ref()?.rotation().map(|words| {
+            words
+                .into_iter()
+                .map(|f| f.to_bytes_be().to_vec())
+                .collect()
+        })
+    }
+    pub async fn dispatch_rotation(
+        &mut self,
+        nonce: Vec<u8>,
+        hash: Vec<u8>,
+        previous: Vec<u8>,
+        next: Vec<u8>,
+    ) -> Result<(), NativeError> {
+        Ok(self
+            .guard
+            .as_mut()
+            .ok_or_else(|| invalid("nonce"))?
+            .dispatch_rotation(
+                felt(nonce, "nonce")?,
+                felt(hash, "hash")?,
+                felt(previous, "previous")?,
+                felt(next, "next")?,
+            )?)
+    }
+    pub async fn confirm_rotation(&mut self, hash: Vec<u8>) -> Result<(), NativeError> {
+        Ok(self
+            .guard
+            .as_mut()
+            .ok_or_else(|| invalid("nonce"))?
+            .confirm_rotation(felt(hash, "hash")?)?)
+    }
     pub async fn resolve(&self, observed: Vec<u8>) -> Result<Vec<u8>, NativeError> {
         Ok(self
             .guard

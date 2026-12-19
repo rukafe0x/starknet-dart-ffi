@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-19
+
+- Added deployment inspection, signer revalidation, account disposal and OpenZeppelin 1.0.0 key rotation. The nonce lane keeps conflicting writes blocked while a rotation awaits verification.
+
 ## 2026-12-18
 
 - Added generic accounts and OpenZeppelin Cairo 1.0.0 support for deployment, calls, multicalls, declarations and SRC-6 verification.

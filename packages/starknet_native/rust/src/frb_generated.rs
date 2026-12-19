@@ -41,7 +41,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1826124128;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1768352344;
 
 // Section: executor
 
@@ -2435,6 +2435,66 @@ fn wire__crate__http_api__NativeNonceCoordinator_create_impl(
         },
     )
 }
+fn wire__crate__http_api__NativeNonceLane_confirm_rotation_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeNonceLane_confirm_rotation",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeNonceLane>,
+            >>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, true,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref_mut().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let mut api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeNonceLane::confirm_rotation(
+                            &mut *api_that_guard,
+                            api_hash,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
 fn wire__crate__http_api__NativeNonceLane_dispatch_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2487,6 +2547,72 @@ fn wire__crate__http_api__NativeNonceLane_dispatch_impl(
                             &mut *api_that_guard,
                             api_nonce,
                             api_hash,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeNonceLane_dispatch_rotation_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeNonceLane_dispatch_rotation",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeNonceLane>,
+            >>::sse_decode(&mut deserializer);
+            let api_nonce = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_hash = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_previous = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_next = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, true,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref_mut().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let mut api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::http_api::NativeNonceLane::dispatch_rotation(
+                            &mut *api_that_guard,
+                            api_nonce,
+                            api_hash,
+                            api_previous,
+                            api_next,
                         )
                         .await?;
                         std::result::Result::Ok(output_ok)
@@ -2727,6 +2853,63 @@ fn wire__crate__http_api__NativeNonceLane_resolve_impl(
                             api_observed,
                         )
                         .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__http_api__NativeNonceLane_rotation_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeNonceLane_rotation",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeNonceLane>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, ()>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = Ok::<_, ()>(
+                            crate::http_api::NativeNonceLane::rotation(&*api_that_guard).await,
+                        )?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -3495,6 +3678,83 @@ fn wire__crate__account_api__oz_execute_impl(
                 transform_result_sse::<_, crate::api::NativeError>(
                     (move || async move {
                         let output_ok = crate::account_api::oz_execute(api_calls).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__account_api__oz_ownership_digest_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "oz_ownership_digest",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_address = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_current = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let output_ok =
+                            crate::account_api::oz_ownership_digest(api_address, api_current)
+                                .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__account_api__oz_rotation_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "oz_rotation",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_acceptance = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let output_ok =
+                            crate::account_api::oz_rotation(api_key, api_acceptance).await?;
                         std::result::Result::Ok(output_ok)
                     })()
                     .await,
@@ -10569,175 +10829,192 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        42 => {
+        42 => wire__crate__http_api__NativeNonceLane_confirm_rotation_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        43 => {
             wire__crate__http_api__NativeNonceLane_dispatch_impl(port, ptr, rust_vec_len, data_len)
         }
-        43 => wire__crate__http_api__NativeNonceLane_finish_impl(port, ptr, rust_vec_len, data_len),
-        44 => {
+        44 => wire__crate__http_api__NativeNonceLane_dispatch_rotation_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        45 => wire__crate__http_api__NativeNonceLane_finish_impl(port, ptr, rust_vec_len, data_len),
+        46 => {
             wire__crate__http_api__NativeNonceLane_pending_impl(port, ptr, rust_vec_len, data_len)
         }
-        45 => {
+        47 => {
             wire__crate__http_api__NativeNonceLane_release_impl(port, ptr, rust_vec_len, data_len)
         }
-        46 => {
+        48 => {
             wire__crate__http_api__NativeNonceLane_resolve_impl(port, ptr, rust_vec_len, data_len)
         }
-        47 => wire__crate__api__NativeSession_block_number_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__NativeSession_chain_id_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__crate__api__NativeSession_close_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__crate__api__NativeSession_disconnect_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__crate__api__NativeSession_new_heads_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__crate__api__NativeSession_observe_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__crate__api__NativeSession_open_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__NativeSession_spec_version_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__crate__api__NativeStates_cancel_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__crate__api__NativeStates_changes_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__http_api__contract_address_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__crate__http_api__digest_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__crate__http_api__flatten_sierra_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__account_api__oz_constructor_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__crate__account_api__oz_execute_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__http_api__transaction_digest_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__crate__http_api__verify_stark_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__crate__rpc_models__wire_contract_class_default_impl(
+        49 => {
+            wire__crate__http_api__NativeNonceLane_rotation_impl(port, ptr, rust_vec_len, data_len)
+        }
+        50 => wire__crate__api__NativeSession_block_number_impl(port, ptr, rust_vec_len, data_len),
+        51 => wire__crate__api__NativeSession_chain_id_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__NativeSession_close_impl(port, ptr, rust_vec_len, data_len),
+        53 => wire__crate__api__NativeSession_disconnect_impl(port, ptr, rust_vec_len, data_len),
+        54 => wire__crate__api__NativeSession_new_heads_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__NativeSession_observe_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__NativeSession_open_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__NativeSession_spec_version_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__NativeStates_cancel_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__NativeStates_changes_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__http_api__contract_address_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__http_api__digest_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__crate__http_api__flatten_sierra_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__account_api__oz_constructor_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__account_api__oz_execute_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__account_api__oz_ownership_digest_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__crate__account_api__oz_rotation_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__crate__http_api__transaction_digest_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__crate__http_api__verify_stark_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__crate__rpc_models__wire_contract_class_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        67 => wire__crate__rpc_models__wire_contract_class_kind_default_impl(
+        72 => wire__crate__rpc_models__wire_contract_class_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        68 => wire__crate__rpc_models__wire_declare_transaction_content_default_impl(
+        73 => wire__crate__rpc_models__wire_declare_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        69 => wire__crate__rpc_models__wire_declare_transaction_content_kind_default_impl(
+        74 => wire__crate__rpc_models__wire_declare_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        70 => wire__crate__rpc_models__wire_declare_transaction_default_impl(
+        75 => wire__crate__rpc_models__wire_declare_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        71 => wire__crate__rpc_models__wire_declare_transaction_kind_default_impl(
+        76 => wire__crate__rpc_models__wire_declare_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        72 => wire__crate__rpc_models__wire_deploy_account_transaction_content_default_impl(
+        77 => wire__crate__rpc_models__wire_deploy_account_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        73 => wire__crate__rpc_models__wire_deploy_account_transaction_content_kind_default_impl(
+        78 => wire__crate__rpc_models__wire_deploy_account_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        74 => wire__crate__rpc_models__wire_deploy_account_transaction_default_impl(
+        79 => wire__crate__rpc_models__wire_deploy_account_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        75 => wire__crate__rpc_models__wire_deploy_account_transaction_kind_default_impl(
+        80 => wire__crate__rpc_models__wire_deploy_account_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        76 => wire__crate__rpc_models__wire_execute_invocation_default_impl(
+        81 => wire__crate__rpc_models__wire_execute_invocation_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        77 => wire__crate__rpc_models__wire_execute_invocation_kind_default_impl(
+        82 => wire__crate__rpc_models__wire_execute_invocation_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        78 => wire__crate__rpc_models__wire_execution_result_default_impl(
+        83 => wire__crate__rpc_models__wire_execution_result_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        79 => wire__crate__rpc_models__wire_execution_result_kind_default_impl(
+        84 => wire__crate__rpc_models__wire_execution_result_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        80 => wire__crate__rpc_models__wire_get_storage_at_result_default_impl(
+        85 => wire__crate__rpc_models__wire_get_storage_at_result_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        81 => wire__crate__rpc_models__wire_get_storage_at_result_kind_default_impl(
+        86 => wire__crate__rpc_models__wire_get_storage_at_result_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        82 => wire__crate__rpc_models__wire_invoke_transaction_content_default_impl(
+        87 => wire__crate__rpc_models__wire_invoke_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        83 => wire__crate__rpc_models__wire_invoke_transaction_content_kind_default_impl(
+        88 => wire__crate__rpc_models__wire_invoke_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        84 => wire__crate__rpc_models__wire_invoke_transaction_default_impl(
+        89 => wire__crate__rpc_models__wire_invoke_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        85 => wire__crate__rpc_models__wire_invoke_transaction_kind_default_impl(
+        90 => wire__crate__rpc_models__wire_invoke_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        86 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_default_impl(
+        91 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        87 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_kind_default_impl(
+        92 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        88 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_default_impl(
+        93 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        89 => {
+        94 => {
             wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_kind_default_impl(
                 port,
                 ptr,
@@ -10745,13 +11022,13 @@ fn pde_ffi_dispatcher_primary_impl(
                 data_len,
             )
         }
-        90 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_default_impl(
+        95 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        91 => {
+        96 => {
             wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_kind_default_impl(
                 port,
                 ptr,
@@ -10759,133 +11036,133 @@ fn pde_ffi_dispatcher_primary_impl(
                 data_len,
             )
         }
-        92 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_default_impl(
+        97 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        93 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_kind_default_impl(
+        98 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        94 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_default_impl(
+        99 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        95 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_kind_default_impl(
+        100 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        96 => wire__crate__rpc_models__wire_merkle_node_default_impl(
+        101 => wire__crate__rpc_models__wire_merkle_node_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        97 => wire__crate__rpc_models__wire_merkle_node_kind_default_impl(
+        102 => wire__crate__rpc_models__wire_merkle_node_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        98 => wire__crate__rpc_models__wire_receipt_block_default_impl(
+        103 => wire__crate__rpc_models__wire_receipt_block_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        99 => wire__crate__rpc_models__wire_receipt_block_kind_default_impl(
+        104 => wire__crate__rpc_models__wire_receipt_block_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        100 => wire__crate__rpc_models__wire_sync_status_type_default_impl(
+        105 => wire__crate__rpc_models__wire_sync_status_type_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        101 => wire__crate__rpc_models__wire_sync_status_type_kind_default_impl(
+        106 => wire__crate__rpc_models__wire_sync_status_type_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        102 => wire__crate__rpc_models__wire_trace_block_transactions_result_default_impl(
+        107 => wire__crate__rpc_models__wire_trace_block_transactions_result_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        103 => wire__crate__rpc_models__wire_trace_block_transactions_result_kind_default_impl(
+        108 => wire__crate__rpc_models__wire_trace_block_transactions_result_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        104 => wire__crate__rpc_models__wire_transaction_content_default_impl(
+        109 => wire__crate__rpc_models__wire_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        105 => wire__crate__rpc_models__wire_transaction_content_kind_default_impl(
+        110 => wire__crate__rpc_models__wire_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        106 => wire__crate__rpc_models__wire_transaction_default_impl(
+        111 => wire__crate__rpc_models__wire_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        107 => wire__crate__rpc_models__wire_transaction_kind_default_impl(
+        112 => wire__crate__rpc_models__wire_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        108 => wire__crate__rpc_models__wire_transaction_receipt_default_impl(
+        113 => wire__crate__rpc_models__wire_transaction_receipt_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        109 => wire__crate__rpc_models__wire_transaction_receipt_kind_default_impl(
+        114 => wire__crate__rpc_models__wire_transaction_receipt_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        110 => wire__crate__rpc_models__wire_transaction_status_default_impl(
+        115 => wire__crate__rpc_models__wire_transaction_status_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        111 => wire__crate__rpc_models__wire_transaction_status_kind_default_impl(
+        116 => wire__crate__rpc_models__wire_transaction_status_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        112 => wire__crate__rpc_models__wire_transaction_trace_default_impl(
+        117 => wire__crate__rpc_models__wire_transaction_trace_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        113 => wire__crate__rpc_models__wire_transaction_trace_kind_default_impl(
+        118 => wire__crate__rpc_models__wire_transaction_trace_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
@@ -10903,8 +11180,8 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        57 => wire__crate__api__bridge_version_impl(ptr, rust_vec_len, data_len),
-        63 => wire__crate__account_api__oz_signature_impl(ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__bridge_version_impl(ptr, rust_vec_len, data_len),
+        68 => wire__crate__account_api__oz_signature_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }

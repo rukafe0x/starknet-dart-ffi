@@ -1,6 +1,8 @@
 @Tags(['integration'])
 library;
 
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:starknet/accounts.dart';
@@ -28,6 +30,28 @@ final class _WrongSigner implements Signer {
 
   @override
   Future<void> dispose() async {}
+}
+
+final class _BadAcceptance extends _WrongSigner
+    implements OwnershipAcceptanceSigner {
+  _BadAcceptance(super.owner, super.other);
+  @override
+  Future<Signature> signOwnershipAcceptance(
+    OwnershipAcceptanceRequest request,
+  ) async {
+    final current = await const OpenZeppelinAccountProfile()
+        .constructorCalldata(request.currentPublicKey);
+    expect(
+      request.digest,
+      await poseidonHashMany([
+        Felt.fromHex('0x537461726b4e6574204d657373616765'),
+        Felt.fromHex('0x6163636570745f6f776e657273686970'),
+        request.accountAddress,
+        current.values.single,
+      ]),
+    );
+    return (other as StarkSigner).signDigest(request.digest);
+  }
 }
 
 void main() {
@@ -164,6 +188,7 @@ void main() {
       '$fixtures/write/transaction_vectors.json',
     )['deploy'];
     expect(pending.address, ContractAddress.fromHex(reference['address']));
+    expect(await pending.isDeployed(), isFalse);
     await expectLater(pending.execute([increment]), throwsStateError);
     await node.rpc.mint(
       pending.address.toCanonicalHex(),
@@ -172,6 +197,7 @@ void main() {
     final prepared = await pending.prepareDeployment();
     expect(prepared.request.transaction.common.nonce.toBigInt(), BigInt.zero);
     await success(await pending.deploy());
+    expect(await pending.isDeployed(), isTrue);
     final deployed = await connect(address: pending.address);
     expect(
       (await deployed.getPublicKey()).bytes,
@@ -238,4 +264,277 @@ void main() {
     expect(await nonce(), before);
     expect(await count(), initial);
   });
+
+  test('recover a lost rotation response and retry failed verification without rebroadcast', () async {
+    final proxy = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => proxy.close(force: true));
+    final client = HttpClient();
+    addTearDown(() => client.close(force: true));
+    var writes = 0;
+    var hidden = true;
+    var failKeyRead = false;
+    proxy.listen((request) async {
+      final body = await utf8.decoder.bind(request).join();
+      final rpc = jsonDecode(body);
+      final method = rpc['method'];
+      final response = request.response;
+      response.headers.contentType = ContentType.json;
+      if (hidden && method == 'starknet_getTransactionStatus') {
+        response.write(
+          jsonEncode({
+            'jsonrpc': '2.0',
+            'id': rpc['id'],
+            'error': {'code': 29, 'message': 'missing'},
+          }),
+        );
+      } else if (failKeyRead && method == 'starknet_call') {
+        response.statusCode = 503;
+      } else {
+        final forward = await client.postUrl(node.rpc.endpoint);
+        forward.headers.contentType = ContentType.json;
+        forward.write(body);
+        final reply = await forward.close();
+        if (method == 'starknet_addInvokeTransaction') {
+          writes++;
+          await reply.drain<void>();
+          response.statusCode = 503;
+        } else {
+          await response.addStream(reply);
+        }
+      }
+      await response.close();
+    });
+    final relay = await RpcProvider.open(
+      RpcProviderOptions(
+        url: Uri.parse('http://127.0.0.1:${proxy.port}'),
+        allowLocalHttp: true,
+      ),
+    );
+    addTearDown(relay.dispose);
+    final shared = TransactionEngine(provider: relay);
+    addTearDown(shared.dispose);
+    final account = await Account.connect(
+      engine: shared,
+      address: owner,
+      chainId: chain,
+      signer: signer,
+      profile: profile,
+    );
+    late TransactionHash hash;
+    try {
+      await account.rotateKey(newSigner: other);
+      fail('Submission response should be lost');
+    } on UncertainSubmission catch (e) {
+      hash = e.transactionHash;
+    }
+    Future<KeyRotation?> recover() =>
+        account.reconcileKeyRotation(transactionHash: hash, newSigner: other);
+    expect(await recover(), isNull);
+    hidden = false;
+    final rotation = (await recover())!;
+    await expectLater(
+      rotation.waitForReceipt(
+        options: const TransactionWaitOptions(
+          finality: TransactionFinalityStatus.acceptedOnL1,
+          timeout: Duration(milliseconds: 80),
+        ),
+      ),
+      throwsA(isA<TimeoutException>()),
+    );
+    failKeyRead = true;
+    await expectLater(
+      rotation.waitForReceipt(),
+      throwsA(isA<StarknetException>()),
+    );
+    expect(account.signer, same(signer));
+    await expectLater(
+      account.execute([increment]),
+      throwsA(isA<KeyRotationPending>()),
+    );
+    failKeyRead = false;
+    await rotation.waitForReceipt();
+    expect(account.signer, same(other));
+    expect(writes, 1);
+    await account.verifySigner();
+  });
+
+  test('rotate, recover confirmation and reject the previous owner', () async {
+    final account = await connect();
+    final sibling = await connect();
+    final before = await nonce();
+    final initial = await balance(owner);
+    final oldKey = await signer.publicKey();
+    final newKey = await other.publicKey();
+    final rotation = await account.rotateKey(newSigner: other);
+    expect(account.signer, same(signer));
+    await expectLater(
+      sibling.execute([increment]),
+      throwsA(isA<KeyRotationPending>()),
+    );
+    await expectLater(
+      rotation.waitForReceipt(
+        cancellation: TransactionCancellation()..cancel(),
+      ),
+      throwsA(isA<TransactionCancelled>()),
+    );
+    expect(account.signer, same(signer));
+    final recovered = await account.reconcileKeyRotation(
+      transactionHash: rotation.transactionHash,
+      newSigner: other,
+    );
+    final result = await recovered!.waitForReceipt();
+    final receipt = (result.receipt as TransactionReceiptInvoke).value;
+    expect(receipt.executionResult, isA<ExecutionResultSucceeded>());
+    expect(account.address, owner);
+    expect(account.signer, same(other));
+    await account.verifySigner();
+    expect((await account.getPublicKey()).bytes, newKey.bytes);
+    expect(await balance(owner), initial);
+    expect((await nonce()).toBigInt(), before.toBigInt() + BigInt.one);
+    for (final (name, key) in [
+      ('OwnerRemoved', oldKey),
+      ('OwnerAdded', newKey),
+    ]) {
+      final selector = await selectorFromName(name);
+      final event = receipt.events.singleWhere(
+        (event) =>
+            event.fromAddress == owner &&
+            event.keys.first.toBigInt() == selector.toBigInt(),
+      );
+      expect(event.keys.last.bytes, key.bytes);
+    }
+    await expectLater(
+      sibling.execute([increment]),
+      throwsA(
+        isA<StarknetException>().having(
+          (e) => e.operation,
+          'operation',
+          'staleSigner',
+        ),
+      ),
+    );
+    await success(await account.execute([increment]));
+    final after = await nonce();
+    final wrong = await connect(key: _WrongSigner(other, signer));
+    await expectLater(
+      wrong.execute([increment]),
+      throwsA(isA<StarknetException>().having((e) => e.rpcCode, 'code', 55)),
+    );
+    expect(await nonce(), after);
+    expect(await count(), BigInt.two);
+    await (await account.rotateKey(newSigner: signer)).waitForReceipt();
+    await rotation.waitForReceipt();
+    expect(account.signer, same(signer));
+  });
+
+  test('invalid ownership acceptance preserves the original signer and nonce', () async {
+    final account = await connect();
+    final before = await nonce();
+    await expectLater(
+      account.rotateKey(newSigner: signer),
+      throwsArgumentError,
+    );
+    await expectLater(
+      account.rotateKey(newSigner: _BadAcceptance(other, signer)),
+      throwsA(
+        isA<StarknetException>().having(
+          (e) => e.operation,
+          'operation',
+          'ownershipAcceptance',
+        ),
+      ),
+    );
+    expect(account.signer, same(signer));
+    expect(await nonce(), before);
+    // Bypass the local acceptance check with a deliberately invalid self-call.
+    // A mined revert consumes a nonce even though the owner is unchanged.
+    final key = await profile.constructorCalldata(await other.publicKey());
+    final invalid = FunctionCall(
+      contractAddress: owner,
+      entryPointSelector: await selectorFromName('set_public_key'),
+      calldata: [
+        key.values.single,
+        Felt.fromInt(2),
+        Felt.fromInt(1),
+        Felt.fromInt(1),
+      ],
+    );
+    final bound = ResourceBounds(
+      maxAmount: BigInt.from(100000),
+      maxPricePerUnit: BigInt.from(10).pow(12),
+    );
+    final submitted = await account.execute(
+      [invalid],
+      options: TransactionOptions(
+        resourceBounds: ResourceBoundsMapping(
+          l1Gas: bound,
+          l1DataGas: bound,
+          l2Gas: ResourceBounds(
+            maxAmount: BigInt.from(50000000),
+            maxPricePerUnit: bound.maxPricePerUnit,
+          ),
+        ),
+      ),
+    );
+    final receipt =
+        (await submitted.waitForReceipt()).receipt as TransactionReceiptInvoke;
+    expect(receipt.value.executionResult, isA<ExecutionResultReverted>());
+    expect((await nonce()).toBigInt(), before.toBigInt() + BigInt.one);
+    await account.verifySigner();
+    await success(await account.execute([increment]));
+  });
+
+  test(
+    'shared account lanes serialize writes and survive independent disposal',
+    () async {
+      final first = await connect();
+      final sibling = await connect();
+      final independent = await connect(address: recipient, key: other);
+      final start = (await nonce()).toBigInt();
+      final results = await Future.wait([
+        first.execute([increment]),
+        sibling.execute([increment]),
+        first.execute([increment]),
+        independent.execute([increment]),
+      ]);
+      await first.dispose();
+      await first.dispose();
+      expect(first.isDisposed, isTrue);
+      for (final job in [
+        () => first.execute([increment]),
+        () => first.getPublicKey(),
+        () => first.isDeployed(),
+        () => first.verifySigner(),
+      ]) {
+        await expectLater(
+          job(),
+          throwsA(
+            isA<StarknetException>().having(
+              (e) => e.kind,
+              'kind',
+              FailureKind.closed,
+            ),
+          ),
+        );
+      }
+      expect(results.map((tx) => tx.transactionHash).toSet(), hasLength(4));
+      await Future.wait(results.map(success));
+      final nonces = <BigInt>[];
+      for (final result in results.take(3)) {
+        final tx = await provider.getTransactionByHash(
+          transactionHash: result.transactionHash,
+        ) as TransactionInvoke;
+        nonces.add(
+          (tx.value as InvokeTransactionV3Variant).value.nonce.toBigInt(),
+        );
+      }
+      expect(
+        nonces,
+        unorderedEquals([start, start + BigInt.one, start + BigInt.two]),
+      );
+      expect(await count(), BigInt.from(5));
+      await success(await sibling.execute([increment]));
+      await independent.verifySigner();
+    },
+  );
 }

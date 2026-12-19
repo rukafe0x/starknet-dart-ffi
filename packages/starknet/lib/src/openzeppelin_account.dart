@@ -111,18 +111,19 @@ extension OpenZeppelinAccountOperations on Account {
     return result.single;
   }
 
-  Future<PublicKey> getPublicKey({BlockId blockId = BlockId.latest}) async {
-    _checkConnected();
-    final key = await _readAccount('get_public_key', [], blockId);
-    return PublicKey(SignatureScheme.stark, key.bytes);
-  }
+  Future<PublicKey> getPublicKey({BlockId blockId = BlockId.latest}) =>
+      _run(() async {
+        _checkConnected();
+        final key = await _readAccount('get_public_key', [], blockId);
+        return PublicKey(SignatureScheme.stark, key.bytes);
+      });
 
   /// Checks the deployed account's SRC-6 response through starknet_call.
   Future<bool> isValidSignature({
     required Felt hash,
     required Signature signature,
     BlockId blockId = BlockId.latest,
-  }) async {
+  }) => _run(() async {
     _checkConnected();
     final fields = OpenZeppelinAccountProfile._signature(signature).values;
     final result = await _readAccount('is_valid_signature', [
@@ -133,5 +134,5 @@ extension OpenZeppelinAccountOperations on Account {
     if (result == Felt.fromHex('0x56414c4944')) return true; // Cairo 'VALID'
     if (result == Felt.fromInt(0)) return false;
     throw const StarknetException(FailureKind.protocol, 'is_valid_signature');
-  }
+  });
 }

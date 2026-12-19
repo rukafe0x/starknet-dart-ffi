@@ -227,6 +227,20 @@ final receipt = await submitted.waitForReceipt();
 
 Check the receipt execution result for a revert. For deployment, derive the address with `Account.undeployed`, fund it explicitly with STRK, call `deploy()` and reconnect after success. Share one engine for coordinated operations. Detached preparation leaves nonce management to the caller. Dispose the engine, signer and provider after outstanding work finishes. [Devnet examples](../examples/dart_cli/test/integration/account_test.dart)
 
+### Rotate the OpenZeppelin 1.0.0 key
+
+Use `isDeployed()` to check the address and `verifySigner()` to recheck the network, class and owner. Keep both signers available throughout rotation. The incoming signer must implement `OwnershipAcceptanceSigner`. Use the native development signer only with test keys.
+
+```dart
+final rotation = await account.rotateKey(newSigner: replacement);
+final hash = rotation.transactionHash;
+final result = await rotation.waitForReceipt();
+```
+
+Record the hash before waiting. A successful receipt at L2 or stronger and matching on-chain keys switch the initiating account's signer. A revert keeps the old signer. After a timeout or cancellation, resume the wait. After `UncertainSubmission`, use its hash in `account.reconcileKeyRotation(transactionHash: hash, newSigner: replacement)` on the same engine and await the recovered handle's receipt. A null result is inconclusive. Never resend automatically.
+
+After restart, inspect `engine.track(hash)`, verify the current on-chain key and reconnect with the matching signer. Pending state is in memory. Share one engine for coordinated writes. Call `await account.dispose()` before releasing caller-owned signers, engine and provider. A disposed account cannot install a new signer.
+
 ## Maintain transaction reference vectors
 
 Run `melos test:engine` to check six hashes, three deterministic Stark signatures, signed RPC payloads and Devnet receipts. Each case starts with a fresh copy of the pinned dump. The invoke sender starts at nonce 8 and the declare sender at 0. A prior write from either sender changes the digest and signature.

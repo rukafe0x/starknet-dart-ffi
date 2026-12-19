@@ -10,6 +10,10 @@ These fixtures exercise the packaging, runtime and provider decisions in the [ap
 
 ## Phase 5 accounts
 
+19 December 2026, Phase 5C over `3bee5e4` on WSL Linux x64. `dart run melos run test:all` passed lint, 18 Rust and 82 Dart tests, including 10 isolated Devnet account cases. The HTTP-only engine passed 14 tests. Locked Clippy, Rust formatting, `test:accounts`, `test:prebuilt` and repeat FRB generation passed. The first baseline build overlapped binding generation and reported a file change. Sequential checks passed.
+
+Devnet 0.12.0 verified the ownership acceptance digest through the deployed OpenZeppelin account. Rotation preserved MyToken balance and address, emitted both ownership events and invalidated the old key. Invalid local acceptance preserved the nonce. A mined invalid self-call reverted and consumed one nonce. A loopback proxy discarded the submission response, delayed visibility and interrupted key verification. The SDK kept the original signer until recovery and sent one write. Concurrent calls used consecutive nonces, and account disposal preserved the shared engine and provider.
+
 18 December 2026, WSL Linux x64 over `a5fc30a`. `dart run melos run test:all` passed lint, 17 Rust and 78 Dart tests, including 3 account unit tests and 6 Devnet cases. The HTTP-only engine passed 13 tests. Rust formatting, locked Clippy with warnings denied, repeat FRB generation, `test:accounts`, `bash validation/write_devnet.sh source` and Linux `test:prebuilt` passed. Prebuilt JIT and relocated AOT exercised the OpenZeppelin constructor through the native bridge.
 
 The account tests restored Devnet 0.12.0 separately per case. They checked local and on-chain signatures, deterministic address derivation, explicit funding and deployment, MyToken transfer, atomic transfer and Counter increment with a single nonce, Sierra declaration, and RPC 55 rejection with preserved state. An earlier concurrent Dart invocation failed in native asset compilation. Sequential unit and full runs passed. [Test commands](../docs/how-to-contribute.mdx#test-accounts)

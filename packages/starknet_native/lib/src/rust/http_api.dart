@@ -214,7 +214,16 @@ abstract class NativeNonceCoordinator implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeNonceLane>>
 abstract class NativeNonceLane implements RustOpaqueInterface {
+  Future<void> confirmRotation({required List<int> hash});
+
   Future<void> dispatch({required List<int> nonce, required List<int> hash});
+
+  Future<void> dispatchRotation({
+    required List<int> nonce,
+    required List<int> hash,
+    required List<int> previous,
+    required List<int> next,
+  });
 
   Future<void> finish({
     required List<int> hash,
@@ -227,6 +236,8 @@ abstract class NativeNonceLane implements RustOpaqueInterface {
   Future<void> release();
 
   Future<Uint8List> resolve({required List<int> observed});
+
+  Future<List<Uint8List>?> rotation();
 }
 
 class WireBlockId {
