@@ -248,3 +248,27 @@ Run `melos test:engine` to check six hashes, three deterministic Stark signature
 The checked-in vectors were generated with Starknet.js 10.8.0. For intentional updates, verify replacement values with an independent implementation outside this repository. Record its version and inputs and update the JSON fixtures manually. Review changes to the signed fields, then run `melos test:interop` and `melos test:prebuilt`.
 
 The integration vectors bind the shared dump checksum. After replacing the dump, verify chain ID, addresses, starting nonces and transaction inputs against the reference before updating the checksum or signed values. The packaging vectors use a separate fresh demand-mined chain and only need updates when their own inputs change.
+
+## Test Phase 6 contracts
+
+Run `dart run melos run test:phase6` after the normal Devnet setup. The tests restore Devnet 0.12.0 and declare and deploy the prepared NFT fixture through the SDK. The fixture does not require a build during tests.
+
+Use `Contract.fromAddress` for an existing Cairo 1 contract or supply a `ContractAbi` loaded from a Sierra artifact. Call `contract.call` for reads and pass an account when using `contract.invoke`. Combine individual `prepareCall` results with `account.execute` for multicalls. Decode receipt or paginated RPC events with `contract.decodeEvent` or `contract.decodeEvents`.
+
+```dart
+final counter = await Contract.fromAddress(
+  address: counterAddress,
+  provider: provider,
+  account: account,
+);
+
+final count = (await counter.call('get_current_count')).single as BigInt;
+final transaction = await counter.invoke('increment');
+await transaction.waitForReceipt();
+```
+
+Pass cairo integers as Dart `int` or `BigInt`, byte arrays as `Uint8List`, structs as named maps and enum values as `CairoEnum`. A unit enum payload uses an empty list. Use decimal or hexadecimal strings for large numeric fields in SNIP-12 JSON. The upstream generic typed-data selector encoder takes entry-point names. The SDK's SNIP-9 v2 builder accepts resolved selectors from `FunctionCall`.
+
+The SNIP-9 nonce belongs to the authorizing account's outside execution contract. Use a distinct nonce for each authorization and set explicit caller and time bounds. The submitting account pays the fees and uses its own transaction nonce. The supported Devnet genesis account exposes SNIP-9 v2 in its class ABI. Its genesis SRC-5 registry returns false for that interface. The SDK verifies the profile class and checks the deployed ABI.
+
+Declare a `ContractArtifact` through `account.declare`, then `account.deployContract`. Pass the compiled class hash algorithm for the target network. The current Devnet fixture uses Blake2s. The deployment handle verifies the UDC event and class at the receipt block before returning the connected contract.

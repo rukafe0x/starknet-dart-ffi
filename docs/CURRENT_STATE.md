@@ -1,6 +1,8 @@
 # Current project state
 
-Phase 5C over `3bee5e4` adds deployment checks, explicit account disposal and rotation for OpenZeppelin Cairo 1.0.0. An account borrows its engine and both signers. After a lost response, recover against the original engine with the transaction hash. After restart, inspect the receipt and reconnect to the verified owner. [Contributor procedure](how-to-contribute.mdx#rotate-the-openzeppelin-100-key)
+Phase 6 adds the Cairo 1 contract API, ERC-20 and ERC-721, event decoding, SNIP-12 typed messages, SNIP-9 v2 execution and OpenZeppelin UDC deployment. The Dart API delegates serialization and message hashing to Rust. Devnet uses an isolated restore and a checked-in NFT artifact pair. [Contributor workflow](how-to-contribute.mdx#test-phase-6-contracts) · [Validation](../validation/README.md#phase-6-contracts)
+
+Phase 5C in `5ec94be` adds deployment checks, explicit account disposal and rotation for OpenZeppelin Cairo 1.0.0. An account borrows its engine and both signers. After a lost response, recover against the original engine with the transaction hash. After restart, inspect the receipt and reconnect to the verified owner. [Contributor procedure](how-to-contribute.mdx#rotate-the-openzeppelin-100-key)
 
 Phase 5A and 5B development on `main` at `a5fc30a` adds generic accounts and the OpenZeppelin Cairo 1.0.0 profile over the existing transaction engine. Local Devnet checks cover signer verification, explicit funding and deployment, transfer, multicall, declaration and rejected signatures. Production signing still requires independent review. [Account tests](how-to-contribute.mdx#test-accounts)
 

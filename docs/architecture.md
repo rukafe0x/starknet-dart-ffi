@@ -81,6 +81,12 @@ One `JsonRpcClient<HttpTransport>` per session, backed by a reusable Reqwest cli
 
 Propose a pinned WebPKI root set for both HTTPS and WSS in Phase 1, with explicit test roots in fixtures and ordinary hostname and chain validation. Use Reqwest's explicit root configuration and inject the client through `HttpTransport::new_with_client`. Qualify the TLS strategy on Android release, where Reqwest's default platform verifier would require separate JVM initialization. Platform or enterprise roots can be a future configuration option. [Reqwest root configuration](https://docs.rs/reqwest/latest/reqwest/struct.ClientBuilder.html#method.tls_certs_only) · [Android platform verifier](https://github.com/rustls/rustls-platform-verifier#android)
 
+## Cairo contracts and typed messages
+
+Phase 6 keeps ABI parsing, Cairo serialization, event decoding and message hashing in the independent Rust engine. The bridge borrows an immutable ABI handle and reuses the native asset. The public contract borrows a provider and optional account. Writes use the account's existing nonce, submission and receipt lifecycle.
+
+Typed-message signing and its account-specific signature encoder are optional capabilities. SNIP-9 v2 uses revision 1 with already resolved call selectors. The Rust engine binds those selectors to the verified OpenZeppelin schema. Generic SNIP-12 hashing reuses the pinned upstream encoder.
+
 ## Persistent WebSocket
 
 Use separate configurable HTTP and WS URLs. One lazy connection per session, serialized connection establishment and one supervised task group that lives across FFI calls. The protocol layer correlates request IDs and routes server subscription IDs to local subscription IDs. Store descriptors independent of server IDs and a connection generation. Use the 0.10.2 `starknet_subscribeNewHeads`, `starknet_subscriptionNewHeads` and `starknet_unsubscribe` messages and upstream types where available. Register the remote ID before dispatching subsequent frames. If cancellation wins before the subscribe reply, unsubscribe on late acknowledgement or close the connection on timeout. Handle server Close, Ping/Pong and a read/heartbeat timeout in the transport. [RPC WebSocket schema](https://raw.githubusercontent.com/starkware-libs/starknet-specs/v0.10.2/api/starknet_ws_api.json)

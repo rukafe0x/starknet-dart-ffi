@@ -2,6 +2,8 @@
 
 ## 2026-12-19
 
+- Added Cairo ABI-backed contracts, ERC-20 and ERC-721 interfaces, receipt and HTTP event decoding, SNIP-12 typed messages, SNIP-9 v2 and UDC deployment.
+
 - Added deployment inspection, signer revalidation, account disposal and OpenZeppelin 1.0.0 key rotation. The nonce lane keeps conflicting writes blocked while a rotation awaits verification.
 
 ## 2026-12-18

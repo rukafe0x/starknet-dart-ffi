@@ -1,3 +1,4 @@
+pub mod abi;
 pub mod accounts;
 pub mod crypto;
 mod error;

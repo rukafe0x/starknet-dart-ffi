@@ -1,8 +1,27 @@
 part of '../starknet.dart';
 
 /// OpenZeppelin Cairo Account 1.0.0, as deployed by Devnet 0.12.0.
-final class OpenZeppelinAccountProfile implements AccountProfile {
+final class OpenZeppelinAccountProfile
+    implements OutsideExecutionAccountProfile {
   const OpenZeppelinAccountProfile();
+
+  @override
+  Calldata encodeTypedDataSignature(Signature signature) =>
+      Calldata(_signature(signature).values);
+
+  @override
+  Future<bool> verifyTypedDataLocally(
+    PublicKey key,
+    Felt digest,
+    Signature signature,
+  ) => verifyStarkSignature(key, digest, signature);
+
+  @override
+  Future<bool> verifyTypedDataOnChain(
+    Account account,
+    Felt digest,
+    Signature signature,
+  ) => account.isValidSignature(hash: digest, signature: signature);
 
   @override
   ClassHash get classHash => ClassHash.fromHex(

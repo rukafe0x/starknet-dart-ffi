@@ -847,7 +847,7 @@ impl NativeHttpProvider {
     }
 }
 
-async fn cpu<T: Send + 'static>(
+pub(crate) async fn cpu<T: Send + 'static>(
     task: impl FnOnce() -> Result<T, NativeError> + Send + 'static,
 ) -> Result<T, NativeError> {
     static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(4);

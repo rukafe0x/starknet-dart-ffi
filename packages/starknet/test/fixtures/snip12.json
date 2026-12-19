@@ -1,0 +1,139 @@
+[
+    {
+        "revision":  0,
+        "data":  {
+                     "types":  {
+                                   "StarkNetDomain":  [
+                                                          {
+                                                              "name":  "name",
+                                                              "type":  "felt"
+                                                          },
+                                                          {
+                                                              "name":  "version",
+                                                              "type":  "felt"
+                                                          },
+                                                          {
+                                                              "name":  "chainId",
+                                                              "type":  "felt"
+                                                          }
+                                                      ],
+                                   "Example Message":  [
+                                                           {
+                                                               "name":  "Name",
+                                                               "type":  "string"
+                                                           },
+                                                           {
+                                                               "name":  "Some Array",
+                                                               "type":  "u128*"
+                                                           },
+                                                           {
+                                                               "name":  "Some Object",
+                                                               "type":  "My Object"
+                                                           }
+                                                       ],
+                                   "My Object":  [
+                                                     {
+                                                         "name":  "Some Selector",
+                                                         "type":  "selector"
+                                                     },
+                                                     {
+                                                         "name":  "Some Contract Address",
+                                                         "type":  "ContractAddress"
+                                                     }
+                                                 ]
+                               },
+                     "primaryType":  "Example Message",
+                     "domain":  {
+                                    "name":  "Starknet Example",
+                                    "version":  "1",
+                                    "chainId":  "SN_MAIN"
+                                },
+                     "message":  {
+                                     "Name":  "some name",
+                                     "Some Array":  [
+                                                        1,
+                                                        2,
+                                                        3,
+                                                        4
+                                                    ],
+                                     "Some Object":  {
+                                                         "Some Selector":  "transfer",
+                                                         "Some Contract Address":  "0x0123"
+                                                     }
+                                 }
+                 },
+        "account":  "0x1234",
+        "hash":  "0x0778d68fe2baf73ee78a6711c29bad4722680984c1553a8035c8cb3feb5310c9"
+    },
+    {
+        "revision":  1,
+        "data":  {
+                     "types":  {
+                                   "StarknetDomain":  [
+                                                          {
+                                                              "name":  "name",
+                                                              "type":  "shortstring"
+                                                          },
+                                                          {
+                                                              "name":  "version",
+                                                              "type":  "shortstring"
+                                                          },
+                                                          {
+                                                              "name":  "chainId",
+                                                              "type":  "shortstring"
+                                                          },
+                                                          {
+                                                              "name":  "revision",
+                                                              "type":  "shortstring"
+                                                          }
+                                                      ],
+                                   "Example Message":  [
+                                                           {
+                                                               "name":  "Name",
+                                                               "type":  "string"
+                                                           },
+                                                           {
+                                                               "name":  "Some Array",
+                                                               "type":  "u128*"
+                                                           },
+                                                           {
+                                                               "name":  "Some Object",
+                                                               "type":  "My Object"
+                                                           }
+                                                       ],
+                                   "My Object":  [
+                                                     {
+                                                         "name":  "Some Selector",
+                                                         "type":  "selector"
+                                                     },
+                                                     {
+                                                         "name":  "Some Contract Address",
+                                                         "type":  "ContractAddress"
+                                                     }
+                                                 ]
+                               },
+                     "primaryType":  "Example Message",
+                     "domain":  {
+                                    "name":  "Starknet Example",
+                                    "version":  "1",
+                                    "chainId":  "SN_MAIN",
+                                    "revision":  "1"
+                                },
+                     "message":  {
+                                     "Name":  "some name",
+                                     "Some Array":  [
+                                                        1,
+                                                        2,
+                                                        3,
+                                                        4
+                                                    ],
+                                     "Some Object":  {
+                                                         "Some Selector":  "transfer",
+                                                         "Some Contract Address":  "0x0123"
+                                                     }
+                                 }
+                 },
+        "account":  "0x1234",
+        "hash":  "0x045bca39274d2b7fdf7dc7c4ecf75f6549f614ce44359cc62ec106f4e5cc87b4"
+    }
+]

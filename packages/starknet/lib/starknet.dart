@@ -21,6 +21,10 @@ part 'src/account_profile.dart';
 part 'src/account.dart';
 part 'src/openzeppelin_account.dart';
 part 'src/key_rotation.dart';
+part 'src/contracts.dart';
+part 'src/tokens.dart';
+part 'src/contract_deployment.dart';
+part 'src/typed_data.dart';
 
 final class ProviderOptions {
   final Uri httpUrl;

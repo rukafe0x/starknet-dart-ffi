@@ -19,6 +19,8 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 
 ## Completed
 
+- Phase 6 implements the contract API, ERC-20 and ERC-721, Cairo ABI and events, typed signing, SNIP-9 v2 and UDC deployment. [Contract validation](../validation/README.md#phase-6-contracts)
+
 - Phase 5C adds traditional account lifecycle management and recoverable key rotation. [Rotation workflow](how-to-contribute.mdx#rotate-the-openzeppelin-100-key)
 
 - Added the account facade, OpenZeppelin 1.0.0 profile and focused account suites. [Account workflow](how-to-contribute.mdx#test-accounts)

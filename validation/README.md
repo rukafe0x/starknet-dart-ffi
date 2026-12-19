@@ -18,6 +18,16 @@ Devnet 0.12.0 verified the ownership acceptance digest through the deployed Open
 
 The account tests restored Devnet 0.12.0 separately per case. They checked local and on-chain signatures, deterministic address derivation, explicit funding and deployment, MyToken transfer, atomic transfer and Counter increment with a single nonce, Sierra declaration, and RPC 55 rejection with preserved state. An earlier concurrent Dart invocation failed in native asset compilation. Sequential unit and full runs passed. [Test commands](../docs/how-to-contribute.mdx#test-accounts)
 
+## Phase 6 contracts
+
+On 19 December 2026, WSL Linux x64 over `main` at `5ec94be` passed `dart run melos run test:all` with 18 Rust and 87 Dart tests. Locked Clippy, Rust formatting, the 14 HTTP-only Rust tests and repeat FRB generation also passed. The standalone Linux x64 JIT and relocated AOT checks passed with the prebuilt native asset and without Rust tools on the consumer PATH.
+
+The Phase 6 unit tests exercise Cairo ABI encoding and decoding over FRB. They cover nested values, signed integers, precision, malformed calldata and fixed SNIP-12 hashes. The two revision vectors originate in the pinned Rust reference tests and were independently checked against cached Starknet.js 10.8.0. The normal suite uses the checked-in JSON and the Dart SDK.
+
+Devnet 0.12.0 integration covers Counter and ERC-20 multicall, event decoding from receipts and paginated RPC results, typed signature validation, SNIP-9 v2, replay rejection, and ERC-721 declaration, UDC deployment and transfer. The [NFT artifact pair](fixtures/cairo-2.6.2/phase6/README.md) comes from a one-time build with the pinned fixture toolchain.
+
+Run `dart run melos run test:phase6` for the focused suites. `dart run melos run test:all` already includes them.
+
 ## Dart and Rust bridge
 
 Use Dart 3.14.2, Rust 1.100.1 and FRB 2.13.0. The bridge fixture includes the generated bindings and both dependency locks. From `bridge/`, run:
