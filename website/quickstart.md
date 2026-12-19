@@ -7,10 +7,10 @@ git clone https://github.com/rukafe0x/starknet-dart-ffi.git
 cd starknet-dart-ffi
 flutter pub get --enforce-lockfile
 dart run melos run starknet:setup
-dart run melos run test:phase6
+dart run melos run test:all
 ```
 
-The test runner starts isolated Devnet 0.12.0 instances and loads the checked-in fixtures. Use `dart run melos run test:all` for the full local suite.
+The full suite checks formatting, static analysis, Rust and Dart tests, and Devnet integration. The integration tests start isolated Devnet 0.12.0 instances and load the checked-in fixtures. For a focused run of the contract, typed-data, and outside-execution tests, use `dart run melos run test:phase6`.
 
 ## Read from a running Devnet
 
