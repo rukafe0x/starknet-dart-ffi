@@ -1,3 +1,4 @@
+pub mod accounts;
 pub mod crypto;
 mod error;
 mod http;

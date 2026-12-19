@@ -195,7 +195,7 @@ After setup, run this command from the workspace root. Each live suite starts it
 melos test:all
 ```
 
-This runs lint, Rust, the native-backed Dart SDK, the read and write suites, the SDK transaction engine, infrastructure and contract checks.
+This runs lint, Rust, the native-backed Dart SDK, the read and write suites, the SDK transaction engine, accounts, infrastructure and contract checks.
 
 For a narrower check, use `melos test:crypto`, `melos test:fees`, `melos test:transactions` or `melos test:interop`. The regular `melos test` includes fee estimation and simulation. The [engine guide](pre-phase-5.md) explains nonce recovery and manual signing.
 
@@ -209,7 +209,25 @@ Use `melos test:prebuilt` separately on Linux for consumer packaging. The option
 - **Port 5050 is busy.** Use `STARKNET_DEVNET_PORT=5051 melos devnet:start` and change the port in the example too.
 - **A dump check fails.** Check that the dump, manifest and pinned artifacts come from the same revision. See the [Devnet guide](../validation/devnet-contracts.md) and [toolchain versions](../tool/toolchains.json).
 
-### Maintain transaction reference vectors
+## Test accounts
+
+Run `melos test:accounts` for the unit and Devnet cases, or select `melos test:account-unit` or `melos test:account-devnet`. The full suite includes each once. The tests use the pinned dump and development keys.
+
+```dart
+final account = await Account.connect(
+  engine: engine,
+  address: address,
+  chainId: expectedChainId,
+  signer: signer,
+  profile: const OpenZeppelinAccountProfile(),
+);
+final submitted = await account.execute([increment]);
+final receipt = await submitted.waitForReceipt();
+```
+
+Check the receipt execution result for a revert. For deployment, derive the address with `Account.undeployed`, fund it explicitly with STRK, call `deploy()` and reconnect after success. Share one engine for coordinated operations. Detached preparation leaves nonce management to the caller. Dispose the engine, signer and provider after outstanding work finishes. [Devnet examples](../examples/dart_cli/test/integration/account_test.dart)
+
+## Maintain transaction reference vectors
 
 Run `melos test:engine` to check six hashes, three deterministic Stark signatures, signed RPC payloads and Devnet receipts. Each case starts with a fresh copy of the pinned dump. The invoke sender starts at nonce 8 and the declare sender at 0. A prior write from either sender changes the digest and signature.
 

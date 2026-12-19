@@ -5,6 +5,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 
 import 'src/rust/frb_generated.dart';
+export 'src/rust/account_api.dart';
 export 'src/rust/api.dart';
 export 'src/rust/http_api.dart';
 export 'src/rust/rpc_models.dart';

@@ -8,7 +8,7 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 2. Qualify the candidate on hosted targets and repeat no-Rust consumption. Continue the platform checks below.
 3. Review native signer security and account encoding boundaries. Extend official crypto vectors, proof-field and negative transaction cases. Require independent review before production key use.
 4. Obtain positive live proof and L1 status evidence and run authorized Sepolia conformance. Record network-specific gaps. Individual HTTP cancellation remains separate.
-5. Review [Phase 5A entry criteria](pre-phase-5.md) before implementing generic accounts.
+5. Keep signer, dependency, network and platform qualification open for release. Local Phase 5 development follows [ADR 0008](adr/0008-cryptographic-agility.md).
 
 ## Open in priority order
 
@@ -18,6 +18,8 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 4. **P1 · Close Phase 1 hosted CI.** After the fixes, verify all matrix jobs and the Devnet 0.12.0 checks. Done when a green run for the candidate commit is linked in the validation notes and remaining release gates are accounted for.
 
 ## Completed
+
+- Added the account facade, OpenZeppelin 1.0.0 profile and focused account suites. [Account workflow](how-to-contribute.mdx#test-accounts)
 
 - Retired the in-repository reference generator and npm dependencies. Keep independent vector provenance with the fixtures. [Maintenance guide](how-to-contribute.mdx#maintain-transaction-reference-vectors)
 - Retired executable benchmarks and synthetic stress workloads. [Functional testing decision](adr/0021-functional-testing.md)

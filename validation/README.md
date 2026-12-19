@@ -8,6 +8,12 @@ These fixtures exercise the packaging, runtime and provider decisions in the [ap
 - [Phase 2B and 3B write submission](phase-2b-3b.md)
 - [Shared Devnet dump and Melos commands](devnet-contracts.md) · [WSL validation](devnet-contracts.md#verification-on-14-december-2026)
 
+## Phase 5 accounts
+
+18 December 2026, WSL Linux x64 over `a5fc30a`. `dart run melos run test:all` passed lint, 17 Rust and 78 Dart tests, including 3 account unit tests and 6 Devnet cases. The HTTP-only engine passed 13 tests. Rust formatting, locked Clippy with warnings denied, repeat FRB generation, `test:accounts`, `bash validation/write_devnet.sh source` and Linux `test:prebuilt` passed. Prebuilt JIT and relocated AOT exercised the OpenZeppelin constructor through the native bridge.
+
+The account tests restored Devnet 0.12.0 separately per case. They checked local and on-chain signatures, deterministic address derivation, explicit funding and deployment, MyToken transfer, atomic transfer and Counter increment with a single nonce, Sierra declaration, and RPC 55 rejection with preserved state. An earlier concurrent Dart invocation failed in native asset compilation. Sequential unit and full runs passed. [Test commands](../docs/how-to-contribute.mdx#test-accounts)
+
 ## Dart and Rust bridge
 
 Use Dart 3.14.2, Rust 1.100.1 and FRB 2.13.0. The bridge fixture includes the generated bindings and both dependency locks. From `bridge/`, run:

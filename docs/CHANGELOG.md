@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- Added generic accounts and OpenZeppelin Cairo 1.0.0 support for deployment, calls, multicalls, declarations and SRC-6 verification.
+
 - Retired executable benchmarks and synthetic stress workloads. The standalone and prebuilt checks continue to exercise functional SDK behavior.
 
 - Moved contract deployment to the SDK, added fixed positive and negative RPC and packaging fixtures, and removed the in-repository Starknet.js generator and npm dependencies.

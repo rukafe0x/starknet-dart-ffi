@@ -3,6 +3,7 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'account_api.dart';
 import 'api.dart';
 
 import 'dart:async';
@@ -568,6 +569,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<WireFee> dco_decode_list_wire_fee(dynamic raw);
+
+  @protected
+  List<WireFunctionCall> dco_decode_list_wire_function_call(dynamic raw);
 
   @protected
   List<WireFunctionInvocation> dco_decode_list_wire_function_invocation(
@@ -2343,6 +2347,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<WireFee> sse_decode_list_wire_fee(SseDeserializer deserializer);
+
+  @protected
+  List<WireFunctionCall> sse_decode_list_wire_function_call(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<WireFunctionInvocation> sse_decode_list_wire_function_invocation(
@@ -4530,6 +4539,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_wire_fee(List<WireFee> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_wire_function_call(
+    List<WireFunctionCall> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_wire_function_invocation(

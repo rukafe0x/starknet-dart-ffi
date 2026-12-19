@@ -98,6 +98,7 @@ jobs:
         run: |
           dart run melos run test:write
           dart run melos run test:engine
+          dart run melos run test:account-devnet
           git diff --exit-code -- validation/fixtures
       - name: Verify SDK deployment on a fresh Devnet
         if: runner.os == 'Linux'

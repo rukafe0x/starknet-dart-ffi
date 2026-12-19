@@ -41,7 +41,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 2002762372;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1826124128;
 
 // Section: executor
 
@@ -3431,6 +3431,108 @@ fn wire__crate__http_api__flatten_sierra_impl(
         },
     )
 }
+fn wire__crate__account_api__oz_constructor_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "oz_constructor",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let output_ok = crate::account_api::oz_constructor(api_key).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__account_api__oz_execute_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "oz_execute",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_calls = <Vec<crate::http_api::WireFunctionCall>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::NativeError>(
+                    (move || async move {
+                        let output_ok = crate::account_api::oz_execute(api_calls).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__account_api__oz_signature_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "oz_signature",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, crate::api::NativeError>((move || {
+                let output_ok = crate::account_api::oz_signature(api_bytes)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__http_api__transaction_digest_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -5498,6 +5600,20 @@ impl SseDecode for Vec<crate::http_api::WireFee> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::http_api::WireFee>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::http_api::WireFunctionCall> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::http_api::WireFunctionCall>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -10479,147 +10595,149 @@ fn pde_ffi_dispatcher_primary_impl(
         58 => wire__crate__http_api__contract_address_impl(port, ptr, rust_vec_len, data_len),
         59 => wire__crate__http_api__digest_impl(port, ptr, rust_vec_len, data_len),
         60 => wire__crate__http_api__flatten_sierra_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__http_api__transaction_digest_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__crate__http_api__verify_stark_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__rpc_models__wire_contract_class_default_impl(
+        61 => wire__crate__account_api__oz_constructor_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__account_api__oz_execute_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__http_api__transaction_digest_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__http_api__verify_stark_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__rpc_models__wire_contract_class_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        64 => wire__crate__rpc_models__wire_contract_class_kind_default_impl(
+        67 => wire__crate__rpc_models__wire_contract_class_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        65 => wire__crate__rpc_models__wire_declare_transaction_content_default_impl(
+        68 => wire__crate__rpc_models__wire_declare_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        66 => wire__crate__rpc_models__wire_declare_transaction_content_kind_default_impl(
+        69 => wire__crate__rpc_models__wire_declare_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        67 => wire__crate__rpc_models__wire_declare_transaction_default_impl(
+        70 => wire__crate__rpc_models__wire_declare_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        68 => wire__crate__rpc_models__wire_declare_transaction_kind_default_impl(
+        71 => wire__crate__rpc_models__wire_declare_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        69 => wire__crate__rpc_models__wire_deploy_account_transaction_content_default_impl(
+        72 => wire__crate__rpc_models__wire_deploy_account_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        70 => wire__crate__rpc_models__wire_deploy_account_transaction_content_kind_default_impl(
+        73 => wire__crate__rpc_models__wire_deploy_account_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        71 => wire__crate__rpc_models__wire_deploy_account_transaction_default_impl(
+        74 => wire__crate__rpc_models__wire_deploy_account_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        72 => wire__crate__rpc_models__wire_deploy_account_transaction_kind_default_impl(
+        75 => wire__crate__rpc_models__wire_deploy_account_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        73 => wire__crate__rpc_models__wire_execute_invocation_default_impl(
+        76 => wire__crate__rpc_models__wire_execute_invocation_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        74 => wire__crate__rpc_models__wire_execute_invocation_kind_default_impl(
+        77 => wire__crate__rpc_models__wire_execute_invocation_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        75 => wire__crate__rpc_models__wire_execution_result_default_impl(
+        78 => wire__crate__rpc_models__wire_execution_result_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        76 => wire__crate__rpc_models__wire_execution_result_kind_default_impl(
+        79 => wire__crate__rpc_models__wire_execution_result_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        77 => wire__crate__rpc_models__wire_get_storage_at_result_default_impl(
+        80 => wire__crate__rpc_models__wire_get_storage_at_result_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        78 => wire__crate__rpc_models__wire_get_storage_at_result_kind_default_impl(
+        81 => wire__crate__rpc_models__wire_get_storage_at_result_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        79 => wire__crate__rpc_models__wire_invoke_transaction_content_default_impl(
+        82 => wire__crate__rpc_models__wire_invoke_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        80 => wire__crate__rpc_models__wire_invoke_transaction_content_kind_default_impl(
+        83 => wire__crate__rpc_models__wire_invoke_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        81 => wire__crate__rpc_models__wire_invoke_transaction_default_impl(
+        84 => wire__crate__rpc_models__wire_invoke_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        82 => wire__crate__rpc_models__wire_invoke_transaction_kind_default_impl(
+        85 => wire__crate__rpc_models__wire_invoke_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        83 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_default_impl(
+        86 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        84 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_kind_default_impl(
+        87 => wire__crate__rpc_models__wire_legacy_contract_abi_entry_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        85 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_default_impl(
+        88 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        86 => {
+        89 => {
             wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_receipts_kind_default_impl(
                 port,
                 ptr,
@@ -10627,13 +10745,13 @@ fn pde_ffi_dispatcher_primary_impl(
                 data_len,
             )
         }
-        87 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_default_impl(
+        90 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        88 => {
+        91 => {
             wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_tx_hashes_kind_default_impl(
                 port,
                 ptr,
@@ -10641,133 +10759,133 @@ fn pde_ffi_dispatcher_primary_impl(
                 data_len,
             )
         }
-        89 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_default_impl(
+        92 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        90 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_kind_default_impl(
+        93 => wire__crate__rpc_models__wire_maybe_pre_confirmed_block_with_txs_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        91 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_default_impl(
+        94 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        92 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_kind_default_impl(
+        95 => wire__crate__rpc_models__wire_maybe_pre_confirmed_state_update_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        93 => wire__crate__rpc_models__wire_merkle_node_default_impl(
+        96 => wire__crate__rpc_models__wire_merkle_node_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        94 => wire__crate__rpc_models__wire_merkle_node_kind_default_impl(
+        97 => wire__crate__rpc_models__wire_merkle_node_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        95 => wire__crate__rpc_models__wire_receipt_block_default_impl(
+        98 => wire__crate__rpc_models__wire_receipt_block_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        96 => wire__crate__rpc_models__wire_receipt_block_kind_default_impl(
+        99 => wire__crate__rpc_models__wire_receipt_block_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        97 => wire__crate__rpc_models__wire_sync_status_type_default_impl(
+        100 => wire__crate__rpc_models__wire_sync_status_type_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        98 => wire__crate__rpc_models__wire_sync_status_type_kind_default_impl(
+        101 => wire__crate__rpc_models__wire_sync_status_type_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        99 => wire__crate__rpc_models__wire_trace_block_transactions_result_default_impl(
+        102 => wire__crate__rpc_models__wire_trace_block_transactions_result_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        100 => wire__crate__rpc_models__wire_trace_block_transactions_result_kind_default_impl(
+        103 => wire__crate__rpc_models__wire_trace_block_transactions_result_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        101 => wire__crate__rpc_models__wire_transaction_content_default_impl(
+        104 => wire__crate__rpc_models__wire_transaction_content_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        102 => wire__crate__rpc_models__wire_transaction_content_kind_default_impl(
+        105 => wire__crate__rpc_models__wire_transaction_content_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        103 => wire__crate__rpc_models__wire_transaction_default_impl(
+        106 => wire__crate__rpc_models__wire_transaction_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        104 => wire__crate__rpc_models__wire_transaction_kind_default_impl(
+        107 => wire__crate__rpc_models__wire_transaction_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        105 => wire__crate__rpc_models__wire_transaction_receipt_default_impl(
+        108 => wire__crate__rpc_models__wire_transaction_receipt_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        106 => wire__crate__rpc_models__wire_transaction_receipt_kind_default_impl(
+        109 => wire__crate__rpc_models__wire_transaction_receipt_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        107 => wire__crate__rpc_models__wire_transaction_status_default_impl(
+        110 => wire__crate__rpc_models__wire_transaction_status_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        108 => wire__crate__rpc_models__wire_transaction_status_kind_default_impl(
+        111 => wire__crate__rpc_models__wire_transaction_status_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        109 => wire__crate__rpc_models__wire_transaction_trace_default_impl(
+        112 => wire__crate__rpc_models__wire_transaction_trace_default_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        110 => wire__crate__rpc_models__wire_transaction_trace_kind_default_impl(
+        113 => wire__crate__rpc_models__wire_transaction_trace_kind_default_impl(
             port,
             ptr,
             rust_vec_len,
@@ -10786,6 +10904,7 @@ fn pde_ffi_dispatcher_sync_impl(
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
         57 => wire__crate__api__bridge_version_impl(ptr, rust_vec_len, data_len),
+        63 => wire__crate__account_api__oz_signature_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -15507,6 +15626,16 @@ impl SseEncode for Vec<crate::http_api::WireFee> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::http_api::WireFee>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::http_api::WireFunctionCall> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::http_api::WireFunctionCall>::sse_encode(item, serializer);
         }
     }
 }

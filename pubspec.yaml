@@ -92,6 +92,14 @@ melos:
       steps:
         - test:lifecycle
         - test:engine
+    test:account-unit:
+      run: dart run melos exec --scope=starknet -- dart test --reporter expanded test/account_test.dart
+    test:account-devnet:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/account_test.dart
+    test:accounts:
+      steps:
+        - test:account-unit
+        - test:account-devnet
     test:all:
       description: Run each SDK, engine and integration suite once.
       steps:
@@ -101,6 +109,7 @@ melos:
         - test:read
         - test:write
         - test:engine
+        - test:account-devnet
         - test:infrastructure
         - devnet:test-contracts
     test:

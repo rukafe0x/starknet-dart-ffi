@@ -18,6 +18,9 @@ Future<void> main(List<String> args) async {
   final account = ContractAddress.fromHex('0x123');
   final signer = await StarkSigner.generate();
   try {
+    final constructor = await const OpenZeppelinAccountProfile()
+        .constructorCalldata(await signer.publicKey());
+    require(constructor.values.length == 1, 'Account encoding failed');
     final digest = await poseidon(Felt.fromInt(1), Felt.fromInt(2));
     require(
       await verifyStarkSignature(

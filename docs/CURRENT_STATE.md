@@ -1,6 +1,6 @@
 # Current project state
 
-Reviewed 18 December 2026 on `main` at `78690d5`. The [pre-Phase 5 implementation](pre-phase-5.md) adds protocol cryptography, development signing, all three remaining fee and simulation methods, v3 preparation, coordinated submission and receipt tracking. The [validation record](../validation/pre-phase-5.md) covers local Linux tests and benchmarks. Phase 5A and production signing remain gated.
+Phase 5A and 5B development on `main` at `a5fc30a` adds generic accounts and the OpenZeppelin Cairo 1.0.0 profile over the existing transaction engine. Local Devnet checks cover signer verification, explicit funding and deployment, transfer, multicall, declaration and rejected signatures. Production signing still requires independent review. [Account tests](how-to-contribute.mdx#test-accounts)
 
 Engine interoperability now uses fixed Starknet.js vectors, including signatures and starting nonces, on isolated Devnet restores. See the [fixture procedure](how-to-contribute.mdx#maintain-transaction-reference-vectors).
 

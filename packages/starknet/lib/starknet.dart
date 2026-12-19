@@ -17,6 +17,9 @@ part 'src/crypto.dart';
 part 'src/fees.dart';
 part 'src/transactions.dart';
 part 'src/lifecycle.dart';
+part 'src/account_profile.dart';
+part 'src/account.dart';
+part 'src/openzeppelin_account.dart';
 
 final class ProviderOptions {
   final Uri httpUrl;
