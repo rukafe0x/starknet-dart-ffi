@@ -1,11 +1,11 @@
 # Latest handoff
 
-2026-12-19 01:31 America/Santiago · Codex · main at `5ec94be`. Phase 6 is implemented in the working tree.
+2026-12-19 14:57 America/Santiago · Codex · main at `7874bfe`.
 
-Added the public Cairo 1 contract and ABI API, ERC-20 and ERC-721, receipt and paginated HTTP event decoding, both SNIP-12 revisions, optional typed-message signing, OpenZeppelin SNIP-9 v2 and Sierra/CASM UDC deployment. Changes span the public Dart SDK, the independent Rust engine and native bridge, regenerated FRB files, the focused test and CI entry points, and static SNIP-12 vectors and ERC-721 fixtures.
+Added the MkDocs portal, an allowlist for the canonical repository guides, fresh landing pages, and a GitHub Pages workflow that builds the guides and Dart API together. The changes are local. The existing license and README security warning edits remain in the working tree.
 
-The pinned Rust encoder treats general typed-data selectors as names. The SDK hashes already resolved SNIP-9 selectors for the exact verified v2 schema. The pinned Devnet genesis account returns false for the SNIP-9 SRC-5 probe. The SDK checks the account profile class and deployed ABI before using the extension. The NFT fixture was built once with the pinned Scarb and OpenZeppelin versions. The shared dump and production lockfiles are unchanged.
+WSL passed the strict MkDocs build. Dartdoc generated seven public libraries with zero warnings or errors. A temporary HTTP server returned 200 for the main guides, API reference and search index. The generated site excludes the handoff, tasks and current state. The workflow YAML parsed and `git diff --check` passed. Hosted deployment remains unverified.
 
-WSL Linux x64 passed `dart run melos run test:all` with 18 Rust and 87 Dart tests, `test:prebuilt`, locked Clippy, Rust formatting, HTTP-only Rust tests, repeat binding generation and both offline Starknet.js reference comparisons. The Devnet suite verified replay rejection and both UDC address modes. [Validation](../validation/README.md#phase-6-contracts)
+After pushing to `main`, choose **GitHub Actions** under **Settings → Pages → Source** and manually start **Documentation Pages** from **Actions**. Verify the environment URL and the generated reference. [Preview and deployment steps](publish-documentation.md)
 
-Resume with `flutter pub get --enforce-lockfile`, `dart run melos run starknet:setup` and `dart run melos run test:phase6`. Use `dart run melos run test:all` and `dart run melos run test:prebuilt` for the full local checks. Run FRB generation separately from native asset compilation. Phase 6 local functional acceptance is complete. Hosted CI, platform and external network qualification, dependency findings and production signer review remain release gates. [Tasks](TASKS.md)
+Phase 6 passed local functional acceptance. Hosted, platform and network qualification and production signer review remain open. [Validation](../validation/README.md#phase-6-contracts) · [Tasks](TASKS.md)

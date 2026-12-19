@@ -6,3 +6,6 @@ target/
 local.properties
 *.iml
 .idea/
+/site/
+/.venv-docs/
+/tool/docs/__pycache__/

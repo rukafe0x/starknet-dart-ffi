@@ -1,0 +1,35 @@
+site_name: Starknet SDK for Dart and Flutter
+site_description: Guides and API reference for the Rust-backed Starknet Dart SDK.
+site_url: https://rukafe0x.github.io/starknet-dart-ffi/
+repo_url: https://github.com/rukafe0x/starknet-dart-ffi
+repo_name: rukafe0x/starknet-dart-ffi
+edit_uri: ""
+docs_dir: website
+site_dir: site
+strict: true
+
+theme:
+  name: mkdocs
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - fenced_code
+  - tables
+hooks:
+  - tool/docs/include_guides.py
+watch:
+  - docs
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Contracts and accounts: contracts.md
+  - RPC:
+      - HTTP provider: http-provider.md
+      - Read coverage: http-rpc-compatibility.md
+      - Write coverage: write-rpc-compatibility.md
+  - Testing and contributing: how-to-contribute.md
+  - Security: security-design.md
+  - Dart API: api-reference.md
+

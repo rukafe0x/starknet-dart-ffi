@@ -1,10 +1,23 @@
 # Starknet SDK for Dart and Flutter
 
+> [!WARNING]
+> **Experimental SDK. For development and testing only.**
+>
+> This project has functional tests. It has yet to undergo dedicated security testing or an independent security audit, and it is uncertified for production use. **Use it at your own risk.**
+>
+> Use disposable test keys and test funds on local Devnet. Keep production private keys, real funds, and production workloads out of this SDK. The native signer is intended for development only. See the [security design and known limitations](docs/security-design.md).
+
 [Transaction engine and Phase 5A gates](docs/pre-phase-5.md) · [SDK validation](validation/pre-phase-5.md)
 
 The Starknet SDK provides typed JSON-RPC over HTTP and HTTPS through Rust. The SDK can also prepare, sign and track v3 transactions with caller-supplied account encoding. The native signer is for development only. The Dart CLI and Flutter app use the same `RpcProvider` API for reads and can submit externally prepared v3 invoke, declare, and deploy-account transactions. [HTTP provider reference](docs/http-provider.md) · [RPC coverage and validation](docs/http-rpc-compatibility.md)
 
 🧑‍💻 [How to contribute](docs/how-to-contribute.mdx)
+
+📚 [Documentation site](https://rukafe0x.github.io/starknet-dart-ffi/) · [Preview and publish the site](docs/publish-documentation.md)
+
+## License
+
+The SDK is released under the [MIT License](LICENSE). Third-party fixtures retain their respective license notices.
 
 ## Run locally
 

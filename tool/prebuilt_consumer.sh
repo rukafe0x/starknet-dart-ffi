@@ -10,8 +10,8 @@ cargo +1.100.1 build --release --locked --manifest-path "$package/rust/Cargo.tom
 binary=$(realpath "$CARGO_TARGET_DIR/$target/release/libstarknet_native.so")
 printf 'Linux x64 native binary (%s bytes before optional stripping)\n' "$(wc -c < "$binary")"
 mkdir -p "$scratch/sdk" "$scratch/native/prebuilt/linux-x64" "$scratch/consumer/bin"
-cp -R "$root/packages/starknet/lib" "$root/packages/starknet/pubspec.yaml" "$scratch/sdk/"
-cp -R "$package/lib" "$package/hook" "$package/pubspec.yaml" "$scratch/native/"
+cp -R "$root/packages/starknet/lib" "$root/packages/starknet/pubspec.yaml" +    "$root/packages/starknet/LICENSE" "$scratch/sdk/"
+cp -R "$package/lib" "$package/hook" "$package/pubspec.yaml" "$package/LICENSE" "$scratch/native/"
 cp "$binary" "$scratch/native/prebuilt/linux-x64/"
 checksum=$(sha256sum "$binary" | cut -d' ' -f1)
 printf '{"linux-x64":"%s"}\n' "$checksum" > "$scratch/native/prebuilt/manifest.json"

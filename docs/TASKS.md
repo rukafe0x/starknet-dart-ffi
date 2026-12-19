@@ -12,6 +12,8 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 
 ## Open in priority order
 
+- Enable the GitHub Actions source for Pages and verify the first portal deployment. [Publishing steps](publish-documentation.md#enable-github-pages-after-pushing-to-main)
+
 1. **P1 · Verify normalized FRB regeneration in hosted CI.** The workflow now applies the pinned Rust formatter after FRB codegen. A Windows repeat matched all six file hashes. Done when the hosted regeneration check passes for the current candidate.
 2. **P1 · Diagnose iOS device linking and qualify Apple builds.** Investigate the baseline aws-lc-sys `___chkstk_darwin` failure from `flutter build ios --release --no-codesign -v` with Xcode 26.5, then reproduce any fix with `flutter build ios --simulator`. Done when both builds and the workflow's ARM64 slice checks succeed, with the relevant logs linked from validation notes.
 3. **P1 · Verify native ARM64 Android release and 16 KiB runtime.** Use the [Android Devnet harness](../tool/android_devnet.sh) with a suitable target and record the ABI, page size, install, and application result. Done when the Android SDK integration passes on native ARM64 and a 16 KiB runtime is verified.
