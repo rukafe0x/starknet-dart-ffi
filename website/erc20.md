@@ -166,7 +166,7 @@ Future<FunctionCall> prepareTransferFrom(
 
 See [Contract Interaction](contracts.md) for ABI calls and event decoding.
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

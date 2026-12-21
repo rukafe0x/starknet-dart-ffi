@@ -200,7 +200,7 @@ Future<void> dispose()
 
 See [Transactions](transactions.md) for the transaction engine and [Outside Execution](outside-execution.md) for authorizing another account.
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

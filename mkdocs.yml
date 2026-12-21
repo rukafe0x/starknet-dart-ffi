@@ -10,6 +10,7 @@ strict: true
 
 theme:
   name: mkdocs
+  custom_dir: tool/docs/theme
 plugins:
   - search
 markdown_extensions:

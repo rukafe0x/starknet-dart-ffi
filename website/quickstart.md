@@ -39,7 +39,7 @@ Future<void> main() async {
 
 See the [HTTP provider guide](http-provider.md) for configuration, errors, and connection lifecycle.
 
-## Complete example
+## Usage example
 
 Run the example from the repository root to start an isolated local Devnet and print its RPC version, chain ID and block number.
 

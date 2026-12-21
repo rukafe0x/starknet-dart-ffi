@@ -103,7 +103,7 @@ Future<bool> verifyTypedData(
 
 See [Accounts](accounts.md) for signer setup and [Outside Execution](outside-execution.md) for a typed authorization flow.
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

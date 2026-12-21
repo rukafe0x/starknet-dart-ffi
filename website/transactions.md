@@ -196,7 +196,7 @@ Future<void> dispose()
 
 See [Accounts](accounts.md) for account-managed execution and [Write Methods](write-methods.md) for sending externally signed transactions.
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

@@ -3,22 +3,13 @@
 !!! warning "Experimental SDK"
     This SDK is for development and testing. It has yet to undergo dedicated security testing or an independent security audit and is uncertified for production use. **Use it at your own risk.** Use disposable keys and test funds on local Devnet. Keep production private keys, real funds, and production workloads out of the SDK.
 
-    See the [security design and known limitations](security-design.md).
+Use the Dart API to read Starknet state, call contracts, query events, and prepare or submit transactions. The native Rust engine handles RPC transport and protocol operations. (This project is based in [Starknet.Dart](https://github.com/focustree/starknet.dart))
 
-Use the Dart API to read Starknet state, call contracts, query events, and prepare or submit transactions. The native Rust engine handles RPC transport and protocol operations.
+The SDK uses a foreign function interface (FFI) through Flutter Rust Bridge to run performance-sensitive operations in native Rust, including hashing and signing. Batch hashing processes multiple inputs in one bridge call, reducing the overhead of crossing between Dart and Rust.
 
-## RPC compatibility and Rust dependencies
+## RPC compatibility
 
-The SDK targets **[Starknet JSON-RPC 0.10.2](https://github.com/starkware-libs/starknet-specs/blob/v0.10.2/api/starknet_api_openrpc.json)** over HTTP and HTTPS.
-
-The native engine uses the following Software Mansion's **0.20.1** libraries:
-
-| Crate | Used for |
-| --- | --- |
-| [`starknet-rust-core`](https://crates.io/crates/starknet-rust-core/0.20.1) | Protocol types, contract classes and Starknet utilities. |
-| [`starknet-rust-providers`](https://crates.io/crates/starknet-rust-providers/0.20.1) | JSON-RPC client methods and serialization. |
-| [`starknet-rust-crypto`](https://crates.io/crates/starknet-rust-crypto/0.20.1) | Hashing and Stark signature primitives. |
-| [`starknet-rust-curve`](https://crates.io/crates/starknet-rust-curve/0.20.1) | Stark curve parameters. |
+The SDK targets [Starknet JSON-RPC 0.10.2](https://github.com/starkware-libs/starknet-specs/blob/v0.10.2/api/starknet_api_openrpc.json) over HTTP and HTTPS.
 
 ## Guides
 
@@ -35,3 +26,14 @@ The native engine uses the following Software Mansion's **0.20.1** libraries:
 11. [Outside Execution (SNIP-9)](outside-execution.md). Authorize a call for another account to submit.
 12. [How to Contribute](how-to-contribute.md). Set up the repository and run its tests.
 13. [License](license.md). Read the MIT license.
+
+## Rust dependencies
+
+Behind the scenes, the native engine uses the following Software Mansion's **0.20.1** libraries:
+
+| Crate | Used for |
+| --- | --- |
+| [`starknet-rust-core`](https://crates.io/crates/starknet-rust-core/0.20.1) | Protocol types, contract classes and Starknet utilities. |
+| [`starknet-rust-providers`](https://crates.io/crates/starknet-rust-providers/0.20.1) | JSON-RPC client methods and serialization. |
+| [`starknet-rust-crypto`](https://crates.io/crates/starknet-rust-crypto/0.20.1) | Hashing and Stark signature primitives. |
+| [`starknet-rust-curve`](https://crates.io/crates/starknet-rust-curve/0.20.1) | Stark curve parameters. |

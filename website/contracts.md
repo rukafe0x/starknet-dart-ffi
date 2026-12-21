@@ -164,7 +164,7 @@ Future<Contract> waitForContract({
 
 See [ERC-20](erc20.md) and [ERC-721](erc721.md) for typed token wrappers.
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

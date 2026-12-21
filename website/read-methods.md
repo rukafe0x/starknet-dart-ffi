@@ -296,7 +296,7 @@ Future<TraceBlockTransactionsResult> traceBlockTransactions({
   })
 ```
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

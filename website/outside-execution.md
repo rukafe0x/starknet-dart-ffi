@@ -65,7 +65,7 @@ Future<SubmittedTransaction> execute(
 
 See [Typed Data](typed-data.md) for the SNIP-12 message format.
 
-## Complete example
+## Usage example
 
 Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
 

@@ -1,5 +1,9 @@
 # Latest handoff
 
+The homepage now explains how Flutter Rust Bridge uses FFI for native hashing and signing and how batch hashing reduces bridge calls. A strict MkDocs build verified the rendered paragraph and its cryptography guide link.
+
+`main` at `3009049` has a local MkDocs theme override that shows only the home title and Search in the top bar. A strict build verified the two links on the homepage and interior pages, the search modal and index, and the homepage guide links. Deployment is pending.
+
 2026-12-21 16:49 America/Santiago · Codex · main at `48b48e4`.
 
 Reorganized the public MkDocs portal into progressive SDK topics with a direct License entry. Added twelve Dart CLI examples, embedded their source in the rendered guides, and reused the MyToken and Phase6Nft examples for direct wrapper integration tests. Kept the generated reference at `/api/` and retained the existing public guide routes. Transaction recovery that requires an independently proven outcome links to the controlled SDK test.
