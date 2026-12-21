@@ -9,8 +9,10 @@ from mkdocs.structure.files import File
 
 REPOSITORY = "https://github.com/rukafe0x/starknet-dart-ffi"
 ROOT = Path(__file__).resolve().parents[2]
+CONTRIBUTOR_GUIDE = "docs/how-to-contribute.mdx"
+CONTRIBUTOR_PAGE = "how-to-contribute.md"
 GUIDES = {
-    "docs/how-to-contribute.mdx": "how-to-contribute.md",
+    CONTRIBUTOR_GUIDE: CONTRIBUTOR_PAGE,
     "docs/http-provider.md": "http-provider.md",
     "docs/http-rpc-compatibility.md": "http-rpc-compatibility.md",
     "docs/write-rpc-compatibility.md": "write-rpc-compatibility.md",
@@ -18,6 +20,8 @@ GUIDES = {
 }
 MARKDOWN_LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 FENCE = re.compile(r"^\s*(\x60{3,}|~{3,})")
+EXAMPLE = re.compile(r"^\{\{ dart-example:([a-z_0-9]+) \}\}$", re.MULTILINE)
+EXAMPLE_DIR = ROOT / "examples" / "dart_cli" / "bin" / "examples"
 
 
 def site_markdown(source: str) -> str:
@@ -55,6 +59,30 @@ def site_markdown(source: str) -> str:
 
 def on_files(files, *, config):
     for source, destination in GUIDES.items():
-        files.append(File.generated(config, destination, content=site_markdown(source)))
+        if destination != CONTRIBUTOR_PAGE:
+            files.append(File.generated(config, destination, content=site_markdown(source)))
     return files
+
+
+def license_markdown() -> str:
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8").rstrip()
+    return (
+        "# License\n\n```text\n" + license_text + "\n```\n\n"
+        "Third-party fixture notices are listed in the "
+        f"[validation directory]({REPOSITORY}/tree/main/validation/fixtures).\n"
+    )
+
+
+def on_page_markdown(markdown, *, page, config, files):
+    if page.file.src_uri == CONTRIBUTOR_PAGE:
+        markdown = site_markdown(CONTRIBUTOR_GUIDE)
+    elif page.file.src_uri == "license.md":
+        markdown = license_markdown()
+
+    def include_example(match):
+        source = EXAMPLE_DIR / f"{match[1]}.dart"
+        code = source.read_text(encoding="utf-8").rstrip()
+        return f"```dart\n{code}\n```"
+
+    return EXAMPLE.sub(include_example, markdown)
 

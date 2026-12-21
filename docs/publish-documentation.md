@@ -1,6 +1,6 @@
 # Preview and publish the documentation
 
-The site combines public Markdown guides with Dart API HTML. MkDocs reads the selected guides in `docs/`, including the existing contributor guide in MDX, and publishes the landing pages from `website/`. The allowlist in `tool/docs/include_guides.py` keeps task, handoff, and planning files in the repository. The [Documentation Pages workflow](../.github/workflows/docs-pages.yml) builds the guides and API reference together.
+The site combines public Markdown guides with Dart API HTML. MkDocs reads the selected guides in `docs/`, including the existing contributor guide in MDX, and publishes the topic pages from `website/`. The allowlist in `tool/docs/include_guides.py` keeps task, handoff, and planning files in the repository. The hook embeds runnable Dart files from `examples/dart_cli/bin/examples/` and builds the License page from the root `LICENSE`. The [Documentation Pages workflow](../.github/workflows/docs-pages.yml) builds the guides and API reference together.
 
 ## Preview locally
 

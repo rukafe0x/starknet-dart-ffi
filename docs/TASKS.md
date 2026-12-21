@@ -12,7 +12,7 @@ Use the [approved Phase 1 plan](phase-1-plan.md) for the foundation and the [app
 
 ## Open in priority order
 
-- Enable the GitHub Actions source for Pages and verify the first portal deployment. [Publishing steps](publish-documentation.md#enable-github-pages-after-pushing-to-main)
+- Verify the reorganized documentation and direct License link on the next GitHub Pages deployment. [Publishing steps](publish-documentation.md#enable-github-pages-after-pushing-to-main)
 
 1. **P1 · Verify normalized FRB regeneration in hosted CI.** The workflow now applies the pinned Rust formatter after FRB codegen. A Windows repeat matched all six file hashes. Done when the hosted regeneration check passes for the current candidate.
 2. **P1 · Diagnose iOS device linking and qualify Apple builds.** Investigate the baseline aws-lc-sys `___chkstk_darwin` failure from `flutter build ios --release --no-codesign -v` with Xcode 26.5, then reproduce any fix with `flutter build ios --simulator`. Done when both builds and the workflow's ARM64 slice checks succeed, with the relevant logs linked from validation notes.
@@ -60,4 +60,4 @@ Phases 2 and 3 delivered the [read-only RPC provider](http-provider.md) at `d7a2
 
 - Local mock, signed Devnet, prebuilt consumer and release benchmark evidence for all three v3 HTTP writes is in the [validation record](../validation/phase-2b-3b.md).
 - Qualify the candidate in hosted CI and repeat native distribution checks for supported targets. Preserve physical Android and Apple linkage gates. Keep omitted-ABI and invoke proof wire coverage while tracking additional signed live-node cases separately.
-- Verify the four-contract suite in hosted Linux CI. Check the asdf installation, Scarb build, snapshot validation, all four initial states, mined Counter increment, reset and unchanged dump after both HTTP suites. [Contract fixture commands](../validation/devnet-contracts.md)
+- Verify the contract suite in hosted Linux CI. Check the asdf installation, Scarb build, snapshot validation, seeded values for the three smoke-tested contracts, mined Counter increment, reset, and unchanged dump after both HTTP suites. [Contract fixture commands](../validation/devnet-contracts.md)

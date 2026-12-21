@@ -1,4 +1,4 @@
-# Quickstart
+# Getting Started
 
 Use Flutter 3.50.2 with Dart 3.14.2 and Rust 1.100.1 for a source build. For a first local run, use Linux x64 or WSL x64 with the tools listed in the [contributor guide](how-to-contribute.md).
 
@@ -10,7 +10,7 @@ dart run melos run starknet:setup
 dart run melos run test:all
 ```
 
-The full suite checks formatting, static analysis, Rust and Dart tests, and Devnet integration. The integration tests start isolated Devnet 0.12.0 instances and load the checked-in fixtures. For a focused run of the contract, typed-data, and outside-execution tests, use `dart run melos run test:phase6`.
+The full suite checks formatting, static analysis, Rust and Dart tests, and Devnet integration. The integration tests start isolated Devnet 0.12.0 instances and load the checked-in fixtures.
 
 ## Read from a running Devnet
 
@@ -38,4 +38,24 @@ Future<void> main() async {
 ```
 
 See the [HTTP provider guide](http-provider.md) for configuration, errors, and connection lifecycle.
+
+## Complete example
+
+Run the example from the repository root to start an isolated local Devnet and print its RPC version, chain ID and block number.
+
+```bash
+dart run melos run example:start
+```
+
+{{ dart-example:getting_started }}
+
+### Sample output
+
+```text
+RPC version: 0.10.2
+...
+Block number: 8
+```
+
+The [shared setup](example-setup.md) starts and cleans up Devnet. The [Dart API](api-reference.md) lists the SDK's public libraries.
 

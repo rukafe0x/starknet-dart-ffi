@@ -126,7 +126,7 @@ In a second terminal, run the Dart example from the repository root.
 dart run examples/dart_cli/bin/main.dart http://127.0.0.1:5050/rpc
 ```
 
-You should see the RPC version, chain ID and latest block. Counter, hello, MyToken and the L2 receiver are already deployed. You'll find their addresses and entry points in [contracts.json](../validation/fixtures/devnet-0.12.0/contracts.json).
+You should see the RPC version, chain ID and latest block. The smoke suite exercises the deployed Counter, MyToken, and L2 receiver. The shared snapshot also retains the historical Hello deployment. You'll find the addresses and entry points in [contracts.json](../validation/fixtures/devnet-0.12.0/contracts.json).
 
 Stop the node with Ctrl+C and start it again to reset the chain. To see this in action, run `melos devnet:test-contracts`. It checks that Counter starts at 1, increments to 2 and returns to 1 after a fresh restore.
 
@@ -248,6 +248,12 @@ Run `melos test:engine` to check six hashes, three deterministic Stark signature
 The checked-in vectors were generated with Starknet.js 10.8.0. For intentional updates, verify replacement values with an independent implementation outside this repository. Record its version and inputs and update the JSON fixtures manually. Review changes to the signed fields, then run `melos test:interop` and `melos test:prebuilt`.
 
 The integration vectors bind the shared dump checksum. After replacing the dump, verify chain ID, addresses, starting nonces and transaction inputs against the reference before updating the checksum or signed values. The packaging vectors use a separate fresh demand-mined chain and only need updates when their own inputs change.
+
+## Run the documentation examples
+
+After `dart run melos run starknet:setup`, run `dart run melos run example:all` from the repository root. Run a single topic with a command such as `dart run melos run example:erc20`. The Devnet examples use fresh local instances initialized from the checked-in snapshot.
+
+The site embeds the Dart files under `examples/dart_cli/bin/examples/`. Update and run the corresponding example when changing a public method. Follow the [MkDocs preview instructions](publish-documentation.md) to check the rendered page.
 
 ## Test Phase 6 contracts
 

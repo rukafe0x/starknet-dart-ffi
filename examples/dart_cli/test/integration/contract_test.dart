@@ -8,7 +8,7 @@ import '../../tool/devnet/signed_vectors.dart';
 import '../../tool/devnet_contract_smoke.dart';
 
 void main() {
-  test('restore four contracts, increment Counter and reset to 1', () async {
+  test('verify fixture contracts, increment Counter and reset to 1', () async {
     final first = await DevnetManager.start();
     try {
       final signed = await loadSignedVectors(first);

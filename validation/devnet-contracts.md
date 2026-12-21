@@ -1,6 +1,6 @@
 # Devnet contract fixtures
 
-The Melos commands start a local Devnet with Counter, hello, MyToken, and an L2 receiver. They use the checked-in Cairo 2.6.2 artifacts, Devnet 0.12.0, and Starknet JSON-RPC 0.10.2. See the [Cairo sources and artifact provenance](fixtures/cairo-2.6.2/README.md).
+The Melos commands start a local Devnet and exercise Counter, MyToken, and an L2 receiver. The pinned snapshot also contains the original Hello deployment to preserve transaction history and signed RPC fixtures. These tests use Devnet 0.12.0 and Starknet JSON-RPC 0.10.2. See the [Cairo sources and artifact provenance](fixtures/cairo-2.6.2/README.md).
 
 ## Set up and run
 
@@ -29,7 +29,6 @@ The separate signed-write suite, `bash validation/write_devnet.sh prebuilt`, als
 | Contract | Seeded value |
 | --- | --- |
 | Counter | `get_current_count` returns 1. The `increment` entry point takes no arguments. |
-| hello | `get_name` returns the felt for `I'm here`. |
 | MyToken | `total_supply` and the first development account's `balance_of` both return 10²⁷ in base units. |
 | L2 receiver | `get_count` returns 0 before any L1 message. |
 
@@ -39,7 +38,7 @@ The separate signed-write suite, `bash validation/write_devnet.sh prebuilt`, als
 dart run melos run devnet:test-contracts
 ```
 
-The Dart smoke test checks each class hash and initial value, submits an independently signed Counter increment, verifies its mined receipt and reads 2. A second restore must return 1. Each instance uses a temporary loopback port so the test can run alongside a manual node.
+The Dart smoke test checks the class hashes and initial values of Counter, MyToken, and the L2 receiver. It submits an independently signed Counter increment, verifies its mined receipt and reads 2. A second restore must return 1. Each instance uses a temporary loopback port so the test can run alongside a manual node.
 
 ## Run the HTTP JSON-RPC tests
 

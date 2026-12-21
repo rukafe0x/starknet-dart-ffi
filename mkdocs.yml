@@ -20,16 +20,25 @@ hooks:
   - tool/docs/include_guides.py
 watch:
   - docs
+  - examples/dart_cli/bin/examples
 
 nav:
   - Home: index.md
-  - Quickstart: quickstart.md
-  - Contracts and accounts: contracts.md
-  - RPC:
-      - HTTP provider: http-provider.md
-      - Read coverage: http-rpc-compatibility.md
-      - Write coverage: write-rpc-compatibility.md
-  - Testing and contributing: how-to-contribute.md
-  - Security: security-design.md
-  - Dart API: api-reference.md
+  - Getting Started: quickstart.md
+  - RPC Provider:
+      - Read Methods: read-methods.md
+      - Write Methods: write-methods.md
+  - Core:
+      - Cryptography: cryptography.md
+      - Accounts: accounts.md
+      - Transactions: transactions.md
+  - Smart Contracts:
+      - Contract Interaction: contracts.md
+      - ERC-20: erc20.md
+      - ERC-721: erc721.md
+  - Advanced:
+      - Typed Data (SNIP-12): typed-data.md
+      - Outside Execution (SNIP-9): outside-execution.md
+  - How to Contribute: how-to-contribute.md
+  - License: license.md
 

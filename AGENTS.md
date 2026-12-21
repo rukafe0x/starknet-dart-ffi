@@ -17,6 +17,7 @@ These repository-wide instructions apply to Codex, Claude Code, and any other co
 
 ## Maintain shared documentation
 
+- When adding public SDK functionality, document its methods, add it to a runnable Dart example and verify it through a functional test. Update the portal index when adding a public category.
 - Update [current state](docs/CURRENT_STATE.md) and [tasks](docs/TASKS.md) as work progresses. Keep stable architecture in the existing architecture docs, decisions and meaningful rejected approaches in the ADRs, test evidence in the [validation notes](validation/README.md), and milestones in the [changelog](docs/CHANGELOG.md). Link to the authoritative entry and avoid duplicating details.
 - Label observations, assumptions, and unverified items. Record pertinent commands, errors, platform details, and run or commit references. Keep passwords, API tokens, private keys, and other secrets out of the repository.
 - Update [the handoff](docs/HANDOFF.md) at meaningful milestones and before ending or pausing a development task. Keep one latest checkpoint with a timestamp and agent, objective, branch and commit, completed and pending work, changed files, checks and results, blockers, assumptions, and exact resume steps. Cite Git and test evidence and identify work still present only in the current checkout.

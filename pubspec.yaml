@@ -108,6 +108,46 @@ melos:
       steps:
         - test:contract-unit
         - test:contract-devnet
+    example:start:
+      run: dart run examples/dart_cli/bin/examples/getting_started.dart
+    example:read:
+      run: dart run examples/dart_cli/bin/examples/read_methods.dart
+    example:write:
+      run: dart run examples/dart_cli/bin/examples/write_methods.dart
+    example:crypto:
+      run: dart run examples/dart_cli/bin/examples/cryptography.dart
+    example:accounts:
+      run: dart run examples/dart_cli/bin/examples/accounts.dart
+    example:rotation:
+      run: dart run examples/dart_cli/bin/examples/key_rotation.dart
+    example:transactions:
+      run: dart run examples/dart_cli/bin/examples/transactions.dart
+    example:contracts:
+      run: dart run examples/dart_cli/bin/examples/smart_contracts.dart
+    example:erc20:
+      run: dart run examples/dart_cli/bin/examples/erc20.dart
+    example:erc721:
+      run: dart run examples/dart_cli/bin/examples/erc721.dart
+    example:snip12:
+      run: dart run examples/dart_cli/bin/examples/typed_data.dart
+    example:snip9:
+      run: dart run examples/dart_cli/bin/examples/outside_execution.dart
+    example:all:
+      steps:
+        - example:start
+        - example:read
+        - example:write
+        - example:crypto
+        - example:accounts
+        - example:rotation
+        - example:transactions
+        - example:contracts
+        - example:erc20
+        - example:erc721
+        - example:snip12
+        - example:snip9
+    test:token-wrappers:
+      run: dart run melos exec --scope=starknet_cli_example -- dart test --reporter expanded test/integration/token_wrappers_test.dart
     test:all:
       description: Run each SDK, engine and integration suite once.
       steps:
@@ -119,6 +159,7 @@ melos:
         - test:engine
         - test:account-devnet
         - test:contract-devnet
+        - test:token-wrappers
         - test:infrastructure
         - devnet:test-contracts
     test:

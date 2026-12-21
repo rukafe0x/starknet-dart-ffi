@@ -101,6 +101,9 @@ jobs:
           dart run melos run test:account-devnet
           dart run melos run test:contract-devnet
           git diff --exit-code -- validation/fixtures
+      - name: Run the documentation examples
+        if: runner.os == 'Linux'
+        run: dart run melos run example:all
       - name: Verify SDK deployment on a fresh Devnet
         if: runner.os == 'Linux'
         run: |

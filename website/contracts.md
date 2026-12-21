@@ -1,35 +1,184 @@
-# Contracts and accounts
+# Contract Interaction
 
-Load the ABI from an existing Sierra artifact or fetch it from a deployed Cairo 1 contract. A read only needs a provider and a contract address.
+The contract API uses Cairo ABI definitions to encode arguments and decode results. Reads need a provider and address. Invocations also need an authorized account.
+
+Cairo integers use `int` or `BigInt`, field values use `Felt`, `u256` uses `Uint256`, byte arrays use `Uint8List`, structs use named maps and enums use `CairoEnum`. Lists represent arrays, spans and positional tuple values. Use `ContractArtifact.fromJson` with Sierra and CASM JSON, then declare the class before deploying.
+
+## Methods
+
+| Method | What it does |
+| --- | --- |
+| [`fromJson()`](#fromjson) | Read a Sierra ABI definition or contract artifact JSON. |
+| [`fromArtifact()`](#fromartifact) | Load an ABI from a compiled contract artifact. |
+| [`fromClass()`](#fromclass) | Read an ABI from the RPC result for a Sierra class. |
+| [`fromAddress()`](#fromaddress) | Fetch and load the ABI for a deployed Cairo 1 contract. |
+| [`encodeConstructor()`](#encodeconstructor) | Encode constructor inputs as calldata. |
+| [`decodeResult()`](#decoderesult) | Decode raw RPC output using the selected function’s ABI. |
+| [`prepareCall()`](#preparecall) | Encode a call with its destination, selector and calldata. |
+| [`call()`](#call) | Run a read and decode the return values. |
+| [`invoke()`](#invoke) | Submit a contract call through the attached account. |
+| [`decodeEvent()`](#decodeevent) | Decode the keys and data of a matching event. |
+| [`decodeEvents()`](#decodeevents) | Decode matching events from a receipt or RPC response. |
+| [`deployContract()`](#deploycontract) | Submit deployment through the supported UDC. |
+| [`waitForContract()`](#waitforcontract) | Verify the deployment receipt and deployed class before opening the contract. |
+
+## Method details
+
+### fromJson
+
+Read a Sierra ABI definition or contract artifact JSON.
 
 ```dart
-final counter = await Contract.fromAddress(
-  address: counterAddress,
-  provider: provider,
-);
-
-final count = (await counter.call('get_current_count')).single as BigInt;
+static Future<ContractAbi> fromJson(String json)
 ```
 
-## Execute calls through an account
+### fromArtifact
 
-Use `prepareCall` to build one call at a time. Submit the calls together through an account connected to the same provider. Wait for the receipt and inspect the execution result.
+Load an ABI from a compiled contract artifact.
 
 ```dart
-final increment = await counter.prepareCall('increment');
-final submission = await account.execute([increment]);
-final receipt = await submission.waitForReceipt();
+static Future<ContractAbi> fromArtifact(String json)
 ```
 
-The SDK provides `ERC20` and `ERC721` wrappers over the same contract API. Decode events from receipts or paginated RPC results with `Contract.decodeEvent`.
+### fromClass
 
-## Declare and deploy a contract
+Read an ABI from the RPC result for a Sierra class.
 
-Load compiled Sierra and CASM JSON with `ContractArtifact.fromJson`. Wait for a successful `Account.declare` receipt, then call `Account.deployContract` with constructor arguments and a salt. Call `waitForContract` on the deployment handle to verify the UDC deployment and open the contract.
+```dart
+static Future<ContractAbi> fromClass(ContractClass value)
+```
 
-## Sign messages and authorize another account
+### fromAddress
 
-`TypedData` supports SNIP-12 revisions 0 and 1. An account with a compatible signer can sign and verify typed messages. The supported OpenZeppelin account also supports SNIP-9 v2. An outside execution request binds the caller, nonce, time window, and calls. The submitting account pays fees and uses its own transaction nonce.
+Fetch and load the ABI for a deployed Cairo 1 contract.
 
-Use Devnet test keys and test funds. See the [account tests](https://github.com/rukafe0x/starknet-dart-ffi/blob/main/examples/dart_cli/test/integration/account_test.dart), [contract tests](https://github.com/rukafe0x/starknet-dart-ffi/blob/main/examples/dart_cli/test/integration/phase6_test.dart), and [security guidance](security-design.md).
+```dart
+static Future<Contract> fromAddress({
+    required ContractAddress address,
+    required RpcProvider provider,
+    Account? account,
+    BlockId blockId = BlockId.latest,
+  })
+```
+
+### encodeConstructor
+
+Encode constructor inputs as calldata.
+
+```dart
+Future<Calldata> encodeConstructor([
+    List<Object?> arguments = const [],
+  ])
+```
+
+### decodeResult
+
+Decode raw RPC output using the selected function’s ABI.
+
+```dart
+Future<List<Object?>> decodeResult(
+    String function,
+    Iterable<Felt> result,
+  )
+```
+
+### prepareCall
+
+Encode a call with its destination, selector and calldata.
+
+```dart
+Future<FunctionCall> prepareCall(
+    String function, {
+    List<Object?> arguments = const [],
+  })
+```
+
+### call
+
+Run a read and decode the return values.
+
+```dart
+Future<List<Object?>> call(
+    String function, {
+    List<Object?> arguments = const [],
+    BlockId blockId = BlockId.latest,
+  })
+```
+
+### invoke
+
+Submit a contract call through the attached account.
+
+```dart
+Future<SubmittedTransaction> invoke(
+    String function, {
+    List<Object?> arguments = const [],
+    TransactionOptions options = const TransactionOptions(),
+    V3Options? v3Options,
+    TransactionCancellation? cancellation,
+  })
+```
+
+### decodeEvent
+
+Decode the keys and data of a matching event.
+
+```dart
+Future<ContractEvent> decodeEvent(Object event)
+```
+
+### decodeEvents
+
+Decode matching events from a receipt or RPC response.
+
+```dart
+Future<List<ContractEvent>> decodeEvents(Iterable<Object> events)
+```
+
+### deployContract
+
+Submit deployment through the supported UDC.
+
+```dart
+Future<SubmittedContractDeployment> deployContract({
+    required ContractArtifact artifact,
+    required Felt salt,
+    List<Object?> constructorArgs = const [],
+    bool notFromZero = false,
+    TransactionOptions options = const TransactionOptions(),
+    V3Options? v3Options,
+    TransactionCancellation? cancellation,
+  })
+```
+
+### waitForContract
+
+Verify the deployment receipt and deployed class before opening the contract.
+
+```dart
+Future<Contract> waitForContract({
+    TransactionWaitOptions options = const TransactionWaitOptions(),
+    TransactionCancellation? cancellation,
+  })
+```
+
+See [ERC-20](erc20.md) and [ERC-721](erc721.md) for typed token wrappers.
+
+## Complete example
+
+Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
+
+```bash
+dart run examples/dart_cli/bin/examples/smart_contracts.dart
+```
+
+{{ dart-example:smart_contracts }}
+
+### Sample output
+
+```text
+Counter after: 4
+...
+Constructor event: openzeppelin::token::erc721::erc721::ERC721Component::Transfer
+```
 

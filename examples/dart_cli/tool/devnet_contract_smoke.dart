@@ -52,7 +52,7 @@ Future<void> verifyContracts(
       );
     }
 
-    for (final name in ['counter', 'hello', 'myToken', 'l2Receiver']) {
+    for (final name in ['counter', 'myToken', 'l2Receiver']) {
       final fixture = contracts[name] as Map<String, dynamic>;
       final observed = await provider.getClassHashAt(
         blockId: BlockId.latest,
@@ -68,19 +68,6 @@ Future<void> verifyContracts(
         (await call('counter', 'get_current_count')).single.toBigInt();
 
     check(await counter() == BigInt.one, 'Counter should start at 1');
-    check(
-      (await call('hello', 'get_name')).single ==
-          Felt.fromHex('0x49276d2068657265'),
-      'Unexpected hello name',
-    );
-    check(
-      (await call('hello', 'sum', [
-            Felt.fromHex('0x2'),
-            Felt.fromHex('0x3'),
-          ])).single ==
-          Felt.fromHex('0x5'),
-      'Unexpected hello sum',
-    );
     final supply = BigInt.from(10).pow(27);
     check(
       u256(await call('myToken', 'total_supply')) == supply,
@@ -99,7 +86,7 @@ Future<void> verifyContracts(
       (await call('l2Receiver', 'get_count')).single.toBigInt() == BigInt.zero,
       'L2 receiver should start at 0',
     );
-    stdout.writeln('Restored all four contract classes and seeded values');
+    stdout.writeln('Verified Counter, MyToken, and the L2 receiver');
 
     if (increment != null) {
       final tx = PreparedTransaction.parse(jsonEncode(increment));

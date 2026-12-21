@@ -36,6 +36,8 @@ Future<void> deployContracts(DevnetRpc rpc, Snapshot target) async {
       final contracts = <String, dynamic>{};
       final defs = [
         ('counter', 1, <Felt>[], ['get_current_count', 'increment']),
+        // Preserve the pinned snapshot history and the sender nonce used by
+        // the signed RPC vectors. Hello has no dedicated smoke checks.
         ('hello', 2, [Felt.fromHex('0x49276d2068657265')], ['get_name', 'sum']),
         (
           'myToken',

@@ -1,6 +1,6 @@
 # Current project state
 
-The public documentation portal builds the guides and Dart API reference into one static site. Local builds passed. The first GitHub Pages deployment is pending repository configuration. [Preview and publishing instructions](publish-documentation.md)
+The public documentation portal has a progressive index of SDK topics, a standalone MIT License page, and runnable Dart examples embedded directly from the CLI workspace. The Pages workflow continues to publish the generated Dart API under `/api/`. [Preview and publishing instructions](publish-documentation.md)
 
 Phase 6 adds the Cairo 1 contract API, ERC-20 and ERC-721, event decoding, SNIP-12 typed messages, SNIP-9 v2 execution and OpenZeppelin UDC deployment. The Dart API delegates serialization and message hashing to Rust. Devnet uses an isolated restore and a checked-in NFT artifact pair. [Contributor workflow](how-to-contribute.mdx#test-phase-6-contracts) · [Validation](../validation/README.md#phase-6-contracts)
 
@@ -49,7 +49,7 @@ The Android ARM64 release example with the local invoke flow built and passed ZI
 
 The Melos commands and individual IDE tests use Dart for tool installation, node lifecycle, dump validation and fixture preparation. The suites load independent signed vectors. The repository carries the reference fixtures as data and uses external independent verification for intentional updates. The auxiliary declaration class is stored locally. The independent packaging, bridge and mobile validation scripts still use Bash. [Devnet validation](../validation/devnet-contracts.md#verification-on-14-december-2026)
 
-Melos installs Devnet 0.12.0 and Scarb 2.6.2 with project-local asdf. Manual startup and the contract, read and write suites restore separate instances from one repository dump with full history. The optional `devnet:setup` validates it. Only `devnet:generate-dump` redeploys the four fixtures using the SDK. WSL x64 verification passed and hosted verification is pending. [Setup and coverage](../validation/devnet-contracts.md)
+Melos installs Devnet 0.12.0 and Scarb 2.6.2 with project-local asdf. Manual startup and the contract, read and write suites restore separate instances from one repository dump with full history. The smoke suite exercises Counter, MyToken, and the L2 receiver. The historical Hello deployment remains in the pinned dump and the regeneration procedure to preserve the history used by signed vectors. The optional `devnet:setup` validates the dump. [Setup and coverage](../validation/devnet-contracts.md)
 
 Melos `test` runs the Dart HTTP mock tests and named live cases for all 25 reads and three writes. Linux CI runs the read and write suites in separate steps. Counter uses historical block state to verify reads and a signed increment to verify writes. Positive storage-proof and L1 message-status responses use mock peers. [HTTP RPC tests](../validation/devnet-contracts.md#run-the-http-json-rpc-tests)
 
