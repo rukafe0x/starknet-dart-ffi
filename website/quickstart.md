@@ -14,7 +14,13 @@ The full suite checks formatting, static analysis, Rust and Dart tests, and Devn
 
 ## Read from a running Devnet
 
-Open a provider with the RPC URL of your local node. Enable plaintext HTTP only for local Devnet.
+If Devnet is not already running, start it from the repository root and leave this terminal open.
+
+```bash
+dart run melos run devnet:start
+```
+
+Use the RPC URL printed by Devnet. The example below uses the default local endpoint. Enable plaintext HTTP only for local Devnet.
 
 ```dart
 import 'package:starknet/starknet.dart';
@@ -29,33 +35,15 @@ Future<void> main() async {
   );
 
   try {
-    print(await provider.chainId());
-    print(await provider.blockNumber());
+    final version = await provider.specVersion();
+    print('RPC version: ${version.text}');
+    print('Chain ID: ${await provider.chainId()}');
+    print('Block number: ${await provider.blockNumber()}');
   } finally {
     await provider.dispose();
   }
 }
 ```
 
-See the [HTTP provider guide](http-provider.md) for configuration, errors, and connection lifecycle.
-
-## Usage example
-
-Run the example from the repository root to start an isolated local Devnet and print its RPC version, chain ID and block number.
-
-```bash
-dart run melos run example:start
-```
-
-{{ dart-example:getting_started }}
-
-### Sample output
-
-```text
-RPC version: 0.10.2
-...
-Block number: 8
-```
-
-The [shared setup](example-setup.md) starts and cleans up Devnet. The [Dart API](api-reference.md) lists the SDK's public libraries.
+See the [HTTP provider guide](http-provider.md) for configuration, errors, and connection lifecycle. The [Dart API](api-reference.md) lists the SDK's public libraries.
 

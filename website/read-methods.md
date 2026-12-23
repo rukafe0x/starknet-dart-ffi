@@ -1,8 +1,6 @@
 # Read Methods
 
-Query Starknet through `RpcProvider`. The example restores Devnet and prepares one Counter transaction and a paginated event fixture.
-
-Devnet 0.12.0 returns RPC 42 for the storage proof request and RPC 29 for the synthetic L1 transaction hash used here. The example reports each response and continues.
+Use `RpcProvider` to query Starknet without signing or submitting transactions. The [usage example](#usage-example) covers all 25 read methods in one Dart program.
 
 See the [HTTP provider guide](http-provider.md) for configuration and [read RPC coverage](http-rpc-compatibility.md) for compatibility details.
 
@@ -298,20 +296,234 @@ Future<TraceBlockTransactionsResult> traceBlockTransactions({
 
 ## Usage example
 
-Follow [Getting Started](quickstart.md) to install the workspace tools. Run from the repository root.
+Copy this example into a Dart project that uses the SDK. You only need a compatible HTTPS RPC endpoint. No local node, private key or signer is required.
 
-```bash
-dart run examples/dart_cli/bin/examples/read_methods.dart
-```
+**Replace the example URL and hexadecimal values before running the code.** The URL is a placeholder and the values are invented. Use addresses, a class hash and a Starknet transaction hash from the same network. Choose a storage key and a selector for a function that takes no arguments on the selected contract. For `getMessagesStatus()`, use the hash of an Ethereum transaction that sent a message to Starknet.
 
-{{ dart-example:read_methods }}
+The provider checks the RPC version when it connects. Some providers restrict storage proofs and traces, so each of those requests handles errors separately. An error in any other read stops the example and closes the provider.
 
-### Sample output
+```dart
+import 'package:starknet/starknet.dart';
 
-```text
-call: 2
-getEvents: indexes 0, 1
-...
-getStorageProof: Devnet returned RPC 42
+Future<void> main() async {
+  // Replace the URL and hexadecimal values with data from your network.
+  final endpoint = Uri.parse('https://rpc.example.com');
+  final transactionHash = TransactionHash.fromHex('0x1234');
+  final contractAddress = ContractAddress.fromHex('0x5678');
+  final accountAddress = ContractAddress.fromHex('0x9012');
+  final classHash = ClassHash.fromHex('0xabcd');
+  final storageKey = StorageKey.fromHex('0x123');
+  final selector = EntryPointSelector.fromHex('0x456');
+  final l1TransactionHash = L1TransactionHash.fromHex('0x789');
+
+  final provider = await RpcProvider.open(
+    RpcProviderOptions(url: endpoint, verifyRpcVersion: true),
+  );
+
+  try {
+    // Network
+    final version = await provider.specVersion();
+    print('specVersion: ${version.text}');
+
+    final chainId = await provider.chainId();
+    print('chainId: $chainId');
+
+    final sync = await provider.syncing();
+    if (sync is SyncStatusTypeSyncing) {
+      print(
+        'syncing: ${sync.value.currentBlockNum} of ${sync.value.highestBlockNum}',
+      );
+    } else {
+      print('syncing: Not syncing');
+    }
+
+    // Blocks and state updates
+    final number = await provider.blockNumber();
+    print('blockNumber: $number');
+
+    final head = await provider.blockHashAndNumber();
+    print('blockHashAndNumber: ${head.blockHash} at block ${head.blockNumber}');
+
+    // Use the same confirmed block for all subsequent block queries.
+    final blockId = BlockId.hash(head.blockHash);
+    final hashes = await provider.getBlockWithTxHashes(blockId: blockId);
+    if (hashes is MaybePreConfirmedBlockWithTxHashesBlock) {
+      print(
+        'getBlockWithTxHashes: ${hashes.value.transactions.take(3).toList()}',
+      );
+    }
+
+    final transactions = await provider.getBlockWithTxs(blockId: blockId);
+    if (transactions is MaybePreConfirmedBlockWithTxsBlock) {
+      print(
+        'getBlockWithTxs: ${transactions.value.transactions.length} transactions',
+      );
+    }
+
+    final receipts = await provider.getBlockWithReceipts(blockId: blockId);
+    if (receipts is MaybePreConfirmedBlockWithReceiptsBlock) {
+      print(
+        'getBlockWithReceipts: ${receipts.value.transactions.length} receipts',
+      );
+    }
+
+    final count = await provider.getBlockTransactionCount(blockId: blockId);
+    print('getBlockTransactionCount: $count');
+
+    final update = await provider.getStateUpdate(blockId: blockId);
+    if (update is MaybePreConfirmedStateUpdateUpdate) {
+      print(
+        'getStateUpdate: ${update.value.stateDiff.storageDiffs.length} storage diffs',
+      );
+    }
+
+    // Transactions and L1 messages
+    final tx = await provider.getTransactionByHash(
+      transactionHash: transactionHash,
+    );
+    print('getTransactionByHash: ${tx.runtimeType}');
+
+    if (count > BigInt.zero) {
+      final firstTx = await provider.getTransactionByBlockIdAndIndex(
+        blockId: blockId,
+        index: 0,
+      );
+      print('getTransactionByBlockIdAndIndex: ${firstTx.runtimeType}');
+    } else {
+      print('getTransactionByBlockIdAndIndex: Empty block');
+    }
+
+    final receipt = await provider.getTransactionReceipt(
+      transactionHash: transactionHash,
+    );
+    final finality = switch (receipt.receipt) {
+      TransactionReceiptInvoke(:final value) => value.finalityStatus,
+      TransactionReceiptDeclare(:final value) => value.finalityStatus,
+      TransactionReceiptDeploy(:final value) => value.finalityStatus,
+      TransactionReceiptDeployAccount(:final value) => value.finalityStatus,
+      TransactionReceiptL1Handler(:final value) => value.finalityStatus,
+    };
+    print('getTransactionReceipt: ${finality.name}');
+
+    final status = await provider.getTransactionStatus(
+      transactionHash: transactionHash,
+    );
+    print('getTransactionStatus: ${status.runtimeType}');
+
+    final messages = await provider.getMessagesStatus(
+      transactionHash: l1TransactionHash,
+    );
+    final statuses = messages.map((message) => message.finalityStatus.name);
+    print('getMessagesStatus: ${statuses.toList()}');
+
+    // Contracts and storage
+    final slot = await provider.getStorageAt(
+      contractAddress: contractAddress,
+      key: storageKey,
+      blockId: blockId,
+    );
+    final stored = switch (slot) {
+      GetStorageAtResultValue(:final value) => value,
+      GetStorageAtResultValueWithMetadata(:final value) => value.value,
+    };
+    print('getStorageAt: $stored');
+
+    final byHash = await provider.getClass(
+      blockId: blockId,
+      classHash: classHash,
+    );
+    print('getClass: ${byHash is ContractClassSierra ? 'Sierra' : 'Legacy'}');
+
+    final deployedHash = await provider.getClassHashAt(
+      blockId: blockId,
+      contractAddress: contractAddress,
+    );
+    print('getClassHashAt: $deployedHash');
+
+    final byAddress = await provider.getClassAt(
+      blockId: blockId,
+      contractAddress: contractAddress,
+    );
+    print(
+      'getClassAt: ${byAddress is ContractClassSierra ? 'Sierra' : 'Legacy'}',
+    );
+
+    final result = await provider.call(
+      blockId: blockId,
+      request: FunctionCall(
+        contractAddress: contractAddress,
+        entryPointSelector: selector,
+      ),
+    );
+    print('call: $result');
+
+    // Accounts
+    final nonce = await provider.getNonce(
+      blockId: blockId,
+      contractAddress: accountAddress,
+    );
+    print('getNonce: $nonce');
+
+    // Events: read at most two pages.
+    final filter = EventFilter(fromBlock: blockId, toBlock: blockId);
+    final first = await provider.getEvents(filter: filter, chunkSize: 5);
+    print('getEvents: ${first.events.length} events on page 1');
+
+    final token = first.continuationToken;
+    if (token != null) {
+      final second = await provider.getEvents(
+        filter: filter,
+        chunkSize: 5,
+        continuationToken: token,
+      );
+      print('getEvents: ${second.events.length} events on page 2');
+    }
+
+    // Storage proofs
+    try {
+      final proof = await provider.getStorageProof(
+        blockId: blockId,
+        classHashes: [classHash],
+      );
+      print('getStorageProof: ${proof.classesProof.length} class proof nodes');
+    } on StarknetException catch (error) {
+      print(
+        'getStorageProof: ${error.kind.name} (RPC code: ${error.rpcCode ?? 'n/a'})',
+      );
+    }
+
+    // Traces
+    try {
+      final trace = await provider.traceTransaction(
+        transactionHash: transactionHash,
+      );
+      print('traceTransaction: ${trace.runtimeType}');
+    } on StarknetException catch (error) {
+      print(
+        'traceTransaction: ${error.kind.name} (RPC code: ${error.rpcCode ?? 'n/a'})',
+      );
+    }
+
+    try {
+      final traces = await provider.traceBlockTransactions(blockId: blockId);
+      final traceCount = switch (traces) {
+        TraceBlockTransactionsResultTraces(:final value) => value.length,
+        TraceBlockTransactionsResultTracesWithInitialReads(:final traces) =>
+          traces.length,
+      };
+      print('traceBlockTransactions: $traceCount traces');
+    } on StarknetException catch (error) {
+      print(
+        'traceBlockTransactions: ${error.kind.name} (RPC code: ${error.rpcCode ?? 'n/a'})',
+      );
+    }
+  } on StarknetException catch (error) {
+    print(
+      '${error.operation}: ${error.kind.name} (RPC code: ${error.rpcCode ?? 'n/a'})',
+    );
+  } finally {
+    await provider.dispose();
+  }
+}
 ```
 
